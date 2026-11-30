@@ -265,7 +265,9 @@ def check_origin(origin: str, journal: Path) -> dict:
         raise ForwardEngineError(
             f"origin {month} is before the journal start {start}: the journal is append-only and "
             f"backdating is forbidden")
-    pre_origin = origin_d > today
+    # The month is still writable on its own last day: the forecast is recorded before the
+    # month is over, so "pre-origin" means origin_d is today or later.
+    pre_origin = origin_d >= today
     return {"origin": month, "origin_date": origin_d.isoformat(), "pre_origin": pre_origin,
             "current_month": current_month, "journal_start": start}
 
