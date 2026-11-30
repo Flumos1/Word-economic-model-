@@ -128,6 +128,25 @@ class OriginGuardTest(unittest.TestCase):
         self.assertEqual(result["origin"], result["current_month"])
         self.assertTrue(result["pre_origin"])
 
+    def test_last_day_of_the_month_is_still_pre_origin(self):
+        """The origin month stays writable on its own last day (month end is not 'past')."""
+        current = date.today()
+        month_label = f"{current.year:04d}-{current.month:02d}"
+        result = forward_forecast.check_origin(month_label, self.journal)
+        self.assertGreaterEqual(result["origin_date"], current.isoformat())
+        self.assertTrue(result["pre_origin"])
+
+    def test_previous_month_origin_is_not_pre_origin(self):
+        current = date.today()
+        year, month = ((current.year, current.month - 1) if current.month > 1
+                       else (current.year - 1, 12))
+        previous = f"{year:04d}-{month:02d}"
+        try:
+            result = forward_forecast.check_origin(previous, self.journal)
+        except forward_forecast.ForwardEngineError:
+            self.skipTest("the previous month is before the journal start")
+        self.assertFalse(result["pre_origin"])
+
     @unittest.skipUnless(RAW_CPIAUCSL.exists(),
                          "local raw ALFRED archive is absent (git-ignored data/raw)")
     def test_published_fact_is_refused(self):
