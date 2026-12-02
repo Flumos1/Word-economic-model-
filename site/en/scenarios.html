@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
 <title>Scenarios — AMFE</title>
 <meta name="description" content="AMFE is a research model of the world economy: FIGARO, WIOD and OECD ICIO inter-country input–output tables, a US CPI inflation forecast and scenario reports. Research only — not admission, not investment advice.">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#0b1220">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Scenarios — AMFE">
 <meta property="og:description" content="AMFE is a research model of the world economy: FIGARO, WIOD and OECD ICIO inter-country input–output tables, a US CPI inflation forecast and scenario reports. Research only — not admission, not investment advice.">
@@ -14,22 +15,34 @@
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">AMFE · research model of the world economy</a>
-    <span class="build-stamp" title="Snapshot build date">updated 2026-11-16</span>
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 16h26M16 3c5 4 8 8 8 13s-3 9-8 13c-5-4-8-8-8-13s3-9 8-13z" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/><circle cx="24" cy="9" r="3.2" class="brand-dot"/></svg><span class="brand-text">AMFE · research model of the world economy<span class="brand-sub"> · research model</span></span></a>
+    <span class="build-stamp" title="Snapshot build date">updated 2026-12-02</span>
     <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="model.html">Model</a><a href="forecast.html">Forecast</a><a href="scenarios.html" class="active">Scenarios</a><a href="data.html">Data</a><a href="methodology.html">Methodology</a><a href="docs.html">Documents</a><a href="status.html">Status</a></nav>
     <div class="lang-switch" aria-label="Language"><a href="../scenarios.html" hreflang="ru" lang="ru">RU</a><span class="current" lang="en">EN</span></div>
   </div>
 </header>
-<main class="wrap">
+<main class="wrap" id="main">
 
-<section><h1>World scenarios: comparative statics on real FIGARO 2019</h1>
-<p class="lead">Eight scenarios: an energy shock (−5% and +50%), higher import costs and FX pass-through for DE and FR.
-This is not a forecast: the scenarios show how a shock propagates through supply chains under fixed
-technology.</p></section>
+<section class="hero hero--compact">
+  <div class="hero-copy">
+    <p class="kicker">Scenarios · RESEARCH_ONLY · comparative statics</p>
+    <h1>World scenarios: comparative statics on real FIGARO 2019</h1>
+    <p class="lead">Energy shock (−5% and +50%), higher import costs and FX pass-through for DE and FR.
+    This is not a forecast: the scenarios show how a shock propagates through supply chains under
+    fixed technology and explicit assumptions.</p>
+    <p class="badges"><span class="badge">8 scenarios</span>
+    <span class="badge badge-warn">comparative statics</span>
+    <span class="badge">not a forecast</span></p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#all-scenarios">All scenarios
+    <span aria-hidden="true">→</span></a>
+    <a class="btn" href="methodology.html">Method and assumptions</a></div>
+  </div>
+</section>
 <aside class="callout callout-warn"><p><strong>Research only — not admission, not investment advice.</strong> AMFE is a research project. CANDIDATE means the model is not admitted for use; the figures below are evaluation and scenario results, not advice and not trading forecasts.</p></aside>
-<section>
+<section id="all-scenarios">
   <h2>All scenarios</h2>
   <div class="table-wrap"><table><caption>Status: RESEARCH_ONLY</caption>
 <thead><tr><th>Scenario</th><th>Δ output, %</th><th>Δ output, USD_mn</th><th>Largest country</th><th>Largest industry</th><th>Description</th></tr></thead>
@@ -129,9 +142,10 @@ technology.</p></section>
 
 </main>
 <footer class="site-footer">
-  <div class="wrap">
+  <div class="wrap footer-inner">
+    <p class="footer-chips"><span class="chip">RESEARCH_ONLY</span><span class="chip">admission=false</span><span class="chip">not a forecast</span></p>
     <p><strong>Disclaimer.</strong> Research only — not admission, not investment advice. AMFE is a research project: CANDIDATE means the model is not admitted for use; the numbers are evaluation and scenario results, not advice or trading forecasts. These pages contain only the project&#x27;s own forecasts and derived metrics; there are no raw third-party data here.</p>
-    <p class="muted">Snapshot: 2026-11-16T11:02:08Z · static site with no JavaScript, frameworks or external resources · built by
+    <p class="muted">Snapshot: 2026-12-02T17:39:32Z · static site with no JavaScript, frameworks or external resources · built by
     <code>tools/site_build.py</code>.</p>
   </div>
 </footer>

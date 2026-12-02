@@ -149,10 +149,16 @@ PAGES = ("index", "model", "forecast", "scenarios", "data", "methodology", "docs
 # The commercial mini-site (site/business/) is a hand-written static layer, not generated here: this
 # builder only links to it from the two index pages and lists its URLs in sitemap.xml. The tuple below
 # is the list of its non-index pages, used for the sitemap only.
-BUSINESS_PAGES = ("solutions", "cases", "pricing", "security", "contact")
+BUSINESS_PAGES = ("solutions", "cases", "cases-100", "offers-25",
+                  "pricing", "security", "contact")
 
 SITE_URL = "https://flumos1.github.io/Word-economic-model-/"
 REPO_URL = "https://github.com/Flumos1/Word-economic-model-"
+# Publication metrics shown on the landing page.  The two inputs below are optional for a
+# minimal checkout: when absent the landing page shows an honest "—" instead of a hard failure.
+SOURCE_REGISTRY = "protocols/source_registry.json"
+EXTERNAL_SCORECARD = "protocols/external_forecast_scorecard.json"
+
 SITE_DESCRIPTIONS = {
     "ru": ("AMFE — исследовательская модель мировой экономики: межстрановые таблицы затрат–выпуск "
            "FIGARO, WIOD и OECD ICIO, прогноз инфляции США CPI и сценарные отчёты. Не допуск и не "
@@ -175,6 +181,30 @@ CITATION = {
   url    = {%s}
 }""",
 }
+
+
+def _verification_figures(root: Path) -> dict:
+    """Source-verification and external-scorecard metrics for the landing page (optional)."""
+    result = {"verified": None, "total": None, "scorecard_sources": None,
+              "pit_points": None, "scorecard_status": None}
+    try:
+        registry = read_json(Path(root) / SOURCE_REGISTRY, "реестр источников")
+        sources = registry.get("sources") or []
+        items = list(sources.values()) if isinstance(sources, dict) else list(sources)
+        statuses = [str((item or {}).get("status")) for item in items]
+        result["total"] = len(statuses)
+        result["verified"] = sum(1 for status in statuses if status == "VERIFIED")
+    except SiteBuildError:
+        pass
+    try:
+        card = read_json(Path(root) / EXTERNAL_SCORECARD, "scorecard внешних прогнозов")
+        cross = card.get("cross_source") or {}
+        result["scorecard_sources"] = cross.get("scored_sources_count")
+        result["pit_points"] = cross.get("scored_points_total")
+        result["scorecard_status"] = card.get("status")
+    except SiteBuildError:
+        pass
+    return result
 
 
 class SiteBuildError(RuntimeError):
@@ -451,7 +481,8 @@ def load_context(root: Path = ROOT) -> dict:
     return {"root": root, "feed": feed, "point": point, "quantiles": [float(q) for q in quantiles],
             "report_v5": report_v5, "report_v4": report_v4, "shadow": shadow,
             "world": world, "dataset": dataset, "scenarios": scenarios, "reports": reports,
-            "figaro": figaro, "wiod": wiod, "blocked": blocked, "doc_links": _doc_links()}
+            "figaro": figaro, "wiod": wiod, "blocked": blocked, "doc_links": _doc_links(),
+            "verification": _verification_figures(root)}
 
 
 # ----------------------------------------------------------------------------------------- layout
@@ -496,20 +527,36 @@ def page(title: str, current: str, body: str, generated_at: str, lang: str = "ru
         switch = (f'<div class="lang-switch" aria-label="Язык">'
                   f'<span class="current" lang="ru">RU</span>'
                   f'<a href="en/{current}.html" hreflang="en" lang="en">EN</a></div>')
+        skip = "К содержимому"
+        status_chips = ('<span class="chip">RESEARCH_ONLY</span>'
+                        '<span class="chip">admission=false</span>'
+                        '<span class="chip">не прогноз</span>')
+        brand_sub = " · исследовательская модель"
     else:
         css = "../assets/style.css"
         switch = (f'<div class="lang-switch" aria-label="Language">'
                   f'<a href="../{current}.html" hreflang="ru" lang="ru">RU</a>'
                   f'<span class="current" lang="en">EN</span></div>')
+        skip = "Skip to content"
+        status_chips = ('<span class="chip">RESEARCH_ONLY</span>'
+                        '<span class="chip">admission=false</span>'
+                        '<span class="chip">not a forecast</span>')
+        brand_sub = " · research model"
     heading, disclaimer, note, snapshot, built = FOOTER[lang]
+    logo = ('<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">'
+            '<circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/>'
+            '<path d="M3 16h26M16 3c5 4 8 8 8 13s-3 9-8 13c-5-4-8-8-8-13s3-9 8-13z" '
+            'fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>'
+            '<circle cx="24" cy="9" r="3.2" class="brand-dot"/></svg>')
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
 <title>{esc(title + " — AMFE" if not title.startswith("AMFE") else title)}</title>
 <meta name="description" content="{esc(meta_description)}">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#0b1220">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title + " — AMFE" if not title.startswith("AMFE") else title)}">
 <meta property="og:description" content="{esc(meta_description)}">
@@ -518,19 +565,21 @@ def page(title: str, current: str, body: str, generated_at: str, lang: str = "ru
 <link rel="stylesheet" href="{css}">
 </head>
 <body>
+<a class="skip-link" href="#main">{esc(skip)}</a>
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">{esc(BRAND_LABELS[lang])}</a>
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">{logo}<span class="brand-text">{esc(BRAND_LABELS[lang])}<span class="brand-sub">{esc(brand_sub)}</span></span></a>
     <span class="build-stamp" title="{'Дата сборки снимка' if lang == 'ru' else 'Snapshot build date'}">{'обновлено' if lang == 'ru' else 'updated'} {esc(stamp)}</span>
     <nav aria-label="{esc(NAV_ARIA[lang])}">{''.join(nav)}</nav>
     {switch}
   </div>
 </header>
-<main class="wrap">
+<main class="wrap" id="main">
 {body}
 </main>
 <footer class="site-footer">
-  <div class="wrap">
+  <div class="wrap footer-inner">
+    <p class="footer-chips">{status_chips}</p>
     <p><strong>{esc(heading)}</strong> {esc(disclaimer)} {esc(note)}</p>
     <p class="muted">{esc(snapshot)} {esc(generated_at)} · {esc(built)}
     <code>tools/site_build.py</code>.</p>
@@ -539,7 +588,6 @@ def page(title: str, current: str, body: str, generated_at: str, lang: str = "ru
 </body>
 </html>
 """
-
 
 def _table(headers: list[str], rows: list[list[str]], caption: str | None = None) -> str:
     head = "".join(f"<th>{esc(item)}</th>" for item in headers)
@@ -563,7 +611,113 @@ def _disclaimer_box() -> str:
             'совет и не прогноз для сделок.</p></aside>')
 
 
-# --------------------------------------------------------------------------------------- figures
+# -------------------------------------------------------------------------------------- visual
+HERO_SVG = """<svg class="hero-svg" viewBox="0 0 520 380" role="img" aria-label="Схема мировой экономики: глобус, сеть стран и траектория цены">
+  <defs>
+    <linearGradient id="amfe-amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="amfe-emerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <radialGradient id="amfe-glow" cx="50%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="260" cy="170" r="168" fill="url(#amfe-glow)"/>
+  <g class="hero-globe" fill="none" stroke="currentColor" stroke-width="1.4">
+    <circle cx="260" cy="170" r="112"/>
+    <ellipse cx="260" cy="170" rx="46" ry="112"/>
+    <ellipse cx="260" cy="170" rx="86" ry="112"/>
+    <path d="M148 170h224M160 122h200M160 218h200"/>
+    <path d="M260 58c34 34 52 70 52 112s-18 78-52 112c-34-34-52-70-52-112s18-78 52-112z"/>
+  </g>
+  <g class="hero-network" fill="none" stroke="url(#amfe-emerald)" stroke-width="1.6" stroke-opacity="0.85">
+    <path d="M170 108l74 30 62-44 72 40M180 226l58-34 58 42 52-26"/>
+    <path d="M244 138l-8 54M306 138l24 60M170 108L132 158M380 134l-28 64"/>
+  </g>
+  <g class="hero-nodes">
+    <circle cx="244" cy="138" r="6" fill="url(#amfe-amber)"/>
+    <circle cx="306" cy="138" r="5" fill="url(#amfe-emerald)"/>
+    <circle cx="232" cy="192" r="5" fill="url(#amfe-emerald)"/>
+    <circle cx="330" cy="198" r="6" fill="url(#amfe-amber)"/>
+    <circle cx="132" cy="158" r="4" fill="url(#amfe-emerald)"/>
+    <circle cx="380" cy="134" r="4" fill="url(#amfe-emerald)"/>
+  </g>
+  <g class="hero-spark" fill="none" stroke="url(#amfe-amber)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M96 330l26-14 22 8 26-30 24 12 28-40 26 16 24-26 30 10 30-34 24 12 28-22"/>
+  </g>
+  <g class="hero-spark-dots" fill="#fbbf24">
+    <circle cx="96" cy="330" r="3.4"/><circle cx="200" cy="324" r="3.4"/>
+    <circle cx="300" cy="286" r="3.4"/><circle cx="432" cy="234" r="4.2"/>
+  </g>
+  <g class="hero-caption" font-size="12" fill="currentColor" opacity="0.7">
+    <text x="96" y="356">Brent / энергия · сценарные диапазоны</text>
+    <text x="330" y="356">страны ↔ отрасли</text>
+  </g>
+</svg>"""
+
+
+def _metric(label: str, value: str, note: str) -> str:
+    return (f'<div class="metric"><div class="metric-label">{esc(label)}</div>'
+            f'<div class="metric-value">{value}</div>'
+            f'<div class="metric-note">{esc(note)}</div></div>')
+
+
+def _c6_fraction(context: dict) -> tuple[int, int]:
+    c6 = (context.get("shadow") or {}).get("c6") or {}
+    return int(c6.get("n_resolved") or 0), int(c6.get("min_forecasts") or 12)
+
+
+def _landing_metrics(context: dict, lang: str = "ru") -> str:
+    """Four honest headline metrics of the project (all values are derived, never invented)."""
+    verification = context.get("verification") or {}
+    verified, total = verification.get("verified"), verification.get("total")
+    sources, points = (verification.get("scorecard_sources"),
+                       verification.get("pit_points"))
+    scenarios = len(context.get("scenarios") or [])
+    resolved, minimum = _c6_fraction(context)
+    if lang == "ru":
+        sources_text = f"{sources if sources is not None else '—'} источника"
+        scorecard_value = f"{points if points is not None else '—'}"
+        scorecard_note = f"{sources_text} · PIT-точек scorecard"
+        return (
+            _metric("Источники", f"{verified if verified is not None else '—'} / "
+                    f"{total if total is not None else '—'} VERIFIED",
+                    "реестр источников: лицензии и поля проверены")
+            + _metric("Scorecard", scorecard_value, scorecard_note)
+            + _metric("Сценарии", str(scenarios),
+                      "сравнительная статика на реальном FIGARO 2019")
+            + _metric("C6", f"{resolved} / {minimum}",
+                      "forward-журнал: моделей с допуском нет"))
+    return (
+        _metric("Sources", f"{verified if verified is not None else '—'} / "
+                f"{total if total is not None else '—'} VERIFIED",
+                "source registry: licences and fields verified")
+        + _metric("Scorecard", str(points if points is not None else "—"),
+                  f"{sources if sources is not None else '—'} sources · PIT points")
+        + _metric("Scenarios", str(scenarios),
+                  "comparative statics on real FIGARO 2019")
+        + _metric("C6", f"{resolved} / {minimum}",
+                  "forward registry: no model has admission"))
+
+
+def _hero(kicker: str, title: str, lead: str, badges: str, actions: str,
+          lang: str = "ru") -> str:
+    return f"""<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">{esc(kicker)}</p>
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
+    <p class="badges">{badges}</p>
+    <div class="hero-actions">{actions}</div>
+  </div>
+  <div class="hero-art">{HERO_SVG}</div>
+</section>"""
+
+
+# --------------------------------------------------------------------------------------- figures# --------------------------------------------------------------------------------------- figures
 def _v5_figures(context: dict) -> dict:
     criteria = ((context["report_v5"].get("admission") or {}).get("criteria") or {})
     c1 = criteria.get("C1") or {}
@@ -658,22 +812,59 @@ def render_index(context: dict, generated_at: str) -> str:
     v4 = _v4_figures(context)
     energy = context["scenarios"][0] if context["scenarios"] else {}
     headline = energy.get("headline") or {}
+    scenarios_count = len(context["scenarios"])
+    badges = (f'{_badge("CANDIDATE")} прогноз T1 CPI · {_badge(v4["status"] or "SHADOW_TEST")} '
+              f'теневой трек {esc(v4["candidate"] or "ENSEMBLE_REGIME_V4")} · '
+              f'{_badge("RESEARCH_ONLY")}')
+    actions = (
+        '<a class="btn btn-primary" href="scenarios.html">Смотреть сценарии '
+        '<span aria-hidden="true">→</span></a>'
+        '<a class="btn" href="methodology.html">Как проверяем</a>'
+        '<a class="btn btn-ghost" href="business/offers-25.html">25 офферов</a>')
+    lead = ('<strong>AMFE: исследовательская модель мировой экономики</strong> — межстрановые '
+            'таблицы «затраты–выпуск» FIGARO и WIOD, сценарные отчёты о распространении шоков '
+            'по цепочкам поставок и прогнозный ансамбль инфляции CPI США. Всё здесь — '
+            'исследование при явных допущениях: не прогноз, не допущенная модель и не '
+            'инвестиционная рекомендация.')
+    features = """
+<section>
+  <h2>Что внутри</h2>
+  <div class="features">
+    <div class="card"><div class="card-label">Сценарии</div><h3>Энергия, импорт, FX</h3>
+      <p>Сравнительная статика на реальной матрице FIGARO: как шок расходится по странам и
+      отраслям при фиксированной технологии.</p>
+      <p><a href="scenarios.html">Открыть сценарии →</a></p></div>
+    <div class="card"><div class="card-label">Модель</div><h3>IO/SFC-ядро и GVAR</h3>
+      <p>От таблиц «страна × отрасль» к решению Леонтьева, балансам и прототипу межстрановых
+      связей — с честной границей реализованного.</p>
+      <p><a href="model.html">Архитектура →</a></p></div>
+    <div class="card"><div class="card-label">Данные</div><h3>FIGARO, WIOD, OECD</h3>
+      <p>Покрытие, лицензии и ограничения источников; сырые данные не публикуются на сайте,
+      только производные метрики.</p>
+      <p><a href="data.html">Источники →</a></p></div>
+    <div class="card"><div class="card-label">Методология</div><h3>Допуск C1–C6</h3>
+      <p>Разделение «точность» и «допуск»: протоколы заморожены, критерии проверяются,
+      статусы не присваиваются сайтом.</p>
+      <p><a href="methodology.html">Методология →</a></p></div>
+    <div class="card"><div class="card-label">Прогноз</div><h3>T1 CPI, h=1</h3>
+      <p>Точечный прогноз и 19 квантилей 5…95%, контрольные плечи RW / EQUAL_WEIGHT,
+      C6-журнал будущих прогнозов.</p>
+      <p><a href="forecast.html">Прогноз и интервалы →</a></p></div>
+    <div class="card"><div class="card-label">Для бизнеса</div><h3>Сценарии для решений</h3>
+      <p>Бюджет, закупки, газ/СПГ и API — отдельный коммерческий слой с явными границами
+      применимости и NDA.</p>
+      <p><a href="business/index.html">Коммерческий сайт →</a></p></div>
+  </div>
+</section>"""
     body = f"""
-<section class="hero">
-  <h1>AMFE: исследовательская модель мировой экономики</h1>
-  <p class="lead">Межстрановая модель «страна × отрасль» на реальных таблицах FIGARO и WIOD,
-  прогнозный ансамбль для инфляции CPI США и сценарные отчёты о распространении шоков по цепочкам
-  поставок. Всё на этой странице — исследование, а не допущенная к применению модель.</p>
-  <p class="badges">{_badge("CANDIDATE")} прогноз T1 CPI · {_badge(v4["status"] or "SHADOW_TEST")}
-  теневой трек {esc(v4["candidate"] or "ENSEMBLE_REGIME_V4")} · статусы не присваиваются сайтом</p>
+{_hero("AMFE · сценарная аналитика мировой экономики · RESEARCH_ONLY",
+       "Не прогноз, а диапазоны при явных допущениях",
+       lead, badges, actions)}
+<section class="metrics" aria-label="Ключевые метрики проекта">
+  {_landing_metrics(context, "ru")}
 </section>
 {_disclaimer_box()}
-<section>
-  <p class="lead"><strong>Для бизнеса:</strong>
-  <a href="business/index.html">сценарии для решений в нефтегазе</a> — бюджет, закупки, газ/СПГ, API.
-  Пилот USD 7 500 – 10 000, NDA, без форм и трекеров: отдельный коммерческий мини-сайт, не часть
-  исследовательской публикации.</p>
-</section>
+{features}
 <section>
   <h2>Последний прогноз CPI (T1, год к году, h=1)</h2>
   <div class="grid">
@@ -701,7 +892,7 @@ def render_index(context: dict, generated_at: str) -> str:
       <div class="muted">стран × отраслей; покрытие ВВП
       {fmt_pct(world["wiod_min"])}–{fmt_pct(world["wiod_max"])}</div></div>
     <div class="card"><div class="card-label">Сценарии</div>
-      <div class="card-value">{len(context["scenarios"])}</div>
+      <div class="card-value">{scenarios_count}</div>
       <div class="muted">energy / import / FX на реальном FIGARO; статус
       {esc(context["world"].get("status") or "RESEARCH_ONLY")}</div></div>
   </div>
@@ -717,13 +908,24 @@ def render_index(context: dict, generated_at: str) -> str:
   <p class="muted">Сравнительная статика, не прогноз. Полные таблицы — на странице
   <a href="scenarios.html">«Сценарии»</a>.</p>
 </section>
+<section class="cta-band">
+  <div>
+    <h2>Сценарная аналитика для решений в нефтегазе</h2>
+    <p>Бюджет, закупки, газ/СПГ и API: отдельный коммерческий мини-сайт на тех же
+    исследовательских основаниях — с явными допущениями, диапазонами и SHA-256.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="business/index.html">Перейти в бизнес-раздел</a>
+    <a class="btn btn-ghost" href="business/offers-25.html">25 офферов</a>
+  </div>
+</section>
 <section>
   <h2>Разделы</h2>
   <ul class="links">
     <li><a href="model.html">Модель</a> — архитектура: данные MRIO → IO/SFC → GVAR → сценарии.</li>
     <li><a href="forecast.html">Прогноз</a> — продукт T1 CPI: интервалы, C4/C6, теневой трек.</li>
-    <li><a href="scenarios.html">Сценарии</a> — 8 отчётов energy/import/FX с топ-странами и отраслями.</li>
-    <li><a href="data.html">Данные</a> — FIGARO, WIOD, OECD, Eora: покрытие и лицензии.</li>
+    <li><a href="scenarios.html">Сценарии</a> — отчёты energy/import/FX с топ-странами и отраслями.</li>
+    <li><a href="data.html">Данные</a> — FIGARO, WIOD, OECD: покрытие и лицензии.</li>
     <li><a href="methodology.html">Методология</a> — протоколы, статусы допуска C1–C6 и ограничения.</li>
     <li><a href="docs.html">Документы</a> — ключевые документы проекта.</li>
   </ul>
@@ -912,12 +1114,23 @@ def render_scenarios(context: dict, generated_at: str) -> str:
   <div>{_table(["Отрасль", "Δ выпуска, USD_mn", "Доля |Δ|"], industry_rows, "Топ-5 отраслей")}</div>
 </div>"""
     body = f"""
-<section><h1>Сценарии мира: сравнительная статика на реальном FIGARO 2019</h1>
-<p class="lead">Восемь сценариев: энергетический шок −5% и +50%, рост импортных издержек и FX pass-through для
-DE и FR. Это не прогноз: сценарии показывают, как шок расходится по цепочкам поставок при
-фиксированной технологии.</p></section>
+<section class="hero hero--compact">
+  <div class="hero-copy">
+    <p class="kicker">Сценарии · RESEARCH_ONLY · сравнительная статика</p>
+    <h1>Сценарии мира: сравнительная статика на реальном FIGARO 2019</h1>
+    <p class="lead">Энергетический шок −5% и +50%, рост импортных издержек и FX pass-through для
+    DE и FR. Это не прогноз: сценарии показывают, как шок расходится по цепочкам поставок при
+    фиксированной технологии и явных допущениях.</p>
+    <p class="badges"><span class="badge">8 сценариев</span>
+    <span class="badge badge-warn">comparative statics</span>
+    <span class="badge">не прогноз</span></p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#all-scenarios">Все сценарии
+    <span aria-hidden="true">→</span></a>
+    <a class="btn" href="methodology.html">Метод и допущения</a></div>
+  </div>
+</section>
 {_disclaimer_box()}
-<section>
+<section id="all-scenarios">
   <h2>Все сценарии</h2>
   {_table(["Сценарий", "Δ выпуска, %", "Δ выпуска, USD_mn", "Крупнейшая страна",
            "Крупнейшая отрасль", "Описание"], rows,
@@ -1127,22 +1340,58 @@ def render_index_en(context: dict, generated_at: str) -> str:
     v4 = _v4_figures(context)
     energy = context["scenarios"][0] if context["scenarios"] else {}
     headline = energy.get("headline") or {}
+    scenarios_count = len(context["scenarios"])
+    badges = (f'{_badge("CANDIDATE")} T1 CPI forecast · {_badge(v4["status"] or "SHADOW_TEST")} '
+              f'shadow track {esc(v4["candidate"] or "ENSEMBLE_REGIME_V4")} · '
+              f'{_badge("RESEARCH_ONLY")}')
+    actions = ('<a class="btn btn-primary" href="scenarios.html">View scenarios '
+               '<span aria-hidden="true">→</span></a>'
+               '<a class="btn" href="methodology.html">How we test</a>'
+               '<a class="btn btn-ghost" href="../business/en/offers-25.html">25 offers</a>')
+    lead = ('<strong>AMFE: a research model of the world economy</strong> — FIGARO and WIOD '
+            'inter-country input–output tables, scenario reports on how shocks propagate through '
+            'supply chains, and a probabilistic CPI inflation ensemble for the US. Everything here '
+            'is research under explicit assumptions: not a forecast, not an admitted model, not '
+            'investment advice.')
+    features = """
+<section>
+  <h2>What is inside</h2>
+  <div class="features">
+    <div class="card"><div class="card-label">Scenarios</div><h3>Energy, imports, FX</h3>
+      <p>Comparative statics on the real FIGARO matrix: how a shock propagates across countries
+      and industries with fixed technology.</p>
+      <p><a href="scenarios.html">Open scenarios →</a></p></div>
+    <div class="card"><div class="card-label">Model</div><h3>IO/SFC core and GVAR</h3>
+      <p>From country × industry tables to the Leontief solution, balance checks and a prototype
+      of cross-country links — with an honest implementation boundary.</p>
+      <p><a href="model.html">Architecture →</a></p></div>
+    <div class="card"><div class="card-label">Data</div><h3>FIGARO, WIOD, OECD</h3>
+      <p>Coverage, licences and source limits; no raw third-party data on the site, only derived
+      metrics.</p>
+      <p><a href="data.html">Sources →</a></p></div>
+    <div class="card"><div class="card-label">Methodology</div><h3>Admission C1–C6</h3>
+      <p>Accuracy and admission are kept apart: frozen protocols, checked criteria, statuses are
+      not assigned by this site.</p>
+      <p><a href="methodology.html">Methodology →</a></p></div>
+    <div class="card"><div class="card-label">Forecast</div><h3>T1 CPI, h=1</h3>
+      <p>Point forecast and 19 quantiles 5…95%, RW / EQUAL_WEIGHT controls and the C6 forward
+      registry.</p>
+      <p><a href="forecast.html">Forecast and intervals →</a></p></div>
+    <div class="card"><div class="card-label">For business</div><h3>Scenarios for decisions</h3>
+      <p>Budget, procurement, gas/LNG and API — a separate commercial layer with explicit limits
+      and NDA.</p>
+      <p><a href="../business/en/index.html">Commercial site →</a></p></div>
+  </div>
+</section>"""
     body = f"""
-<section class="hero">
-  <h1>AMFE: research model of the world economy</h1>
-  <p class="lead">A cross-country country × industry model built on real FIGARO and WIOD tables, a
-  forecast ensemble for US CPI inflation and scenario reports on how shocks propagate through supply
-  chains. Everything on this page is research, not an admitted model.</p>
-  <p class="badges">{_badge("CANDIDATE")} T1 CPI forecast · {_badge(v4["status"] or "SHADOW_TEST")}
-  shadow track {esc(v4["candidate"] or "ENSEMBLE_REGIME_V4")} · statuses are not assigned by this site</p>
+{_hero("AMFE · world-economy scenario analytics · RESEARCH_ONLY",
+       "Not a forecast, but ranges under explicit assumptions",
+       lead, badges, actions, lang="en")}
+<section class="metrics" aria-label="Key project metrics">
+  {_landing_metrics(context, "en")}
 </section>
 {_disclaimer_box_en()}
-<section>
-  <p class="lead"><strong>For business:</strong>
-  <a href="../business/en/index.html">scenarios for oil &amp; gas decisions</a> — budget, procurement,
-  gas/LNG, API. Pilot USD 7,500 – 10,000, NDA, no forms or trackers: a separate commercial mini-site,
-  not part of the research publication.</p>
-</section>
+{features}
 <section>
   <h2>Latest CPI forecast (T1, year over year, h=1)</h2>
   <div class="grid">
@@ -1170,7 +1419,7 @@ def render_index_en(context: dict, generated_at: str) -> str:
       <div class="muted">countries × industries; GDP coverage
       {fmt_pct(world["wiod_min"])}–{fmt_pct(world["wiod_max"])}</div></div>
     <div class="card"><div class="card-label">Scenarios</div>
-      <div class="card-value">{len(context["scenarios"])}</div>
+      <div class="card-value">{scenarios_count}</div>
       <div class="muted">energy / import / FX on real FIGARO; status
       {esc(context["world"].get("status") or "RESEARCH_ONLY")}</div></div>
   </div>
@@ -1185,12 +1434,23 @@ def render_index_en(context: dict, generated_at: str) -> str:
   <p class="muted">Comparative statics, not a forecast. Full tables on the
   <a href="scenarios.html">Scenarios</a> page.</p>
 </section>
+<section class="cta-band">
+  <div>
+    <h2>Scenario analytics for oil &amp; gas decisions</h2>
+    <p>Budget, procurement, gas/LNG and API: a separate commercial mini-site on the same research
+    footing — explicit assumptions, ranges and SHA-256.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="../business/en/index.html">Go to the business site</a>
+    <a class="btn btn-ghost" href="../business/en/offers-25.html">25 offers</a>
+  </div>
+</section>
 <section>
   <h2>Sections</h2>
   <ul class="links">
     <li><a href="model.html">Model</a> — architecture: MRIO data → IO/SFC → GVAR → scenarios.</li>
     <li><a href="forecast.html">Forecast</a> — the T1 CPI product: intervals, C4/C6, shadow track.</li>
-    <li><a href="scenarios.html">Scenarios</a> — 7 energy/import/FX reports with top countries and
+    <li><a href="scenarios.html">Scenarios</a> — energy/import/FX reports with top countries and
     industries.</li>
     <li><a href="data.html">Data</a> — FIGARO, WIOD, OECD, Eora: coverage and licences.</li>
     <li><a href="methodology.html">Methodology</a> — protocols, admission criteria C1–C6 and limits.</li>
@@ -1381,12 +1641,23 @@ def render_scenarios_en(context: dict, generated_at: str) -> str:
   <div>{_table(["Industry", "Δ output, USD_mn", "Share of |Δ|"], industry_rows, "Top-5 industries")}</div>
 </div>"""
     body = f"""
-<section><h1>World scenarios: comparative statics on real FIGARO 2019</h1>
-<p class="lead">Eight scenarios: an energy shock (−5% and +50%), higher import costs and FX pass-through for DE and FR.
-This is not a forecast: the scenarios show how a shock propagates through supply chains under fixed
-technology.</p></section>
+<section class="hero hero--compact">
+  <div class="hero-copy">
+    <p class="kicker">Scenarios · RESEARCH_ONLY · comparative statics</p>
+    <h1>World scenarios: comparative statics on real FIGARO 2019</h1>
+    <p class="lead">Energy shock (−5% and +50%), higher import costs and FX pass-through for DE and FR.
+    This is not a forecast: the scenarios show how a shock propagates through supply chains under
+    fixed technology and explicit assumptions.</p>
+    <p class="badges"><span class="badge">8 scenarios</span>
+    <span class="badge badge-warn">comparative statics</span>
+    <span class="badge">not a forecast</span></p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#all-scenarios">All scenarios
+    <span aria-hidden="true">→</span></a>
+    <a class="btn" href="methodology.html">Method and assumptions</a></div>
+  </div>
+</section>
 {_disclaimer_box_en()}
-<section>
+<section id="all-scenarios">
   <h2>All scenarios</h2>
   {_table(["Scenario", "Δ output, %", "Δ output, USD_mn", "Largest country",
            "Largest industry", "Description"], rows,
@@ -1772,132 +2043,375 @@ statuses and does not recompute the model: it publishes registered results.</p><
     return page("Status and releases", "status", body, generated_at, lang="en")
 
 
-CSS = """/* AMFE static site: no external resources, no JavaScript, no frameworks. */
+CSS = """/* AMFE static site: modern dark theme, no external resources, no JavaScript, no frameworks. */
 :root {
-  color-scheme: light dark;
-  --bg: #f7f7f4;
-  --fg: #1d232a;
-  --muted: #5c6670;
-  --card: #ffffff;
-  --line: #d8d8d0;
-  --accent: #0b5c6b;
-  --warn-bg: #fff4e0;
+  color-scheme: dark;
+  --bg: #0b1220;
+  --bg-soft: #0f172a;
+  --bg-deep: #070d18;
+  --card: #111827;
+  --card-2: #141f33;
+  --fg: #e6edf7;
+  --muted: #94a3b8;
+  --line: #22304a;
+  --line-soft: #1a263c;
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --accent-2: #10b981;
+  --accent-2-soft: rgba(16, 185, 129, 0.13);
+  --danger: #f87171;
+  --warn-bg: #2b1f0c;
   --warn-border: #b45309;
+  --radius: 1.05rem;
+  --radius-sm: 0.7rem;
+  --shadow: 0 18px 45px rgba(2, 6, 23, 0.55), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  --shadow-soft: 0 10px 24px rgba(2, 6, 23, 0.35);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
 }
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
-    --bg: #14181c;
-    --fg: #e8e6e0;
-    --muted: #a4acb4;
-    --card: #1d242a;
-    --line: #333c44;
-    --accent: #6fc3d2;
-    --warn-bg: #3a2b12;
-    --warn-border: #e0a33a;
+    color-scheme: light;
+    --bg: #f6f7fb;
+    --bg-soft: #ffffff;
+    --bg-deep: #eef1f7;
+    --card: #ffffff;
+    --card-2: #f3f5fa;
+    --fg: #0f172a;
+    --muted: #52607a;
+    --line: #d7ddea;
+    --line-soft: #e4e8f1;
+    --accent: #b45309;
+    --accent-soft: rgba(180, 83, 9, 0.12);
+    --accent-2: #047857;
+    --accent-2-soft: rgba(4, 120, 87, 0.12);
+    --danger: #b91c1c;
+    --warn-bg: #fff4e0;
+    --warn-border: #b45309;
+    --shadow: 0 16px 40px rgba(15, 23, 42, 0.10);
+    --shadow-soft: 0 8px 20px rgba(15, 23, 42, 0.08);
   }
 }
 * { box-sizing: border-box; }
-html { font-size: 16px; }
+html { font-size: 16px; scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--bg);
   color: var(--fg);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.55;
+  font-family: var(--font);
+  line-height: 1.6;
+  background:
+    radial-gradient(1100px 620px at 82% -10%, var(--accent-soft), transparent 62%),
+    radial-gradient(900px 560px at -12% 22%, var(--accent-2-soft), transparent 58%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
-.wrap { max-width: 66rem; margin: 0 auto; padding: 0 1.25rem; }
+.wrap { width: min(100% - 2.5rem, 72rem); margin: 0 auto; }
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 20;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.6rem;
+  background: var(--accent);
+  color: #0b1220;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus { top: 0.8rem; }
 .site-header {
-  border-bottom: 1px solid var(--line);
-  background: var(--card);
   position: sticky;
   top: 0;
-  z-index: 2;
+  z-index: 10;
+  border-bottom: 1px solid var(--line-soft);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
 }
-.site-header .wrap {
+.header-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.5rem;
-  padding-top: 0.7rem;
-  padding-bottom: 0.7rem;
+  gap: 0.6rem 1.4rem;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
 }
-.brand { font-weight: 700; color: var(--fg); text-decoration: none; }
-.site-header nav { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--fg);
+  text-decoration: none;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+}
+.brand-mark { width: 2rem; height: 2rem; color: var(--accent); flex: 0 0 auto; }
+.brand-dot { fill: var(--accent-2); }
+.brand-text { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem; }
+.brand-sub { color: var(--muted); font-weight: 500; font-size: 0.82rem; }
+.build-stamp {
+  color: var(--muted);
+  font-size: 0.74rem;
+  white-space: nowrap;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0.25rem 0.35rem; }
 .site-header nav a {
   color: var(--muted);
   text-decoration: none;
-  padding: 0.15rem 0.1rem;
-  border-bottom: 2px solid transparent;
+  font-size: 0.88rem;
+  padding: 0.32rem 0.6rem;
+  border-radius: 999px;
+  transition: color 0.15s ease, background 0.15s ease;
 }
-.site-header nav a:hover, .site-header nav a:focus { color: var(--fg); }
-.site-header nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
-.lang-switch { display: flex; gap: 0.35rem; margin-left: auto; align-items: center; font-size: 0.85rem; }
+.site-header nav a:hover, .site-header nav a:focus-visible {
+  color: var(--fg);
+  background: var(--card-2);
+}
+.site-header nav a.active {
+  color: #0b1220;
+  background: var(--accent);
+  font-weight: 700;
+}
+.lang-switch { display: flex; gap: 0.3rem; margin-left: auto; align-items: center; font-size: 0.8rem; }
 .lang-switch a, .lang-switch .current {
   display: inline-block;
-  padding: 0.05rem 0.55rem;
+  padding: 0.18rem 0.6rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   text-decoration: none;
 }
-.lang-switch .current { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.lang-switch .current { border-color: var(--accent); color: var(--accent); font-weight: 700; }
 .lang-switch a { color: var(--muted); }
-.lang-switch a:hover, .lang-switch a:focus { color: var(--fg); }
-main { padding: 1.5rem 0 2.5rem; }
-h1 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.3rem); line-height: 1.2; margin: 0.4rem 0 0.8rem; }
-h2 { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem); margin: 2rem 0 0.7rem; }
-h3 { font-size: 1.05rem; margin: 1.4rem 0 0.5rem; }
-p, li { max-width: 60rem; }
-.lead { font-size: 1.08rem; color: var(--muted); }
-section { margin-bottom: 1.6rem; }
-.hero { padding: 1.2rem 0 0.2rem; }
-.badges { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.lang-switch a:hover, .lang-switch a:focus-visible { color: var(--fg); border-color: var(--accent); }
+main { padding: 1.4rem 0 3rem; }
+h1, h2, h3 { line-height: 1.18; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2rem, 1.2rem + 3.4vw, 3.9rem); margin: 0.3rem 0 1rem; font-weight: 800; }
+h2 { font-size: clamp(1.35rem, 1.05rem + 1.2vw, 2.1rem); margin: 2.4rem 0 0.9rem; font-weight: 750; }
+h3 { font-size: 1.12rem; margin: 0.2rem 0 0.5rem; }
+p, li { max-width: 62rem; }
+p { margin: 0.55rem 0; }
+a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { color: #fbbf24; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--card-2); padding: 0.1rem 0.3rem; border-radius: 0.35rem; }
+section { margin: 0 0 2.2rem; }
+.lead { font-size: clamp(1rem, 0.95rem + 0.35vw, 1.18rem); color: var(--muted); max-width: 58rem; }
+.lead strong { color: var(--fg); }
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.6rem;
+  align-items: center;
+  padding: 1.4rem 0 1rem;
+}
+.hero-copy { min-width: 0; }
+.hero-art {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  order: -1;
+}
+.hero-svg { width: min(100%, 30rem); height: auto; color: var(--muted); filter: drop-shadow(0 16px 40px rgba(2, 6, 23, 0.45)); }
+.hero-globe { color: var(--line); opacity: 0.9; }
+.hero-caption { fill: var(--muted); }
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.8rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.kicker::before { content: ""; width: 1.8rem; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 2px; }
+.hero-actions, .cta { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1.35rem 0 0.2rem; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  text-decoration: none;
+  font-weight: 650;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.btn:hover, .btn:focus-visible { transform: translateY(-1px); border-color: var(--accent); color: var(--fg); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent) 0%, #fbbf24 100%);
+  color: #0b1220;
+  border-color: transparent;
+  font-weight: 800;
+}
+.btn-primary:hover, .btn-primary:focus-visible { color: #0b1220; background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+.btn-ghost { background: transparent; box-shadow: none; }
+.badges { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 1.2rem 0 0; padding: 0; list-style: none; }
 .badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 0.05rem 0.55rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  padding: 0.16rem 0.62rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: var(--card);
 }
 .badge-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--fg); }
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  gap: 0.9rem;
+  margin: 1.6rem 0 0.4rem;
+}
+.metric {
+  position: relative;
+  overflow: hidden;
+  padding: 1.05rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--card) 0%, var(--card-2) 100%);
+  box-shadow: var(--shadow);
+}
+.metric::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  opacity: 0.75;
+}
+.metric-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.metric-value { margin: 0.2rem 0 0.25rem; font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2.1rem); font-weight: 800; color: var(--fg); }
+.metric-note { font-size: 0.82rem; color: var(--muted); }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: 0.9rem;
-  margin: 1rem 0;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1.1rem 0;
 }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.9rem 1rem; }
-.card-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-.card-value { font-size: 1.45rem; font-weight: 700; margin: 0.15rem 0 0.25rem; }
-.muted { color: var(--muted); font-size: 0.92rem; }
-.callout { border-left: 4px solid var(--line); padding: 0.7rem 1rem; border-radius: 0.3rem; margin: 1rem 0; }
+.card {
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(165deg, var(--card) 0%, var(--bg-soft) 100%);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.card-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+.card-value { font-size: 1.55rem; font-weight: 800; margin: 0.2rem 0 0.3rem; color: var(--accent); }
+.card h3 { margin-top: 0; }
+.card p { color: var(--muted); }
+.card a { font-weight: 650; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.callout {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line);
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-sm);
+  margin: 1.4rem 0;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
 .callout-warn { background: var(--warn-bg); border-left-color: var(--warn-border); }
-.table-wrap { overflow-x: auto; margin: 0.9rem 0; border: 1px solid var(--line); border-radius: 0.5rem; }
-table { border-collapse: collapse; width: 100%; font-size: 0.94rem; background: var(--card); }
-caption { text-align: left; padding: 0.55rem 0.7rem; color: var(--muted); font-size: 0.88rem; }
-th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.65rem; border-bottom: 1px solid var(--line); }
-thead th { background: rgba(127, 127, 127, 0.12); font-weight: 600; }
+.callout p { margin: 0.25rem 0; }
+.table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+caption { text-align: left; padding: 0.7rem 0.9rem; color: var(--muted); font-size: 0.84rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line-soft); }
+thead th { background: var(--card-2); font-weight: 700; color: var(--fg); }
+tbody tr:hover td { background: var(--card-2); }
 tbody tr:last-child td { border-bottom: none; }
-.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1rem; }
-.flow { padding-left: 1.3rem; }
-.flow li { margin-bottom: 0.5rem; }
-.links { padding-left: 1.2rem; }
-.links li { margin-bottom: 0.35rem; }
-a { color: var(--accent); }
-code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.9em; }
-.site-footer { border-top: 1px solid var(--line); background: var(--card); padding: 1.1rem 0 1.6rem; }
-.site-footer p { margin: 0.35rem 0; font-size: 0.88rem; }
-.build-stamp { color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
-.chart { width: 100%; height: auto; margin: 0.8rem 0; display: block; }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1.1rem; }
+.flow, .links { padding-left: 1.25rem; }
+.flow li, .links li { margin-bottom: 0.55rem; }
+.flow li::marker { color: var(--accent); font-weight: 700; }
+.cta-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2.4rem 0 0.6rem;
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(600px 200px at 100% 0%, var(--accent-soft), transparent 70%),
+    linear-gradient(140deg, var(--card) 0%, var(--card-2) 100%);
+  box-shadow: var(--shadow);
+}
+.cta-band h2 { margin: 0 0 0.3rem; }
+.cta-band p { margin: 0; color: var(--muted); max-width: 40rem; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 1rem; }
+.chart { width: 100%; height: auto; margin: 1rem 0; display: block; }
 .chart-label { fill: var(--fg); font-size: 13px; }
 .chart-value { fill: var(--muted); font-size: 12px; }
-.chart-point { fill: #b91c1c; font-size: 12px; font-weight: 600; }
-.citation { background: var(--card); border: 1px solid var(--line); border-radius: 0.4rem;
-  padding: 0.8rem 1rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.45; }
-@media (max-width: 40rem) {
-  .site-header .wrap { gap: 0.4rem 0.8rem; }
-  .site-header nav { font-size: 0.92rem; }
+.chart-point { fill: var(--danger); font-size: 12px; font-weight: 700; }
+.citation {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  font-family: var(--mono);
+}
+.site-footer {
+  border-top: 1px solid var(--line-soft);
+  background: var(--bg-deep);
+  padding: 1.5rem 0 2rem;
+}
+.footer-inner { max-width: 72rem; }
+.site-footer p { margin: 0.4rem 0; font-size: 0.85rem; color: var(--muted); }
+.site-footer strong { color: var(--fg); }
+.footer-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.7rem !important; }
+.chip {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.12rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  background: var(--card);
+}
+:focus-visible { outline: 3px solid var(--accent) !important; outline-offset: 2px; border-radius: 0.2rem; }
+@media (min-width: 44rem) {
+  .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 2rem; padding: 2rem 0 1.4rem; }
+  .hero-art { order: 0; }
+}
+@media (min-width: 60rem) {
+  .header-inner { gap: 1rem 1.6rem; }
+  .site-header nav { gap: 0.25rem 0.5rem; }
+  .hero { padding: 2.6rem 0 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
 }
 """
 

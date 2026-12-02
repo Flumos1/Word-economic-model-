@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
 <title>AMFE: research model of the world economy</title>
 <meta name="description" content="AMFE is a research model of the world economy: FIGARO, WIOD and OECD ICIO inter-country input–output tables, a US CPI inflation forecast and scenario reports. Research only — not admission, not investment advice.">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#0b1220">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AMFE: research model of the world economy">
 <meta property="og:description" content="AMFE is a research model of the world economy: FIGARO, WIOD and OECD ICIO inter-country input–output tables, a US CPI inflation forecast and scenario reports. Research only — not admission, not investment advice.">
@@ -14,30 +15,104 @@
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html">AMFE · research model of the world economy</a>
-    <span class="build-stamp" title="Snapshot build date">updated 2026-11-16</span>
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 16h26M16 3c5 4 8 8 8 13s-3 9-8 13c-5-4-8-8-8-13s3-9 8-13z" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/><circle cx="24" cy="9" r="3.2" class="brand-dot"/></svg><span class="brand-text">AMFE · research model of the world economy<span class="brand-sub"> · research model</span></span></a>
+    <span class="build-stamp" title="Snapshot build date">updated 2026-12-02</span>
     <nav aria-label="Main navigation"><a href="index.html" class="active">Home</a><a href="model.html">Model</a><a href="forecast.html">Forecast</a><a href="scenarios.html">Scenarios</a><a href="data.html">Data</a><a href="methodology.html">Methodology</a><a href="docs.html">Documents</a><a href="status.html">Status</a></nav>
     <div class="lang-switch" aria-label="Language"><a href="../index.html" hreflang="ru" lang="ru">RU</a><span class="current" lang="en">EN</span></div>
   </div>
 </header>
-<main class="wrap">
+<main class="wrap" id="main">
 
 <section class="hero">
-  <h1>AMFE: research model of the world economy</h1>
-  <p class="lead">A cross-country country × industry model built on real FIGARO and WIOD tables, a
-  forecast ensemble for US CPI inflation and scenario reports on how shocks propagate through supply
-  chains. Everything on this page is research, not an admitted model.</p>
-  <p class="badges"><span class="badge badge-warn">CANDIDATE</span> T1 CPI forecast · <span class="badge badge-warn">SHADOW_TEST</span>
-  shadow track ENSEMBLE_REGIME_V4 · statuses are not assigned by this site</p>
+  <div class="hero-copy">
+    <p class="kicker">AMFE · world-economy scenario analytics · RESEARCH_ONLY</p>
+    <h1>Not a forecast, but ranges under explicit assumptions</h1>
+    <p class="lead"><strong>AMFE: a research model of the world economy</strong> — FIGARO and WIOD inter-country input–output tables, scenario reports on how shocks propagate through supply chains, and a probabilistic CPI inflation ensemble for the US. Everything here is research under explicit assumptions: not a forecast, not an admitted model, not investment advice.</p>
+    <p class="badges"><span class="badge badge-warn">CANDIDATE</span> T1 CPI forecast · <span class="badge badge-warn">SHADOW_TEST</span> shadow track ENSEMBLE_REGIME_V4 · <span class="badge">RESEARCH_ONLY</span></p>
+    <div class="hero-actions"><a class="btn btn-primary" href="scenarios.html">View scenarios <span aria-hidden="true">→</span></a><a class="btn" href="methodology.html">How we test</a><a class="btn btn-ghost" href="../business/en/offers-25.html">25 offers</a></div>
+  </div>
+  <div class="hero-art"><svg class="hero-svg" viewBox="0 0 520 380" role="img" aria-label="Схема мировой экономики: глобус, сеть стран и траектория цены">
+  <defs>
+    <linearGradient id="amfe-amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="amfe-emerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <radialGradient id="amfe-glow" cx="50%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="260" cy="170" r="168" fill="url(#amfe-glow)"/>
+  <g class="hero-globe" fill="none" stroke="currentColor" stroke-width="1.4">
+    <circle cx="260" cy="170" r="112"/>
+    <ellipse cx="260" cy="170" rx="46" ry="112"/>
+    <ellipse cx="260" cy="170" rx="86" ry="112"/>
+    <path d="M148 170h224M160 122h200M160 218h200"/>
+    <path d="M260 58c34 34 52 70 52 112s-18 78-52 112c-34-34-52-70-52-112s18-78 52-112z"/>
+  </g>
+  <g class="hero-network" fill="none" stroke="url(#amfe-emerald)" stroke-width="1.6" stroke-opacity="0.85">
+    <path d="M170 108l74 30 62-44 72 40M180 226l58-34 58 42 52-26"/>
+    <path d="M244 138l-8 54M306 138l24 60M170 108L132 158M380 134l-28 64"/>
+  </g>
+  <g class="hero-nodes">
+    <circle cx="244" cy="138" r="6" fill="url(#amfe-amber)"/>
+    <circle cx="306" cy="138" r="5" fill="url(#amfe-emerald)"/>
+    <circle cx="232" cy="192" r="5" fill="url(#amfe-emerald)"/>
+    <circle cx="330" cy="198" r="6" fill="url(#amfe-amber)"/>
+    <circle cx="132" cy="158" r="4" fill="url(#amfe-emerald)"/>
+    <circle cx="380" cy="134" r="4" fill="url(#amfe-emerald)"/>
+  </g>
+  <g class="hero-spark" fill="none" stroke="url(#amfe-amber)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M96 330l26-14 22 8 26-30 24 12 28-40 26 16 24-26 30 10 30-34 24 12 28-22"/>
+  </g>
+  <g class="hero-spark-dots" fill="#fbbf24">
+    <circle cx="96" cy="330" r="3.4"/><circle cx="200" cy="324" r="3.4"/>
+    <circle cx="300" cy="286" r="3.4"/><circle cx="432" cy="234" r="4.2"/>
+  </g>
+  <g class="hero-caption" font-size="12" fill="currentColor" opacity="0.7">
+    <text x="96" y="356">Brent / энергия · сценарные диапазоны</text>
+    <text x="330" y="356">страны ↔ отрасли</text>
+  </g>
+</svg></div>
+</section>
+<section class="metrics" aria-label="Key project metrics">
+  <div class="metric"><div class="metric-label">Sources</div><div class="metric-value">10 / 17 VERIFIED</div><div class="metric-note">source registry: licences and fields verified</div></div><div class="metric"><div class="metric-label">Scorecard</div><div class="metric-value">313</div><div class="metric-note">3 sources · PIT points</div></div><div class="metric"><div class="metric-label">Scenarios</div><div class="metric-value">8</div><div class="metric-note">comparative statics on real FIGARO 2019</div></div><div class="metric"><div class="metric-label">C6</div><div class="metric-value">0 / 12</div><div class="metric-note">forward registry: no model has admission</div></div>
 </section>
 <aside class="callout callout-warn"><p><strong>Research only — not admission, not investment advice.</strong> AMFE is a research project. CANDIDATE means the model is not admitted for use; the figures below are evaluation and scenario results, not advice and not trading forecasts.</p></aside>
+
 <section>
-  <p class="lead"><strong>For business:</strong>
-  <a href="../business/en/index.html">scenarios for oil &amp; gas decisions</a> — budget, procurement,
-  gas/LNG, API. Pilot USD 7,500 – 10,000, NDA, no forms or trackers: a separate commercial mini-site,
-  not part of the research publication.</p>
+  <h2>What is inside</h2>
+  <div class="features">
+    <div class="card"><div class="card-label">Scenarios</div><h3>Energy, imports, FX</h3>
+      <p>Comparative statics on the real FIGARO matrix: how a shock propagates across countries
+      and industries with fixed technology.</p>
+      <p><a href="scenarios.html">Open scenarios →</a></p></div>
+    <div class="card"><div class="card-label">Model</div><h3>IO/SFC core and GVAR</h3>
+      <p>From country × industry tables to the Leontief solution, balance checks and a prototype
+      of cross-country links — with an honest implementation boundary.</p>
+      <p><a href="model.html">Architecture →</a></p></div>
+    <div class="card"><div class="card-label">Data</div><h3>FIGARO, WIOD, OECD</h3>
+      <p>Coverage, licences and source limits; no raw third-party data on the site, only derived
+      metrics.</p>
+      <p><a href="data.html">Sources →</a></p></div>
+    <div class="card"><div class="card-label">Methodology</div><h3>Admission C1–C6</h3>
+      <p>Accuracy and admission are kept apart: frozen protocols, checked criteria, statuses are
+      not assigned by this site.</p>
+      <p><a href="methodology.html">Methodology →</a></p></div>
+    <div class="card"><div class="card-label">Forecast</div><h3>T1 CPI, h=1</h3>
+      <p>Point forecast and 19 quantiles 5…95%, RW / EQUAL_WEIGHT controls and the C6 forward
+      registry.</p>
+      <p><a href="forecast.html">Forecast and intervals →</a></p></div>
+    <div class="card"><div class="card-label">For business</div><h3>Scenarios for decisions</h3>
+      <p>Budget, procurement, gas/LNG and API — a separate commercial layer with explicit limits
+      and NDA.</p>
+      <p><a href="../business/en/index.html">Commercial site →</a></p></div>
+  </div>
 </section>
 <section>
   <h2>Latest CPI forecast (T1, year over year, h=1)</h2>
@@ -81,12 +156,23 @@
   <p class="muted">Comparative statics, not a forecast. Full tables on the
   <a href="scenarios.html">Scenarios</a> page.</p>
 </section>
+<section class="cta-band">
+  <div>
+    <h2>Scenario analytics for oil &amp; gas decisions</h2>
+    <p>Budget, procurement, gas/LNG and API: a separate commercial mini-site on the same research
+    footing — explicit assumptions, ranges and SHA-256.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="../business/en/index.html">Go to the business site</a>
+    <a class="btn btn-ghost" href="../business/en/offers-25.html">25 offers</a>
+  </div>
+</section>
 <section>
   <h2>Sections</h2>
   <ul class="links">
     <li><a href="model.html">Model</a> — architecture: MRIO data → IO/SFC → GVAR → scenarios.</li>
     <li><a href="forecast.html">Forecast</a> — the T1 CPI product: intervals, C4/C6, shadow track.</li>
-    <li><a href="scenarios.html">Scenarios</a> — 7 energy/import/FX reports with top countries and
+    <li><a href="scenarios.html">Scenarios</a> — energy/import/FX reports with top countries and
     industries.</li>
     <li><a href="data.html">Data</a> — FIGARO, WIOD, OECD, Eora: coverage and licences.</li>
     <li><a href="methodology.html">Methodology</a> — protocols, admission criteria C1–C6 and limits.</li>
@@ -96,9 +182,10 @@
 
 </main>
 <footer class="site-footer">
-  <div class="wrap">
+  <div class="wrap footer-inner">
+    <p class="footer-chips"><span class="chip">RESEARCH_ONLY</span><span class="chip">admission=false</span><span class="chip">not a forecast</span></p>
     <p><strong>Disclaimer.</strong> Research only — not admission, not investment advice. AMFE is a research project: CANDIDATE means the model is not admitted for use; the numbers are evaluation and scenario results, not advice or trading forecasts. These pages contain only the project&#x27;s own forecasts and derived metrics; there are no raw third-party data here.</p>
-    <p class="muted">Snapshot: 2026-11-16T11:02:08Z · static site with no JavaScript, frameworks or external resources · built by
+    <p class="muted">Snapshot: 2026-12-02T17:39:32Z · static site with no JavaScript, frameworks or external resources · built by
     <code>tools/site_build.py</code>.</p>
   </div>
 </footer>

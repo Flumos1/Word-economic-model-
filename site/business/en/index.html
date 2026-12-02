@@ -37,6 +37,35 @@
   <p class="lead">We compute what happens to budget, procurement and margin under an oil or gas price
   shock, a logistics disruption or a supply cut. The output is not a chat answer but a package:
   assumptions, ranges, Excel/JSON, a CFO-ready PDF and a SHA-256 for every file.</p>
+  <figure class="hero-figure">
+  <svg class="hero-svg" viewBox="0 0 640 220" role="img" aria-label="Scenario analytics diagram: oil price, budget, procurement and supply">
+    <defs>
+      <linearGradient id="biz-amber" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#fbbf24"/>
+      </linearGradient>
+      <linearGradient id="biz-emerald" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#34d399"/>
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.35">
+      <path d="M40 180h560M40 140h560M40 100h560M40 60h560"/>
+      <path d="M40 60v120M180 60v120M320 60v120M460 60v120M600 60v120"/>
+    </g>
+    <path d="M40 168l60-14 55 8 55-34 55 18 55-42 55 20 60-30 55 24 60-46 60 20"
+          fill="none" stroke="url(#biz-amber)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M40 186l60-6 55-12 55-8 55-20 55-10 55-16 60-8 55-14 60-10 60-12"
+          fill="none" stroke="url(#biz-emerald)" stroke-width="2.6" stroke-linecap="round"
+          stroke-linejoin="round" stroke-dasharray="7 6"/>
+    <g fill="#fbbf24"><circle cx="40" cy="168" r="4"/><circle cx="380" cy="98" r="4"/><circle cx="600" cy="78" r="4.5"/></g>
+    <g fill="#34d399"><circle cx="180" cy="154" r="3.4"/><circle cx="460" cy="104" r="3.4"/></g>
+    <g font-size="12" fill="currentColor" opacity="0.75">
+      <text x="40" y="52">Brent · scenario path</text>
+      <text x="40" y="204">base → stress → range</text>
+    </g>
+  </svg>
+  <figcaption class="muted">A diagram, not a forecast: price, budget, procurement and supply —
+  scenarios with explicit assumptions and ranges.</figcaption>
+</figure>
   <ul class="badges">
     <li><span class="badge warn">RESEARCH_ONLY</span></li>
     <li><span class="badge warn">admission=false</span></li>
@@ -50,6 +79,14 @@
   </ul>
 </section>
 
+<section class="stat-strip" aria-label="Status and limits">
+  <div class="stat"><span class="stat-label">Status</span><strong>RESEARCH_ONLY</strong>
+    <span class="muted">not an admitted model</span></div>
+  <div class="stat"><span class="stat-label">Admission</span><strong>admission=false</strong>
+    <span class="muted">research, not a forecast</span></div>
+  <div class="stat"><span class="stat-label">Reproducibility</span><strong>SHA-256</strong>
+    <span class="muted">and NDA, no trackers</span></div>
+</section>
 <section class="panel">
   <h2>Why this can be trusted — and where the limits are</h2>
   <ul class="checks">

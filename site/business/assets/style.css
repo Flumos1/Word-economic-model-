@@ -169,3 +169,37 @@ td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* task-89 refresh: scenario hero visual and honesty status strip (mobile-first). */
+.hero-figure {
+  margin: 0.6rem 0 1.4rem;
+  padding: 0.75rem 0.9rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.hero-svg { display: block; width: 100%; height: auto; color: var(--muted); }
+.hero-figure figcaption { margin-top: 0.4rem; font-size: 0.85rem; }
+.stat-strip {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.stat-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+@media (min-width: 40rem) {
+  .stat-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 62rem) {
+  .hero-figure { max-width: 58rem; }
+}
