@@ -1140,7 +1140,7 @@ def render_scenarios(context: dict, generated_at: str) -> str:
 </section>
 <section>
   <h2>Топ-5 стран и отраслей</h2>
-  <p class="muted">Те же 8 сценариев рассчитаны на OECD ICIO 2011 (71 экономика × 34 отрасли, 95,4% мировой ДС): energy +50% +2,74 трлн, import +10% −4,61 трлн, FX USA −20% +0,67 трлн USD; SFC PASS — см. <a href="docs/131_Сценарные_отчёты_мира.md">docs/131</a>.</p>
+  <p class="muted">Те же 8 сценариев рассчитаны на OECD ICIO 2011 (71 экономика × 34 отрасли, 95,4% мировой ДС): energy +50% +2,74 трлн, import +10% −4,61 трлн, FX USA −20% +0,67 трлн USD; SFC PASS — см. <a href="methodology.html">методологию</a>.</p>
   <p>Суммы по модулю изменения выпуска; ROW — агрегат «остального мира» FIGARO.</p>
   {tops}
 </section>
@@ -1300,31 +1300,35 @@ def render_methodology(context: dict, generated_at: str) -> str:
     return page("Методология", "methodology", body, generated_at)
 
 
+PUBLIC_PAGES_RU = (
+    ("status.html", "Статус проекта", "что допущено, а что нет; прогресс C6 0/12"),
+    ("methodology.html", "Методология", "протокол, критерии, границы применимости"),
+    ("data.html", "Данные и источники", "10/17 VERIFIED, лицензии, что не публикуется"),
+    ("forecast.html", "Прогноз T1 CPI", "точка и квантильная полоса, статус CANDIDATE"),
+    ("scenarios.html", "Сценарии", "диапазоны при явных допущениях"),
+    ("model.html", "Мировая модель", "FIGARO/WIOD, межстрановые связи"),
+    ("business/index.html", "Для бизнеса", "бюджет, закупки, портфель, 25 офферов"),
+)
+
+
 def render_docs(context: dict, generated_at: str) -> str:
-    rows = [[f'<a href="{esc(link["href"])}">{esc(link["title"])}</a>', esc(link["file"])]
-            for link in context["doc_links"]]
+    rows = [[f'<a href="{esc(href)}">{esc(title)}</a>', esc(note)]
+            for href, title, note in PUBLIC_PAGES_RU]
     body = f"""
-<section><h1>Документы проекта</h1>
-<p class="lead">Ключевые документы: данные, ядро, сценарии, протоколы, поддержка и публикация.
-Ссылки ведут на файлы репозитория.</p></section>
+<section><h1>Документация</h1>
+<p class="lead">Только публичные материалы сайта. Внутренние исследовательские отчёты проекта
+не публикуются: они содержат рабочие журналы и доступны только команде.</p></section>
 {_disclaimer_box()}
 <section>
-  {_table(["Документ", "Файл"], rows)}
+  {_table(["Раздел", "О чём"], rows)}
 </section>
 <section>
-  <h2>Первоисточники чисел сайта</h2>
-  <ul>
-    <li><code>build/product/forecast_latest.json</code> — прогноз T1 CPI и его статус.</li>
-    <li><code>build/world/report_index.json</code>, <code>build/world/reports/*.json</code> —
-    сценарии мира.</li>
-    <li><code>protocols/first_real_evaluation_report_v5.json</code>,
-    <code>protocols/regime_v4_candidate_evaluation_report.json</code> — критерии.</li>
-    <li><code>build/shadow/shadow_status.json</code> — теневой трек и прогресс C6.</li>
-    <li><code>data/mrio/**/manifest.json</code> — покрытие FIGARO/WIOD (метаданные).</li>
-  </ul>
+  <h2>Как воспроизвести числа</h2>
+  <p>Числа на сайте собираются из закоммиченных артефактов проекта. Если число на сайте не
+  совпадает с артефактом — это ошибка сборки; сообщите на flumos@gmail.com.</p>
 </section>
 """
-    return page("Документы", "docs", body, generated_at)
+    return page("Документация", "docs", body, generated_at)
 
 
 def _disclaimer_box_en() -> str:
@@ -1667,7 +1671,7 @@ def render_scenarios_en(context: dict, generated_at: str) -> str:
 </section>
 <section>
   <h2>Top-5 countries and industries</h2>
-  <p class="muted">The same 8 scenarios are computed on OECD ICIO 2011 (71 economies × 34 industries, 95.4% of world value added): energy +50% +2.74 trn, import +10% −4.61 trn, FX USA −20% +0.67 trn USD; SFC PASS — see <a href="../docs/131_Сценарные_отчёты_мира.md">docs/131</a>.</p>
+  <p class="muted">The same 8 scenarios are computed on OECD ICIO 2011 (71 economies × 34 industries, 95.4% of world value added): energy +50% +2.74 trn, import +10% −4.61 trn, FX USA −20% +0.67 trn USD; SFC PASS — see the <a href="../methodology.html">methodology</a>.</p>
   <p>Sums over the absolute output change; ROW is the FIGARO rest-of-world aggregate.</p>
   {tops}
 </section>
@@ -1827,31 +1831,35 @@ frozen protocol on labelled windows and the forward journal; this site does not 
     return page("Methodology", "methodology", body, generated_at, lang="en")
 
 
+PUBLIC_PAGES_EN = (
+    ("../status.html", "Project status", "what is admitted and what is not; C6 progress 0/12"),
+    ("../methodology.html", "Methodology", "protocol, criteria, limits of use"),
+    ("../data.html", "Data and sources", "10/17 VERIFIED, licences, what is not published"),
+    ("../forecast.html", "T1 CPI forecast", "point and quantile band, CANDIDATE status"),
+    ("../scenarios.html", "Scenarios", "ranges under stated assumptions"),
+    ("../model.html", "World model", "FIGARO/WIOD, cross-country links"),
+    ("../business/en/index.html", "For business", "budget, procurement, portfolio, 25 offers"),
+)
+
+
 def render_docs_en(context: dict, generated_at: str) -> str:
-    rows = [[f'<a href="../{esc(link["file"])}">{esc(link["title"])}</a>', esc(link["file"])]
-            for link in context["doc_links"]]
+    rows = [[f'<a href="{esc(href)}">{esc(title)}</a>', esc(note)]
+            for href, title, note in PUBLIC_PAGES_EN]
     body = f"""
-<section><h1>Project documents</h1>
-<p class="lead">Key documents: data, core, scenarios, protocols, support and publication. The links
-point to repository files.</p></section>
+<section><h1>Documentation</h1>
+<p class="lead">Public site pages only. Internal research reports are not published: they carry
+working notes and are available to the team only.</p></section>
 {_disclaimer_box_en()}
 <section>
-  {_table(["Document", "File"], rows)}
+  {_table(["Section", "What it covers"], rows)}
 </section>
 <section>
-  <h2>Primary sources of the numbers on this site</h2>
-  <ul>
-    <li><code>build/product/forecast_latest.json</code> — the T1 CPI forecast and its status.</li>
-    <li><code>build/world/report_index.json</code>, <code>build/world/reports/*.json</code> — world
-    scenarios.</li>
-    <li><code>protocols/first_real_evaluation_report_v5.json</code>,
-    <code>protocols/regime_v4_candidate_evaluation_report.json</code> — criteria.</li>
-    <li><code>build/shadow/shadow_status.json</code> — the shadow track and C6 progress.</li>
-    <li><code>data/mrio/**/manifest.json</code> — FIGARO/WIOD coverage (metadata).</li>
-  </ul>
+  <h2>How the numbers are reproduced</h2>
+  <p>Every number on this site is built from committed project artefacts. If a number on the site
+  does not match the artefact, it is a build error: report it to flumos@gmail.com.</p>
 </section>
 """
-    return page("Documents", "docs", body, generated_at, lang="en")
+    return page("Documentation", "docs", body, generated_at, lang="en")
 
 
 def _p2_release() -> dict:
@@ -1886,13 +1894,13 @@ def _p2_release_table(lang: str = "ru") -> str:
                  f'(версия {esc(release.get("version") or "0.1")}, {esc(release.get("date") or "—")}) — '
                  f'<strong>{esc(release.get("status") or "RESEARCH_RELEASE")}</strong>; допуск модели: '
                  f'<strong>{admitted}</strong>. D4 — честно отрицательный (RESEARCH_ONLY), не допуск. '
-                 f'Подробности: <a href="docs/137_P2_0.1_релиз.md">docs/137</a>.</p>')
+                 f'Подробности: <a href="status.html">статус проекта</a>.</p>')
     else:
         intro = (f'<p>Release <strong>{esc(release.get("release") or "P2 0.1")}</strong> '
                  f'(version {esc(release.get("version") or "0.1")}, {esc(release.get("date") or "—")}) — '
                  f'<strong>{esc(release.get("status") or "RESEARCH_RELEASE")}</strong>; model '
                  f'admission: <strong>{admitted}</strong>. D4 is an honest negative (RESEARCH_ONLY), '
-                 f'not an admission. Details: <a href="../docs/137_P2_0.1_релиз.md">docs/137</a>.</p>')
+                 f'not an admission. Details: <a href="../status.html">project status</a>.</p>')
     return intro + _table(["D", "Статус" if lang == "ru" else "Status",
                            "Критерий" if lang == "ru" else "Criterion"], rows)
 
@@ -2429,6 +2437,22 @@ LANGUAGES = (("ru", RENDERERS_RU), ("en", RENDERERS_EN))
 
 
 # ---------------------------------------------------------------------------------------- build
+_LOCAL_PATH_PATTERNS = (
+    "C:\\Users\\",
+    "C:/Users/",
+    "G:\\",
+    "G:/",
+)
+
+
+def sanitise_published(text: str) -> str:
+    """Fail-closed guard: absolute local paths must never reach the public site."""
+    for marker in _LOCAL_PATH_PATTERNS:
+        if marker in text:
+            raise ValueError(f"published text contains a local path marker: {marker!r}")
+    return text
+
+
 def build_site(root: Path = ROOT, out_dir: Path | None = None,
                generated_at: str | None = None) -> list[Path]:
     generated_at = generated_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -2443,21 +2467,14 @@ def build_site(root: Path = ROOT, out_dir: Path | None = None,
         for name in PAGES:
             document = renderers[name](context, generated_at)
             path = target_dir / f"{name}.html"
-            path.write_text(document, encoding="utf-8", newline="\n")
+            path.write_text(sanitise_published(document), encoding="utf-8", newline="\n")
             written.append(path)
     style_path = assets / "style.css"
-    style_path.write_text(CSS, encoding="utf-8", newline="\n")
+    style_path.write_text(sanitise_published(CSS), encoding="utf-8", newline="\n")
     written.append(style_path)
-    # The documentation page links project docs; GitHub Pages serves only this directory, so the
-    # linked documents are copied next to the pages (site/docs/...) to keep the links resolving
-    # both locally and on the deployed site.
-    docs_dir = out_dir / "docs"
-    docs_dir.mkdir(parents=True, exist_ok=True)
-    for relative in DOC_FILES:
-        source = Path(root) / relative
-        target = docs_dir / Path(relative).name
-        target.write_text(source.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
-        written.append(target)
+    # Internal research documents (DOC_FILES) are deliberately NOT published: the public site
+    # carries the curated pages only. Keeping them out of site/ removes working notes, local
+    # paths and internal statuses from the public surface (docs/260 F1/F2).
     # Crawler metadata: sitemap and robots are static files of the deployed site (absolute URLs are
     # required by the sitemap protocol; they never appear in the HTML/CSS themselves).
     pages = [""] + [f"{name}.html" for name in PAGES] + ["en/"] + [

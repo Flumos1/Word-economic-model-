@@ -219,15 +219,25 @@ class SiteBuild(unittest.TestCase):
             self.assertIn(token, data)
         self.assertIn("не публикуются", data.lower())
 
-    def test_docs_page_links_are_local_and_resolve(self):
+    def test_docs_page_links_public_pages_and_publishes_no_internal_reports(self):
+        """Internal research documents must stay off the public site (docs/260 F1/F2)."""
         page = self.texts["docs.html"]
-        targets = re.findall(r'href="(docs/[^"]+)"', page)
-        self.assertGreaterEqual(len(targets), 10)
+        self.assertNotRegex(page, r'href="docs/\d+_')
+        self.assertFalse((ROOT / "site" / "docs").exists())
+        targets = re.findall(r'href="([^"]+\.html)"', page)
+        self.assertGreaterEqual(len(targets), 4)
         for target in targets:
-            local = (ROOT / "site" / target).resolve()
-            self.assertTrue(local.is_file(), target)
-        for number in ("120", "125", "129", "131"):
-            self.assertRegex(page, rf"docs/{number}_")
+            self.assertTrue((ROOT / "site" / target).resolve().is_file(), target)
+        self.assertIn("не публикуются", page.lower())
+
+    def test_published_site_carries_no_local_paths(self):
+        """Absolute local paths are a leak: the generator refuses to publish them."""
+        for path in (ROOT / "site").rglob("*"):
+            if path.suffix not in (".html", ".css", ".xml", ".txt"):
+                continue
+            text = path.read_text(encoding="utf-8", errors="replace")
+            for marker in ("C:\\Users", "C:/Users", "G:\\", "G:/"):
+                self.assertNotIn(marker, text, str(path))
 
     # ------------------------------------------------------------------------------ english version
     def test_english_pages_exist_and_are_marked_en(self):
@@ -296,8 +306,9 @@ class SiteBuild(unittest.TestCase):
         for value in ("-253 452", "-2 859 371", "RESEARCH_ONLY"):
             self.assertIn(value, scenarios)
         page = self.texts["en/docs.html"]
-        targets = re.findall(r'href="(\.\./docs/[^"]+)"', page)
-        self.assertGreaterEqual(len(targets), 10)
+        self.assertNotRegex(page, r'href="\.\./docs/\d+_')
+        targets = re.findall(r'href="(\.\./[^"]+\.html)"', page)
+        self.assertGreaterEqual(len(targets), 4)
         for target in targets:
             local = (ROOT / "site" / "en" / target).resolve()
             self.assertTrue(local.is_file(), target)
@@ -402,8 +413,9 @@ class SiteBuild(unittest.TestCase):
             self.assertEqual(completed.returncode, 0, completed.stderr)
             summary = json.loads(completed.stdout)
             self.assertTrue(summary["ok"])
+            # Internal research documents are intentionally not published any more (docs/260).
             self.assertEqual(len(summary["files"]),
-                             len(REQUIRED_FILES) + len(EXTRA_FILES) + len(site_build.DOC_FILES))
+                             len(REQUIRED_FILES) + len(EXTRA_FILES))
             for name in REQUIRED_FILES:
                 self.assertTrue((Path(out) / name).is_file(), name)
 
