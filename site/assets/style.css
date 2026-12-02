@@ -1,4 +1,4 @@
-/* AMFE static site: modern dark theme, no external resources, no JavaScript, no frameworks. */
+/* AMFE static site: dark/light themes, no external resources, no frameworks. */
 :root {
   color-scheme: dark;
   --bg: #0b1220;
@@ -25,7 +25,7 @@
   --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
 }
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme]) {
     color-scheme: light;
     --bg: #f6f7fb;
     --bg-soft: #ffffff;
@@ -47,6 +47,41 @@
     --shadow-soft: 0 8px 20px rgba(15, 23, 42, 0.08);
   }
 }
+
+/* Manual theme override: the toggle writes data-theme on <html>. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7fb;
+  --bg-soft: #ffffff;
+  --bg-deep: #eef1f7;
+  --card: #ffffff;
+  --card-2: #f3f5fa;
+  --fg: #0f172a;
+  --muted: #52607a;
+  --line: #d7ddea;
+  --line-soft: #e4e8f1;
+  --accent: #b45309;
+  --accent-soft: rgba(180, 83, 9, 0.12);
+  --accent-2: #047857;
+  --accent-2-soft: rgba(4, 120, 87, 0.12);
+  --danger: #b91c1c;
+  --warn-bg: #fff4e0;
+  --warn-border: #b45309;
+  --shadow: 0 16px 40px rgba(15, 23, 42, 0.10);
+  --shadow-soft: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.15rem; height: 2.15rem; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); color: var(--fg);
+  cursor: pointer; transition: color .15s ease, border-color .15s ease;
+}
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.theme-toggle svg { width: 1.1rem; height: 1.1rem; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 * { box-sizing: border-box; }
 html { font-size: 16px; scroll-behavior: smooth; }
 body {

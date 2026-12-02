@@ -14,7 +14,7 @@ its own: every figure is traceable to a committed protocol/report or to a genera
     blocked-source facts (metadata only, no raw values);
   * ``docs/120,125,129,131`` - titles and links for the documentation page.
 
-It writes a static Russian site to ``site/`` with no JavaScript, no frameworks and no external URLs:
+It writes a static site to ``site/`` with one inline theme script, no frameworks and no external URLs:
 
     site/index.html, model.html, forecast.html, scenarios.html, data.html, methodology.html,
     docs.html, assets/style.css
@@ -502,13 +502,30 @@ FOOTER = {
     "ru": ("Дисклеймер.", DISCLAIMER,
            "Страницы содержат только собственные прогнозы и производные метрики проекта; сырых "
            "сторонних данных здесь нет.",
-           "Снимок:", "статический сайт без JavaScript, фреймворков и внешних ресурсов · собран"),
+           "Снимок:", "статический сайт: один встроенный скрипт темы, без внешних ресурсов · собран"),
     "en": ("Disclaimer.", EN_DISCLAIMER,
            "These pages contain only the project's own forecasts and derived metrics; there are no "
            "raw third-party data here.",
-           "Snapshot:", "static site with no JavaScript, frameworks or external resources · built by"),
+           "Snapshot:", "static site: one inline theme script, no external resources · built by"),
 }
 NAV_ARIA = {"ru": "Основная навигация", "en": "Main navigation"}
+
+
+THEME_SCRIPT = """<script>
+(function(){var r=document.documentElement,k='amfe-theme',t=null;try{t=localStorage.getItem(k)}catch(e){}
+if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}
+r.setAttribute('data-theme',t);
+function sync(b){if(!b)return;var light=r.getAttribute('data-theme')==='light';
+b.setAttribute('aria-pressed',light?'true':'false');
+b.setAttribute('aria-label',light?'Тёмная тема':'Светлая тема');
+b.setAttribute('title',light?'Тёмная тема':'Светлая тема');}
+document.addEventListener('click',function(ev){var b=ev.target.closest?ev.target.closest('.theme-toggle'):null;if(!b)return;
+var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);
+try{localStorage.setItem(k,n)}catch(e){}r.style.colorScheme=n;sync(b);});
+document.addEventListener('DOMContentLoaded',function(){r.style.colorScheme=r.getAttribute('data-theme');
+sync(document.querySelector('.theme-toggle'));});
+})();
+</script>"""
 
 
 def page(title: str, current: str, body: str, generated_at: str, lang: str = "ru",
@@ -563,6 +580,7 @@ def page(title: str, current: str, body: str, generated_at: str, lang: str = "ru
 <meta property="og:locale" content="{'ru_RU' if lang == 'ru' else 'en_US'}">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="{css}">
+{THEME_SCRIPT}
 </head>
 <body>
 <a class="skip-link" href="#main">{esc(skip)}</a>
@@ -572,6 +590,10 @@ def page(title: str, current: str, body: str, generated_at: str, lang: str = "ru
     <span class="build-stamp" title="{'Дата сборки снимка' if lang == 'ru' else 'Snapshot build date'}">{'обновлено' if lang == 'ru' else 'updated'} {esc(stamp)}</span>
     <nav aria-label="{esc(NAV_ARIA[lang])}">{''.join(nav)}</nav>
     {switch}
+    <button class="theme-toggle" type="button" aria-label="Светлая тема" aria-pressed="false" title="Светлая тема">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
 <main class="wrap" id="main">
@@ -2051,7 +2073,7 @@ statuses and does not recompute the model: it publishes registered results.</p><
     return page("Status and releases", "status", body, generated_at, lang="en")
 
 
-CSS = """/* AMFE static site: modern dark theme, no external resources, no JavaScript, no frameworks. */
+CSS = """/* AMFE static site: dark/light themes, no external resources, no frameworks. */
 :root {
   color-scheme: dark;
   --bg: #0b1220;
@@ -2078,7 +2100,7 @@ CSS = """/* AMFE static site: modern dark theme, no external resources, no JavaS
   --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
 }
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme]) {
     color-scheme: light;
     --bg: #f6f7fb;
     --bg-soft: #ffffff;
@@ -2100,6 +2122,41 @@ CSS = """/* AMFE static site: modern dark theme, no external resources, no JavaS
     --shadow-soft: 0 8px 20px rgba(15, 23, 42, 0.08);
   }
 }
+
+/* Manual theme override: the toggle writes data-theme on <html>. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7fb;
+  --bg-soft: #ffffff;
+  --bg-deep: #eef1f7;
+  --card: #ffffff;
+  --card-2: #f3f5fa;
+  --fg: #0f172a;
+  --muted: #52607a;
+  --line: #d7ddea;
+  --line-soft: #e4e8f1;
+  --accent: #b45309;
+  --accent-soft: rgba(180, 83, 9, 0.12);
+  --accent-2: #047857;
+  --accent-2-soft: rgba(4, 120, 87, 0.12);
+  --danger: #b91c1c;
+  --warn-bg: #fff4e0;
+  --warn-border: #b45309;
+  --shadow: 0 16px 40px rgba(15, 23, 42, 0.10);
+  --shadow-soft: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.15rem; height: 2.15rem; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); color: var(--fg);
+  cursor: pointer; transition: color .15s ease, border-color .15s ease;
+}
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.theme-toggle svg { width: 1.1rem; height: 1.1rem; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
 * { box-sizing: border-box; }
 html { font-size: 16px; scroll-behavior: smooth; }
 body {

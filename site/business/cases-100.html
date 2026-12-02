@@ -11,6 +11,21 @@
 <meta property="og:description" content="102 кейса: 51 компания, 9 сегментов, цены в USD. not client, HYPOTHESIS/NOT_FETCHED, RESEARCH_ONLY, admission=false. Не КП.">
 <meta property="og:locale" content="ru_RU">
 <link rel="stylesheet" href="assets/style.css">
+<script>
+(function(){var r=document.documentElement,k='amfe-theme',t=null;try{t=localStorage.getItem(k)}catch(e){}
+if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}
+r.setAttribute('data-theme',t);
+function sync(b){if(!b)return;var light=r.getAttribute('data-theme')==='light';
+b.setAttribute('aria-pressed',light?'true':'false');
+b.setAttribute('aria-label',light?'Тёмная тема':'Светлая тема');
+b.setAttribute('title',light?'Тёмная тема':'Светлая тема');}
+document.addEventListener('click',function(ev){var b=ev.target.closest?ev.target.closest('.theme-toggle'):null;if(!b)return;
+var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);
+try{localStorage.setItem(k,n)}catch(e){}r.style.colorScheme=n;sync(b);});
+document.addEventListener('DOMContentLoaded',function(){r.style.colorScheme=r.getAttribute('data-theme');
+sync(document.querySelector('.theme-toggle'));});
+})();
+</script>
 </head>
 <body>
 <header class="top">
@@ -26,6 +41,7 @@
       <a href="security.html">Безопасность</a>
       <a href="contact.html">Контакты</a>
     </nav>
+    <button class="theme-toggle" type="button" aria-label="Светлая тема" aria-pressed="false" title="Светлая тема"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 <main class="wrap">
@@ -197,7 +213,7 @@
     рекомендация. Каталог не является коммерческим предложением (не КП). Продаём сценарии,
     допущения и воспроизводимость, а не «допущенную модель».</p>
     <p class="muted">Контакт: <a href="mailto:flumos@gmail.com">flumos@gmail.com</a>. Страницы
-    статические: без JavaScript, форм, cookie, трекеров и внешних ресурсов.
+    статические: один встроенный скрипт переключения темы, без внешних скриптов, форм, cookie и трекеров.
     <a href="cases.html">Кейсы проекта</a> ·
     <a href="../index.html">Исследовательский сайт</a> ·
     <a href="../methodology.html">методология</a> ·

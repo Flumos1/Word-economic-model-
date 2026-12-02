@@ -25,7 +25,7 @@ CONTACT = "flumos@gmail.com"
 PRICES = ("7500", "10000", "20000", "30000", "25000", "80000")
 
 FORBIDDEN_RESOURCE_TOKENS = (
-    "http://", "https://", "<script", "javascript:", "onclick=", "onload=", "onerror=",
+    "http://", "https://", "javascript:", "onclick=", "onload=", "onerror=",
     "@import", "<iframe", "<img", "<picture", "<object", "<embed", "<video", "<audio",
     "cdn.", "cdnjs", "jsdelivr", "unpkg", "fonts.googleapis", "fonts.gstatic",
     "google-analytics", "googletagmanager", "gtag(", "googlesyndication",
@@ -34,8 +34,8 @@ FORBIDDEN_RESOURCE_TOKENS = (
 )
 
 FORBIDDEN_DATA_TOKENS = (
-    "<form", "<input", "<button", "<textarea", "<select", "action=", "method=\"post\"",
-    "fetch(", "xmlhttprequest", "localstorage", "sessionstorage", "indexeddb",
+    "<form", "<input", "<textarea", "<select", "action=", "method=\"post\"",
+    "fetch(", "xmlhttprequest", "sessionstorage", "indexeddb",
 )
 
 # Real companies are never claimed as clients or references by this site.
@@ -117,7 +117,7 @@ class BusinessSite(unittest.TestCase):
         self.assertGreaterEqual(lowered.count("@media (min-width"), 2)
         self.assertIn("min-width: 40rem", lowered)
 
-    # ---------------------------------------------------------------- no CDN / JS / forms / trackers
+    # -------------------------------------------- no CDN / no external JS / forms / trackers
     def test_no_external_resources_or_javascript(self):
         for name, page in {**self.ru, **self.en}.items():
             lowered = page.lower()
@@ -125,12 +125,22 @@ class BusinessSite(unittest.TestCase):
                 self.assertNotIn(token, lowered, f"{name} contains {token}")
             self.assertIsNone(re.search(r"\son[a-z]+\s*=\s*\"", lowered), f"{name} has an event handler")
             self.assertIsNone(re.search(r"\son[a-z]+\s*=\s*'", lowered), f"{name} has an event handler")
+            # exactly one inline script is allowed: the light/dark theme bootstrap; it loads
+            # nothing and touches no network
+            self.assertNotRegex(page, r"<script[^>]+src=", name)
+            self.assertLessEqual(page.count("<script"), 1, name)
 
     def test_no_forms_or_client_side_state(self):
         for name, page in {**self.ru, **self.en}.items():
             lowered = page.lower()
             for token in FORBIDDEN_DATA_TOKENS:
                 self.assertNotIn(token, lowered, f"{name} contains {token}")
+            # the only button and the only client-side state belong to the theme toggle
+            self.assertLessEqual(lowered.count("<button"), 1, name)
+            if "<button" in lowered:
+                self.assertIn('class="theme-toggle"', page, name)
+            if "localstorage" in lowered:
+                self.assertIn("amfe-theme", page, name)
 
     def test_contact_is_mailto_only(self):
         emails = set()

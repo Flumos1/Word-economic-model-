@@ -13,6 +13,21 @@
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/style.css">
+<script>
+(function(){var r=document.documentElement,k='amfe-theme',t=null;try{t=localStorage.getItem(k)}catch(e){}
+if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}
+r.setAttribute('data-theme',t);
+function sync(b){if(!b)return;var light=r.getAttribute('data-theme')==='light';
+b.setAttribute('aria-pressed',light?'true':'false');
+b.setAttribute('aria-label',light?'Тёмная тема':'Светлая тема');
+b.setAttribute('title',light?'Тёмная тема':'Светлая тема');}
+document.addEventListener('click',function(ev){var b=ev.target.closest?ev.target.closest('.theme-toggle'):null;if(!b)return;
+var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);
+try{localStorage.setItem(k,n)}catch(e){}r.style.colorScheme=n;sync(b);});
+document.addEventListener('DOMContentLoaded',function(){r.style.colorScheme=r.getAttribute('data-theme');
+sync(document.querySelector('.theme-toggle'));});
+})();
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">К содержимому</a>
@@ -22,6 +37,10 @@
     <span class="build-stamp" title="Дата сборки снимка">обновлено 2026-12-02</span>
     <nav aria-label="Основная навигация"><a href="index.html">Главная</a><a href="model.html" class="active">Модель</a><a href="forecast.html">Прогноз</a><a href="scenarios.html">Сценарии</a><a href="data.html">Данные</a><a href="methodology.html">Методология</a><a href="docs.html">Документы</a><a href="status.html">Статус</a></nav>
     <div class="lang-switch" aria-label="Язык"><span class="current" lang="ru">RU</span><a href="en/model.html" hreflang="en" lang="en">EN</a></div>
+    <button class="theme-toggle" type="button" aria-label="Светлая тема" aria-pressed="false" title="Светлая тема">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
 <main class="wrap" id="main">
@@ -81,7 +100,7 @@
   <div class="wrap footer-inner">
     <p class="footer-chips"><span class="chip">RESEARCH_ONLY</span><span class="chip">admission=false</span><span class="chip">не прогноз</span></p>
     <p><strong>Дисклеймер.</strong> Это исследовательский артефакт, а не допущенная модель и не инвестиционная рекомендация. Статусы не присваиваются сайтом. Страницы содержат только собственные прогнозы и производные метрики проекта; сырых сторонних данных здесь нет.</p>
-    <p class="muted">Снимок: 2026-12-02T17:46:57Z · статический сайт без JavaScript, фреймворков и внешних ресурсов · собран
+    <p class="muted">Снимок: 2026-12-02T19:11:55Z · статический сайт: один встроенный скрипт темы, без внешних ресурсов · собран
     <code>tools/site_build.py</code>.</p>
   </div>
 </footer>

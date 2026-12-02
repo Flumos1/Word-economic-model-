@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/"site"/"business"
 DATA=ROOT/"marketing"/"commercial_offers_25"/"offers.json"
-FORBIDDEN=("<script", "<form", "<input", "http://", "https://", "onclick=", "onload=", "fetch(", "xmlhttprequest", "localstorage", "sessionstorage")
+FORBIDDEN=("<form", "<input", "http://", "https://", "onclick=", "onload=", "fetch(", "xmlhttprequest", "sessionstorage")
 
 def plain(s):
     return " ".join(re.sub(r"<[^>]+>"," ",s).split())

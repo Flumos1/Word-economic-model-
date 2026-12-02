@@ -145,9 +145,9 @@ class SiteBuild(unittest.TestCase):
         for name in PAGES:
             self.assertIn("не инвестиционная рекомендация", self.texts[name], name)
 
-    # ------------------------------------------------------------------------ no JS / no URLs
-    def test_no_external_resources_and_no_javascript(self):
-        forbidden = ("http://", "https://", "<script", "javascript:", "onclick=", "onload=",
+    # ------------------------------------------------------- no external resources / inline theme
+    def test_no_external_resources_and_only_the_inline_theme_script(self):
+        forbidden = ("http://", "https://", "javascript:", "onclick=", "onload=",
                      "cdn.", "@import url(", "<iframe", "react", "vue.js")
         for name, content in self.texts.items():
             if name in ("status.html", "en/status.html"):
@@ -159,6 +159,8 @@ class SiteBuild(unittest.TestCase):
                 self.assertNotIn(token, lowered, f"{name} contains {token}")
             if name.endswith(".html"):
                 self.assertIn("assets/style.css", content, name)
+                self.assertNotRegex(content, r"<script[^>]+src=", name)
+                self.assertLessEqual(content.count("<script"), 1, name)
             else:
                 self.assertNotIn("url(", lowered)
 
@@ -167,9 +169,24 @@ class SiteBuild(unittest.TestCase):
         self.assertIn("@media", css)
         self.assertIn("prefers-color-scheme", css)
         self.assertIn("color-scheme", css)
+        self.assertIn(':root[data-theme="light"]', css)
+        self.assertIn(':root[data-theme="dark"]', css)
+        self.assertIn(".theme-toggle", css)
         self.assertNotIn("http", css)
         self.assertNotIn("url(", css)
         self.assertNotIn("expression(", css)
+
+    def test_every_page_has_a_light_dark_theme_toggle(self):
+        """A sun/moon button switches the theme, persists it and defaults to the system scheme."""
+        for name in list(PAGES) + ["index.html"]:
+            content = self.texts[name]
+            self.assertIn('class="theme-toggle"', content, name)
+            self.assertIn("aria-pressed", content, name)
+            self.assertIn("icon-sun", content, name)
+            self.assertIn("icon-moon", content, name)
+            self.assertIn("localStorage", content, name)
+            self.assertIn("prefers-color-scheme", content, name)
+            self.assertIn("data-theme", content, name)
 
     # --------------------------------------------------------------------------- consistency
     def test_forecast_numbers_match_the_feed(self):
