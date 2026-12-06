@@ -18,6 +18,7 @@ GDPNowcastDataReleaseDates*.xlsx
 # local scratch (Lead runs)
 .tmp-*
 # generated artefacts
+generated/
 build/*
 !build/p2_release/
 !build/p2_release/p2_release.json
