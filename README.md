@@ -20,6 +20,7 @@ AMFE остаётся самостоятельным коммерческим п
 - **Commercial Strategy Agent**: B2B/B2G qualification, scope/pricing, procurement/discovery; outreach и адресат — только Lead/human ([docs/228](docs/228_Commercial_Strategy.md)).
 - Страница RU/EN: [25 офферов](site/business/offers-25.html) / [25 offers](site/business/en/offers-25.html). Все предложения — гипотезы, `not_client=true`, письма не отправлялись.
 - M1 readiness: API health/metrics/SLA сделано; Client Pack v2 локально собирается (RESEARCH_ONLY, Bridge PARTIAL_INPUTS); см. [docs/230](docs/230_M1_ClientPack_Simulator_readiness.md).
+- **Пилот**: первый пилотный кейс для оборонной промышленности — [docs/245](docs/245_Пилотный_клиент_кейс_2026-12-07.md); формат: 8–12 недель, $50–100 тыс., RESEARCH_ONLY с полным методическим сопровождением.
 
 ## M1-продукт (25 ноября 2026)
 
