@@ -22,6 +22,14 @@ AMFE остаётся самостоятельным коммерческим п
 - M1 readiness: API health/metrics/SLA сделано; Client Pack v2 локально собирается (RESEARCH_ONLY, Bridge PARTIAL_INPUTS); см. [docs/230](docs/230_M1_ClientPack_Simulator_readiness.md).
 - **Пилот**: первый пилотный кейс для оборонной промышленности — [docs/245](docs/245_Пилотный_клиент_кейс_2026-12-07.md); формат: 8–12 недель, $50–100 тыс., RESEARCH_ONLY с полным методическим сопровождением.
 
+## Волна 07.12.2026
+
+- **G4**: предрегистрация 0.3 → `ACTIVE` (D-241, подпись владельца); независимая V2 — ожидает человека.
+- **C6**: 2/12 прогнозов, 1/4 периодов; следующий прогон ~15–17 декабря (CPI ноября); руководство — [docs/243](docs/243_C6_руководство_прогона_2026-12-07.md).
+- **Межмодельная интеграция**: контракт `INTERMODEL_EXPORT/1.0.0` — [protocols/intermodel_export_schema_v1.json](protocols/intermodel_export_schema_v1.json); первый экспорт GDP для ИВМ — [tools/export_for_ivm.py](tools/export_for_ivm.py).
+- **Первый сквозной сценарий**: Блокировка Ормуза (ИВМ→AMFE→DREAM) — [tools/ormuz_scenario.py](tools/ormuz_scenario.py), [docs/246](docs/246_Сквозной_сценарий_Ормуз_2026-12-07.md).
+- **Пилот**: первый пилотный кейс — [docs/245](docs/245_Пилотный_клиент_кейс_2026-12-07.md).
+
 ## M1-продукт (25 ноября 2026)
 
 - **Client Pack v2 + PDF**: три PDF из DOCX (Executive / Methodology / Licence), недетерминированные артефакты с SHA-256 и числом страниц; байт-детерминизм 7 файлов сохранён, `--no-pdf` отключает.
