@@ -36,3 +36,5 @@ build/shadow/*
 /data/mrio/
 # Open annual-report PDFs downloaded for OSINT fact packs (source files stay local)
 /data/sources/
+
+build/ivm_export/
