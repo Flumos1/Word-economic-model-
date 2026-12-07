@@ -3,24 +3,696 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
 <title>AMFE: research model of the world economy</title>
 <meta name="description" content="AMFE is a research model of the world economy: FIGARO, WIOD and OECD ICIO inter-country input–output tables, a US CPI inflation forecast and scenario reports. Research only — not admission, not investment advice.">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#0a0f1a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AMFE: research model of the world economy">
 <meta property="og:description" content="AMFE is a research model of the world economy: FIGARO, WIOD and OECD ICIO inter-country input–output tables, a US CPI inflation forecast and scenario reports. Research only — not admission, not investment advice.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
+<style>
+/* ═══════════════════════════════════════════════
+   AMFE — macroeconomic network / design layer
+   embedded in index.html, does not touch assets/style.css
+   ═══════════════════════════════════════════════ */
+
+/* --- tokens --- */
+:root {
+  --bg:        #0a0f1a;
+  --panel:     #111827;
+  --panel2:    #0d1424;
+  --emerald:   #10b981;
+  --emerald-d: #059669;
+  --amber:     #f59e0b;
+  --amber-d:   #d97706;
+  --text:      #e9eef6;
+  --muted:     #6b7280;
+  --border:    rgba(255,255,255,0.07);
+  --glow-em:   rgba(16,185,129,0.18);
+  --glow-am:   rgba(245,158,11,0.18);
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+  --radius:    12px;
+  --radius-sm: 8px;
+}
+
+/* --- reset & base --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* isoline grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(16,185,129,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16,185,129,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* subtle radial glow at top */
+body::after {
+  content: '';
+  position: fixed;
+  top: -180px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 500px;
+  background: radial-gradient(ellipse, rgba(16,185,129,0.07) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --- layout --- */
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- skip link --- */
+.skip-link {
+  position: absolute;
+  top: -99px;
+  left: 16px;
+  background: var(--emerald);
+  color: #000;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 999;
+  text-decoration: none;
+  transition: top .15s;
+}
+.skip-link:focus { top: 8px; }
+
+/* ══════════════ HEADER ══════════════ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,15,26,0.88);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+/* brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  flex-shrink: 0;
+}
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  color: var(--emerald);
+  flex-shrink: 0;
+}
+.brand-dot { fill: var(--amber); }
+.brand-text {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.brand-sub { display: none; }
+
+.build-stamp {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+/* nav */
+.site-header nav {
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.site-header nav a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  transition: color .15s, background .15s;
+}
+.site-header nav a:hover {
+  color: var(--text);
+  background: rgba(255,255,255,0.06);
+}
+.site-header nav a.active {
+  color: var(--emerald);
+  background: rgba(16,185,129,0.1);
+}
+
+.lang-switch {
+  display: flex;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.lang-switch .current { color: var(--emerald); }
+.lang-switch a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .15s;
+}
+.lang-switch a:hover { color: var(--text); }
+
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  transition: color .15s, border-color .15s;
+}
+.theme-toggle:hover { color: var(--text); border-color: rgba(255,255,255,0.18); }
+.theme-toggle svg { width: 16px; height: 16px; }
+
+[data-theme='dark'] .icon-sun,
+[data-theme='light'] .icon-moon { display: none; }
+
+/* ══════════════ HERO ══════════════ */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 48px;
+  align-items: center;
+  padding: 72px 0 56px;
+}
+
+.hero-copy { max-width: 560px; }
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--emerald);
+  margin-bottom: 16px;
+}
+
+.hero-copy h1 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+.lead {
+  font-size: 15px;
+  color: rgba(233,238,246,0.75);
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+/* badges */
+.badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: rgba(107,114,128,0.15);
+  color: var(--muted);
+  border: 1px solid rgba(107,114,128,0.25);
+}
+.badge::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.badge-warn {
+  background: rgba(245,158,11,0.12);
+  color: var(--amber);
+  border-color: rgba(245,158,11,0.3);
+  animation: pulse-amber 2.4s ease-in-out infinite;
+}
+.badge-warn::before {
+  background: var(--amber);
+  animation: blink 1.2s step-end infinite;
+}
+.badge-ok {
+  background: rgba(16,185,129,0.12);
+  color: var(--emerald);
+  border-color: rgba(16,185,129,0.3);
+}
+.badge-ok::before { background: var(--emerald); }
+
+@keyframes pulse-amber {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0); }
+  50%       { box-shadow: 0 0 0 4px rgba(245,158,11,0.12); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* hero actions */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: rgba(255,255,255,0.05);
+  transition: background .15s, border-color .15s, box-shadow .15s;
+  cursor: pointer;
+}
+.btn:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.15);
+}
+.btn-primary {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #000;
+  font-weight: 700;
+}
+.btn-primary:hover {
+  background: #0ea874;
+  border-color: #0ea874;
+  box-shadow: 0 0 20px rgba(16,185,129,0.35);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: rgba(245,158,11,0.4);
+  color: var(--amber);
+}
+.btn-ghost:hover {
+  background: rgba(245,158,11,0.08);
+  border-color: var(--amber);
+}
+
+/* hero SVG art */
+.hero-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-svg {
+  width: 100%;
+  max-width: 480px;
+  filter: drop-shadow(0 0 32px rgba(16,185,129,0.12));
+}
+.hero-globe {
+  color: rgba(233,238,246,0.12);
+}
+.hero-network {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: draw-network 2.4s ease forwards .4s;
+}
+@keyframes draw-network {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ══════════════ METRICS BAR ══════════════ */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.metric {
+  background: var(--panel);
+  padding: 20px 24px;
+  transition: background .15s;
+}
+.metric:hover { background: #141d2f; }
+.metric-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--emerald);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.metric-note {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ══════════════ CALLOUT ══════════════ */
+.callout {
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  border: 1px solid;
+}
+.callout-warn {
+  background: rgba(245,158,11,0.07);
+  border-color: rgba(245,158,11,0.25);
+  color: rgba(233,238,246,0.8);
+}
+.callout-warn strong { color: var(--amber); }
+
+/* ══════════════ SECTIONS ══════════════ */
+main > section {
+  margin-bottom: 56px;
+  position: relative;
+  z-index: 1;
+}
+
+main > section > h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--text);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+main > section > h2::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background: linear-gradient(to bottom, var(--emerald), var(--amber));
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ══════════════ CARDS / FEATURES ══════════════ */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--emerald), transparent);
+  opacity: 0;
+  transition: opacity .2s;
+}
+.card:hover {
+  border-color: rgba(16,185,129,0.3);
+  box-shadow: 0 4px 24px rgba(16,185,129,0.08), 0 1px 4px rgba(0,0,0,0.4);
+  transform: translateY(-2px);
+}
+.card:hover::before { opacity: 1; }
+
+.card-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--emerald);
+  margin-bottom: 8px;
+}
+.card h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+.card p {
+  font-size: 13px;
+  color: rgba(233,238,246,0.65);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+.card p:last-child { margin-bottom: 0; }
+.card a {
+  color: var(--emerald);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: color .15s;
+}
+.card a:hover { color: #34d399; }
+
+.card-value {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--amber);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+/* ══════════════ CTA BAND ══════════════ */
+.cta-band {
+  background: linear-gradient(135deg, #0d1424 0%, #111827 50%, #0a1118 100%);
+  border: 1px solid rgba(16,185,129,0.2);
+  border-radius: var(--radius);
+  padding: 36px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+.cta-band::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-band h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  border: none;
+  padding: 0;
+}
+.cta-band h2::before { display: none; }
+.cta-band p {
+  font-size: 13px;
+  color: rgba(233,238,246,0.65);
+  max-width: 480px;
+}
+
+/* ══════════════ LINKS LIST ══════════════ */
+.links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.links li {
+  font-size: 14px;
+  color: rgba(233,238,246,0.7);
+  padding: 12px 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--emerald-d);
+  transition: border-color .15s, background .15s;
+}
+.links li:hover {
+  background: #141d2f;
+  border-left-color: var(--emerald);
+}
+.links a {
+  color: var(--emerald);
+  font-weight: 600;
+  text-decoration: none;
+}
+.links a:hover { text-decoration: underline; }
+
+/* ══════════════ MUTED ══════════════ */
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ══════════════ FOOTER ══════════════ */
+.site-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 48px;
+  background: var(--panel2);
+  position: relative;
+  z-index: 1;
+}
+.footer-inner {
+  padding-top: 28px;
+  padding-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.chip {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: rgba(107,114,128,0.12);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.site-footer p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.site-footer strong { color: rgba(233,238,246,0.6); }
+.site-footer code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: rgba(255,255,255,0.05);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* ══════════════ RESPONSIVE ══════════════ */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 48px 0 40px;
+  }
+  .hero-art { order: -1; }
+  .hero-svg { max-width: 320px; }
+  .features { grid-template-columns: repeat(2, 1fr); }
+  .metrics  { grid-template-columns: repeat(2, 1fr); }
+  .grid     { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .features, .grid { grid-template-columns: 1fr; }
+  .metrics         { grid-template-columns: 1fr; }
+  .cta-band        { padding: 24px 20px; }
+  .header-inner    { gap: 12px; }
+  .build-stamp     { display: none; }
+}
+</style>
 <script>
 (function(){var r=document.documentElement,k='amfe-theme',t=null;try{t=localStorage.getItem(k)}catch(e){}
 if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}
 r.setAttribute('data-theme',t);
 function sync(b){if(!b)return;var light=r.getAttribute('data-theme')==='light';
 b.setAttribute('aria-pressed',light?'true':'false');
-b.setAttribute('aria-label',light?'Тёмная тема':'Светлая тема');
-b.setAttribute('title',light?'Тёмная тема':'Светлая тема');}
+b.setAttribute('aria-label',light?'Dark theme':'Light theme');
+b.setAttribute('title',light?'Dark theme':'Light theme');}
 document.addEventListener('click',function(ev){var b=ev.target.closest?ev.target.closest('.theme-toggle'):null;if(!b)return;
 var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);
 try{localStorage.setItem(k,n)}catch(e){}r.style.colorScheme=n;sync(b);});
@@ -31,182 +703,331 @@ sync(document.querySelector('.theme-toggle'));});
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 16h26M16 3c5 4 8 8 8 13s-3 9-8 13c-5-4-8-8-8-13s3-9 8-13z" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/><circle cx="24" cy="9" r="3.2" class="brand-dot"/></svg><span class="brand-text">AMFE · research model of the world economy<span class="brand-sub"> · research model</span></span></a>
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M3 16h26M16 3c5 4 8 8 8 13s-3 9-8 13c-5-4-8-8-8-13s3-9 8-13z" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
+        <circle cx="24" cy="9" r="3.2" class="brand-dot"/>
+      </svg>
+      <span class="brand-text">AMFE · research model of the world economy<span class="brand-sub"> · research model</span></span>
+    </a>
     <span class="build-stamp" title="Snapshot build date">updated 2026-12-02</span>
-    <nav aria-label="Main navigation"><a href="index.html" class="active">Home</a><a href="model.html">Model</a><a href="forecast.html">Forecast</a><a href="scenarios.html">Scenarios</a><a href="data.html">Data</a><a href="methodology.html">Methodology</a><a href="docs.html">Documents</a><a href="status.html">Status</a></nav>
-    <div class="lang-switch" aria-label="Language"><a href="../index.html" hreflang="ru" lang="ru">RU</a><span class="current" lang="en">EN</span></div>
-    <button class="theme-toggle" type="button" aria-label="Светлая тема" aria-pressed="false" title="Светлая тема">
+    <nav aria-label="Main navigation">
+      <a href="index.html" class="active">Home</a>
+      <a href="model.html">Model</a>
+      <a href="forecast.html">Forecast</a>
+      <a href="scenarios.html">Scenarios</a>
+      <a href="data.html">Data</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="docs.html">Documents</a>
+      <a href="status.html">Status</a>
+    </nav>
+    <div class="lang-switch" aria-label="Language">
+      <a href="../index.html" hreflang="ru" lang="ru">RU</a>
+      <span class="current" lang="en">EN</span>
+    </div>
+    <button class="theme-toggle" type="button" aria-label="Light theme" aria-pressed="false" title="Light theme">
       <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
   </div>
 </header>
+
 <main class="wrap" id="main">
 
+<!-- ═══════════ HERO ═══════════ -->
 <section class="hero">
   <div class="hero-copy">
     <p class="kicker">AMFE · world-economy scenario analytics · RESEARCH_ONLY</p>
     <h1>Not a forecast, but ranges under explicit assumptions</h1>
     <p class="lead"><strong>AMFE: a research model of the world economy</strong> — FIGARO and WIOD inter-country input–output tables, scenario reports on how shocks propagate through supply chains, and a probabilistic CPI inflation ensemble for the US. Everything here is research under explicit assumptions: not a forecast, not an admitted model, not investment advice.</p>
-    <p class="badges"><span class="badge badge-warn">CANDIDATE</span> T1 CPI forecast · <span class="badge badge-warn">SHADOW_TEST</span> shadow track ENSEMBLE_REGIME_V4 · <span class="badge">RESEARCH_ONLY</span></p>
-    <div class="hero-actions"><a class="btn btn-primary" href="scenarios.html">View scenarios <span aria-hidden="true">→</span></a><a class="btn" href="methodology.html">How we test</a><a class="btn btn-ghost" href="../business/en/offers-25.html">25 offers</a></div>
+    <p class="badges">
+      <span class="badge badge-warn">CANDIDATE</span> T1 CPI forecast ·
+      <span class="badge badge-warn">SHADOW_TEST</span> shadow track ENSEMBLE_REGIME_V4 ·
+      <span class="badge">RESEARCH_ONLY</span>
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="scenarios.html">View scenarios <span aria-hidden="true">→</span></a>
+      <a class="btn" href="methodology.html">How we test</a>
+      <a class="btn btn-ghost" href="../business/en/offers-25.html">25 offers</a>
+    </div>
   </div>
-  <div class="hero-art"><svg class="hero-svg" viewBox="0 0 520 380" role="img" aria-label="Схема мировой экономики: глобус, сеть стран и траектория цены">
-  <defs>
-    <linearGradient id="amfe-amber" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#fbbf24"/>
-    </linearGradient>
-    <linearGradient id="amfe-emerald" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#34d399"/>
-    </linearGradient>
-    <radialGradient id="amfe-glow" cx="50%" cy="42%" r="62%">
-      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.20"/>
-      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <circle cx="260" cy="170" r="168" fill="url(#amfe-glow)"/>
-  <g class="hero-globe" fill="none" stroke="currentColor" stroke-width="1.4">
-    <circle cx="260" cy="170" r="112"/>
-    <ellipse cx="260" cy="170" rx="46" ry="112"/>
-    <ellipse cx="260" cy="170" rx="86" ry="112"/>
-    <path d="M148 170h224M160 122h200M160 218h200"/>
-    <path d="M260 58c34 34 52 70 52 112s-18 78-52 112c-34-34-52-70-52-112s18-78 52-112z"/>
-  </g>
-  <g class="hero-network" fill="none" stroke="url(#amfe-emerald)" stroke-width="1.6" stroke-opacity="0.85">
-    <path d="M170 108l74 30 62-44 72 40M180 226l58-34 58 42 52-26"/>
-    <path d="M244 138l-8 54M306 138l24 60M170 108L132 158M380 134l-28 64"/>
-  </g>
-  <g class="hero-nodes">
-    <circle cx="244" cy="138" r="6" fill="url(#amfe-amber)"/>
-    <circle cx="306" cy="138" r="5" fill="url(#amfe-emerald)"/>
-    <circle cx="232" cy="192" r="5" fill="url(#amfe-emerald)"/>
-    <circle cx="330" cy="198" r="6" fill="url(#amfe-amber)"/>
-    <circle cx="132" cy="158" r="4" fill="url(#amfe-emerald)"/>
-    <circle cx="380" cy="134" r="4" fill="url(#amfe-emerald)"/>
-  </g>
-  <g class="hero-spark" fill="none" stroke="url(#amfe-amber)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M96 330l26-14 22 8 26-30 24 12 28-40 26 16 24-26 30 10 30-34 24 12 28-22"/>
-  </g>
-  <g class="hero-spark-dots" fill="#fbbf24">
-    <circle cx="96" cy="330" r="3.4"/><circle cx="200" cy="324" r="3.4"/>
-    <circle cx="300" cy="286" r="3.4"/><circle cx="432" cy="234" r="4.2"/>
-  </g>
-  <g class="hero-caption" font-size="12" fill="currentColor" opacity="0.7">
-    <text x="96" y="356">Brent / энергия · сценарные диапазоны</text>
-    <text x="330" y="356">страны ↔ отрасли</text>
-  </g>
-</svg></div>
-</section>
-<section class="metrics" aria-label="Key project metrics">
-  <div class="metric"><div class="metric-label">Sources</div><div class="metric-value">10 / 17 VERIFIED</div><div class="metric-note">source registry: licences and fields verified</div></div><div class="metric"><div class="metric-label">Scorecard</div><div class="metric-value">313</div><div class="metric-note">3 sources · PIT points</div></div><div class="metric"><div class="metric-label">Scenarios</div><div class="metric-value">8</div><div class="metric-note">comparative statics on real FIGARO 2019</div></div><div class="metric"><div class="metric-label">C6</div><div class="metric-value">0 / 12</div><div class="metric-note">forward registry: no model has admission</div></div>
-</section>
-<aside class="callout callout-warn"><p><strong>Research only — not admission, not investment advice.</strong> AMFE is a research project. CANDIDATE means the model is not admitted for use; the figures below are evaluation and scenario results, not advice and not trading forecasts.</p></aside>
 
+  <!-- SVG: globe with trade network -->
+  <div class="hero-art">
+    <svg class="hero-svg" viewBox="0 0 520 380" role="img" aria-label="World economy diagram: globe, country network and price trajectory">
+      <defs>
+        <linearGradient id="amfe-amber" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#fbbf24"/>
+        </linearGradient>
+        <linearGradient id="amfe-emerald" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#34d399"/>
+        </linearGradient>
+        <radialGradient id="amfe-glow" cx="50%" cy="42%" r="62%">
+          <stop offset="0" stop-color="#f59e0b" stop-opacity="0.20"/>
+          <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="globe-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#10b981" stop-opacity="0.08"/>
+          <stop offset="1" stop-color="#10b981" stop-opacity="0"/>
+        </radialGradient>
+        <!-- isoline grid clipped to globe -->
+        <clipPath id="globe-clip">
+          <circle cx="260" cy="170" r="112"/>
+        </clipPath>
+      </defs>
+
+      <!-- background glow -->
+      <circle cx="260" cy="170" r="168" fill="url(#amfe-glow)"/>
+      <circle cx="260" cy="170" r="130" fill="url(#globe-glow)"/>
+
+      <!-- isoline overlay inside globe -->
+      <g clip-path="url(#globe-clip)" stroke="rgba(16,185,129,0.06)" stroke-width="0.8" fill="none">
+        <line x1="148" y1="130" x2="372" y2="130"/>
+        <line x1="148" y1="150" x2="372" y2="150"/>
+        <line x1="148" y1="170" x2="372" y2="170"/>
+        <line x1="148" y1="190" x2="372" y2="190"/>
+        <line x1="148" y1="210" x2="372" y2="210"/>
+        <line x1="230" y1="58" x2="230" y2="282"/>
+        <line x1="260" y1="58" x2="260" y2="282"/>
+        <line x1="290" y1="58" x2="290" y2="282"/>
+      </g>
+
+      <!-- globe wireframe -->
+      <g class="hero-globe" fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="260" cy="170" r="112"/>
+        <ellipse cx="260" cy="170" rx="46" ry="112"/>
+        <ellipse cx="260" cy="170" rx="86" ry="112"/>
+        <path d="M148 170h224M160 122h200M160 218h200"/>
+        <path d="M260 58c34 34 52 70 52 112s-18 78-52 112c-34-34-52-70-52-112s18-78 52-112z"/>
+      </g>
+
+      <!-- trade network lines -->
+      <g class="hero-network" fill="none" stroke="url(#amfe-emerald)" stroke-width="1.6" stroke-opacity="0.85">
+        <path d="M170 108l74 30 62-44 72 40M180 226l58-34 58 42 52-26"/>
+        <path d="M244 138l-8 54M306 138l24 60M170 108L132 158M380 134l-28 64"/>
+      </g>
+
+      <!-- country nodes -->
+      <g class="hero-nodes">
+        <circle cx="244" cy="138" r="6.5" fill="url(#amfe-amber)" opacity="0.9"/>
+        <circle cx="244" cy="138" r="11" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.3"/>
+        <circle cx="306" cy="138" r="5" fill="url(#amfe-emerald)"/>
+        <circle cx="232" cy="192" r="5" fill="url(#amfe-emerald)"/>
+        <circle cx="330" cy="198" r="6.5" fill="url(#amfe-amber)" opacity="0.9"/>
+        <circle cx="330" cy="198" r="11" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.3"/>
+        <circle cx="132" cy="158" r="4" fill="url(#amfe-emerald)"/>
+        <circle cx="380" cy="134" r="4" fill="url(#amfe-emerald)"/>
+        <circle cx="170" cy="108" r="4" fill="url(#amfe-emerald)"/>
+        <circle cx="180" cy="226" r="4" fill="url(#amfe-emerald)"/>
+        <circle cx="380" cy="198" r="4" fill="url(#amfe-amber)" opacity="0.7"/>
+      </g>
+
+      <!-- price trajectory / spark -->
+      <g class="hero-spark" fill="none" stroke="url(#amfe-amber)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M96 330l26-14 22 8 26-30 24 12 28-40 26 16 24-26 30 10 30-34 24 12 28-22"/>
+      </g>
+
+      <!-- spark area fill -->
+      <path d="M96 330l26-14 22 8 26-30 24 12 28-40 26 16 24-26 30 10 30-34 24 12 28-22 L432 356 L96 356Z"
+        fill="url(#amfe-amber)" fill-opacity="0.04"/>
+
+      <!-- spark endpoint dots -->
+      <g fill="#fbbf24">
+        <circle cx="96"  cy="330" r="3.4"/>
+        <circle cx="200" cy="324" r="3.4"/>
+        <circle cx="300" cy="286" r="3.4"/>
+        <circle cx="432" cy="234" r="4.8">
+          <animate attributeName="r" values="4.8;7;4.8" dur="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+        </circle>
+      </g>
+
+      <!-- captions -->
+      <g font-size="11" fill="currentColor" opacity="0.55" font-family="ui-monospace,monospace">
+        <text x="96"  y="354">Brent / energy · scenario ranges</text>
+        <text x="336" y="354">countries ↔ industries</text>
+      </g>
+
+      <!-- axis labels -->
+      <g font-size="9" fill="#6b7280" font-family="ui-monospace,monospace">
+        <text x="96"  y="372">2022</text>
+        <text x="196" y="372">2023</text>
+        <text x="296" y="372">2024</text>
+        <text x="396" y="372">2026</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══════════ METRICS ═══════════ -->
+<section class="metrics" aria-label="Key project metrics">
+  <div class="metric">
+    <div class="metric-label">Sources</div>
+    <div class="metric-value">10 / 17</div>
+    <div class="metric-note">VERIFIED · source registry: licences and fields verified</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label">Scorecard</div>
+    <div class="metric-value">313</div>
+    <div class="metric-note">3 sources · PIT scorecard points</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label">Scenarios</div>
+    <div class="metric-value">8</div>
+    <div class="metric-note">comparative statics on real FIGARO 2019</div>
+  </div>
+  <div class="metric">
+    <div class="metric-label">C6</div>
+    <div class="metric-value">0 / 12</div>
+    <div class="metric-note">forward registry: no model has admission</div>
+  </div>
+</section>
+
+<aside class="callout callout-warn">
+  <p><strong>Research only — not admission, not investment advice.</strong> AMFE is a research project. CANDIDATE means the model is not admitted for use; the figures below are evaluation and scenario results, not advice and not trading forecasts.</p>
+</aside>
+
+<!-- ═══════════ WHAT IS INSIDE ═══════════ -->
 <section>
   <h2>What is inside</h2>
   <div class="features">
-    <div class="card"><div class="card-label">Scenarios</div><h3>Energy, imports, FX</h3>
-      <p>Comparative statics on the real FIGARO matrix: how a shock propagates across countries
-      and industries with fixed technology.</p>
-      <p><a href="scenarios.html">Open scenarios →</a></p></div>
-    <div class="card"><div class="card-label">Model</div><h3>IO/SFC core and GVAR</h3>
-      <p>From country × industry tables to the Leontief solution, balance checks and a prototype
-      of cross-country links — with an honest implementation boundary.</p>
-      <p><a href="model.html">Architecture →</a></p></div>
-    <div class="card"><div class="card-label">Data</div><h3>FIGARO, WIOD, OECD</h3>
-      <p>Coverage, licences and source limits; no raw third-party data on the site, only derived
-      metrics.</p>
-      <p><a href="data.html">Sources →</a></p></div>
-    <div class="card"><div class="card-label">Methodology</div><h3>Admission C1–C6</h3>
-      <p>Accuracy and admission are kept apart: frozen protocols, checked criteria, statuses are
-      not assigned by this site.</p>
-      <p><a href="methodology.html">Methodology →</a></p></div>
-    <div class="card"><div class="card-label">Forecast</div><h3>T1 CPI, h=1</h3>
-      <p>Point forecast and 19 quantiles 5…95%, RW / EQUAL_WEIGHT controls and the C6 forward
-      registry.</p>
-      <p><a href="forecast.html">Forecast and intervals →</a></p></div>
-    <div class="card"><div class="card-label">For business</div><h3>Scenarios for decisions</h3>
-      <p>Budget, procurement, gas/LNG and API — a separate commercial layer with explicit limits
-      and NDA.</p>
-      <p><a href="../business/en/index.html">Commercial site →</a></p></div>
+    <div class="card">
+      <div class="card-label">Scenarios</div>
+      <h3>Energy, imports, FX</h3>
+      <p>Comparative statics on the real FIGARO matrix: how a shock propagates across countries and industries with fixed technology.</p>
+      <p><a href="scenarios.html">Open scenarios →</a></p>
+    </div>
+    <div class="card">
+      <div class="card-label">Model</div>
+      <h3>IO/SFC core and GVAR</h3>
+      <p>From country × industry tables to the Leontief solution, balance checks and a prototype of cross-country links — with an honest implementation boundary.</p>
+      <p><a href="model.html">Architecture →</a></p>
+    </div>
+    <div class="card">
+      <div class="card-label">Data</div>
+      <h3>FIGARO, WIOD, OECD</h3>
+      <p>Coverage, licences and source limits; no raw third-party data on the site, only derived metrics.</p>
+      <p><a href="data.html">Sources →</a></p>
+    </div>
+    <div class="card">
+      <div class="card-label">Methodology</div>
+      <h3>Admission C1–C6</h3>
+      <p>Accuracy and admission are kept apart: frozen protocols, checked criteria, statuses are not assigned by this site.</p>
+      <p><a href="methodology.html">Methodology →</a></p>
+    </div>
+    <div class="card">
+      <div class="card-label">Forecast</div>
+      <h3>T1 CPI, h=1</h3>
+      <p>Point forecast and 19 quantiles 5…95%, RW / EQUAL_WEIGHT controls and the C6 forward registry.</p>
+      <p><a href="forecast.html">Forecast and intervals →</a></p>
+    </div>
+    <div class="card">
+      <div class="card-label">For business</div>
+      <h3>Scenarios for decisions</h3>
+      <p>Budget, procurement, gas/LNG and API — a separate commercial layer with explicit limits and NDA.</p>
+      <p><a href="../business/en/index.html">Commercial site →</a></p>
+    </div>
   </div>
 </section>
+
+<!-- ═══════════ LATEST CPI FORECAST ═══════════ -->
 <section>
   <h2>Latest CPI forecast (T1, year over year, h=1)</h2>
   <div class="grid">
-    <div class="card"><div class="card-label">Point</div>
+    <div class="card">
+      <div class="card-label">Point</div>
       <div class="card-value">3.6257</div>
-      <div class="muted">origin 2026-11, candidate ENSEMBLE_INVERSE_MSE</div></div>
-    <div class="card"><div class="card-label">90% interval</div>
+      <div class="muted">origin 2026-11, candidate ENSEMBLE_INVERSE_MSE</div>
+    </div>
+    <div class="card">
+      <div class="card-label">90% interval</div>
       <div class="card-value">[2.4579; 4.7971]</div>
-      <div class="muted">quantiles q05…q95, 19 values</div></div>
-    <div class="card"><div class="card-label">Status</div>
+      <div class="muted">quantiles q05…q95, 19 values</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Status</div>
       <div class="card-value"><span class="badge badge-warn">CANDIDATE</span></div>
-      <div class="muted">conditional_data_class = true</div></div>
+      <div class="muted">conditional_data_class = true</div>
+    </div>
   </div>
 </section>
+
+<!-- ═══════════ WORLD MODEL ═══════════ -->
 <section>
   <h2>World model on real data</h2>
   <div class="grid">
-    <div class="card"><div class="card-label">FIGARO 2019</div>
+    <div class="card">
+      <div class="card-label">FIGARO 2019</div>
       <div class="card-value">50 × 64</div>
-      <div class="muted">countries × industries; 3200 sectors; GDP coverage
-      87.3%</div></div>
-    <div class="card"><div class="card-label">WIOD 2016</div>
-      <div class="card-value">44 ×
-      56</div>
-      <div class="muted">countries × industries; GDP coverage
-      84.7%–89.0%</div></div>
-    <div class="card"><div class="card-label">Scenarios</div>
+      <div class="muted">countries × industries; 3200 sectors; GDP coverage 87.3%</div>
+    </div>
+    <div class="card">
+      <div class="card-label">WIOD 2016</div>
+      <div class="card-value">44 × 56</div>
+      <div class="muted">countries × industries; GDP coverage 84.7%–89.0%</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Scenarios</div>
       <div class="card-value">8</div>
-      <div class="muted">energy / import / FX on real FIGARO; status
-      RESEARCH_ONLY</div></div>
+      <div class="muted">energy / import / FX on real FIGARO; status RESEARCH_ONLY</div>
+    </div>
   </div>
 </section>
+
+<!-- ═══════════ KEY SCENARIO ═══════════ -->
 <section>
   <h2>Key scenario</h2>
-  <p>Energy shock: сокращение конечного спроса на 5% в энергетических отраслях CPA_B, CPA_C19, CPA_D35.</p>
-  <p>Total output change: <strong>-253 452 USD_mn</strong>
-  (-0.149% of baseline output); largest country —
-  US, largest industry —
-  CPA_D35.</p>
-  <p class="muted">Comparative statics, not a forecast. Full tables on the
-  <a href="scenarios.html">Scenarios</a> page.</p>
+  <p>Energy shock: 5% reduction in final demand in energy sectors CPA_B, CPA_C19, CPA_D35.</p>
+  <p>Total output change:
+  <strong>-253 452 USD_mn</strong>
+  (-0.149% of baseline output);
+  largest country — US,
+  largest industry — CPA_D35.</p>
+  <p class="muted">Comparative statics, not a forecast. Full tables on the <a href="scenarios.html" style="color:var(--emerald)">Scenarios</a> page.</p>
 </section>
+
+<!-- ═══════════ CTA ═══════════ -->
 <section class="cta-band">
   <div>
     <h2>Scenario analytics for oil &amp; gas decisions</h2>
-    <p>Budget, procurement, gas/LNG and API: a separate commercial mini-site on the same research
-    footing — explicit assumptions, ranges and SHA-256.</p>
+    <p>Budget, procurement, gas/LNG and API: a separate commercial mini-site on the same research footing — explicit assumptions, ranges and SHA-256.</p>
   </div>
   <div class="hero-actions">
     <a class="btn btn-primary" href="../business/en/index.html">Go to the business site</a>
     <a class="btn btn-ghost" href="../business/en/offers-25.html">25 offers</a>
   </div>
 </section>
+
+<!-- ═══════════ SECTIONS ═══════════ -->
 <section>
   <h2>Sections</h2>
   <ul class="links">
     <li><a href="model.html">Model</a> — architecture: MRIO data → IO/SFC → GVAR → scenarios.</li>
     <li><a href="forecast.html">Forecast</a> — the T1 CPI product: intervals, C4/C6, shadow track.</li>
-    <li><a href="scenarios.html">Scenarios</a> — energy/import/FX reports with top countries and
-    industries.</li>
-    <li><a href="data.html">Data</a> — FIGARO, WIOD, OECD, Eora: coverage and licences.</li>
+    <li><a href="scenarios.html">Scenarios</a> — energy/import/FX reports with top countries and industries.</li>
+    <li><a href="data.html">Data</a> — FIGARO, WIOD, OECD: coverage and licences.</li>
     <li><a href="methodology.html">Methodology</a> — protocols, admission criteria C1–C6 and limits.</li>
     <li><a href="docs.html">Documents</a> — key project documents.</li>
   </ul>
 </section>
 
 </main>
+
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p class="footer-chips"><span class="chip">RESEARCH_ONLY</span><span class="chip">admission=false</span><span class="chip">not a forecast</span></p>
-    <p><strong>Disclaimer.</strong> Research only — not admission, not investment advice. AMFE is a research project: CANDIDATE means the model is not admitted for use; the numbers are evaluation and scenario results, not advice or trading forecasts. These pages contain only the project&#x27;s own forecasts and derived metrics; there are no raw third-party data here.</p>
-    <p class="muted">Snapshot: 2026-12-02T19:11:55Z · static site: one inline theme script, no external resources · built by
-    <code>tools/site_build.py</code>.</p>
+    <p class="footer-chips">
+      <span class="chip">RESEARCH_ONLY</span>
+      <span class="chip">admission=false</span>
+      <span class="chip">not a forecast</span>
+    </p>
+    <p><strong>Disclaimer.</strong> Research only — not admission, not investment advice. AMFE is a research project: CANDIDATE means the model is not admitted for use; the numbers are evaluation and scenario results, not advice or trading forecasts. These pages contain only the project's own forecasts and derived metrics; there are no raw third-party data here.</p>
+    <p class="muted">Snapshot: 2026-12-02T19:11:55Z · static site: one inline theme script, no external resources · built by <code>tools/site_build.py</code>.</p>
   </div>
 </footer>
+
 </body>
 </html>
