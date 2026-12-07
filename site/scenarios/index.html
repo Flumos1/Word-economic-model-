@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Межпроектные сценарии — AMFE</title>
+<meta name="description" content="AMFE — межпроектные сквозные сценарии: Блокировка Ормуза и Санкции против ОПК. Поток ИВМ→AMFE→DREAM. RESEARCH_ONLY, не прогноз.">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Межпроектные сценарии — AMFE">
+<meta property="og:description" content="Сквозные сценарии ИВМ→AMFE→DREAM: Блокировка Ормуза и Санкции против ОПК. RESEARCH_ONLY.">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+(function(){var r=document.documentElement,k='amfe-theme',t=null;try{t=localStorage.getItem(k)}catch(e){}
+if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}
+r.setAttribute('data-theme',t);
+function sync(b){if(!b)return;var light=r.getAttribute('data-theme')==='light';
+b.setAttribute('aria-pressed',light?'true':'false');
+b.setAttribute('aria-label',light?'Тёмная тема':'Светлая тема');
+b.setAttribute('title',light?'Тёмная тема':'Светлая тема');}
+document.addEventListener('click',function(ev){var b=ev.target.closest?ev.target.closest('.theme-toggle'):null;if(!b)return;
+var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);
+try{localStorage.setItem(k,n)}catch(e){}r.style.colorScheme=n;sync(b);});
+document.addEventListener('DOMContentLoaded',function(){r.style.colorScheme=r.getAttribute('data-theme');
+sync(document.querySelector('.theme-toggle'));});
+})();
+</script>
+<style>
+.flow-diagram{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin:1.5rem 0}
+.flow-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 20px;font-weight:600;font-size:0.95rem;white-space:nowrap}
+.flow-box.ivb{border-color:#59e0ff;color:#59e0ff}
+.flow-box.amfe{border-color:var(--accent);color:var(--accent)}
+.flow-box.dream{border-color:var(--accent-2);color:var(--accent-2)}
+.flow-arrow{color:var(--muted);font-size:1.3rem;padding:0 8px}
+.scenario-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1.5rem 0}
+@media(max-width:700px){.scenario-grid{grid-template-columns:1fr}}
+.scenario-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.scenario-card h3{margin-top:0;font-size:1.1rem}
+.scenario-card.ormuz{border-left:3px solid #f87171}
+.scenario-card.sanctions{border-left:3px solid #a78bfa}
+.layer-label{display:inline-block;font-size:0.72rem;font-weight:700;padding:2px 7px;border-radius:4px;margin-right:6px;vertical-align:middle;letter-spacing:.03em}
+.layer-ivb{background:rgba(89,224,255,.15);color:#59e0ff}
+.layer-amfe{background:rgba(245,158,11,.15);color:#f59e0b}
+.layer-dream{background:rgba(16,185,129,.15);color:#10b981}
+.flow-table td:first-child{white-space:nowrap}
+.note-block{background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:var(--radius-sm);padding:1rem 1.25rem;margin:1.5rem 0;font-size:.9rem}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">К содержимому</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 16h26M16 3c5 4 8 8 8 13s-3 9-8 13c-5-4-8-8-8-13s3-9 8-13z" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/><circle cx="24" cy="9" r="3.2" class="brand-dot"/></svg><span class="brand-text">AMFE · исследовательская модель мировой экономики<span class="brand-sub"> · исследовательская модель</span></span></a>
+    <span class="build-stamp" title="Дата сборки снимка">обновлено 2026-12-07</span>
+    <nav aria-label="Основная навигация"><a href="../index.html">Главная</a><a href="../model.html">Модель</a><a href="../forecast.html">Прогноз</a><a href="../scenarios.html" class="active">Сценарии</a><a href="../data.html">Данные</a><a href="../methodology.html">Методология</a><a href="../docs.html">Документы</a><a href="../status.html">Статус</a></nav>
+    <div class="lang-switch" aria-label="Язык"><span class="current" lang="ru">RU</span></div>
+    <button class="theme-toggle" type="button" aria-label="Светлая тема" aria-pressed="false" title="Светлая тема">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main class="wrap" id="main">
+
+<section class="hero hero--compact">
+  <div class="hero-copy">
+    <p class="kicker">Межпроектные сценарии · RESEARCH_ONLY · ИВМ → AMFE → DREAM</p>
+    <h1>Сквозные сценарии: от военной обстановки к рынкам</h1>
+    <p class="lead">Два сценария проходят сквозь три независимых проекта: ИВМ оценивает военный
+    баланс, AMFE считает макроэффект через таблицы «затраты–выпуск», DREAM транслирует шок в
+    финансовые переменные. Поток однонаправленный, без кругового учёта.</p>
+    <p class="badges">
+      <span class="badge badge-warn">RESEARCH_ONLY</span>
+      <span class="badge">не прогноз</span>
+      <span class="badge">сценарные допущения</span>
+      <span class="badge">ни одна модель не допущена</span>
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#ormuz">Ормуз <span aria-hidden="true">→</span></a>
+      <a class="btn" href="#sanctions">Санкции</a>
+      <a class="btn btn-ghost" href="../scenarios.html">Сценарии AMFE</a>
+    </div>
+  </div>
+</section>
+
+<aside class="callout callout-warn">
+  <p><strong>Не допуск и не инвестиционная рекомендация.</strong> Все числа — сценарные допущения
+  при явных условиях, а не прогнозы и не торговые сигналы. Ни ИВМ, ни AMFE, ни DREAM не допущены
+  к использованию. Статус: <code>RESEARCH_ONLY</code>.</p>
+</aside>
+
+<section>
+  <h2>Архитектура потока</h2>
+  <p>Каждый сценарий движется по одной цепочке: военный слой задаёт ограничение, экономический
+  слой считает распространение шока по цепочкам поставок, финансовый слой транслирует в рыночные
+  переменные.</p>
+  <div class="flow-diagram" role="img" aria-label="Поток ИВМ → AMFE → DREAM">
+    <div class="flow-box ivb">ИВМ<br><small style="font-weight:400;color:var(--muted)">военный баланс</small></div>
+    <div class="flow-arrow" aria-hidden="true">→</div>
+    <div class="flow-box amfe">AMFE<br><small style="font-weight:400;color:var(--muted)">макро / затраты–выпуск</small></div>
+    <div class="flow-arrow" aria-hidden="true">→</div>
+    <div class="flow-box dream">DREAM<br><small style="font-weight:400;color:var(--muted)">финансовые рынки</small></div>
+  </div>
+  <p class="muted" style="font-size:.88rem">Поток однонаправленный: DREAM не возвращает обратную связь в AMFE, AMFE — в ИВМ. Круговой учёт явно исключён.</p>
+</section>
+
+<section id="ormuz">
+  <h2>🛢️ Сценарий 1: Блокировка Ормуза (45 дней)</h2>
+  <p><strong>Условие:</strong> Пролив закрыт на 45 дней. ИВМ фиксирует ограничение доступа в 35%.
+  AMFE рассчитывает распространение нефтяного шока и рост фрахтовых ставок через таблицы
+  FIGARO/WIOD. DREAM транслирует в волатильность и доходность портфеля.</p>
+
+  <div class="note-block">
+    <strong>Явные допущения:</strong> закрытие на ровно 45 дней; альтернативные маршруты не
+    восстанавливают полный объём; pass-through цены нефти в CPI — прямой, без лагов; финансовый
+    рынок реагирует синхронно с шоком.
+  </div>
+
+  <div class="table-wrap">
+    <table class="flow-table">
+      <caption>Сценарий «Ормуз-45»: показатели по слоям</caption>
+      <thead>
+        <tr><th>Слой</th><th>Показатель</th><th>Значение</th><th>Статус</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="layer-label layer-ivb">ИВМ</span></td>
+          <td>Ограничение доступа к проливу</td>
+          <td>35%</td>
+          <td><code>SCENARIO</code></td>
+        </tr>
+        <tr>
+          <td><span class="layer-label layer-amfe">AMFE</span></td>
+          <td>Шок цены нефти</td>
+          <td>+10.5%</td>
+          <td><code>SCENARIO</code></td>
+        </tr>
+        <tr>
+          <td><span class="layer-label layer-amfe">AMFE</span></td>
+          <td>Фрахтовые ставки</td>
+          <td>×1.9</td>
+          <td><code>SCENARIO</code></td>
+        </tr>
+        <tr>
+          <td><span class="layer-label layer-amfe">AMFE</span></td>
+          <td>Δ мирового выпуска (сравнительная статика)</td>
+          <td>−0.3% … −0.6%</td>
+          <td><code>SCENARIO</code></td>
+        </tr>
+        <tr>
+          <td><span class="layer-label layer-dream">DREAM</span></td>
+          <td>Волатильность (VIX-proxy)</td>
+          <td>×1.2</td>
+          <td><code>SCENARIO</code></td>
+        </tr>
+        <tr>
+          <td><span class="layer-label layer-dream">DREAM</span></td>
+          <td>Доходность портфеля</td>
+          <td>−1.6%</td>
+          <td><code>SCENARIO</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted" style="font-size:.88rem">Код: <code>tools/ormuz_scenario.py</code> (AMFE) · параметры ИВМ: <code>scenarios/ormuz_45d.yaml</code></p>
+</section>
+
+<section id="sanctions">
+  <h2>🏭 Сценарий 2: Санкции против ОПК (1 год)</h2>
+  <p><strong>Условие:</strong> Против оборонно-промышленного комплекса страны вводятся секторальные
+  санкции сроком на 1 год. ИВМ фиксирует деградацию индекса на −15%. AMFE рассчитывает удар по
+  ВВП и торговле. DREAM транслирует в акции ОПК и суверенный спред.</p>
+
+  <div class="note-block">
+    <strong>Явные допущения:</strong> санкции действуют равномерно в течение года без эскалации;
+    замещение поставщиков не происходит; торговые партнёры не вводят контрмер; рынок закладывает
+    шок немедленно при объявлении.
+  </div>
+
+  <div class="table-wrap">
+    <table class="flow-table">
+      <caption>Сценарий «Санкции-ОПК-1Y»: показатели по слоям</caption>
+      <thead>
+        <tr><th>Слой</th><th>Показатель</th><th>Значение</th><th>Статус</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="layer-label layer-ivb">ИВМ</span></td>
+          <td>Деградация индекса военной мощи</td>
+          <td>−15%</td>
+          <td><code>SCENARIO</code></td>
+        </tr>
+        <tr>
+          <td><span class="layer-label layer-amfe">AMFE</span></td>
+          <td>Δ ВВП (сравнительная статика)</td>
+          <td>−3%</td>
+          <td><code>SCENARIO</code></td>
+        </tr>
+        <tr>
+          <td><span class="layer-label layer-amfe">AMFE</span></td>
+          <td>Δ объёма торговли</td>
+          <td>−7.5%</td>
+          <td><code>SCENARIO</code></td>
+        </tr>
+        <tr>
+          <td><span class="layer-label layer-amfe">AMFE</span></td>
+          <td>Δ мирового выпуска (цепочки поставок)</td>
+          <td>−0.8% … −1.4%</td>
+          <td><code>SCENARIO</code></td>
+        </tr>
+        <tr>
+          <td><span class="layer-label layer-dream">DREAM</span></td>
+          <td>Акции ОПК</td>
+          <td>−6%</td>
+          <td><code>SCENARIO</code></td>
+        </tr>
+        <tr>
+          <td><span class="layer-label layer-dream">DREAM</span></td>
+          <td>Суверенный спред</td>
+          <td>+90 bps</td>
+          <td><code>SCENARIO</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted" style="font-size:.88rem">Код: <code>tools/sanctions_scenario.py</code> (AMFE) · параметры ИВМ: <code>scenarios/sanctions_opk_1y.yaml</code></p>
+</section>
+
+<section>
+  <h2>Сравнение сценариев</h2>
+  <div class="scenario-grid">
+    <div class="scenario-card ormuz">
+      <h3>🛢️ Ормуз-45</h3>
+      <ul>
+        <li>Горизонт: 45 дней</li>
+        <li>Триггер: физическое ограничение транзита</li>
+        <li>Главный канал: цена нефти → фрахт → выпуск</li>
+        <li>Финансовый эффект: волатильность, портфель</li>
+        <li>Обратимость: высокая (после снятия блокады)</li>
+      </ul>
+    </div>
+    <div class="scenario-card sanctions">
+      <h3>🏭 Санкции-ОПК-1Y</h3>
+      <ul>
+        <li>Горизонт: 1 год</li>
+        <li>Триггер: политическое решение</li>
+        <li>Главный канал: ОПК → торговля → ВВП</li>
+        <li>Финансовый эффект: акции ОПК, суверенный спред</li>
+        <li>Обратимость: низкая (репутационный эффект)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Метод и ограничения</h2>
+  <ul>
+    <li>AMFE: статическая линейная модель Леонтьева x = (I−A)⁻¹(y+fda) на FIGARO 2019 / WIOD 2016.
+    Коэффициенты A фиксированы; без цен, замещения и динамики.</li>
+    <li>ИВМ → AMFE: военный показатель транслируется в шок конечного спроса или импортных
+    коэффициентов вручную; автоматической связи нет.</li>
+    <li>AMFE → DREAM: макро-переменные передаются как входные параметры сценария DREAM;
+    обратной связи нет.</li>
+    <li>Все диапазоны (например, −0.3% … −0.6%) отражают неопределённость параметров pass-through,
+    а не доверительные интервалы модели.</li>
+    <li>Страновая разбивка: US, CN, DE, FR, JP, RU, ROW — агрегат остального мира FIGARO.</li>
+  </ul>
+  <p>Подробнее: <a href="../methodology.html">Методология AMFE</a> · <a href="../scenarios.html">Сценарии AMFE (сравнительная статика)</a></p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-chips">
+      <span class="chip">RESEARCH_ONLY</span>
+      <span class="chip">admission=false</span>
+      <span class="chip">не прогноз</span>
+      <span class="chip">ИВМ→AMFE→DREAM</span>
+    </p>
+    <p><strong>Дисклеймер.</strong> Это исследовательский артефакт, а не допущенная модель и не
+    инвестиционная рекомендация. Все числа — сценарные допущения. Страницы содержат только
+    собственные прогнозы и производные метрики проекта; сырых сторонних данных здесь нет.</p>
+    <p class="muted">Снимок: 2026-12-07 · статический сайт: один встроенный скрипт темы, без
+    внешних ресурсов · собран <code>tools/site_build.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>
