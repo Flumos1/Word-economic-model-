@@ -119,11 +119,34 @@ def export_for_ivm(output_path: str = "build/ivm_export/export_2026-12-07.jsonl"
         # Using IMF WEO 2025 approximate values as OBSERVED placeholders
         # These are NOT from admitted AMFE models — data_class = OBSERVED (IMF source)
         gdp_placeholder = {
+            # G20 / крупные экономики — IMF WEO 2025
             "USA": 29176.0, "CHN": 18530.0, "RUS": 2240.0, "GBR": 3140.0,
             "FRA": 3130.0, "DEU": 4590.0, "JPN": 4110.0, "IND": 3890.0,
-            "BRA": 2330.0, "KOR": 1870.0, "ISR": 509.0, "IRN": 401.0,
-            "TUR": 1344.0, "SAU": 1067.0, "PAK": 338.0, "UKR": 178.0,
-            "POL": 843.0, "TWN": 756.0, "NGA": 362.0, "EGY": 395.0,
+            "BRA": 2330.0, "KOR": 1870.0,
+            # Ближний Восток и Южная Азия — IMF WEO 2025 / World Bank 2024
+            "ISR": 509.0, "IRN": 401.0, "TUR": 1344.0, "SAU": 1067.0,
+            "PAK": 338.0, "IRQ": 268.0,
+            # Европа
+            "UKR": 178.0, "POL": 843.0,
+            # Азия
+            "TWN": 756.0, "VNM": 433.0, "THA": 575.0, "IDN": 1472.0,
+            "MYS": 440.0, "PHL": 468.0, "BGD": 460.0, "MMR": 65.0,
+            # Северная Африка
+            "EGY": 395.0,
+            # Африка к югу от Сахары
+            "NGA": 362.0, "ETH": 156.0, "COD": 65.0,
+            # Нестабильные государства / оценки
+            "SDN": 36.0,   # World Bank 2024 estimate
+            "SOM": 11.0,   # IMF estimate
+            "ERI": 3.0,    # IMF estimate
+            "SYR": 22.0,   # ESCWA/World Bank estimate
+            "YEM": 21.0,   # World Bank estimate
+            "AFG": 15.0,   # World Bank 2023 estimate
+            "LBN": 23.0,   # World Bank 2024 estimate
+            # КНДР — оценка CSIS/NIS (нет официальных данных IMF)
+            "PRK": 18.0,
+            # Латинская Америка
+            "ARG": 621.0, "MEX": 1789.0,
         }
         gdp = gdp_placeholder.get(iso3)
         if gdp:
