@@ -1,0 +1,74 @@
+{
+  "schema": "INTERMODEL_EXPORT/1.0.0",
+  "version": "1.0.0",
+  "created": "2026-12-07",
+  "status": "PROPOSED",
+  "description": "Схема межмодельного экспорта данных между AMFE, ИВМ и DREAM.",
+  "required_fields": [
+    "schema", "export_id", "source_model", "target_model",
+    "indicator_id", "country_iso3", "period", "value",
+    "unit", "data_class", "vintage", "available_at",
+    "upstream_run_id", "sha256", "status"
+  ],
+  "field_definitions": {
+    "schema": {"type": "string", "const": "INTERMODEL_EXPORT/1.0.0"},
+    "export_id": {"type": "string", "description": "Уникальный ID записи"},
+    "source_model": {"type": "string", "enum": ["AMFE", "IVM", "DREAM"]},
+    "target_model": {"type": "string", "enum": ["AMFE", "IVM", "DREAM"]},
+    "indicator_id": {"type": "string", "description": "ID показателя из реестра владения"},
+    "country_iso3": {"type": "string", "description": "ISO 3166-1 alpha-3 или прокси с пометкой"},
+    "period": {"type": "string", "description": "Период: YYYY, YYYY-QN, YYYY-MM"},
+    "value": {"type": "number"},
+    "interval": {
+      "type": "object",
+      "description": "Интервал неопределённости. Обязателен если data_class != OBSERVED",
+      "properties": {
+        "low": {"type": "number"},
+        "high": {"type": "number"},
+        "level": {"type": "number", "description": "Уровень покрытия, например 0.9"}
+      }
+    },
+    "unit": {"type": "string"},
+    "data_class": {
+      "type": "string",
+      "enum": ["OBSERVED", "ESTIMATED", "IMPUTED", "INFERRED", "SCENARIO", "MODEL_OUTPUT"]
+    },
+    "vintage": {"type": "string", "description": "Дата среза данных YYYY-MM-DD"},
+    "available_at": {"type": "string", "description": "Когда данные стали доступны (PIT)"},
+    "upstream_run_id": {"type": "string", "description": "run_id источника"},
+    "sha256": {"type": "string", "description": "SHA-256 источника"},
+    "status": {
+      "type": "string",
+      "enum": ["RESEARCH_ONLY", "CANDIDATE", "SHADOW_TEST", "ADMITTED"]
+    },
+    "proxy_note": {"type": "string", "description": "Если country_iso3 — прокси: объяснение"},
+    "admission": {"type": "boolean", "description": "false пока модель не допущена"}
+  },
+  "rules": {
+    "fail_closed": true,
+    "no_circular_accounting": true,
+    "lag_required": "минимум один временной шаг между моделями",
+    "status_cannot_increase": "статус источника сохраняется или понижается при передаче",
+    "interval_required_if_not_observed": true,
+    "proxy_must_be_noted": true
+  },
+  "example": {
+    "schema": "INTERMODEL_EXPORT/1.0.0",
+    "export_id": "amfe-ivm-gdp-usa-2025-001",
+    "source_model": "AMFE",
+    "target_model": "IVM",
+    "indicator_id": "gdp_usd_bn",
+    "country_iso3": "USA",
+    "period": "2025",
+    "value": 29176.0,
+    "interval": {"low": 28500.0, "high": 29800.0, "level": 0.9},
+    "unit": "USD_bn",
+    "data_class": "OBSERVED",
+    "vintage": "2026-10-01",
+    "available_at": "2026-10-15",
+    "upstream_run_id": "amfe-export-2026-12-07-001",
+    "sha256": "placeholder",
+    "status": "RESEARCH_ONLY",
+    "admission": false
+  }
+}
