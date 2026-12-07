@@ -45,6 +45,21 @@
   },
   "signoffs": [
     {
+      "id": "G4-PREREG-ACTIVATE-071226",
+      "gate": "G4",
+      "object": "protocols/pit_preregistration_0_3.json",
+      "action": "ACTIVATE_PREREGISTRATION",
+      "status": "SIGNED_BY_HUMAN",
+      "signature": {
+        "name": "Owner",
+        "role": "project_owner",
+        "signer_type": "human",
+        "date": "2026-12-07",
+        "decision": "ACTIVATE",
+        "note": "Активировать предрегистрацию 0.3. Следующий шаг — независимая V2-проверка."
+      }
+    },
+    {
       "id": "G4-SIGN-160",
       "gate": "G4",
       "subject": "external adversarial review of G2 bridges (docs/160)",
