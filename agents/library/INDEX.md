@@ -1,6 +1,6 @@
 # Библиотека памяти AMFE
 
-Обновлено: 2026-11-21T12:41:25Z · записей: 96
+Обновлено: 2026-12-08T10:02:40Z · записей: 97
 
 ## По ролям
 
@@ -11,6 +11,7 @@
 - `lead` — 9 записей (`agents/memory/lead.jsonl`)
 - `licence-auditor` — 4 записей (`agents/memory/licence-auditor.jsonl`)
 - `multiplicity-rw` — 8 записей (`agents/memory/multiplicity-rw.jsonl`)
+- `orchestrator` — 1 записей (`agents/memory/orchestrator.jsonl`)
 - `protocol-reviewer` — 7 записей (`agents/memory/protocol-reviewer.jsonl`)
 - `r2-completion` — 7 записей (`agents/memory/r2-completion.jsonl`)
 
@@ -107,6 +108,7 @@
 - `protocols/horizon_matrix_v5.json` ← mem-multiplicity-rw-0004, mem-multiplicity-rw-0005, mem-multiplicity-rw-0006, mem-multiplicity-rw-0007
 - `protocols/horizon_v5/T1_h12_ENSEMBLE_BAYES_w1ext.json` ← mem-multiplicity-rw-0008
 - `protocols/horizon_v5/T3_h3_ENSEMBLE_ADAPTIVE.json` ← mem-evaluation-harness-0007
+- `protocols/intermodel_export_schema_v1.json` ← mem-orchestrator-0001
 - `protocols/licence_register.json` ← mem-licence-auditor-0001
 - `protocols/pit_prereg_evaluation_report.json` ← mem-evaluation-harness-0002
 - `site/business/assets/style.css` ← mem-dense-vintages-0026
@@ -163,6 +165,7 @@
 - `tools/client_pack_v2.py` ← mem-dense-vintages-0015, mem-dense-vintages-0018, mem-dense-vintages-0024
 - `tools/country_forecast.py` ← mem-baseline-models-0005, mem-r2-completion-0006
 - `tools/eval_cache.py` ← mem-r2-completion-0005
+- `tools/export_for_ivm.py` ← mem-orchestrator-0001
 - `tools/external_forecast_scorecard.py` ← mem-r2-completion-0004
 - `tools/external_scorecard_v2.py` ← mem-dense-vintages-0017
 - `tools/fetch_country_data.py` ← mem-r2-completion-0006
@@ -179,9 +182,11 @@
 - `tools/market_bridge.py` ← mem-dense-vintages-0007
 - `tools/market_intel.py` ← mem-dense-vintages-0034
 - `tools/marketing_crm.py` ← mem-dense-vintages-0014
+- `tools/ormuz_scenario.py` ← mem-orchestrator-0001
 - `tools/policy_scenarios.py` ← mem-baseline-models-0004
 - `tools/quantity_bridge.py` ← mem-dense-vintages-0007
 - `tools/register_modules.py` ← mem-dense-vintages-0008, mem-dense-vintages-0021
+- `tools/sanctions_scenario.py` ← mem-orchestrator-0001
 - `tools/scenario_bridge.py` ← mem-dense-vintages-0028
 - `tools/sector_exposure.py` ← mem-accounting-core-0006, mem-dense-vintages-0007
 - `tools/simulator_ui.py` ← mem-dense-vintages-0012, mem-dense-vintages-0015, mem-dense-vintages-0024

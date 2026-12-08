@@ -1,7 +1,7 @@
 {
  "schema": "amfe.agent_library.v1",
- "updated_at": "2026-11-21T12:41:25Z",
- "entries": 96,
+ "updated_at": "2026-12-08T10:02:40Z",
+ "entries": 97,
  "open_questions": [
   {
    "id": "mem-dense-vintages-0023",
@@ -54,6 +54,7 @@
   "lead": 9,
   "licence-auditor": 4,
   "multiplicity-rw": 8,
+  "orchestrator": 1,
   "protocol-reviewer": 7,
   "r2-completion": 7
  },
@@ -63,10 +64,11 @@
   "lesson": 16,
   "open_question": 7,
   "role": 9,
-  "status": 9,
+  "status": 10,
   "task": 9
  },
  "by_tag": {
+  "2026-12-07": 1,
   "P-003": 1,
   "P-004": 1,
   "REAL_TIME": 1,
@@ -146,7 +148,7 @@
   "oil": 1,
   "oil-gas": 1,
   "open-question": 2,
-  "orchestrator": 1,
+  "orchestrator": 2,
   "org": 1,
   "osint": 1,
   "outreach": 4,
@@ -181,7 +183,7 @@
   "site": 2,
   "sources": 1,
   "stats": 2,
-  "status": 6,
+  "status": 7,
   "stdlib": 1,
   "storage": 2,
   "task": 8,
@@ -192,6 +194,7 @@
   "ui": 1,
   "v1-compat": 1,
   "v2": 6,
+  "wave": 1,
   "western": 3,
   "windows-crlf": 1,
   "world": 2,
@@ -472,6 +475,9 @@
   "protocols/horizon_v5/T3_h3_ENSEMBLE_ADAPTIVE.json": [
    "mem-evaluation-harness-0007"
   ],
+  "protocols/intermodel_export_schema_v1.json": [
+   "mem-orchestrator-0001"
+  ],
   "protocols/licence_register.json": [
    "mem-licence-auditor-0001"
   ],
@@ -655,6 +661,9 @@
   "tools/eval_cache.py": [
    "mem-r2-completion-0005"
   ],
+  "tools/export_for_ivm.py": [
+   "mem-orchestrator-0001"
+  ],
   "tools/external_forecast_scorecard.py": [
    "mem-r2-completion-0004"
   ],
@@ -707,6 +716,9 @@
   "tools/marketing_crm.py": [
    "mem-dense-vintages-0014"
   ],
+  "tools/ormuz_scenario.py": [
+   "mem-orchestrator-0001"
+  ],
   "tools/policy_scenarios.py": [
    "mem-baseline-models-0004"
   ],
@@ -716,6 +728,9 @@
   "tools/register_modules.py": [
    "mem-dense-vintages-0008",
    "mem-dense-vintages-0021"
+  ],
+  "tools/sanctions_scenario.py": [
+   "mem-orchestrator-0001"
   ],
   "tools/scenario_bridge.py": [
    "mem-dense-vintages-0028"
