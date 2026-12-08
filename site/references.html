@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Литература и источники — AMFE</title>
+<meta name="description" content="Источники данных, научная литература, протоколы оценки и лицензии проекта AMFE. FRED, ALFRED, OECD ICIO, WIOD, FIGARO, Leontief, Godley–Lavoie, Pesaran GVAR.">
+<meta name="theme-color" content="#0a0f1a">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root {
+  --bg:#0a0f1a; --panel:#111827; --panel2:#0d1424;
+  --emerald:#10b981; --emerald-d:#059669;
+  --amber:#f59e0b; --amber-d:#d97706;
+  --text:#e9eef6; --muted:#6b7280;
+  --border:rgba(255,255,255,0.07);
+  --font-sans:'Inter',system-ui,-apple-system,sans-serif;
+  --font-mono:'JetBrains Mono','Fira Code',ui-monospace,monospace;
+  --radius:12px; --radius-sm:8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background-color:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px;line-height:1.65;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(16,185,129,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(16,185,129,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;top:-180px;left:50%;transform:translateX(-50%);width:900px;height:500px;background:radial-gradient(ellipse,rgba(16,185,129,0.07) 0%,transparent 70%);pointer-events:none;z-index:0}
+:root[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--panel2:#f1f4f9;--text:#0f172a;--muted:#52607a;--border:rgba(0,0,0,0.09);--emerald:#047857;--emerald-d:#065f46;--amber:#d97706;--amber-d:#b45309}
+:root[data-theme="light"] body::before{background-image:linear-gradient(rgba(4,120,87,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(4,120,87,0.04) 1px,transparent 1px)}
+:root[data-theme="light"] body::after{background:radial-gradient(ellipse,rgba(4,120,87,0.05) 0%,transparent 70%)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.skip-link{position:absolute;top:-99px;left:16px;background:var(--emerald);color:#000;padding:6px 14px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;z-index:999;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:8px}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(10,15,26,0.88);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid var(--border)}
+:root[data-theme="light"] .site-header{background:rgba(246,248,252,0.90)}
+.header-inner{display:flex;align-items:center;gap:20px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);flex-shrink:0}
+.brand-mark{width:32px;height:32px;color:var(--emerald);flex-shrink:0}
+.brand-dot{fill:var(--amber)}
+.brand-text{font-size:14px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.build-stamp{font-family:var(--font-mono);font-size:11px;color:var(--muted);white-space:nowrap;margin-left:auto}
+.site-header nav{display:flex;gap:2px;flex-wrap:wrap}
+.site-header nav a{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;padding:5px 11px;border-radius:var(--radius-sm);transition:color .15s,background .15s}
+.site-header nav a:hover{color:var(--text);background:rgba(255,255,255,0.06)}
+.site-header nav a.active{color:var(--emerald);background:rgba(16,185,129,0.1)}
+:root[data-theme="light"] .site-header nav a.active{color:var(--emerald);background:rgba(4,120,87,0.1)}
+.lang-switch{display:flex;gap:4px;font-size:12px;font-weight:600}
+.lang-switch .current{color:var(--emerald)}
+.lang-switch a{color:var(--muted);text-decoration:none;transition:color .15s}
+.lang-switch a:hover{color:var(--text)}
+.theme-toggle{background:none;border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex-shrink:0;transition:color .15s,border-color .15s}
+.theme-toggle:hover{color:var(--text);border-color:rgba(255,255,255,0.18)}
+.theme-toggle svg{width:16px;height:16px}
+[data-theme='dark'] .icon-sun,[data-theme='light'] .icon-moon{display:none}
+
+/* PAGE */
+main{padding:48px 0 80px;position:relative;z-index:1}
+.page-hero{padding:56px 0 40px}
+.kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--emerald);margin-bottom:14px}
+h1{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;color:var(--text);margin-bottom:16px}
+.lead{font-size:15px;color:rgba(233,238,246,0.75);line-height:1.7;max-width:60rem}
+:root[data-theme="light"] .lead{color:var(--muted)}
+section{margin:0 0 3.5rem}
+h2{font-size:1.0625rem;font-weight:700;letter-spacing:-.01em;color:var(--text);margin:2.5rem 0 1.25rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.625rem}
+h2::before{content:'';display:inline-block;width:3px;height:1em;background:linear-gradient(to bottom,var(--emerald),var(--amber));border-radius:2px;flex-shrink:0}
+h3{font-size:.9375rem;font-weight:700;color:var(--text);margin:1.5rem 0 .5rem}
+p{margin:.55rem 0;max-width:62rem}
+a{color:var(--emerald);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:#34d399}
+:root[data-theme="light"] a{color:var(--emerald)}
+:root[data-theme="light"] a:hover{color:var(--emerald-d)}
+code{font-family:var(--font-mono);font-size:.6875rem;background:rgba(255,255,255,0.05);padding:.0625rem .3125rem;border-radius:3px}
+:root[data-theme="light"] code{background:rgba(0,0,0,0.06)}
+
+.badges{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:1rem 0 1.5rem}
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:4px;background:rgba(107,114,128,0.15);color:var(--muted);border:1px solid rgba(107,114,128,0.25)}
+.badge::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted)}
+.badge-ok{background:rgba(16,185,129,0.12);color:var(--emerald);border-color:rgba(16,185,129,0.3)}
+.badge-ok::before{background:var(--emerald)}
+.badge-warn{background:rgba(245,158,11,0.12);color:var(--amber);border-color:rgba(245,158,11,0.3)}
+.badge-warn::before{background:var(--amber)}
+
+/* ref cards */
+.ref-list{display:flex;flex-direction:column;gap:.75rem;margin:1.25rem 0}
+.ref-item{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem 1.25rem;display:grid;grid-template-columns:auto 1fr;gap:.75rem 1rem;align-items:start}
+.ref-num{font-family:var(--font-mono);font-size:.6875rem;font-weight:700;color:var(--amber);min-width:2rem;padding-top:.1rem}
+.ref-body{}
+.ref-title{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:.2rem}
+.ref-meta{font-size:.8125rem;color:var(--muted);line-height:1.5}
+.ref-tag{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:3px;margin-left:.4rem;vertical-align:middle}
+.ref-tag.mrio{background:rgba(16,185,129,0.12);color:var(--emerald);border:1px solid rgba(16,185,129,0.25)}
+.ref-tag.sfc{background:rgba(245,158,11,0.12);color:var(--amber);border:1px solid rgba(245,158,11,0.25)}
+.ref-tag.gvar{background:rgba(107,114,128,0.15);color:var(--muted);border:1px solid rgba(107,114,128,0.25)}
+.ref-tag.ens{background:rgba(99,102,241,0.12);color:#a5b4fc;border:1px solid rgba(99,102,241,0.25)}
+
+/* source table */
+.data-table{width:100%;border-collapse:collapse;font-size:.8125rem;margin:1rem 0}
+.data-table th{text-align:left;padding:.5rem 1rem;font-family:var(--font-mono);font-size:.625rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--panel2);border-bottom:1px solid var(--border)}
+.data-table td{padding:.6875rem 1rem;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:rgba(16,185,129,0.03)}
+:root[data-theme="light"] .data-table td{border-bottom:1px solid rgba(0,0,0,0.05)}
+.verified{color:var(--emerald);font-family:var(--font-mono);font-size:.75rem;font-weight:700}
+.catalogued{color:var(--amber);font-family:var(--font-mono);font-size:.75rem;font-weight:700}
+.not-dl{color:#6b7280;font-family:var(--font-mono);font-size:.75rem;font-weight:700}
+.open-lic{color:var(--emerald);font-size:.8125rem}
+.restricted{color:#f87171;font-size:.8125rem}
+.check-lic{color:var(--amber);font-size:.8125rem}
+
+/* protocol cards */
+.proto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.75rem;margin:1.25rem 0}
+.proto-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.125rem 1.25rem}
+.proto-label{font-family:var(--font-mono);font-size:.625rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--emerald);margin-bottom:.4rem}
+.proto-label.amber{color:var(--amber)}
+.proto-name{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:.4rem}
+.proto-desc{font-size:.8125rem;color:var(--muted);line-height:1.5}
+.proto-sha{font-family:var(--font-mono);font-size:.6rem;color:var(--muted);margin-top:.5rem;word-break:break-all}
+
+.notice{background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.25);border-radius:var(--radius-sm);padding:1rem 1.25rem;margin:1.5rem 0;font-size:.875rem;color:rgba(233,238,246,0.8);line-height:1.6}
+.notice strong{color:var(--amber)}
+:root[data-theme="light"] .notice{color:var(--muted)}
+
+.site-footer{border-top:1px solid var(--border);padding:2rem 0;margin-top:4rem;position:relative;z-index:1}
+.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;align-items:center}
+.footer-note{font-size:.75rem;color:var(--muted);line-height:1.6;max-width:40rem}
+.footer-links{display:flex;gap:1rem}
+.footer-links a{font-size:.75rem;color:var(--muted);text-decoration:none}
+.footer-links a:hover{color:var(--text)}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Перейти к содержимому</a>
+
+<header class="site-header" role="banner">
+  <div class="wrap">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="AMFE — на главную">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="7" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 3"/>
+          <circle cx="16" cy="4"  r="2" fill="currentColor" opacity=".5"/>
+          <circle cx="28" cy="22" r="2" fill="currentColor" opacity=".5"/>
+          <circle cx="4"  cy="22" r="2" fill="currentColor" opacity=".5"/>
+          <line x1="16" y1="4"  x2="16" y2="9"  stroke="currentColor" stroke-width="1"/>
+          <line x1="28" y1="22" x2="23" y2="19" stroke="currentColor" stroke-width="1"/>
+          <line x1="4"  y1="22" x2="9"  y2="19" stroke="currentColor" stroke-width="1"/>
+          <circle cx="16" cy="16" r="2" class="brand-dot"/>
+        </svg>
+        <span class="brand-text">AMFE</span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="science.html">Наука</a>
+        <a href="references.html" class="active" aria-current="page">Литература</a>
+        <a href="commercial.html">Коммерция</a>
+        <a href="roadmap.html">План</a>
+        <a href="status.html">Статус</a>
+        <a href="products.html">Продукты</a>
+      </nav>
+      <div class="lang-switch">
+        <span class="current">RU</span>
+        <span style="color:var(--border)">|</span>
+        <a href="en/references.html">EN</a>
+      </div>
+      <button class="theme-toggle" id="themeBtn" aria-label="Переключить тему">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+        <svg class="icon-sun"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <span class="build-stamp">2026-12-08</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="page-hero">
+      <p class="kicker">AMFE · Литература и источники</p>
+      <h1>Данные, наука, протоколы</h1>
+      <p class="lead">
+        Реестр источников данных, научная литература по MRIO/SFC/GVAR, замороженные протоколы
+        оценки и лицензионный реестр. Правило: <strong>CATALOGUED ≠ VERIFIED</strong>. Только 3
+        из 15 источников VERIFIED — ссылаться на остальные как на подтверждённые нельзя.
+      </p>
+      <div class="badges">
+        <span class="badge badge-ok">19/19 рядов покрыты в licence_register</span>
+        <span class="badge badge-ok">3/15 источников VERIFIED</span>
+        <span class="badge badge-warn">12/15 — CATALOGUED или NOT_DOWNLOADED</span>
+      </div>
+    </div>
+
+    <!-- 1. ИСТОЧНИКИ ДАННЫХ -->
+    <section id="sources" aria-labelledby="h-sources">
+      <h2 id="h-sources">1. Источники данных</h2>
+      <p>
+        Все сырые данные хранятся только локально — в git не коммитятся. В репозитории —
+        SHA-256, агрегаты и метаданные. Реестр: <code>protocols/source_registry.json</code>,
+        лицензии: <code>protocols/licence_register.json</code>.
+      </p>
+      <table class="data-table" aria-label="Реестр источников данных">
+        <thead>
+          <tr>
+            <th>ID источника</th>
+            <th>Что содержит</th>
+            <th>Статус реестра</th>
+            <th>Лицензия</th>
+            <th>Коммерческое использование</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>OECD ICIO 2025</strong></td>
+            <td>81 страна × 50 отраслей, 1995–2022 (28 лет); покрытие 94,6–97,2% ВВП</td>
+            <td class="verified">VERIFIED</td>
+            <td class="check-lic">Академическая лицензия</td>
+            <td class="restricted">Только академическое / некоммерческое</td>
+          </tr>
+          <tr>
+            <td><strong>World Bank</strong></td>
+            <td>Макроиндикаторы стран; страновые профили</td>
+            <td class="verified">VERIFIED</td>
+            <td class="open-lic">CC BY 4.0</td>
+            <td class="open-lic">Коммерческое с атрибуцией</td>
+          </tr>
+          <tr>
+            <td><strong>EIA (RBRTE)</strong></td>
+            <td>Brent monthly, 474 наблюдения 1987-05–2026-10</td>
+            <td class="verified">VERIFIED</td>
+            <td class="open-lic">Public domain</td>
+            <td class="open-lic">Без ограничений</td>
+          </tr>
+          <tr>
+            <td><strong>FRED / ALFRED</strong></td>
+            <td>19 рядов; 147 квартальных дат на ряд; PIT-архивы 1990–1996</td>
+            <td class="verified">OPEN</td>
+            <td class="open-lic">CC0 / Public domain</td>
+            <td class="open-lic">Без ограничений</td>
+          </tr>
+          <tr>
+            <td><strong>Philadelphia Fed (SPF)</strong></td>
+            <td>Консенсус-прогнозы инфляции и ВВП, горизонты h=0–4</td>
+            <td class="verified">OPEN</td>
+            <td class="open-lic">Terms проверены; SHA <code>949f3f97…</code></td>
+            <td class="check-lic">Уточнить при коммерческом</td>
+          </tr>
+          <tr>
+            <td><strong>Philadelphia Fed (RTDSM)</strong></td>
+            <td>Real-time data set for macroeconomists</td>
+            <td class="verified">OPEN</td>
+            <td class="open-lic">Terms проверены</td>
+            <td class="check-lic">Уточнить при коммерческом</td>
+          </tr>
+          <tr>
+            <td><strong>NBER Cycle Dates</strong></td>
+            <td>Хронология рецессий США</td>
+            <td class="verified">OPEN</td>
+            <td class="open-lic">Terms проверены</td>
+            <td class="check-lic">Уточнить при коммерческом</td>
+          </tr>
+          <tr>
+            <td><strong>FIGARO 2019</strong></td>
+            <td>50 стран × 64 отрасли; 87,28% ВВП + ROW = 100%</td>
+            <td class="catalogued">CATALOGUED</td>
+            <td class="check-lic">Eurostat — проверить</td>
+            <td class="check-lic">Не подтверждено</td>
+          </tr>
+          <tr>
+            <td><strong>WIOD 2016</strong></td>
+            <td>44 страны × 56 отраслей, 15 лет; SEA — данные о труде</td>
+            <td class="catalogued">CATALOGUED</td>
+            <td class="check-lic">Академическая — проверить</td>
+            <td class="check-lic">Не подтверждено</td>
+          </tr>
+          <tr>
+            <td><strong>OECD ICIO 2016</strong></td>
+            <td>71 страна × 34 отрасли, 2000–2011</td>
+            <td class="catalogued">CATALOGUED</td>
+            <td class="check-lic">Академическая — проверить</td>
+            <td class="check-lic">Не подтверждено</td>
+          </tr>
+          <tr>
+            <td><strong>IMF WEO</strong></td>
+            <td>World Economic Outlook — макропрогнозы стран</td>
+            <td class="not-dl">NOT_DOWNLOADED</td>
+            <td class="check-lic">IMF — проверить</td>
+            <td class="check-lic">Не подтверждено</td>
+          </tr>
+          <tr>
+            <td><strong>USDA PSD</strong></td>
+            <td>Агропродовольственные балансы и торговля</td>
+            <td class="not-dl">NOT_DOWNLOADED</td>
+            <td class="check-lic">Public domain — проверить</td>
+            <td class="check-lic">Не подтверждено</td>
+          </tr>
+          <tr>
+            <td><strong>FAO</strong></td>
+            <td>Мировые агропродовольственные данные</td>
+            <td class="not-dl">NOT_DOWNLOADED</td>
+            <td class="check-lic">CC BY-NC-SA — проверить</td>
+            <td class="restricted">Вероятно некоммерческое</td>
+          </tr>
+          <tr>
+            <td><strong>Atlanta Fed (GDPNow)</strong></td>
+            <td>Nowcast ВВП США</td>
+            <td class="not-dl">NOT USED</td>
+            <td class="restricted">RESTRICTED</td>
+            <td class="restricted">Только личное/образовательное. Заменён собственным nowcast из OPEN данных.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="notice" role="note">
+        <strong>Правило лицензионного реестра:</strong> статус CATALOGUED означает, что источник
+        зафиксирован в реестре, но условия использования не проверены полностью. Цитировать
+        CATALOGUED-источники как юридически подтверждённые — нельзя. Лицензии — эвристика, не
+        юридическое заключение. Аудит: docs/63, docs/84, docs/90, docs/97.
+      </div>
+    </section>
+
+    <!-- 2. НАУЧНАЯ ЛИТЕРАТУРА -->
+    <section id="literature" aria-labelledby="h-lit">
+      <h2 id="h-lit">2. Научная литература</h2>
+      <p>В проекте задокументированы 30 канонических источников (docs/26–29). Ниже — ключевые по каждому методу.</p>
+
+      <h3>MRIO: затраты–выпуск</h3>
+      <div class="ref-list" role="list">
+        <div class="ref-item" role="listitem">
+          <div class="ref-num">L-01</div>
+          <div class="ref-body">
+            <div class="ref-title">Leontief, W. (1941). <em>The Structure of American Economy 1919–1929.</em><span class="ref-tag mrio">MRIO</span></div>
+            <div class="ref-meta">Основа метода затраты–выпуск. Матрица технических коэффициентов A, обратная матрица (I−A)⁻¹. Все статические ядра AMFE воспроизводят этот результат: невязки ≤ 1e−8.</div>
+          </div>
+        </div>
+        <div class="ref-item" role="listitem">
+          <div class="ref-num">L-02</div>
+          <div class="ref-body">
+            <div class="ref-title">Miller, R. E., Blair, P. D. (2009). <em>Input-Output Analysis: Foundations and Extensions.</em><span class="ref-tag mrio">MRIO</span></div>
+            <div class="ref-meta">Стандартный учебник по IO-анализу. Расширение на межстрановые таблицы MRIO. AMFE использует подход прямого умножения (I−A)⁻¹y для Леонтьевских цен.</div>
+          </div>
+        </div>
+        <div class="ref-item" role="listitem">
+          <div class="ref-num">L-03</div>
+          <div class="ref-body">
+            <div class="ref-title">Timmer, M. P. et al. (2015). An Illustrated User Guide to the World Input-Output Database. <em>Review of International Economics.</em><span class="ref-tag mrio">MRIO</span></div>
+            <div class="ref-meta">Методология WIOD 2016 (44 страны × 56 отраслей), которая используется в AMFE для мезо/микро-слоя труда и домохозяйств (WIOD SEA, labor share = 0,3540 в 2014).</div>
+          </div>
+        </div>
+        <div class="ref-item" role="listitem">
+          <div class="ref-num">L-04</div>
+          <div class="ref-body">
+            <div class="ref-title">OECD (2021). OECD Inter-Country Input-Output Database. <em>OECD.Stat.</em><span class="ref-tag mrio">MRIO</span></div>
+            <div class="ref-meta">Основной мир AMFE P2 0.2: OECD ICIO 2025 (81×50, 28 лет, 1995–2022). D1 PASS ×28, покрытие 94,6–97,2%. VERIFIED.</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>SFC: потоки и запасы</h3>
+      <div class="ref-list" role="list">
+        <div class="ref-item" role="listitem">
+          <div class="ref-num">L-05</div>
+          <div class="ref-body">
+            <div class="ref-title">Godley, W., Lavoie, M. (2007). <em>Monetary Economics: An Integrated Approach to Credit, Money, Income, Production and Wealth.</em><span class="ref-tag sfc">SFC</span></div>
+            <div class="ref-meta">Канонический учебник SFC-моделирования. Основа для реализации счетов AMFE: S=I+CA, ΣCA=0, чистая стоимость, двойная запись. D3 PASS на FIGARO и OECD.</div>
+          </div>
+        </div>
+        <div class="ref-item" role="listitem">
+          <div class="ref-num">L-06</div>
+          <div class="ref-body">
+            <div class="ref-title">Dos Santos, C. H., Zezza, G. (2008). A Simplified 'Benchmark' Minsky-SFC Macroeconomic Model. <em>Metroeconomica.</em><span class="ref-tag sfc">SFC</span></div>
+            <div class="ref-meta">Расширение SFC на открытую экономику. CA/KA/FA, МИП, FX-переоценка. Прототип AMFE international: NFA=IIP, CA_A=−CA_B, 27 тестов.</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>GVAR: многострановая динамика</h3>
+      <div class="ref-list" role="list">
+        <div class="ref-item" role="listitem">
+          <div class="ref-num">L-07</div>
+          <div class="ref-body">
+            <div class="ref-title">Pesaran, M. H., Schuermann, T., Weiner, S. M. (2004). Modeling Regional Interdependencies Using a Global Error-Correcting Macroeconometric Model. <em>JBES.</em><span class="ref-tag gvar">GVAR</span></div>
+            <div class="ref-meta">Оригинальная статья GVAR. VARX(p) с торгово-взвешенными иностранными переменными x*. AMFE применил GVAR на 53 странах × 30 лет — результат: D4 RESEARCH_ONLY (OOS не лучше AR(1)/RW в 28 из 32 ячеек). Честный отрицательный результат задокументирован.</div>
+          </div>
+        </div>
+        <div class="ref-item" role="listitem">
+          <div class="ref-num">L-08</div>
+          <div class="ref-body">
+            <div class="ref-title">Dées, S., di Mauro, F., Pesaran, M. H., Smith, L. V. (2007). Exploring the International Linkages of the Euro Area: A Global VAR Analysis. <em>Journal of Applied Econometrics.</em><span class="ref-tag gvar">GVAR</span></div>
+            <div class="ref-meta">Расширение GVAR на евро-зону. Включение финансовых переменных. Референс для постановки задачи в AMFE.</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Методы ансамблей и оценки прогнозов</h3>
+      <div class="ref-list" role="list">
+        <div class="ref-item" role="listitem">
+          <div class="ref-num">L-09</div>
+          <div class="ref-body">
+            <div class="ref-title">Romano, J. P., Wolf, M. (2005). Stepwise Multiple Testing as Formalized Data Snooping. <em>Econometrica.</em><span class="ref-tag ens">Ансамбль</span></div>
+            <div class="ref-meta">Romano–Wolf поправка на множественные сравнения. AMFE применяет её в критериях C2 (значимость) для всех кандидатов. ENSEMBLE_REGIME_V4: C2 W1 p=0,0249/0,0566 — на границе.</div>
+          </div>
+        </div>
+        <div class="ref-item" role="listitem">
+          <div class="ref-num">L-10</div>
+          <div class="ref-body">
+            <div class="ref-title">Gneiting, T., Raftery, A. E. (2007). Strictly Proper Scoring Rules, Prediction, and Estimation. <em>JASA.</em><span class="ref-tag ens">Ансамбль</span></div>
+            <div class="ref-meta">Теоретическая основа CRPS как меры качества вероятностного прогноза. AMFE использует CRPS в критерии C4: ENSEMBLE_REGIME_V4 C4 CRPS 0,9188/0,9819.</div>
+          </div>
+        </div>
+        <div class="ref-item" role="listitem">
+          <div class="ref-num">L-11</div>
+          <div class="ref-body">
+            <div class="ref-title">Timmermann, A. (2006). Forecast Combinations. <em>Handbook of Economic Forecasting.</em><span class="ref-tag ens">Ансамбль</span></div>
+            <div class="ref-meta">Обзор методов объединения прогнозов, включая inverse-MSE взвешивание. AMFE реализует ENSEMBLE_EQUAL, ENSEMBLE_ADAPTIVE, INVERSE_MSE, BAYES — 11 зарегистрированных кандидатов.</div>
+          </div>
+        </div>
+        <div class="ref-item" role="listitem">
+          <div class="ref-num">L-12</div>
+          <div class="ref-body">
+            <div class="ref-title">Croushore, D. (2011). Forecasting with Real-Time Data Vintages. <em>Oxford Handbook of Economic Forecasting.</em><span class="ref-tag ens">PIT</span></div>
+            <div class="ref-meta">Методология point-in-time (PIT) оценки прогнозов на реальных ревизиях данных. AMFE: ALFRED 147 квартальных дат на ряд; реконструкция PIT 1990–1996 — docs/166.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ПРОТОКОЛЫ -->
+    <section id="protocols" aria-labelledby="h-proto">
+      <h2 id="h-proto">3. Протоколы оценки</h2>
+      <p>
+        Протоколы замораживаются до первой оценки кандидата. После заморозки — append-only.
+        Изменение правил требует новой предрегистрации и пересчёта с нуля.
+      </p>
+      <div class="proto-grid" role="list">
+        <div class="proto-card" role="listitem">
+          <div class="proto-label">Прогнозный протокол</div>
+          <div class="proto-name">Evaluation Protocol v5.0.1</div>
+          <div class="proto-desc">Критерии C1–C6 с Romano–Wolf. Классы реконструированных данных. Еженедельный forward-журнал. C4 на W1_EXT. R3 1.0.1 заморожена.</div>
+          <div class="proto-sha">SHA: 48c2f6a1… · FROZEN</div>
+        </div>
+        <div class="proto-card" role="listitem">
+          <div class="proto-label">PIT-предрегистрация</div>
+          <div class="proto-name">PIT Preregistration 0.3</div>
+          <div class="proto-desc">Расширенная предрегистрация калибровки нефтяного модуля. Оценка C4 W1_EXT: FAIL (1,0775/16). V2: NOT_CONFIRMED.</div>
+          <div class="proto-sha">SHA: 660eaf2c… · PROPOSED (не активирована)</div>
+        </div>
+        <div class="proto-card" role="listitem">
+          <div class="proto-label">Структурная модель P2</div>
+          <div class="proto-name">P2 0.2 — RESEARCH_RELEASE</div>
+          <div class="proto-desc">D1 PASS, D2 PASS, D3 PASS, D4 RESEARCH_ONLY, D5 PASS, D6 PASS. OECD ICIO 2025 81×50. admission=false.</div>
+          <div class="proto-sha">Манифест SHA: 914b887b… · RESEARCH_RELEASE</div>
+        </div>
+        <div class="proto-card" role="listitem">
+          <div class="proto-label amber">Внешняя проверка G2</div>
+          <div class="proto-name">External Review G2 — docs/160</div>
+          <div class="proto-desc">Состязательный чек-лист: 9/9 PASS, 69 чисел перевыведены, 0 замечаний, 5 треков CONFIRMED. Подпись: SIGNED_BY_HUMAN 2026-11-20.</div>
+          <div class="proto-sha">signoff_registry.json: G4-SIGN-160</div>
+        </div>
+        <div class="proto-card" role="listitem">
+          <div class="proto-label">Лицензионный реестр</div>
+          <div class="proto-name">licence_register.json</div>
+          <div class="proto-desc">19/19 рядов покрыты. 6 terms-хешей. BEA/BLS-якоря. Правило append-only: смена статуса — новая запись, не редактирование.</div>
+          <div class="proto-sha">protocols/licence_register.json</div>
+        </div>
+        <div class="proto-card" role="listitem">
+          <div class="proto-label">C6 Forward-журнал</div>
+          <div class="proto-name">Forward Registry</div>
+          <div class="proto-desc">Журнал открыт. 11 строк, 0 разрешённых прогнозов. Гейт: 0/12 прогнозов, 1/4 периодов. Оценка даты: 2027-05-07.</div>
+          <div class="proto-sha">protocols/forward_registry.json</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ЛИЦЕНЗИИ -->
+    <section id="licenses" aria-labelledby="h-lic">
+      <h2 id="h-lic">4. Лицензии: что можно коммерчески</h2>
+      <p>
+        Коммерческое использование производных результатов AMFE зависит от лицензий источников
+        данных. Ниже — сводная таблица по ключевым источникам.
+      </p>
+      <table class="data-table" aria-label="Коммерческие лицензии источников">
+        <thead>
+          <tr><th>Источник</th><th>Лицензия</th><th>Коммерческое использование производных</th><th>Требования</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>EIA</strong></td>
+            <td class="open-lic">Public domain</td>
+            <td class="open-lic">Да — без ограничений</td>
+            <td>Нет</td>
+          </tr>
+          <tr>
+            <td><strong>World Bank</strong></td>
+            <td class="open-lic">CC BY 4.0</td>
+            <td class="open-lic">Да</td>
+            <td>Атрибуция</td>
+          </tr>
+          <tr>
+            <td><strong>FRED / ALFRED (St. Louis Fed)</strong></td>
+            <td class="open-lic">Public domain / CC0</td>
+            <td class="open-lic">Да</td>
+            <td>Нет (terms SHA зафиксирован)</td>
+          </tr>
+          <tr>
+            <td><strong>Philadelphia Fed (SPF/RTDSM)</strong></td>
+            <td class="check-lic">Terms проверены</td>
+            <td class="check-lic">Уточнить при коммерческом использовании</td>
+            <td>SHA зафиксирован; проверять при изменении</td>
+          </tr>
+          <tr>
+            <td><strong>NBER</strong></td>
+            <td class="check-lic">Terms проверены</td>
+            <td class="check-lic">Уточнить при коммерческом использовании</td>
+            <td>SHA зафиксирован</td>
+          </tr>
+          <tr>
+            <td><strong>OECD ICIO</strong></td>
+            <td class="check-lic">Академическая</td>
+            <td class="restricted">Только академическое / некоммерческое (VERIFIED)</td>
+            <td>Производные агрегаты — уточнить у OECD</td>
+          </tr>
+          <tr>
+            <td><strong>FIGARO (Eurostat)</strong></td>
+            <td class="check-lic">Eurostat — CATALOGUED</td>
+            <td class="check-lic">Не подтверждено; проверить перед коммерческим</td>
+            <td>Требует проверки</td>
+          </tr>
+          <tr>
+            <td><strong>WIOD</strong></td>
+            <td class="check-lic">Академическая — CATALOGUED</td>
+            <td class="check-lic">Не подтверждено; проверить перед коммерческим</td>
+            <td>Требует проверки</td>
+          </tr>
+          <tr>
+            <td><strong>Atlanta Fed GDPNow</strong></td>
+            <td class="restricted">RESTRICTED</td>
+            <td class="restricted">Нельзя — только личное/образовательное</td>
+            <td>Не используется. Заменён собственным bridge.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="notice" role="note">
+        <strong>Важно:</strong> лицензионный реестр — эвристика команды, не юридическое заключение.
+        Перед коммерческим использованием производных результатов необходима проверка актуальных
+        условий каждого источника юристом. Условия сайтов могут меняться без уведомления —
+        именно поэтому AMFE фиксирует SHA-256 текстов условий и дату проверки.
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="wrap">
+    <div class="footer-inner">
+      <p class="footer-note">
+        AMFE — исследовательская платформа. <code>admission=false</code>.
+        Не инвестиционная рекомендация. Лицензии источников — эвристика; перед коммерческим
+        использованием — юридическая проверка обязательна.
+      </p>
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="science.html">Наука</a>
+        <a href="commercial.html">Коммерция</a>
+        <a href="roadmap.html">План</a>
+        <a href="status.html">Статус</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var html=document.documentElement,btn=document.getElementById('themeBtn');
+  try{var t=localStorage.getItem('amfe-theme');if(t==='light'||t==='dark')html.setAttribute('data-theme',t)}catch(e){}
+  if(btn)btn.addEventListener('click',function(){
+    var cur=html.getAttribute('data-theme'),next=cur==='light'?'dark':'light';
+    html.setAttribute('data-theme',next);
+    try{localStorage.setItem('amfe-theme',next)}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

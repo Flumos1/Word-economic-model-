@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Наука и метод — AMFE</title>
+<meta name="description" content="Научная основа AMFE: MRIO (затраты–выпуск), SFC (потоки и запасы), GVAR, 17 блоков, валидация протоколов v4/v5, честные ограничения. Не допуск и не инвестиционная рекомендация.">
+<meta name="theme-color" content="#0a0f1a">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root {
+  --bg:        #0a0f1a;
+  --panel:     #111827;
+  --panel2:    #0d1424;
+  --emerald:   #10b981;
+  --emerald-d: #059669;
+  --amber:     #f59e0b;
+  --amber-d:   #d97706;
+  --text:      #e9eef6;
+  --muted:     #6b7280;
+  --border:    rgba(255,255,255,0.07);
+  --glow-em:   rgba(16,185,129,0.18);
+  --glow-am:   rgba(245,158,11,0.18);
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  --radius:    12px;
+  --radius-sm: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(16,185,129,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16,185,129,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none; z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed; top: -180px; left: 50%;
+  transform: translateX(-50%);
+  width: 900px; height: 500px;
+  background: radial-gradient(ellipse, rgba(16,185,129,0.07) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+:root[data-theme="light"] {
+  --bg: #f6f8fc; --panel: #ffffff; --panel2: #f1f4f9;
+  --text: #0f172a; --muted: #52607a;
+  --border: rgba(0,0,0,0.09);
+  --emerald: #047857; --emerald-d: #065f46;
+  --amber: #d97706; --amber-d: #b45309;
+  --glow-em: rgba(4,120,87,0.08); --glow-am: rgba(217,119,6,0.08);
+}
+:root[data-theme="light"] body::before {
+  background-image:
+    linear-gradient(rgba(4,120,87,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(4,120,87,0.04) 1px, transparent 1px);
+}
+:root[data-theme="light"] body::after {
+  background: radial-gradient(ellipse, rgba(4,120,87,0.05) 0%, transparent 70%);
+}
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+.skip-link {
+  position: absolute; top: -99px; left: 16px;
+  background: var(--emerald); color: #000;
+  padding: 6px 14px; border-radius: var(--radius-sm);
+  font-size: 13px; font-weight: 600; z-index: 999;
+  text-decoration: none; transition: top .15s;
+}
+.skip-link:focus { top: 8px; }
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10,15,26,0.88);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+}
+:root[data-theme="light"] .site-header { background: rgba(246,248,252,0.90); }
+.header-inner {
+  display: flex; align-items: center; gap: 20px;
+  padding: 10px 0; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); flex-shrink: 0; }
+.brand-mark { width: 32px; height: 32px; color: var(--emerald); flex-shrink: 0; }
+.brand-dot { fill: var(--amber); }
+.brand-text { font-size: 14px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
+.build-stamp { font-family: var(--font-mono); font-size: 11px; color: var(--muted); white-space: nowrap; margin-left: auto; }
+.site-header nav { display: flex; gap: 2px; flex-wrap: wrap; }
+.site-header nav a {
+  font-size: 13px; font-weight: 500; color: var(--muted);
+  text-decoration: none; padding: 5px 11px;
+  border-radius: var(--radius-sm); transition: color .15s, background .15s;
+}
+.site-header nav a:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+.site-header nav a.active { color: var(--emerald); background: rgba(16,185,129,0.1); }
+:root[data-theme="light"] .site-header nav a.active { color: var(--emerald); background: rgba(4,120,87,0.1); }
+.lang-switch { display: flex; gap: 4px; font-size: 12px; font-weight: 600; }
+.lang-switch .current { color: var(--emerald); }
+.lang-switch a { color: var(--muted); text-decoration: none; transition: color .15s; }
+.lang-switch a:hover { color: var(--text); }
+.theme-toggle {
+  background: none; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); color: var(--muted);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; flex-shrink: 0; transition: color .15s, border-color .15s;
+}
+.theme-toggle:hover { color: var(--text); border-color: rgba(255,255,255,0.18); }
+.theme-toggle svg { width: 16px; height: 16px; }
+[data-theme='dark'] .icon-sun, [data-theme='light'] .icon-moon { display: none; }
+
+/* ── PAGE ── */
+main { padding: 48px 0 80px; position: relative; z-index: 1; }
+.page-hero { padding: 56px 0 40px; }
+.kicker {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--emerald); margin-bottom: 14px;
+}
+h1 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800;
+  line-height: 1.2; letter-spacing: -.02em; color: var(--text); margin-bottom: 16px;
+}
+.lead { font-size: 15px; color: rgba(233,238,246,0.75); line-height: 1.7; max-width: 60rem; }
+:root[data-theme="light"] .lead { color: var(--muted); }
+section { margin: 0 0 3.5rem; }
+h2 {
+  font-size: 1.0625rem; font-weight: 700; letter-spacing: -.01em; color: var(--text);
+  margin: 2.5rem 0 1.25rem; padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 0.625rem;
+}
+h2::before {
+  content: ''; display: inline-block; width: 3px; height: 1em;
+  background: linear-gradient(to bottom, var(--emerald), var(--amber));
+  border-radius: 2px; flex-shrink: 0;
+}
+h3 { font-size: 0.9375rem; font-weight: 700; color: var(--text); margin: 1.5rem 0 0.5rem; }
+p { margin: 0.55rem 0; max-width: 62rem; }
+a { color: var(--emerald); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { color: #34d399; }
+:root[data-theme="light"] a { color: var(--emerald); }
+:root[data-theme="light"] a:hover { color: var(--emerald-d); }
+code {
+  font-family: var(--font-mono); font-size: 0.6875rem;
+  background: rgba(255,255,255,0.05); padding: 0.0625rem 0.3125rem; border-radius: 3px;
+}
+:root[data-theme="light"] code { background: rgba(0,0,0,0.06); }
+
+/* badges */
+.badges { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 1rem 0 1.5rem; }
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 4px;
+  background: rgba(107,114,128,0.15); color: var(--muted); border: 1px solid rgba(107,114,128,0.25);
+}
+.badge::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--muted); }
+.badge-warn { background: rgba(245,158,11,0.12); color: var(--amber); border-color: rgba(245,158,11,0.3); animation: pulse-amber 2.4s ease-in-out infinite; }
+.badge-warn::before { background: var(--amber); animation: blink 1.2s step-end infinite; }
+.badge-ok { background: rgba(16,185,129,0.12); color: var(--emerald); border-color: rgba(16,185,129,0.3); }
+.badge-ok::before { background: var(--emerald); }
+@keyframes pulse-amber { 0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0)} 50%{box-shadow:0 0 0 4px rgba(245,158,11,0.12)} }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* cards */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin: 1.25rem 0; }
+.card {
+  background: var(--panel); padding: 1.25rem 1.5rem; transition: background .15s;
+}
+.card:hover { background: var(--panel2); }
+.card-label { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--emerald); margin-bottom: 0.5rem; }
+.card-label.amber { color: var(--amber); }
+.card-val { font-size: 1.5rem; font-weight: 800; color: var(--text); letter-spacing: -.02em; margin-bottom: 0.25rem; }
+.card-desc { font-size: 0.8125rem; color: var(--muted); line-height: 1.5; }
+
+/* formula block */
+.formula-block {
+  background: var(--panel2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 1.25rem 1.5rem; margin: 1rem 0; overflow-x: auto;
+}
+.formula-block + .formula-block { margin-top: 0.75rem; }
+.formula-label { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--amber); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.formula-eq { font-family: var(--font-mono); font-size: 0.875rem; color: var(--text); line-height: 1.8; }
+.formula-note { font-size: 0.8125rem; color: var(--muted); margin-top: 0.5rem; line-height: 1.5; }
+
+/* data table */
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; margin: 1rem 0; }
+.data-table th { text-align: left; padding: 0.5rem 1rem; font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: var(--panel2); border-bottom: 1px solid var(--border); }
+.data-table td { padding: 0.6875rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: top; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: rgba(16,185,129,0.03); }
+:root[data-theme="light"] .data-table td { border-bottom: 1px solid rgba(0,0,0,0.05); }
+.data-table .pass { color: var(--emerald); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; }
+.data-table .fail { color: #f87171; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; }
+.data-table .cand { color: var(--amber); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; }
+.data-table .res  { color: var(--muted); font-family: var(--font-mono); font-size: 0.75rem; }
+
+/* notice */
+.notice {
+  background: var(--warn-bg, rgba(245,158,11,0.07)); border: 1px solid rgba(245,158,11,0.25);
+  border-radius: var(--radius-sm); padding: 1rem 1.25rem; margin: 1.5rem 0;
+  font-size: 0.875rem; color: rgba(233,238,246,0.8); line-height: 1.6;
+}
+.notice strong { color: var(--amber); }
+:root[data-theme="light"] .notice { color: var(--muted); }
+
+/* blocks grid */
+.blocks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.75rem; margin: 1.25rem 0; }
+.block-item {
+  background: var(--panel2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 0.875rem 1rem;
+}
+.block-num { font-family: var(--font-mono); font-size: 0.625rem; color: var(--amber); font-weight: 700; letter-spacing: .1em; margin-bottom: 0.25rem; }
+.block-name { font-size: 0.8125rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+.block-status { font-family: var(--font-mono); font-size: 0.625rem; font-weight: 700; letter-spacing: .06em; }
+.block-status.model { color: var(--emerald); }
+.block-status.proto { color: var(--amber); }
+.block-status.absent { color: #6b7280; }
+
+/* criteria grid */
+.criteria-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.75rem; margin: 1.25rem 0; }
+.criterion {
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 1rem 1.25rem; display: flex; gap: 0.875rem; align-items: flex-start;
+}
+.crit-badge { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.5rem; border-radius: 4px; flex-shrink: 0; }
+.crit-badge.pass { background: rgba(16,185,129,0.12); color: var(--emerald); border: 1px solid rgba(16,185,129,0.3); }
+.crit-badge.fail { background: rgba(248,113,113,0.1); color: #f87171; border: 1px solid rgba(248,113,113,0.25); }
+.crit-badge.cand { background: rgba(245,158,11,0.12); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+.crit-badge.res  { background: rgba(107,114,128,0.12); color: var(--muted); border: 1px solid rgba(107,114,128,0.25); }
+.crit-body h4 { font-size: 0.875rem; font-weight: 700; color: var(--text); margin-bottom: 0.25rem; }
+.crit-body p  { font-size: 0.8125rem; color: var(--muted); line-height: 1.5; margin: 0; max-width: none; }
+
+/* footer */
+.site-footer { border-top: 1px solid var(--border); padding: 2rem 0; margin-top: 4rem; position: relative; z-index: 1; }
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.footer-note { font-size: 0.75rem; color: var(--muted); line-height: 1.6; max-width: 40rem; }
+.footer-links { display: flex; gap: 1rem; }
+.footer-links a { font-size: 0.75rem; color: var(--muted); text-decoration: none; }
+.footer-links a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Перейти к содержимому</a>
+
+<header class="site-header" role="banner">
+  <div class="wrap">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="AMFE — на главную">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="7" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 3"/>
+          <circle cx="16" cy="4"  r="2" fill="currentColor" opacity=".5"/>
+          <circle cx="28" cy="22" r="2" fill="currentColor" opacity=".5"/>
+          <circle cx="4"  cy="22" r="2" fill="currentColor" opacity=".5"/>
+          <line x1="16" y1="4"  x2="16" y2="9"  stroke="currentColor" stroke-width="1"/>
+          <line x1="28" y1="22" x2="23" y2="19" stroke="currentColor" stroke-width="1"/>
+          <line x1="4"  y1="22" x2="9"  y2="19" stroke="currentColor" stroke-width="1"/>
+          <circle cx="16" cy="16" r="2" class="brand-dot"/>
+        </svg>
+        <span class="brand-text">AMFE</span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="science.html" class="active" aria-current="page">Наука</a>
+        <a href="references.html">Литература</a>
+        <a href="commercial.html">Коммерция</a>
+        <a href="roadmap.html">План</a>
+        <a href="status.html">Статус</a>
+        <a href="products.html">Продукты</a>
+      </nav>
+      <div class="lang-switch">
+        <span class="current">RU</span>
+        <span style="color:var(--border)">|</span>
+        <a href="en/science.html">EN</a>
+      </div>
+      <button class="theme-toggle" id="themeBtn" aria-label="Переключить тему">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+        <svg class="icon-sun"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <span class="build-stamp">2026-12-08</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <!-- HERO -->
+    <div class="page-hero">
+      <p class="kicker">AMFE · Наука и метод</p>
+      <h1>Мировая экономика как&nbsp;система</h1>
+      <p class="lead">
+        AMFE — исследовательская платформа, которая моделирует мировую экономику через
+        межстрановые таблицы затраты–выпуск (MRIO), системы потоков и запасов (SFC) и
+        многострановые векторные авторегрессии (GVAR). Ни одна модель не допущена к
+        использованию в продукте: <code>admission=false</code> во всех релизах.
+      </p>
+      <div class="badges" aria-label="Статусы">
+        <span class="badge badge-warn">admission=false</span>
+        <span class="badge badge-ok">480 коммитов · 26 волн</span>
+        <span class="badge badge-ok">131 тест · регрессия 131/131</span>
+        <span class="badge badge-ok">P2 0.2 · RESEARCH_RELEASE</span>
+      </div>
+    </div>
+
+    <!-- 1. ПОСТАНОВКА -->
+    <section id="setup" aria-labelledby="h-setup">
+      <h2 id="h-setup">1. Постановка задачи</h2>
+      <p>
+        Мировая экономика — система с взаимосвязанными производственными цепочками, балансами
+        счетов и товарными рынками. Ни одна страна не изолирована: шок в нефтедобыче проходит
+        через межотраслевые связи в транспорт, химию и агросектор разных стран одновременно.
+      </p>
+      <p>
+        AMFE строит эту систему из трёх согласованных слоёв: структура производства (MRIO),
+        балансы счетов (SFC) и прогнозная динамика (GVAR). Слои интегрированы через единый
+        пайплайн <code>world_pipeline.py</code>. Добавляются рыночные модули — нефть, агро, газ — и
+        агентный симулятор с бухгалтерски согласованными операциями.
+      </p>
+      <div class="card-grid" role="list">
+        <div class="card" role="listitem">
+          <div class="card-label">Охват</div>
+          <div class="card-val">81 × 50</div>
+          <div class="card-desc">стран × отраслей в OECD ICIO 2025, 28 лет 1995–2022</div>
+        </div>
+        <div class="card" role="listitem">
+          <div class="card-label">ВВП-покрытие</div>
+          <div class="card-val">94,6–97,2%</div>
+          <div class="card-desc">мирового ВВП в OECD ICIO 2025 (D1 PASS ×28)</div>
+        </div>
+        <div class="card" role="listitem">
+          <div class="card-label">Сценарии</div>
+          <div class="card-val">8</div>
+          <div class="card-desc">стандартных сценариев на FIGARO и OECD; SFC PASS на обоих</div>
+        </div>
+        <div class="card" role="listitem">
+          <div class="card-label amber">Статус</div>
+          <div class="card-val" style="font-size:1rem;color:var(--amber)">RESEARCH_RELEASE</div>
+          <div class="card-desc">P2 0.2 — манифест, admission=false</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. МЕТОД: 17 БЛОКОВ -->
+    <section id="method" aria-labelledby="h-method">
+      <h2 id="h-method">2. Метод: 17 блоков</h2>
+      <p>
+        Архитектура AMFE состоит из 17 функциональных блоков, распределённых по 7 уровням:
+        данные и контракты → ядро (MRIO/SFC) → рынки → агентный слой → обучение → продукты.
+        Статус каждого блока зафиксирован в реестре модулей.
+      </p>
+      <div class="blocks-grid" role="list">
+        <div class="block-item" role="listitem">
+          <div class="block-num">Блок 1–3 · L3 Ядро</div>
+          <div class="block-name">MRIO / SFC / Международные счета</div>
+          <div class="block-status model">MODEL</div>
+        </div>
+        <div class="block-item" role="listitem">
+          <div class="block-num">Блок 4 · L3</div>
+          <div class="block-name">Труд и домохозяйства (WIOD SEA)</div>
+          <div class="block-status model">MODEL</div>
+        </div>
+        <div class="block-item" role="listitem">
+          <div class="block-num">Блок 5 · L3</div>
+          <div class="block-name">Динамика / GVAR</div>
+          <div class="block-status res">RESEARCH_ONLY</div>
+        </div>
+        <div class="block-item" role="listitem">
+          <div class="block-num">Блок 6 · L3</div>
+          <div class="block-name">Сценарный движок</div>
+          <div class="block-status model">MODEL</div>
+        </div>
+        <div class="block-item" role="listitem">
+          <div class="block-num">Блок 7 · L4</div>
+          <div class="block-name">Нефть / Ормуз</div>
+          <div class="block-status proto">PROTOTYPE</div>
+        </div>
+        <div class="block-item" role="listitem">
+          <div class="block-num">Блок 8 · L4</div>
+          <div class="block-name">Запасы и фьючерсы</div>
+          <div class="block-status proto">PROTOTYPE</div>
+        </div>
+        <div class="block-item" role="listitem">
+          <div class="block-num">Блок 9 · L4</div>
+          <div class="block-name">Агро / соя</div>
+          <div class="block-status proto">PROTOTYPE</div>
+        </div>
+        <div class="block-item" role="listitem">
+          <div class="block-num">Блок 10 · L4</div>
+          <div class="block-name">Финансовый слой (акции / FX)</div>
+          <div class="block-status res">RESEARCH_ONLY</div>
+        </div>
+        <div class="block-item" role="listitem">
+          <div class="block-num">Блок 11 · L4</div>
+          <div class="block-name">Монетарный / фискальный</div>
+          <div class="block-status proto">PROTOTYPE</div>
+        </div>
+        <div class="block-item" role="listitem">
+          <div class="block-num">Блок 12–14 · L5</div>
+          <div class="block-name">ABM: домохозяйства / фирмы / банки</div>
+          <div class="block-status proto">PROTOTYPE</div>
+        </div>
+        <div class="block-item" role="listitem">
+          <div class="block-num">Блок 15 · L5</div>
+          <div class="block-name">ТНК (межстрановые фирмы)</div>
+          <div class="block-status absent">DESIGN_ONLY</div>
+        </div>
+        <div class="block-item" role="listitem">
+          <div class="block-num">Блок 16 · L4</div>
+          <div class="block-name">Геополитические сценарии</div>
+          <div class="block-status proto">PROTOTYPE</div>
+        </div>
+        <div class="block-item" role="listitem">
+          <div class="block-num">Блок 17 · L6</div>
+          <div class="block-name">Контур обучения / реестр моделей</div>
+          <div class="block-status proto">PROTOTYPE</div>
+        </div>
+      </div>
+      <p style="font-size:0.8125rem; color:var(--muted); margin-top:0.75rem;">
+        Полная матрица зрелости: docs/177. Реестр модулей: docs/157. 9 модулей в реестре, все
+        <code>RESEARCH_ONLY</code>; API v2 экспортирует 9 паспортов.
+      </p>
+    </section>
+
+    <!-- 3. МАТЕМАТИКА -->
+    <section id="math" aria-labelledby="h-math">
+      <h2 id="h-math">3. Ключевые уравнения</h2>
+
+      <h3>MRIO: затраты–выпуск</h3>
+      <div class="formula-block">
+        <div class="formula-label">Балансовое уравнение выпуска</div>
+        <div class="formula-eq">x = Z·1 + y</div>
+        <div class="formula-note">x — вектор валового выпуска; Z — матрица межотраслевых потоков; y — вектор конечного спроса</div>
+      </div>
+      <div class="formula-block">
+        <div class="formula-label">Матрица технических коэффициентов</div>
+        <div class="formula-eq">A = Z · x̂⁻¹</div>
+        <div class="formula-note">A[i,j] — доля выпуска отрасли j, купленная у отрасли i; ρ(A) = 0,5938 на OECD ICIO 2025 (Hawkins–Simon PASS)</div>
+      </div>
+      <div class="formula-block">
+        <div class="formula-label">Обратная матрица Леонтьева</div>
+        <div class="formula-eq">x = (I − A)⁻¹ · y</div>
+        <div class="formula-note">Невязки воспроизведения ≤ 1e−8; D2 PASS на всех трёх базах MRIO</div>
+      </div>
+
+      <h3>SFC: потоки и запасы</h3>
+      <div class="formula-block">
+        <div class="formula-label">Идентичность потоков и запасов</div>
+        <div class="formula-eq">S = I + CA</div>
+        <div class="formula-note">Сбережения = Инвестиции + Счёт текущих операций; ΣCA = 0 по всем странам; D3 PASS на FIGARO и OECD</div>
+      </div>
+      <div class="formula-block">
+        <div class="formula-label">Чистая стоимость (балансовое ограничение)</div>
+        <div class="formula-eq">NW = ΣAssets − ΣLiabilities</div>
+        <div class="formula-note">Двойная запись; NFA = IIP; каждая проводка проходит инварианты F01–F03/P01–P03</div>
+      </div>
+
+      <h3>GVAR: многострановая динамика</h3>
+      <div class="formula-block">
+        <div class="formula-label">VARX(p) для страны i</div>
+        <div class="formula-eq">Δxᵢₜ = aᵢ₀ + Σₖ Φᵢₖ Δxᵢ,ₜ₋ₖ + Σₗ Λᵢₗ Δx*ᵢ,ₜ₋ₗ + εᵢₜ</div>
+        <div class="formula-note">x*ᵢ — торгово-взвешенные иностранные переменные; 53 страны × 30 лет; статус D4: RESEARCH_ONLY (OOS не лучше AR(1)/RW в 28 из 32 ячеек — честный отрицательный результат)</div>
+      </div>
+
+      <h3>Ансамбль прогнозов</h3>
+      <div class="formula-block">
+        <div class="formula-label">Inverse-MSE взвешивание</div>
+        <div class="formula-eq">wᵢ = (1/MSEᵢ) / Σⱼ(1/MSEⱼ)</div>
+        <div class="formula-note">11 зарегистрированных кандидатов; ENSEMBLE_REGIME_V4 — SHADOW_TEST; C4 RMSE 0,9734/0,9406</div>
+      </div>
+    </section>
+
+    <!-- 4. ДАННЫЕ -->
+    <section id="data" aria-labelledby="h-data">
+      <h2 id="h-data">4. Данные</h2>
+      <p>
+        Все сырые данные хранятся только локально — в git не коммитятся. В репозитории —
+        только SHA-256, агрегаты и метаданные. Лицензии проверены в реестре
+        <code>protocols/licence_register.json</code> (19/19 рядов покрыты).
+      </p>
+      <table class="data-table" aria-label="Источники данных AMFE">
+        <thead>
+          <tr>
+            <th>Источник</th>
+            <th>Охват</th>
+            <th>Статус</th>
+            <th>Лицензия</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>OECD ICIO 2025</strong></td>
+            <td>81 страна × 50 отраслей, 1995–2022 (28 лет)</td>
+            <td class="pass">VERIFIED</td>
+            <td>Академическая</td>
+          </tr>
+          <tr>
+            <td><strong>FIGARO 2019</strong></td>
+            <td>50 стран × 64 отрасли; 87,28% ВВП + ROW = 100%</td>
+            <td class="cand">CATALOGUED</td>
+            <td>Eurostat (проверить)</td>
+          </tr>
+          <tr>
+            <td><strong>WIOD 2016</strong></td>
+            <td>44 страны × 56 отраслей, 15 лет</td>
+            <td class="cand">CATALOGUED</td>
+            <td>Академическая</td>
+          </tr>
+          <tr>
+            <td><strong>OECD ICIO 2016</strong></td>
+            <td>71 страна × 34 отрасли, 2000–2011</td>
+            <td class="cand">CATALOGUED</td>
+            <td>Академическая</td>
+          </tr>
+          <tr>
+            <td><strong>FRED / ALFRED</strong></td>
+            <td>19 рядов; 147 квартальных дат на ряд; PIT-архив 1990–1996</td>
+            <td class="pass">OPEN</td>
+            <td>Public domain / CC0</td>
+          </tr>
+          <tr>
+            <td><strong>EIA (RBRTE)</strong></td>
+            <td>Brent monthly, 474 наблюдения 1987–2026</td>
+            <td class="pass">VERIFIED</td>
+            <td>Public domain</td>
+          </tr>
+          <tr>
+            <td><strong>World Bank</strong></td>
+            <td>Макроиндикаторы стран</td>
+            <td class="pass">VERIFIED</td>
+            <td>CC BY 4.0</td>
+          </tr>
+          <tr>
+            <td><strong>Philadelphia Fed (SPF)</strong></td>
+            <td>Консенсус-прогнозы, горизонты h=0–4</td>
+            <td class="pass">OPEN</td>
+            <td>Terms проверены, SHA зафиксирован</td>
+          </tr>
+          <tr>
+            <td><strong>NBER Cycle Dates</strong></td>
+            <td>Хронология рецессий США</td>
+            <td class="pass">OPEN</td>
+            <td>Terms проверены, SHA зафиксирован</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8125rem; color:var(--muted);">
+        Правило: <strong>CATALOGUED ≠ VERIFIED</strong>. 12 из 15 источников не VERIFIED — цитировать их
+        как подтверждённые нельзя. Лицензионный реестр: docs/63, docs/84, docs/97.
+      </p>
+    </section>
+
+    <!-- 5. ВАЛИДАЦИЯ -->
+    <section id="validation" aria-labelledby="h-valid">
+      <h2 id="h-valid">5. Валидация и протоколы</h2>
+      <p>
+        Протоколы заморожены до оценки кандидатов. Версия v5.0.1 (SHA <code>48c2f6a1…</code>) —
+        FROZEN. Критерии C1–C6 проверяются с поправкой Romano–Wolf на множественные сравнения.
+      </p>
+
+      <h3>Критерии структурной модели P2 (D1–D6)</h3>
+      <div class="criteria-grid" role="list">
+        <div class="criterion" role="listitem">
+          <span class="crit-badge pass">PASS</span>
+          <div class="crit-body"><h4>D1 — Данные</h4><p>OECD ICIO 2025 81×50, D1 PASS ×28 лет; покрытие 94,6–97,2%</p></div>
+        </div>
+        <div class="criterion" role="listitem">
+          <span class="crit-badge pass">PASS</span>
+          <div class="crit-body"><h4>D2 — Статическое ядро</h4><p>ρ(A)=0,5938; Hawkins–Simon PASS; невязки ≤1e−8</p></div>
+        </div>
+        <div class="criterion" role="listitem">
+          <span class="crit-badge pass">PASS</span>
+          <div class="crit-body"><h4>D3 — SFC</h4><p>S=I+CA; ΣCA=0; чистая стоимость; PASS на FIGARO и OECD</p></div>
+        </div>
+        <div class="criterion" role="listitem">
+          <span class="crit-badge res">RESEARCH_ONLY</span>
+          <div class="crit-body"><h4>D4 — Динамика</h4><p>GVAR 53 страны × 30 лет: лучше AR(1)/RW в 4 из 32 ячеек. Честный отрицательный результат. Production-блока нет.</p></div>
+        </div>
+        <div class="criterion" role="listitem">
+          <span class="crit-badge pass">PASS</span>
+          <div class="crit-body"><h4>D5 — Сценарии</h4><p>8 сценариев × 2 мира; energy +50% обязателен; балансы PASS</p></div>
+        </div>
+        <div class="criterion" role="listitem">
+          <span class="crit-badge pass">PASS</span>
+          <div class="crit-body"><h4>D6 — Интеграция</h4><p>Один пайплайн world_pipeline.py; P2 0.1 и P2 0.2 манифесты</p></div>
+        </div>
+      </div>
+
+      <h3>Критерии прогнозного трека (C1–C6)</h3>
+      <table class="data-table" aria-label="Прогнозные критерии">
+        <thead>
+          <tr><th>Критерий</th><th>Определение</th><th>T1 CPI h=1</th><th>T3 рецессия</th><th>REGIME_V4</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>C1 Точность</td><td>MAE/RMSE vs baseline</td><td class="pass">PASS</td><td class="fail">FAIL</td><td class="pass">PASS</td></tr>
+          <tr><td>C2 Значимость</td><td>Romano–Wolf p-value</td><td class="pass">PASS</td><td class="fail">FAIL</td><td class="cand">На границе (W2 p=0,0566)</td></tr>
+          <tr><td>C4 Хвосты/рецессии</td><td>RMSE W1_EXT ≤ порога</td><td class="fail">FAIL (1,0775)</td><td class="cand">—</td><td class="pass">PASS (0,9734/0,9406)</td></tr>
+          <tr><td>C5 Калибровка</td><td>Покрытие интервалов</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr>
+          <tr><td>C6 Forward-гейт</td><td>12 прогнозов, 4 периода</td><td class="cand">0/12 · 1/4</td><td class="cand">0/12 · 1/4</td><td class="cand">0/12 · 1/4</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.8125rem; color:var(--muted);">
+        Прогноз даты гейта C6: <strong>2027-05-07</strong>. После — возможен <code>LIMITED_DEPLOYMENT</code> (Q2 2027).
+        ACTIVE — не раньше 2027+ и только при 8 независимых исходах.
+      </p>
+    </section>
+
+    <!-- 6. ЧЕСТНОСТЬ -->
+    <section id="honesty" aria-labelledby="h-honesty">
+      <h2 id="h-honesty">6. Честность: что не работает</h2>
+      <div class="notice" role="note">
+        <strong>admission=false</strong> — ни одна модель не допущена к продукту. Любые числа из
+        AMFE — исследовательские. Это не оговорка для вида, а технический факт: протокол
+        требует 12 реальных прогнозов (C6) и 8 независимых исходов до ACTIVE.
+      </div>
+      <table class="data-table" aria-label="Известные ограничения">
+        <thead><tr><th>Компонент</th><th>Результат</th><th>Что это значит</th></tr></thead>
+        <tbody>
+          <tr><td>D4 Динамика (GVAR)</td><td class="fail">RESEARCH_ONLY</td><td>OOS не лучше AR(1) в 28 из 32 ячеек. Production-блока нет и не планируется без нового дизайна.</td></tr>
+          <tr><td>Финансовый слой</td><td class="fail">RESEARCH_ONLY</td><td>OOS не лучше random walk (акции RMSE 0,014296 vs 0,014247). Прибыльной стратегии нет.</td></tr>
+          <tr><td>Агро-валидация</td><td class="cand">WEAK_SUPPORT</td><td>Направление 8/8, но покрытие 1/8. validated=false. Магнитуды недооценены.</td></tr>
+          <tr><td>PIT-калибровка нефти</td><td class="cand">OOS_PARTIAL</td><td>Peak-change MAE 8,00 vs 12,73 у v1 (−37%). Выигрыш мал и хрупок; 2019 хуже.</td></tr>
+          <tr><td>Внешние проверки</td><td class="cand">CONDITIONAL</td><td>Автоматизированные чек-листы и LLM-ревью — не человеческая сертификация. Подпись человека только у части релизов.</td></tr>
+          <tr><td>Данные</td><td class="res">12/15 NOT VERIFIED</td><td>Только 3 источника VERIFIED (OECD ICIO, World Bank, EIA). Остальные CATALOGUED — цитировать нельзя.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 7. ОГРАНИЧЕНИЯ -->
+    <section id="limits" aria-labelledby="h-limits">
+      <h2 id="h-limits">7. Ограничения платформы</h2>
+      <p>
+        AMFE измеряет структурный потенциал экономических связей и трансмиссию шоков.
+        Платформа <strong>не предсказывает конкретные цены</strong>, не является инвестиционной
+        рекомендацией и не гарантирует точность прогноза. Числа — диапазоны с явными
+        допущениями, а не точечные предсказания.
+      </p>
+      <ul style="padding-left:1.5rem; margin:0.75rem 0; display:flex; flex-direction:column; gap:0.5rem; font-size:0.9rem;">
+        <li>Количественный канал — reduced-form, не поведенческая модель. Большие шоки вне линеаризации.</li>
+        <li>Агентный слой — иллюстративные параметры (20 домохозяйств × 5 фирм); кумулятивные, не периодические агрегаты.</li>
+        <li>Event bus и audit journal — не реализованы. Данные в реальном времени — не реализованы.</li>
+        <li>ТНК (межстрановые фирмы) — DESIGN_ONLY, не реализованы.</li>
+        <li>Лицензионный реестр — эвристика, не юридическое заключение.</li>
+      </ul>
+      <div class="notice" role="note">
+        <strong>Правило проекта:</strong> неприменимый критерий помечается <code>NOT_APPLICABLE</code>,
+        а не <code>PASS</code>. Ни одного claims о допуске и точности без предрегистрации и OOS.
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="wrap">
+    <div class="footer-inner">
+      <p class="footer-note">
+        AMFE — исследовательская платформа. Ни одна модель не допущена (<code>admission=false</code>).
+        Числа — исследовательские; не инвестиционная рекомендация.
+        Данные хранятся локально; в репозитории — только SHA-256 и агрегаты.
+      </p>
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="references.html">Литература</a>
+        <a href="commercial.html">Коммерция</a>
+        <a href="roadmap.html">План</a>
+        <a href="status.html">Статус</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var html = document.documentElement;
+  var btn  = document.getElementById('themeBtn');
+  try {
+    var t = localStorage.getItem('amfe-theme');
+    if(t === 'light' || t === 'dark') html.setAttribute('data-theme', t);
+  } catch(e){}
+  if(btn) btn.addEventListener('click', function(){
+    var cur = html.getAttribute('data-theme');
+    var next = cur === 'light' ? 'dark' : 'light';
+    html.setAttribute('data-theme', next);
+    try { localStorage.setItem('amfe-theme', next); } catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

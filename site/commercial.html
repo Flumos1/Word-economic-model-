@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Коммерция — AMFE</title>
+<meta name="description" content="25 коммерческих офферов AMFE для B2B/B2G организаций: стресс-тесты, сценарии энергии и геополитики, TCO закупок. DRAFT, RESEARCH_ONLY, admission=false.">
+<meta name="theme-color" content="#0a0f1a">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{--bg:#0a0f1a;--panel:#111827;--panel2:#0d1424;--emerald:#10b981;--emerald-d:#059669;--amber:#f59e0b;--amber-d:#d97706;--text:#e9eef6;--muted:#6b7280;--border:rgba(255,255,255,0.07);--font-sans:'Inter',system-ui,-apple-system,sans-serif;--font-mono:'JetBrains Mono','Fira Code',ui-monospace,monospace;--radius:12px;--radius-sm:8px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background-color:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px;line-height:1.65;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(16,185,129,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(16,185,129,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;top:-180px;left:50%;transform:translateX(-50%);width:900px;height:500px;background:radial-gradient(ellipse,rgba(16,185,129,0.07) 0%,transparent 70%);pointer-events:none;z-index:0}
+:root[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--panel2:#f1f4f9;--text:#0f172a;--muted:#52607a;--border:rgba(0,0,0,0.09);--emerald:#047857;--emerald-d:#065f46;--amber:#d97706;--amber-d:#b45309}
+:root[data-theme="light"] body::before{background-image:linear-gradient(rgba(4,120,87,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(4,120,87,0.04) 1px,transparent 1px)}
+:root[data-theme="light"] body::after{background:radial-gradient(ellipse,rgba(4,120,87,0.05) 0%,transparent 70%)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.skip-link{position:absolute;top:-99px;left:16px;background:var(--emerald);color:#000;padding:6px 14px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;z-index:999;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:8px}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(10,15,26,0.88);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid var(--border)}
+:root[data-theme="light"] .site-header{background:rgba(246,248,252,0.90)}
+.header-inner{display:flex;align-items:center;gap:20px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);flex-shrink:0}
+.brand-mark{width:32px;height:32px;color:var(--emerald);flex-shrink:0}
+.brand-dot{fill:var(--amber)}
+.brand-text{font-size:14px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.build-stamp{font-family:var(--font-mono);font-size:11px;color:var(--muted);white-space:nowrap;margin-left:auto}
+.site-header nav{display:flex;gap:2px;flex-wrap:wrap}
+.site-header nav a{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;padding:5px 11px;border-radius:var(--radius-sm);transition:color .15s,background .15s}
+.site-header nav a:hover{color:var(--text);background:rgba(255,255,255,0.06)}
+.site-header nav a.active{color:var(--emerald);background:rgba(16,185,129,0.1)}
+:root[data-theme="light"] .site-header nav a.active{color:var(--emerald);background:rgba(4,120,87,0.1)}
+.lang-switch{display:flex;gap:4px;font-size:12px;font-weight:600}
+.lang-switch .current{color:var(--emerald)}
+.lang-switch a{color:var(--muted);text-decoration:none;transition:color .15s}
+.lang-switch a:hover{color:var(--text)}
+.theme-toggle{background:none;border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex-shrink:0;transition:color .15s,border-color .15s}
+.theme-toggle:hover{color:var(--text);border-color:rgba(255,255,255,0.18)}
+.theme-toggle svg{width:16px;height:16px}
+[data-theme='dark'] .icon-sun,[data-theme='light'] .icon-moon{display:none}
+main{padding:48px 0 80px;position:relative;z-index:1}
+.page-hero{padding:56px 0 40px}
+.kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--emerald);margin-bottom:14px}
+h1{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;color:var(--text);margin-bottom:16px}
+.lead{font-size:15px;color:rgba(233,238,246,0.75);line-height:1.7;max-width:60rem}
+:root[data-theme="light"] .lead{color:var(--muted)}
+section{margin:0 0 3.5rem}
+h2{font-size:1.0625rem;font-weight:700;letter-spacing:-.01em;color:var(--text);margin:2.5rem 0 1.25rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.625rem}
+h2::before{content:'';display:inline-block;width:3px;height:1em;background:linear-gradient(to bottom,var(--emerald),var(--amber));border-radius:2px;flex-shrink:0}
+h3{font-size:.9375rem;font-weight:700;color:var(--text);margin:1.5rem 0 .5rem}
+p{margin:.55rem 0;max-width:62rem}
+a{color:var(--emerald);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:#34d399}
+:root[data-theme="light"] a{color:var(--emerald)}
+:root[data-theme="light"] a:hover{color:var(--emerald-d)}
+code{font-family:var(--font-mono);font-size:.6875rem;background:rgba(255,255,255,0.05);padding:.0625rem .3125rem;border-radius:3px}
+:root[data-theme="light"] code{background:rgba(0,0,0,0.06)}
+.badges{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:1rem 0 1.5rem}
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:4px;background:rgba(107,114,128,0.15);color:var(--muted);border:1px solid rgba(107,114,128,0.25)}
+.badge::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted)}
+.badge-warn{background:rgba(245,158,11,0.12);color:var(--amber);border-color:rgba(245,158,11,0.3);animation:pulse-amber 2.4s ease-in-out infinite}
+.badge-warn::before{background:var(--amber);animation:blink 1.2s step-end infinite}
+.badge-ok{background:rgba(16,185,129,0.12);color:var(--emerald);border-color:rgba(16,185,129,0.3)}
+.badge-ok::before{background:var(--emerald)}
+@keyframes pulse-amber{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}50%{box-shadow:0 0 0 4px rgba(245,158,11,0.12)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.notice{background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.25);border-radius:var(--radius-sm);padding:1rem 1.25rem;margin:1.5rem 0;font-size:.875rem;color:rgba(233,238,246,0.8);line-height:1.6}
+.notice strong{color:var(--amber)}
+:root[data-theme="light"] .notice{color:var(--muted)}
+
+/* price bands */
+.price-bands{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin:1.25rem 0}
+.price-band{background:var(--panel);padding:1.25rem 1.5rem;transition:background .15s}
+.price-band:hover{background:var(--panel2)}
+.band-label{font-family:var(--font-mono);font-size:.6875rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.band-price{font-size:1.5rem;font-weight:800;color:var(--text);letter-spacing:-.02em;margin-bottom:.25rem}
+.band-price .currency{font-size:.875rem;color:var(--muted);font-weight:500}
+.band-weeks{font-size:.8125rem;color:var(--emerald);font-weight:600;margin-bottom:.25rem}
+.band-count{font-size:.8125rem;color:var(--muted)}
+
+/* segments */
+.seg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.75rem;margin:1.25rem 0}
+.seg-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.125rem 1.25rem}
+.seg-icon{font-size:1.25rem;margin-bottom:.5rem}
+.seg-name{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:.35rem}
+.seg-roles{font-size:.8125rem;color:var(--muted);line-height:1.5}
+
+/* offers table */
+.offer-table{width:100%;border-collapse:collapse;font-size:.8125rem;margin:1rem 0}
+.offer-table th{text-align:left;padding:.5rem 1rem;font-family:var(--font-mono);font-size:.625rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--panel2);border-bottom:1px solid var(--border)}
+.offer-table td{padding:.6875rem 1rem;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top}
+.offer-table tr:last-child td{border-bottom:none}
+.offer-table tr:hover td{background:rgba(16,185,129,0.03)}
+:root[data-theme="light"] .offer-table td{border-bottom:1px solid rgba(0,0,0,0.05)}
+.offer-table .price-cell{font-family:var(--font-mono);font-weight:700;color:var(--amber);white-space:nowrap}
+.offer-table .weeks-cell{font-family:var(--font-mono);font-size:.75rem;color:var(--muted);white-space:nowrap}
+.offer-id{font-family:var(--font-mono);font-size:.6875rem;color:var(--muted)}
+
+/* steps */
+.steps{display:flex;flex-direction:column;gap:.75rem;margin:1.25rem 0;counter-reset:step}
+.step{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem 1rem 1rem 3.5rem;position:relative;counter-increment:step}
+.step::before{content:counter(step);position:absolute;left:1rem;top:50%;transform:translateY(-50%);width:1.75rem;height:1.75rem;border-radius:50%;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);color:var(--emerald);font-family:var(--font-mono);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.step-title{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:.2rem}
+.step-desc{font-size:.8125rem;color:var(--muted);line-height:1.5;margin:0;max-width:none}
+
+/* redlines */
+.redlines{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.75rem;margin:1.25rem 0}
+.redline{background:rgba(248,113,113,0.05);border:1px solid rgba(248,113,113,0.2);border-radius:var(--radius-sm);padding:1rem 1.25rem;font-size:.875rem;color:rgba(233,238,246,0.75);line-height:1.5}
+.redline strong{color:#f87171;display:block;margin-bottom:.25rem;font-size:.8125rem}
+:root[data-theme="light"] .redline{color:var(--muted)}
+
+.site-footer{border-top:1px solid var(--border);padding:2rem 0;margin-top:4rem;position:relative;z-index:1}
+.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;align-items:center}
+.footer-note{font-size:.75rem;color:var(--muted);line-height:1.6;max-width:40rem}
+.footer-links{display:flex;gap:1rem}
+.footer-links a{font-size:.75rem;color:var(--muted);text-decoration:none}
+.footer-links a:hover{color:var(--text)}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Перейти к содержимому</a>
+
+<header class="site-header" role="banner">
+  <div class="wrap">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="AMFE — на главную">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="7" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 3"/>
+          <circle cx="16" cy="4"  r="2" fill="currentColor" opacity=".5"/>
+          <circle cx="28" cy="22" r="2" fill="currentColor" opacity=".5"/>
+          <circle cx="4"  cy="22" r="2" fill="currentColor" opacity=".5"/>
+          <line x1="16" y1="4"  x2="16" y2="9"  stroke="currentColor" stroke-width="1"/>
+          <line x1="28" y1="22" x2="23" y2="19" stroke="currentColor" stroke-width="1"/>
+          <line x1="4"  y1="22" x2="9"  y2="19" stroke="currentColor" stroke-width="1"/>
+          <circle cx="16" cy="16" r="2" class="brand-dot"/>
+        </svg>
+        <span class="brand-text">AMFE</span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="science.html">Наука</a>
+        <a href="references.html">Литература</a>
+        <a href="commercial.html" class="active" aria-current="page">Коммерция</a>
+        <a href="roadmap.html">План</a>
+        <a href="status.html">Статус</a>
+        <a href="products.html">Продукты</a>
+      </nav>
+      <div class="lang-switch">
+        <span class="current">RU</span>
+        <span style="color:var(--border)">|</span>
+        <a href="en/commercial.html">EN</a>
+      </div>
+      <button class="theme-toggle" id="themeBtn" aria-label="Переключить тему">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+        <svg class="icon-sun"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <span class="build-stamp">2026-12-08</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="page-hero">
+      <p class="kicker">AMFE · Коммерческие предложения</p>
+      <h1>25 офферов для организаций</h1>
+      <p class="lead">
+        Фиксированные list prices для B2B/B2G discovery. Все предложения — <code>DRAFT</code>,
+        <code>RESEARCH_ONLY</code>, <code>admission=false</code>. Экономия, точность прогноза и
+        допуск модели не обещаются. Покупатели — типы организаций и должностные роли; без
+        персональных имён, контактов и автоматической рассылки.
+      </p>
+      <div class="badges">
+        <span class="badge badge-warn">DRAFT · RESEARCH_ONLY</span>
+        <span class="badge badge-warn">admission=false · sent=false</span>
+        <span class="badge badge-ok">25 офферов · 3 ценовые полосы</span>
+      </div>
+    </div>
+
+    <!-- 1. ЦЕНОВЫЕ ПОЛОСЫ -->
+    <section id="pricing" aria-labelledby="h-pricing">
+      <h2 id="h-pricing">1. Ценовые полосы</h2>
+      <p>
+        Это наши фиксированные list prices за указанный scope, в USD до налогов. Не рыночные
+        бенчмарки и не оценка бюджета покупателя. Внешние лицензии на данные, юридическая
+        работа и работы вне scope — отдельно.
+      </p>
+      <div class="price-bands" role="list">
+        <div class="price-band" role="listitem">
+          <div class="band-label">Полоса A · discovery</div>
+          <div class="band-price">7 500–10 000 <span class="currency">USD</span></div>
+          <div class="band-weeks">2–4 недели</div>
+          <div class="band-count">5 офферов</div>
+        </div>
+        <div class="price-band" role="listitem">
+          <div class="band-label">Полоса B · аналитика</div>
+          <div class="band-price">15 000–25 000 <span class="currency">USD</span></div>
+          <div class="band-weeks">4–6 недель</div>
+          <div class="band-count">18 офферов</div>
+        </div>
+        <div class="price-band" role="listitem">
+          <div class="band-label">Полоса C · интегрированный</div>
+          <div class="band-price">20 000–30 000 <span class="currency">USD</span></div>
+          <div class="band-weeks">8–12 недель</div>
+          <div class="band-count">2 оффера</div>
+        </div>
+        <div class="price-band" role="listitem">
+          <div class="band-label">API / лицензия</div>
+          <div class="band-price">25 000–80 000 <span class="currency">USD</span></div>
+          <div class="band-weeks">6–12 месяцев</div>
+          <div class="band-count">По запросу</div>
+        </div>
+      </div>
+      <p style="font-size:.8125rem;color:var(--muted);">
+        Все цены без НДС. При изменении scope — отдельная смета. Пилот засчитывается при переходе
+        к годовой лицензии.
+      </p>
+    </section>
+
+    <!-- 2. ПОКУПАТЕЛИ -->
+    <section id="buyers" aria-labelledby="h-buyers">
+      <h2 id="h-buyers">2. Целевые организации</h2>
+      <p>
+        Покупатели — организации с формальным бюджетом и procurement path. Указаны типы
+        организаций и должностные роли; персональные данные не собираются.
+      </p>
+      <div class="seg-grid" role="list">
+        <div class="seg-card" role="listitem">
+          <div class="seg-icon" aria-hidden="true">🏛️</div>
+          <div class="seg-name">Суверенные и пенсионные фонды</div>
+          <div class="seg-roles">Director of Risk · Head of Macro Analytics · CIO · Investment Committee</div>
+        </div>
+        <div class="seg-card" role="listitem">
+          <div class="seg-icon" aria-hidden="true">🏦</div>
+          <div class="seg-name">Банки развития и МФО</div>
+          <div class="seg-roles">Director of Country Risk · Economic Department · Head of Guarantees</div>
+        </div>
+        <div class="seg-card" role="listitem">
+          <div class="seg-icon" aria-hidden="true">⚡</div>
+          <div class="seg-name">Национальные энергокомпании</div>
+          <div class="seg-roles">Director of Strategy · Head of Capital Planning · Director of Procurement</div>
+        </div>
+        <div class="seg-card" role="listitem">
+          <div class="seg-icon" aria-hidden="true">🏢</div>
+          <div class="seg-name">Министерства финансов / ЦБ</div>
+          <div class="seg-roles">Director of Budget · Head of Macroprudential · Financial Stability Dept.</div>
+        </div>
+        <div class="seg-card" role="listitem">
+          <div class="seg-icon" aria-hidden="true">🛡️</div>
+          <div class="seg-name">ЭКА и страховые компании</div>
+          <div class="seg-roles">Head of Country Risk · Enterprise Risk · Scenario Modelling</div>
+        </div>
+        <div class="seg-card" role="listitem">
+          <div class="seg-icon" aria-hidden="true">🏭</div>
+          <div class="seg-name">Крупные производители / utilities</div>
+          <div class="seg-roles">CFO · Director of Procurement · Supply-Chain Risk · Fuel Portfolio</div>
+        </div>
+        <div class="seg-card" role="listitem">
+          <div class="seg-icon" aria-hidden="true">🌐</div>
+          <div class="seg-name">Агентства развития / НКО</div>
+          <div class="seg-roles">Programme Director · Financial Controller · M&amp;E Lead</div>
+        </div>
+        <div class="seg-card" role="listitem">
+          <div class="seg-icon" aria-hidden="true">🏫</div>
+          <div class="seg-name">Университетские эндаументы</div>
+          <div class="seg-roles">CIO · Investment Committee · Head of Thematic Investments</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ВСЕ 25 ОФФЕРОВ -->
+    <section id="offers" aria-labelledby="h-offers">
+      <h2 id="h-offers">3. Все 25 офферов</h2>
+      <div class="notice" role="note">
+        <strong>Статус всех офферов:</strong> <code>HYPOTHESIS · not_client=true · sent=false</code>.
+        Не являются договором, инвестиционной рекомендацией или прогнозом. Перед любым контактом —
+        проверка роли, procurement route, юридических ограничений и доступности данных.
+      </div>
+      <table class="offer-table" aria-label="25 коммерческих офферов AMFE">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Оффер</th>
+            <th>Тип организации / роль</th>
+            <th>Нед.</th>
+            <th>Цена, USD</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="offer-id">C25-001</td><td>Стресс портфеля при нефтегазовом шоке</td><td>Суверенный фонд / Director of Risk</td><td class="weeks-cell">6</td><td class="price-cell">25 000</td></tr>
+          <tr><td class="offer-id">C25-002</td><td>Макростресс пенсионного портфеля</td><td>Пенсионный фонд / Investment Risk Director</td><td class="weeks-cell">6</td><td class="price-cell">20 000</td></tr>
+          <tr><td class="offer-id">C25-003</td><td>Страновой энергетический стресс-тест</td><td>Банк развития / МФО / Country Risk Director</td><td class="weeks-cell">6</td><td class="price-cell">22 000</td></tr>
+          <tr><td class="offer-id">C25-004</td><td>Бюджетный стресс по сырьевым ценам</td><td>Минфин / Head of Budget</td><td class="weeks-cell">6</td><td class="price-cell">25 000</td></tr>
+          <tr><td class="offer-id">C25-005</td><td>Макрофинансовый стресс энергии и инфляции</td><td>ЦБ / Financial Stability Dept.</td><td class="weeks-cell">4</td><td class="price-cell">18 000</td></tr>
+          <tr><td class="offer-id">C25-006</td><td>CAPEX-портфель при ценовом стрессе</td><td>Нацэнергокомпания / Director of Strategy</td><td class="weeks-cell">6</td><td class="price-cell">25 000</td></tr>
+          <tr><td class="offer-id">C25-007</td><td>TCO закупки топлива и оборудования</td><td>Государственная utility / Director of Procurement</td><td class="weeks-cell">4</td><td class="price-cell">15 000</td></tr>
+          <tr><td class="offer-id">C25-008</td><td>Сценарии энергоперехода для инвестиционного комитета</td><td>ФНБ / Thematic Investments Director</td><td class="weeks-cell">6</td><td class="price-cell">20 000</td></tr>
+          <tr><td class="offer-id">C25-009</td><td>Страновой риск экспортного портфеля</td><td>ЭКА / Country Risk Director</td><td class="weeks-cell">6</td><td class="price-cell">20 000</td></tr>
+          <tr><td class="offer-id">C25-010</td><td>FLAKS для госзакупок: TCO и cap/floor</td><td>Орган госзакупок / Category Manager</td><td class="weeks-cell">3</td><td class="price-cell">9 500</td></tr>
+          <tr><td class="offer-id">C25-011</td><td>Энергетический шок в бюджете программ</td><td>Агентство развития / Programme Director</td><td class="weeks-cell">4</td><td class="price-cell">15 000</td></tr>
+          <tr><td class="offer-id">C25-012</td><td>Индексация затрат грантовых программ</td><td>Крупный фонд / Financial Controller</td><td class="weeks-cell">2</td><td class="price-cell">7 500</td></tr>
+          <tr><td class="offer-id">C25-013</td><td>Секторный стресс для кредитного комитета</td><td>Коммерческий банк / Portfolio Risk Director</td><td class="weeks-cell">4</td><td class="price-cell">15 000</td></tr>
+          <tr><td class="offer-id">C25-014</td><td>Сценарии энергетического supply-chain риска</td><td>Страховая / Enterprise Risk</td><td class="weeks-cell">6</td><td class="price-cell">22 000</td></tr>
+          <tr><td class="offer-id">C25-015</td><td>Риск инфраструктурных активов при смене режима</td><td>Инфраструктурный инвестор / Risk Committee</td><td class="weeks-cell">6</td><td class="price-cell">25 000</td></tr>
+          <tr><td class="offer-id">C25-016</td><td>Квартальный industry shock brief</td><td>Отраслевая ассоциация / Analytics Director</td><td class="weeks-cell">3</td><td class="price-cell">9 500</td></tr>
+          <tr><td class="offer-id">C25-017</td><td>Настольный tabletop по энергетическому шоку</td><td>Государственный орган / Planning Director</td><td class="weeks-cell">2</td><td class="price-cell">7 500</td></tr>
+          <tr><td class="offer-id">C25-018</td><td>Энергетический бюджет и TCO поставок</td><td>Крупный производитель / CFO</td><td class="weeks-cell">6</td><td class="price-cell">25 000</td></tr>
+          <tr><td class="offer-id">C25-019</td><td>Логистический стресс для критической инфраструктуры</td><td>Порт/аэропорт / Head of Operations</td><td class="weeks-cell">6</td><td class="price-cell">20 000</td></tr>
+          <tr><td class="offer-id">C25-020</td><td>Сценарии отраслевой экспозиции эндаумента</td><td>Университетский эндаумент / CIO</td><td class="weeks-cell">3</td><td class="price-cell">9 500</td></tr>
+          <tr><td class="offer-id">C25-021</td><td>Сценарии безопасности энергоснабжения</td><td>Минэнерго / Energy Policy Director</td><td class="weeks-cell">4</td><td class="price-cell">15 000</td></tr>
+          <tr><td class="offer-id">C25-022</td><td>Интегрированный портфельный стресс-тест</td><td>Суверенный фонд / Strategy Director</td><td class="weeks-cell">8</td><td class="price-cell">30 000</td></tr>
+          <tr><td class="offer-id">C25-023</td><td>Сравнение энергобедности и бюджетной устойчивости</td><td>Международный фонд развития / Country Economist</td><td class="weeks-cell">6</td><td class="price-cell">20 000</td></tr>
+          <tr><td class="offer-id">C25-024</td><td>Маршрутный риск и стоимость фрахта</td><td>Товарный трейдер / Portfolio Risk</td><td class="weeks-cell">4</td><td class="price-cell">18 000</td></tr>
+          <tr><td class="offer-id">C25-025</td><td>Казначейский стресс энергии, инфляции и FX</td><td>Корпоративное казначейство / CFO</td><td class="weeks-cell">8</td><td class="price-cell">25 000</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.8125rem;color:var(--muted);margin-top:.75rem;">
+        Полные описания, deliverables и допущения каждого оффера:
+        <code>marketing/commercial_offers_25/catalog.md</code>
+      </p>
+    </section>
+
+    <!-- 4. КАК ИСПОЛЬЗОВАТЬ -->
+    <section id="process" aria-labelledby="h-process">
+      <h2 id="h-process">4. Как использовать оффер</h2>
+      <div class="steps" role="list">
+        <div class="step" role="listitem">
+          <div class="step-title">Выбрать оффер и проверить гипотезу на discovery</div>
+          <p class="step-desc">Один оффер — один scope. Убедиться, что вопрос клиента покрывается указанными модулями и deliverables.</p>
+        </div>
+        <div class="step" role="listitem">
+          <div class="step-title">Подтвердить роль, procurement route и доступность данных</div>
+          <p class="step-desc">Проверить: есть ли формальный бюджет, кто подписывает, какие ИБ-ограничения, какие данные клиент может предоставить.</p>
+        </div>
+        <div class="step" role="listitem">
+          <div class="step-title">Уточнить scope и deliverables</div>
+          <p class="step-desc">При изменении объёма — отдельная смета. Вне scope: лицензии на данные третьих сторон, юридическая работа, внедрение.</p>
+        </div>
+        <div class="step" role="listitem">
+          <div class="step-title">OSINT-разведка: только публичные факты с источниками</div>
+          <p class="step-desc">Gated-источник — только запрос письменного разрешения. Персональные данные не собираются.</p>
+        </div>
+        <div class="step" role="listitem">
+          <div class="step-title">Передать юридическую часть в Legal Counsel</div>
+          <p class="step-desc">Права на данные, контракт, юрисдикция — подпись только Human Counsel. Агенты контракты не подписывают.</p>
+        </div>
+        <div class="step" role="listitem">
+          <div class="step-title">Lead/human утверждает адресата и решает об отправке</div>
+          <p class="step-desc">Только после явного решения человека. Автоматической рассылки нет.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. КРАСНЫЕ ЛИНИИ -->
+    <section id="redlines" aria-labelledby="h-redlines">
+      <h2 id="h-redlines">5. Что не делаем</h2>
+      <div class="redlines" role="list">
+        <div class="redline" role="listitem"><strong>Нет скрытых сетей</strong>Не ищем «закулисных» связей и не профилируем частных лиц.</div>
+        <div class="redline" role="listitem"><strong>Нет личных контактов</strong>Не скрейпим email/телефоны, не покупаем базы и не используем утечки.</div>
+        <div class="redline" role="listitem"><strong>Нет автоматических писем</strong>Не подаём тендеры и не отправляем письма без явного решения Lead/human.</div>
+        <div class="redline" role="listitem"><strong>Нет ложных claims</strong>Не называем организации клиентами/партнёрами без договора.</div>
+        <div class="redline" role="listitem"><strong>Нет обещаний ROI</strong>Не обещаем выигрыш тендера, экономию, точность или доходность.</div>
+        <div class="redline" role="listitem"><strong>Нет закрытых БД</strong>Не используем закрытые источники без лицензии или письменного разрешения.</div>
+        <div class="redline" role="listitem"><strong>Нет admitted-статуса</strong>admission=false во всех релизах. Прогнозы — RESEARCH_ONLY или CANDIDATE.</div>
+        <div class="redline" role="listitem"><strong>Нет персональных данных</strong>Данные клиента — только агрегированные и добровольно предоставленные.</div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="wrap">
+    <div class="footer-inner">
+      <p class="footer-note">
+        AMFE — исследовательская платформа. <code>admission=false</code>. Все офферы —
+        <code>DRAFT · HYPOTHESIS · sent=false</code>. Не инвестиционная рекомендация.
+        Коммерческие переговоры ведёт владелец; агенты письма не отправляют.
+      </p>
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="science.html">Наука</a>
+        <a href="references.html">Литература</a>
+        <a href="roadmap.html">План</a>
+        <a href="status.html">Статус</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var html=document.documentElement,btn=document.getElementById('themeBtn');
+  try{var t=localStorage.getItem('amfe-theme');if(t==='light'||t==='dark')html.setAttribute('data-theme',t)}catch(e){}
+  if(btn)btn.addEventListener('click',function(){
+    var cur=html.getAttribute('data-theme'),next=cur==='light'?'dark':'light';
+    html.setAttribute('data-theme',next);
+    try{localStorage.setItem('amfe-theme',next)}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Дорожная карта — AMFE</title>
+<meta name="description" content="Дорожная карта проекта AMFE: ворота G1–G6, прогнозный трек C6, backlog P0–P2, волны 21–26 и план до beta 2.0. RESEARCH_ONLY, admission=false.">
+<meta name="theme-color" content="#0a0f1a">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{--bg:#0a0f1a;--panel:#111827;--panel2:#0d1424;--emerald:#10b981;--emerald-d:#059669;--amber:#f59e0b;--amber-d:#d97706;--text:#e9eef6;--muted:#6b7280;--border:rgba(255,255,255,0.07);--font-sans:'Inter',system-ui,-apple-system,sans-serif;--font-mono:'JetBrains Mono','Fira Code',ui-monospace,monospace;--radius:12px;--radius-sm:8px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background-color:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px;line-height:1.65;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(16,185,129,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(16,185,129,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;top:-180px;left:50%;transform:translateX(-50%);width:900px;height:500px;background:radial-gradient(ellipse,rgba(16,185,129,0.07) 0%,transparent 70%);pointer-events:none;z-index:0}
+:root[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--panel2:#f1f4f9;--text:#0f172a;--muted:#52607a;--border:rgba(0,0,0,0.09);--emerald:#047857;--emerald-d:#065f46;--amber:#d97706;--amber-d:#b45309}
+:root[data-theme="light"] body::before{background-image:linear-gradient(rgba(4,120,87,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(4,120,87,0.04) 1px,transparent 1px)}
+:root[data-theme="light"] body::after{background:radial-gradient(ellipse,rgba(4,120,87,0.05) 0%,transparent 70%)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.skip-link{position:absolute;top:-99px;left:16px;background:var(--emerald);color:#000;padding:6px 14px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;z-index:999;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:8px}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(10,15,26,0.88);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid var(--border)}
+:root[data-theme="light"] .site-header{background:rgba(246,248,252,0.90)}
+.header-inner{display:flex;align-items:center;gap:20px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);flex-shrink:0}
+.brand-mark{width:32px;height:32px;color:var(--emerald);flex-shrink:0}
+.brand-dot{fill:var(--amber)}
+.brand-text{font-size:14px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.build-stamp{font-family:var(--font-mono);font-size:11px;color:var(--muted);white-space:nowrap;margin-left:auto}
+.site-header nav{display:flex;gap:2px;flex-wrap:wrap}
+.site-header nav a{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;padding:5px 11px;border-radius:var(--radius-sm);transition:color .15s,background .15s}
+.site-header nav a:hover{color:var(--text);background:rgba(255,255,255,0.06)}
+.site-header nav a.active{color:var(--emerald);background:rgba(16,185,129,0.1)}
+:root[data-theme="light"] .site-header nav a.active{color:var(--emerald);background:rgba(4,120,87,0.1)}
+.lang-switch{display:flex;gap:4px;font-size:12px;font-weight:600}
+.lang-switch .current{color:var(--emerald)}
+.lang-switch a{color:var(--muted);text-decoration:none;transition:color .15s}
+.lang-switch a:hover{color:var(--text)}
+.theme-toggle{background:none;border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex-shrink:0;transition:color .15s,border-color .15s}
+.theme-toggle:hover{color:var(--text);border-color:rgba(255,255,255,0.18)}
+.theme-toggle svg{width:16px;height:16px}
+[data-theme='dark'] .icon-sun,[data-theme='light'] .icon-moon{display:none}
+main{padding:48px 0 80px;position:relative;z-index:1}
+.page-hero{padding:56px 0 40px}
+.kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--emerald);margin-bottom:14px}
+h1{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;color:var(--text);margin-bottom:16px}
+.lead{font-size:15px;color:rgba(233,238,246,0.75);line-height:1.7;max-width:60rem}
+:root[data-theme="light"] .lead{color:var(--muted)}
+section{margin:0 0 3.5rem}
+h2{font-size:1.0625rem;font-weight:700;letter-spacing:-.01em;color:var(--text);margin:2.5rem 0 1.25rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.625rem}
+h2::before{content:'';display:inline-block;width:3px;height:1em;background:linear-gradient(to bottom,var(--emerald),var(--amber));border-radius:2px;flex-shrink:0}
+h3{font-size:.9375rem;font-weight:700;color:var(--text);margin:1.5rem 0 .5rem}
+p{margin:.55rem 0;max-width:62rem}
+a{color:var(--emerald);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:#34d399}
+:root[data-theme="light"] a{color:var(--emerald)}
+:root[data-theme="light"] a:hover{color:var(--emerald-d)}
+code{font-family:var(--font-mono);font-size:.6875rem;background:rgba(255,255,255,0.05);padding:.0625rem .3125rem;border-radius:3px}
+:root[data-theme="light"] code{background:rgba(0,0,0,0.06)}
+.badges{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:1rem 0 1.5rem}
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:4px;background:rgba(107,114,128,0.15);color:var(--muted);border:1px solid rgba(107,114,128,0.25)}
+.badge::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted)}
+.badge-warn{background:rgba(245,158,11,0.12);color:var(--amber);border-color:rgba(245,158,11,0.3);animation:pulse-amber 2.4s ease-in-out infinite}
+.badge-warn::before{background:var(--amber);animation:blink 1.2s step-end infinite}
+.badge-ok{background:rgba(16,185,129,0.12);color:var(--emerald);border-color:rgba(16,185,129,0.3)}
+.badge-ok::before{background:var(--emerald)}
+@keyframes pulse-amber{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}50%{box-shadow:0 0 0 4px rgba(245,158,11,0.12)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.notice{background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.25);border-radius:var(--radius-sm);padding:1rem 1.25rem;margin:1.5rem 0;font-size:.875rem;color:rgba(233,238,246,0.8);line-height:1.6}
+.notice strong{color:var(--amber)}
+:root[data-theme="light"] .notice{color:var(--muted)}
+
+/* gates */
+.gates{display:flex;flex-direction:column;gap:0;margin:1.25rem 0;position:relative}
+.gates::before{content:'';position:absolute;left:1.5rem;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--emerald),var(--amber),rgba(107,114,128,0.3));z-index:0}
+.gate{display:grid;grid-template-columns:3rem 1fr;gap:.75rem 1rem;padding:.875rem 0;position:relative;z-index:1}
+.gate-dot{width:3rem;display:flex;justify-content:center;padding-top:.15rem}
+.gate-dot span{width:1rem;height:1rem;border-radius:50%;border:2px solid var(--emerald);background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.gate-dot span.done{background:var(--emerald);border-color:var(--emerald)}
+.gate-dot span.partial{background:var(--amber);border-color:var(--amber)}
+.gate-dot span.pending{background:var(--bg);border-color:rgba(107,114,128,0.5)}
+.gate-body{}
+.gate-header{display:flex;align-items:center;gap:.625rem;margin-bottom:.35rem;flex-wrap:wrap}
+.gate-name{font-size:.9375rem;font-weight:700;color:var(--text)}
+.gate-status{font-family:var(--font-mono);font-size:.6875rem;font-weight:700;padding:2px 8px;border-radius:3px}
+.gate-status.done{background:rgba(16,185,129,0.12);color:var(--emerald);border:1px solid rgba(16,185,129,0.3)}
+.gate-status.partial{background:rgba(245,158,11,0.12);color:var(--amber);border:1px solid rgba(245,158,11,0.3)}
+.gate-status.pending{background:rgba(107,114,128,0.12);color:var(--muted);border:1px solid rgba(107,114,128,0.25)}
+.gate-desc{font-size:.8125rem;color:var(--muted);line-height:1.6;max-width:60rem}
+
+/* backlog */
+.backlog{display:flex;flex-direction:column;gap:.625rem;margin:1.25rem 0}
+.backlog-item{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.875rem 1.125rem;display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem}
+.backlog-num{font-family:var(--font-mono);font-size:.6875rem;font-weight:700;color:var(--amber);padding-top:.1rem;min-width:1.5rem}
+.backlog-body{}
+.backlog-title{font-size:.875rem;font-weight:700;color:var(--text);margin-bottom:.2rem}
+.backlog-desc{font-size:.8125rem;color:var(--muted);line-height:1.5;margin:0;max-width:none}
+
+/* timeline */
+.timeline{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.75rem;margin:1.25rem 0}
+.tl-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.125rem 1.25rem}
+.tl-label{font-family:var(--font-mono);font-size:.625rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--emerald);margin-bottom:.4rem}
+.tl-label.amber{color:var(--amber)}
+.tl-label.muted{color:var(--muted)}
+.tl-name{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:.4rem}
+.tl-desc{font-size:.8125rem;color:var(--muted);line-height:1.5}
+
+/* progress bar */
+.progress-wrap{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem 1.5rem;margin:1.25rem 0}
+.progress-row{display:flex;align-items:center;gap:1rem;margin-bottom:.875rem}
+.progress-row:last-child{margin-bottom:0}
+.progress-label{font-size:.8125rem;color:var(--text);font-weight:600;min-width:10rem;flex-shrink:0}
+.progress-bar-wrap{flex:1;height:.5rem;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden}
+.progress-bar{height:100%;border-radius:4px;transition:width .3s ease}
+.progress-bar.green{background:var(--emerald)}
+.progress-bar.amber{background:var(--amber)}
+.progress-bar.gray{background:rgba(107,114,128,0.4)}
+.progress-val{font-family:var(--font-mono);font-size:.75rem;color:var(--muted);min-width:3.5rem;text-align:right;flex-shrink:0}
+
+.site-footer{border-top:1px solid var(--border);padding:2rem 0;margin-top:4rem;position:relative;z-index:1}
+.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;align-items:center}
+.footer-note{font-size:.75rem;color:var(--muted);line-height:1.6;max-width:40rem}
+.footer-links{display:flex;gap:1rem}
+.footer-links a{font-size:.75rem;color:var(--muted);text-decoration:none}
+.footer-links a:hover{color:var(--text)}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Перейти к содержимому</a>
+
+<header class="site-header" role="banner">
+  <div class="wrap">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="AMFE — на главную">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="7" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="0.75" stroke-dasharray="3 3"/>
+          <circle cx="16" cy="4"  r="2" fill="currentColor" opacity=".5"/>
+          <circle cx="28" cy="22" r="2" fill="currentColor" opacity=".5"/>
+          <circle cx="4"  cy="22" r="2" fill="currentColor" opacity=".5"/>
+          <line x1="16" y1="4"  x2="16" y2="9"  stroke="currentColor" stroke-width="1"/>
+          <line x1="28" y1="22" x2="23" y2="19" stroke="currentColor" stroke-width="1"/>
+          <line x1="4"  y1="22" x2="9"  y2="19" stroke="currentColor" stroke-width="1"/>
+          <circle cx="16" cy="16" r="2" class="brand-dot"/>
+        </svg>
+        <span class="brand-text">AMFE</span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="science.html">Наука</a>
+        <a href="references.html">Литература</a>
+        <a href="commercial.html">Коммерция</a>
+        <a href="roadmap.html" class="active" aria-current="page">План</a>
+        <a href="status.html">Статус</a>
+        <a href="products.html">Продукты</a>
+      </nav>
+      <div class="lang-switch">
+        <span class="current">RU</span>
+        <span style="color:var(--border)">|</span>
+        <a href="en/roadmap.html">EN</a>
+      </div>
+      <button class="theme-toggle" id="themeBtn" aria-label="Переключить тему">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+        <svg class="icon-sun"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <span class="build-stamp">2026-12-08</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="page-hero">
+      <p class="kicker">AMFE · Дорожная карта</p>
+      <h1>Где мы и что дальше</h1>
+      <p class="lead">
+        26 волн, 480 коммитов, ворота G1–G5 пройдены как research-прототипы. Впереди — G6:
+        beta 2.0, внешний аудит, первые клиенты. <code>admission=false</code> сохраняется
+        до прохождения C6-гейта (~2027-05-07) и 8 независимых исходов.
+      </p>
+      <div class="badges">
+        <span class="badge badge-ok">G1–G3 пройдены</span>
+        <span class="badge badge-warn">G4 не активирован</span>
+        <span class="badge badge-ok">G5 research-прототипы готовы</span>
+        <span class="badge badge-warn">C6: 0/12 · 1/4 · ~2027-05-07</span>
+      </div>
+    </div>
+
+    <!-- 1. ВОРОТА G1–G6 -->
+    <section id="gates" aria-labelledby="h-gates">
+      <h2 id="h-gates">1. Ворота интеграции G1–G6</h2>
+      <div class="gates" role="list" aria-label="Ворота интеграции">
+
+        <div class="gate" role="listitem">
+          <div class="gate-dot"><span class="done" aria-label="Пройден"></span></div>
+          <div class="gate-body">
+            <div class="gate-header">
+              <span class="gate-name">G1 — Контракты</span>
+              <span class="gate-status done">ПРОЙДЕН · волна 21</span>
+            </div>
+            <p class="gate-desc">Контракты данных/ID/реестр моделей. P2 0.2 на OECD 2025 запущен. Каркас рынков + нефть, агро-архетип, финансы, ABM, обучение — research-прототипы. 142 теста.</p>
+          </div>
+        </div>
+
+        <div class="gate" role="listitem">
+          <div class="gate-dot"><span class="done" aria-label="Пройден"></span></div>
+          <div class="gate-body">
+            <div class="gate-header">
+              <span class="gate-name">G2 — Модули MVP</span>
+              <span class="gate-status done">ПРОЙДЕН · волна 22</span>
+            </div>
+            <p class="gate-desc">Oil MVP + бэктест (direction 3/3, MAE 13,04 vs 21,00). Мосты цена→MRIO и агро→MRIO. ABM→SFC: 8/8 PASS. Forecast API v1. Реестр 5 модулей.</p>
+          </div>
+        </div>
+
+        <div class="gate" role="listitem">
+          <div class="gate-dot"><span class="done" aria-label="Пройден"></span></div>
+          <div class="gate-body">
+            <div class="gate-header">
+              <span class="gate-name">G3 — Интеграция</span>
+              <span class="gate-status done">ПРОЙДЕН · волна 23</span>
+            </div>
+            <p class="gate-desc">PIT-калибровка нефти (OOS_PASS, MAE 12,04 vs 13,04). Количественный канал (−2,23%/−2,51%). API v2 + паспорта. Реестр источников (3/15 VERIFIED). Агро-валидация WEAK_SUPPORT. Внешняя проверка G2: 9/9 PASS, 69 чисел, 0 замечаний.</p>
+          </div>
+        </div>
+
+        <div class="gate" role="listitem">
+          <div class="gate-dot"><span class="partial" aria-label="Частично"></span></div>
+          <div class="gate-body">
+            <div class="gate-header">
+              <span class="gate-name">G4 — Walk-forward</span>
+              <span class="gate-status partial">НЕ АКТИВИРОВАН · волны 24–26</span>
+            </div>
+            <p class="gate-desc">
+              Артефакты готовы: нефть v3 OOS_PARTIAL (peak MAE −37%), поведенческий MVP спроса,
+              PIT 1990–1996, ревью G3, D4 RESEARCH_ONLY зафиксирован, подпись docs/160
+              — SIGNED_BY_HUMAN 2026-11-20.<br>
+              <strong>Почему не активирован:</strong> предрегистрация 0.3 — PROPOSED (не активирована
+              владельцем); V2 — NOT_CONFIRMED; C4 — FAIL (1,0775). Решение владельца B
+              2026-11-21: не активировать. Ворота G4 остаются открытыми.
+            </p>
+          </div>
+        </div>
+
+        <div class="gate" role="listitem">
+          <div class="gate-dot"><span class="done" aria-label="Готово как прототипы"></span></div>
+          <div class="gate-body">
+            <div class="gate-header">
+              <span class="gate-name">G5 — Продукты</span>
+              <span class="gate-status done">RESEARCH-ПРОТОТИПЫ · волны 25–26</span>
+            </div>
+            <p class="gate-desc">Forecast API v2 + живой шлюз. Client Pack v2 (Ормуз→США). FLAKS MVP + пилот. Simulator UI. Внешний scorecard прогнозов. Мост «прогноз→мир». Горизонты v5 (29 оценено). Блоки 8/11/16, газ/LNG. Маркетинг нефтегаз. Всё — research-прототипы; beta/SLA/аудит — впереди.</p>
+          </div>
+        </div>
+
+        <div class="gate" role="listitem">
+          <div class="gate-dot"><span class="pending" aria-label="Впереди"></span></div>
+          <div class="gate-body">
+            <div class="gate-header">
+              <span class="gate-name">G6 — Beta 2.0</span>
+              <span class="gate-status pending">ВПЕРЕДИ · месяцы 4–6</span>
+            </div>
+            <p class="gate-desc">G6-prep выполнен (волна 26): README/docs164 синхронизированы. Осталось: внешний аудит, beta-пользователи, обратная связь, SLA, документация для клиента, юридические формулировки, первые платящие клиенты.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. ПРОГРЕСС ПРОГНОЗНОГО ТРЕКА -->
+    <section id="forecast" aria-labelledby="h-forecast">
+      <h2 id="h-forecast">2. Прогнозный трек: лестница C6</h2>
+      <p>
+        C6-гейт требует 12 разрешённых прогнозов и ≥ 4 целевых периодов. Прогнозы копятся
+        только в реальные релизные недели — ускорить нельзя.
+      </p>
+      <div class="progress-wrap" aria-label="Прогресс C6-гейта">
+        <div class="progress-row">
+          <span class="progress-label">C6 прогнозы</span>
+          <div class="progress-bar-wrap"><div class="progress-bar amber" style="width:0%"></div></div>
+          <span class="progress-val">0 / 12</span>
+        </div>
+        <div class="progress-row">
+          <span class="progress-label">C6 периоды</span>
+          <div class="progress-bar-wrap"><div class="progress-bar amber" style="width:25%"></div></div>
+          <span class="progress-val">1 / 4</span>
+        </div>
+        <div class="progress-row">
+          <span class="progress-label">T1 C4 (RMSE W1_EXT)</span>
+          <div class="progress-bar-wrap"><div class="progress-bar amber" style="width:48%"></div></div>
+          <span class="progress-val">1,0775 / ≤1,0</span>
+        </div>
+        <div class="progress-row">
+          <span class="progress-label">REGIME_V4 C4</span>
+          <div class="progress-bar-wrap"><div class="progress-bar green" style="width:97%"></div></div>
+          <span class="progress-val">0,9734 PASS</span>
+        </div>
+        <div class="progress-row">
+          <span class="progress-label">Forward-журнал строк</span>
+          <div class="progress-bar-wrap"><div class="progress-bar green" style="width:92%"></div></div>
+          <span class="progress-val">11 строк</span>
+        </div>
+      </div>
+      <div class="notice" role="note">
+        <strong>Оценка даты C6-гейта: 2027-05-07.</strong> После — возможен <code>LIMITED_DEPLOYMENT</code>
+        (Q2 2027). <code>ACTIVE</code> — не раньше 2027+ и только при 8 независимых исходах и
+        потолках протокола.
+      </div>
+
+      <h3>Кандидаты по статусам</h3>
+      <div class="timeline" role="list">
+        <div class="tl-card" role="listitem">
+          <div class="tl-label">T1 CPI h=1</div>
+          <div class="tl-name">CANDIDATE</div>
+          <div class="tl-desc">C1/C2/C5 PASS. C4 FAIL: RMSE W1_EXT 1,0775. Не SHADOW_TEST.</div>
+        </div>
+        <div class="tl-card" role="listitem">
+          <div class="tl-label">ENSEMBLE_REGIME_V4</div>
+          <div class="tl-name">SHADOW_TEST</div>
+          <div class="tl-desc">C1/C2/C4/C5 PASS. C4 CRPS 0,9188/0,9819. C2 W1 p=0,0249/0,0566 — на границе. C6: 0/12.</div>
+        </div>
+        <div class="tl-card" role="listitem">
+          <div class="tl-label">T3 рецессия</div>
+          <div class="tl-name">CANDIDATE</div>
+          <div class="tl-desc">C1/C2 FAIL. C5 PASS. Следующий шаг: исправить C1/C2.</div>
+        </div>
+        <div class="tl-card" role="listitem">
+          <div class="tl-label amber">T2 SPF + NOT_SPF</div>
+          <div class="tl-name">CANDIDATE / NOT_EVALUATED</div>
+          <div class="tl-desc">T2_SPF: C2 W1 p&lt;0,05, h=1 NOT_AVAILABLE. T2_NOT_SPF: хвосты исправлены (unit-bug D-147). Вне допуска.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BACKLOG -->
+    <section id="backlog" aria-labelledby="h-backlog">
+      <h2 id="h-backlog">3. Приоритизированный backlog</h2>
+
+      <h3>P0 — Следующий шаг (волна 27+, G6-prep → G6)</h3>
+      <div class="backlog" role="list">
+        <div class="backlog-item" role="listitem">
+          <div class="backlog-num">1</div>
+          <div class="backlog-body">
+            <div class="backlog-title">Активировать предрегистрацию 0.3 и провести независимую V2</div>
+            <p class="backlog-desc">Владелец активирует prereg (сейчас PROPOSED). Независимая V2-проверка (сейчас NOT_CONFIRMED). Только после этого G4 может быть закрыт. Приёмка: активированный prereg + V2-отчёт + запись в signoff-реестре.</p>
+          </div>
+        </div>
+        <div class="backlog-item" role="listitem">
+          <div class="backlog-num">2</div>
+          <div class="backlog-body">
+            <div class="backlog-title">C6-журнал: накапливать релизные недели</div>
+            <p class="backlog-desc">Сейчас 0/12 прогнозов, 1/4 периода. Ориентир ~2027-05-07. Не ускорять искусственно — только реальные релизные недели.</p>
+          </div>
+        </div>
+        <div class="backlog-item" role="listitem">
+          <div class="backlog-num">3</div>
+          <div class="backlog-body">
+            <div class="backlog-title">T1 C4: зафиксировать потолок или предрегистрировать нового кандидата</div>
+            <p class="backlog-desc">T1 FAIL по C4 RMSE (1,0775 > порога). Варианты: оставить CANDIDATE с пометкой «до новых данных» или предрегистрировать нового кандидата (не переписывать прошлые отчёты).</p>
+          </div>
+        </div>
+        <div class="backlog-item" role="listitem">
+          <div class="backlog-num">4</div>
+          <div class="backlog-body">
+            <div class="backlog-title">Release-гигиена: два предупреждения release_check</div>
+            <p class="backlog-desc"><code>frozen.r2_gate_fact</code> и <code>reports.references_current</code> объяснены в docs/198. Менять frozen-артефакты нельзя — только документировать и чистить на следующем релизе P2.</p>
+          </div>
+        </div>
+        <div class="backlog-item" role="listitem">
+          <div class="backlog-num">5</div>
+          <div class="backlog-body">
+            <div class="backlog-title">Перегенерировать G5-продукты после любых изменений чисел</div>
+            <p class="backlog-desc">API, Client Pack, сайт, FLAKS/Simulator демо — пересобрать после любых изменений чисел или паспортов модулей.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>P1 — Продукты и данные (G5, волны 25–27)</h3>
+      <div class="backlog" role="list">
+        <div class="backlog-item" role="listitem">
+          <div class="backlog-num">6</div>
+          <div class="backlog-body">
+            <div class="backlog-title">Forecast API как сервис: SLA, публичная спека v2, мониторинг</div>
+            <p class="backlog-desc">Шлюз с ключами/квотами уже есть (docs/183). Осталось: SLA, публичный OpenAPI v2, мониторинг и alerting.</p>
+          </div>
+        </div>
+        <div class="backlog-item" role="listitem">
+          <div class="backlog-num">7</div>
+          <div class="backlog-body">
+            <div class="backlog-title">FLAKS: масштабирование и повторные пилоты</div>
+            <p class="backlog-desc">MVP и пилот на реальных данных готовы (docs/184, docs/189). Следующий шаг: повторные пилоты с реальными клиентами, SCM-интеграция.</p>
+          </div>
+        </div>
+        <div class="backlog-item" role="listitem">
+          <div class="backlog-num">8</div>
+          <div class="backlog-body">
+            <div class="backlog-title">Simulator UI: демо для корпоративного клиента</div>
+            <p class="backlog-desc">MVP готов (docs/192). Осталось: демо под корпоративный сценарий, связка с ABM/SFC-сценариями реальных данных.</p>
+          </div>
+        </div>
+        <div class="backlog-item" role="listitem">
+          <div class="backlog-num">9</div>
+          <div class="backlog-body">
+            <div class="backlog-title">Верификация источников: поднять VERIFIED с 3/15</div>
+            <p class="backlog-desc">Приоритет: USDA PSD, FAO, Comtrade, Eurostat (FIGARO), WIOD. FRED/ALFRED уже частично. Лицензионная матрица совместимости.</p>
+          </div>
+        </div>
+        <div class="backlog-item" role="listitem">
+          <div class="backlog-num">10</div>
+          <div class="backlog-body">
+            <div class="backlog-title">Микро/мезо-слой: фирмы, домохозяйства, труд, ТНК</div>
+            <p class="backlog-desc">Поведенческие домохозяйства, труд/логистика как поведенческие блоки. ТНК: DESIGN_ONLY → контракт + прототип.</p>
+          </div>
+        </div>
+        <div class="backlog-item" role="listitem">
+          <div class="backlog-num">11</div>
+          <div class="backlog-body">
+            <div class="backlog-title">Инфраструктура данных: event bus, audit journal, real-time</div>
+            <p class="backlog-desc">Event bus и audit journal не реализованы. PIT-винтажи не-US данных. Data lake/warehouse (логически).</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>P2 — Масштаб (G6, месяцы 4–6)</h3>
+      <div class="backlog" role="list">
+        <div class="backlog-item" role="listitem">
+          <div class="backlog-num">12</div>
+          <div class="backlog-body">
+            <div class="backlog-title">Beta 2.0: внешний аудит и beta-пользователи</div>
+            <p class="backlog-desc">Внешний независимый аудит (не LLM-ревью). Beta-пользователи с обратной связью. Стабильность, документация для клиента, юридические формулировки.</p>
+          </div>
+        </div>
+        <div class="backlog-item" role="listitem">
+          <div class="backlog-num">13</div>
+          <div class="backlog-body">
+            <div class="backlog-title">Первые платящие клиенты</div>
+            <p class="backlog-desc">Пилоты по Client Pack / FLAKS / Simulator. Метрики пользы: время принятия решения, качество сценарного анализа. Не «точность прогноза».</p>
+          </div>
+        </div>
+        <div class="backlog-item" role="listitem">
+          <div class="backlog-num">14</div>
+          <div class="backlog-body">
+            <div class="backlog-title">Допуск ACTIVE — только после C6 и 8 независимых исходов</div>
+            <p class="backlog-desc">Это не продуктовая задача и не цель «любой ценой». C6-гейт → LIMITED_DEPLOYMENT → 8 исходов → ACTIVE. Ускорение не предусмотрено протоколом.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ВОЛНЫ -->
+    <section id="waves" aria-labelledby="h-waves">
+      <h2 id="h-waves">4. Выполненные волны</h2>
+      <div class="timeline" role="list">
+        <div class="tl-card" role="listitem">
+          <div class="tl-label">Волны 1–20</div>
+          <div class="tl-name">Этапы 1–9: прототипы</div>
+          <div class="tl-desc">SFC-ядро, международные счета, ресурсы, динамика, мониторинг, интеграция. P2 0.1 (FIGARO/OECD). Прогнозный трек: данные, протоколы v1–v4, первая OOS-оценка.</div>
+        </div>
+        <div class="tl-card" role="listitem">
+          <div class="tl-label">Волна 21 · G1</div>
+          <div class="tl-name">Контракты и модули</div>
+          <div class="tl-desc">P2 0.2 на OECD 2025 (81×50). Каркас рынков + нефть. Агро + соя. Финансы. ABM. Обучение. 142 теста.</div>
+        </div>
+        <div class="tl-card" role="listitem">
+          <div class="tl-label">Волна 22 · G2</div>
+          <div class="tl-name">Мосты и API</div>
+          <div class="tl-desc">Мосты цена→MRIO, агро→MRIO, ABM→SFC. Бэктест нефти. Forecast API v1. Реестр 6 модулей.</div>
+        </div>
+        <div class="tl-card" role="listitem">
+          <div class="tl-label">Волна 23 · G3</div>
+          <div class="tl-name">Калибровка и проверка</div>
+          <div class="tl-desc">PIT-калибровка нефти. Количественный канал. API v2 + паспорта. Реестр источников. Агро-валидация. Внешняя проверка G2: 9/9 PASS.</div>
+        </div>
+        <div class="tl-card" role="listitem">
+          <div class="tl-label">Волна 24 · G4</div>
+          <div class="tl-name">Нефть v3 + D4</div>
+          <div class="tl-desc">Реальные ряды EIA (474 набл.). Режимы acute/prolonged. OOS_PARTIAL: peak MAE 8,00 vs 12,73. D4 зафиксирован RESEARCH_ONLY. CI research-regression.</div>
+        </div>
+        <div class="tl-card" role="listitem">
+          <div class="tl-label">Волны 25–26 · G5+G6-prep</div>
+          <div class="tl-name">Продукты и синхронизация</div>
+          <div class="tl-desc">Forecast API v2 + шлюз. Client Pack v2. FLAKS MVP/пилот. Simulator UI. Scorecard. Мост. Горизонты v5. Газ/LNG. Подпись docs/160. G6-prep: README/docs164 синхронизированы.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="wrap">
+    <div class="footer-inner">
+      <p class="footer-note">
+        AMFE — исследовательская платформа. <code>admission=false</code>. 480 коммитов, 26 волн,
+        131 тест. Дорожная карта и статус: docs/164, docs/198, docs/199.
+      </p>
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="science.html">Наука</a>
+        <a href="commercial.html">Коммерция</a>
+        <a href="status.html">Статус</a>
+        <a href="products.html">Продукты</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var html=document.documentElement,btn=document.getElementById('themeBtn');
+  try{var t=localStorage.getItem('amfe-theme');if(t==='light'||t==='dark')html.setAttribute('data-theme',t)}catch(e){}
+  if(btn)btn.addEventListener('click',function(){
+    var cur=html.getAttribute('data-theme'),next=cur==='light'?'dark':'light';
+    html.setAttribute('data-theme',next);
+    try{localStorage.setItem('amfe-theme',next)}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
