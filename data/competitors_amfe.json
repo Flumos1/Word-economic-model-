@@ -1,0 +1,609 @@
+{
+  "updated": "2026-12-08",
+  "note": "Баллы 0–5 — оценка автора проекта, а не измерение. Факты о конкурентах сверены по их публичным сайтам и документации декабрь 2026. Баллы AMFE выставлены строже собственных: занижать себя лучше, чем завышать. Оценка автора, не внешний аудит.",
+  "note_en": "Scores 0–5 are the project author's assessment, not a measurement. Competitor facts cross-checked against public websites and documentation, December 2026. AMFE scores held to a stricter standard: underrating self is safer than overrating. Author's assessment, not an external audit.",
+  "criteria": [
+    {
+      "id": "valid",
+      "ru": "Проверка на данных",
+      "en": "Testing against data",
+      "w_research": 15,
+      "w_client": 5,
+      "rubric": [
+        { "level": 0, "ru": "нет проверки вне выборки", "en": "no out-of-sample testing" },
+        { "level": 1, "ru": "только описание метода или in-sample", "en": "method description only or in-sample" },
+        { "level": 2, "ru": "OOS-бэктест на одной базе, без протокола до расчёта", "en": "OOS backtest on one base, no pre-registered protocol" },
+        { "level": 3, "ru": "OOS на двух и более независимых базах ИЛИ протокол зафиксирован до расчёта", "en": "OOS on two+ independent bases OR protocol pre-registered before calculation" },
+        { "level": 4, "ru": "OOS на двух+ базах, протокол до расчёта, отрицательные результаты опубликованы", "en": "OOS on two+ bases, pre-registered protocol, negative results published" },
+        { "level": 5, "ru": "то же + не менее трёх реализованных прогнозов со скорингом ИЛИ внешнее воспроизведение", "en": "same + at least three realised forecasts with scoring OR external replication" }
+      ]
+    },
+    {
+      "id": "transp",
+      "ru": "Прозрачность методики",
+      "en": "Methodological transparency",
+      "w_research": 10,
+      "w_client": 5,
+      "rubric": [
+        { "level": 0, "ru": "закрыто полностью", "en": "fully closed" },
+        { "level": 1, "ru": "словесное описание без формул", "en": "verbal description without formulas" },
+        { "level": 2, "ru": "формулы без параметров и данных", "en": "formulas without parameters or data" },
+        { "level": 3, "ru": "формулы и параметры открыты, данные и код закрыты", "en": "formulas and parameters open, data and code closed" },
+        { "level": 4, "ru": "формулы, параметры, протоколы открыты; данные частично; код закрыт", "en": "formulas, parameters, protocols open; data partly; code closed" },
+        { "level": 5, "ru": "формулы, параметры, протоколы, данные и код открыты полностью", "en": "formulas, parameters, protocols, data and code fully open" }
+      ]
+    },
+    {
+      "id": "science",
+      "ru": "Научная модель",
+      "en": "Scientific model",
+      "w_research": 10,
+      "w_client": 5,
+      "rubric": [
+        { "level": 0, "ru": "нет структурной модели", "en": "no structural model" },
+        { "level": 1, "ru": "эвристика или экспертная система", "en": "heuristic or expert system" },
+        { "level": 2, "ru": "стандартная модель из литературы без собственной калибровки", "en": "standard literature model without own calibration" },
+        { "level": 3, "ru": "структурная модель с калиброванными параметрами и интервалами", "en": "structural model with calibrated parameters and intervals" },
+        { "level": 4, "ru": "то же + протестирована на нескольких проверочных наборах", "en": "same + tested on several validation sets" },
+        { "level": 5, "ru": "то же + внешняя рецензия или рецензируемая публикация", "en": "same + external peer review or peer-reviewed publication" }
+      ]
+    },
+    {
+      "id": "cover",
+      "ru": "Охват стран",
+      "en": "Country coverage",
+      "w_research": 8,
+      "w_client": 15,
+      "rubric": [
+        { "level": 0, "ru": "нет или 1 страна", "en": "none or 1 country" },
+        { "level": 1, "ru": "2–19 стран", "en": "2–19 countries" },
+        { "level": 2, "ru": "20–49 стран", "en": "20–49 countries" },
+        { "level": 3, "ru": "50–99 стран", "en": "50–99 countries" },
+        { "level": 4, "ru": "100–149 стран", "en": "100–149 countries" },
+        { "level": 5, "ru": "150+ стран; публично доступно", "en": "150+ countries; publicly accessible" }
+      ]
+    },
+    {
+      "id": "data",
+      "ru": "Глубина данных",
+      "en": "Depth of data",
+      "w_research": 12,
+      "w_client": 20,
+      "rubric": [
+        { "level": 0, "ru": "нет данных или только агрегаты", "en": "no data or aggregates only" },
+        { "level": 1, "ru": "до 50 показателей, без PIT-архива", "en": "up to 50 indicators, no PIT archive" },
+        { "level": 2, "ru": "50–150 показателей, без независимой проверки", "en": "50–150 indicators, no independent cross-check" },
+        { "level": 3, "ru": "150+ показателей, частичная PIT-реконструкция, 10–30% без подтверждения", "en": "150+ indicators, partial PIT reconstruction, 10–30% unconfirmed" },
+        { "level": 4, "ru": "150+ показателей, PIT-архивы, менее 10% без подтверждения, независимая сверка", "en": "150+ indicators, PIT archives, under 10% unconfirmed, independent cross-check" },
+        { "level": 5, "ru": "то же + закрытые/платные источники уровня BIS, Janes; реальное время", "en": "same + closed/paid sources at BIS/Janes level; real-time" }
+      ]
+    },
+    {
+      "id": "freq",
+      "ru": "Частота обновления",
+      "en": "Update frequency",
+      "w_research": 8,
+      "w_client": 15,
+      "rubric": [
+        { "level": 0, "ru": "разово или устарело", "en": "one-off or stale" },
+        { "level": 1, "ru": "ежегодно или по запросу", "en": "annually or on request" },
+        { "level": 2, "ru": "ежеквартально; журнал обновлений", "en": "quarterly; update log" },
+        { "level": 3, "ru": "ежемесячно; не менее трёх прогонов подряд зафиксировано", "en": "monthly; at least three consecutive runs logged" },
+        { "level": 4, "ru": "еженедельно или непрерывно", "en": "weekly or continuous" },
+        { "level": 5, "ru": "в реальном времени или по событию", "en": "real-time or event-driven" }
+      ]
+    },
+    {
+      "id": "forecast",
+      "ru": "Реализованные прогнозы",
+      "en": "Realised forecasts",
+      "w_research": 12,
+      "w_client": 10,
+      "rubric": [
+        { "level": 0, "ru": "нет прогнозов", "en": "no forecasts" },
+        { "level": 1, "ru": "прогнозы без журнала и без скоринга", "en": "forecasts without log or scoring" },
+        { "level": 2, "ru": "публичные прогнозы, зафиксированы до исхода, без систематического скоринга", "en": "public forecasts fixed before outcome, no systematic scoring" },
+        { "level": 3, "ru": "журнал с фиксацией до исхода и скорингом ≥3 реализованных прогнозов", "en": "log fixed before outcome with scoring of ≥3 realised forecasts" },
+        { "level": 4, "ru": "то же + регулярный поток ≥12 в год", "en": "same + regular flow ≥12 per year" },
+        { "level": 5, "ru": "то же + доказанное превосходство над ориентиром на нескольких горизонтах", "en": "same + proven superiority over baseline across multiple horizons" }
+      ]
+    },
+    {
+      "id": "staff",
+      "ru": "Команда / ресурсы",
+      "en": "Team / resources",
+      "w_research": 5,
+      "w_client": 10,
+      "rubric": [
+        { "level": 0, "ru": "нет публичной информации", "en": "no public information" },
+        { "level": 1, "ru": "1–2 человека, независимый исследователь", "en": "1–2 people, independent researcher" },
+        { "level": 2, "ru": "небольшая команда 3–10, академический или некоммерческий контекст", "en": "small team 3–10, academic or non-profit context" },
+        { "level": 3, "ru": "10–50 аналитиков, коммерческий продукт", "en": "10–50 analysts, commercial product" },
+        { "level": 4, "ru": "50–200 аналитиков, институциональные ресурсы", "en": "50–200 analysts, institutional resources" },
+        { "level": 5, "ru": "200+ аналитиков, многолетняя институциональная история", "en": "200+ analysts, multi-decade institutional history" }
+      ]
+    },
+    {
+      "id": "access",
+      "ru": "Доступность / API",
+      "en": "Accessibility / API",
+      "w_research": 10,
+      "w_client": 10,
+      "rubric": [
+        { "level": 0, "ru": "нет публичного доступа", "en": "no public access" },
+        { "level": 1, "ru": "только отчёты по запросу / закрытая подписка", "en": "reports on request / closed subscription only" },
+        { "level": 2, "ru": "публичные сводные отчёты без данных", "en": "public summary reports without data" },
+        { "level": 3, "ru": "данные доступны через платформу/портал, нет API", "en": "data accessible via platform/portal, no API" },
+        { "level": 4, "ru": "API или экспорт данных; клиентский пакет", "en": "API or data export; client pack" },
+        { "level": 5, "ru": "открытый API с документацией; SDK; реальное время", "en": "open API with documentation; SDK; real-time" }
+      ]
+    },
+    {
+      "id": "brand",
+      "ru": "Бренд / доверие",
+      "en": "Brand / trust",
+      "w_research": 10,
+      "w_client": 5,
+      "rubric": [
+        { "level": 0, "ru": "нет публичного присутствия", "en": "no public presence" },
+        { "level": 1, "ru": "сайт без внешних упоминаний", "en": "website without external mentions" },
+        { "level": 2, "ru": "упоминания в отраслевых СМИ или академических работах", "en": "mentions in industry press or academic work" },
+        { "level": 3, "ru": "регулярные цитаты в деловой прессе; признанный региональный авторитет", "en": "regular citations in business press; recognised regional authority" },
+        { "level": 4, "ru": "регулярные цитаты в Bloomberg/Reuters/FT; клиентская база Fortune-500", "en": "regular citations in Bloomberg/Reuters/FT; Fortune-500 client base" },
+        { "level": 5, "ru": "стандарт отрасли; цитируется центробанками и МВФ; Нобелевские лауреаты в составе", "en": "industry standard; cited by central banks and IMF; Nobel laureates on staff" }
+      ]
+    }
+  ],
+  "orgs": [
+    {
+      "id": "imf_weo",
+      "name": "IMF — World Economic Outlook",
+      "country": "INT",
+      "url": "https://www.imf.org/en/Publications/WEO",
+      "scores": {
+        "valid":    4,
+        "transp":   4,
+        "science":  5,
+        "cover":    5,
+        "data":     5,
+        "freq":     2,
+        "forecast": 3,
+        "staff":    5,
+        "access":   3,
+        "brand":    5
+      },
+      "evidence": {
+        "valid":    "WEO публикует retro-сравнения прогнозов WEO со свершившимися фактами (IMF WEO Forecast Errors, 2018); отрицательные результаты известны (систематическое завышение роста). Нет полного pre-registration.",
+        "transp":   "Методологические приложения WEO открыты; WEO Models описаны в рабочих документах МВФ; параметры частично открыты через GIMF/GPM документацию.",
+        "science":  "GIMF (Global Integrated Monetary and Fiscal Model) — структурная DSGE; GPM — global projection model; рецензируемые публикации сотрудников.",
+        "cover":    "190 стран охвачено; публично доступно на imf.org.",
+        "data":     "World Economic Outlook Database — 190+ стран, десятки показателей, PIT-архив через ALFRED/WEO-архивы доступен; платный доступ к детальным данным через IMF Data.",
+        "freq":     "Два выпуска в год (апрель, октябрь) + World Economic Outlook Updates (январь, июль) — итого 4 раза в год.",
+        "forecast": "Публичные прогнозы зафиксированы; скоринг систематический в академических работах (Timmermann 2007, IMF WP/2018). ≥3 реализованных со скорингом — да.",
+        "staff":    "МВФ: ~3000 сотрудников, ~1000 экономистов; многолетняя институция с 1944 года.",
+        "access":   "imf.org: бесплатные сводные данные, портал данных; API через IMF Data; нет полного open API.",
+        "brand":    "Глобальный стандарт; цитируется всеми центробанками; ключевой авторитет G20/G7."
+      }
+    },
+    {
+      "id": "wb_gep",
+      "name": "World Bank — Global Economic Prospects",
+      "country": "INT",
+      "url": "https://www.worldbank.org/en/publication/global-economic-prospects",
+      "scores": {
+        "valid":    3,
+        "transp":   4,
+        "science":  4,
+        "cover":    5,
+        "data":     5,
+        "freq":     2,
+        "forecast": 2,
+        "staff":    5,
+        "access":   4,
+        "brand":    5
+      },
+      "evidence": {
+        "valid":    "GEP публикует анализ ошибок прогнозов (Global Economic Prospects 2016 paper on forecast errors); нет полной предрегистрации протоколов.",
+        "transp":   "Методология частично описана; макро-модели (MFMod) задокументированы в рабочих документах WB; параметры не все открыты.",
+        "science":  "MFMod — структурная макро-модель; EM-компонент WBGEM. Рецензируемые публикации сотрудников. Нет полного внешнего аудита модели.",
+        "cover":    "189 стран-членов; World Development Indicators — публичная база данных.",
+        "data":     "World Development Indicators (WDI) — 1400+ показателей, 217 стран, бесплатно; Microdata Library; PIT через API частично.",
+        "freq":     "Два выпуска GEP в год (январь, июнь); WDI обновляется ежеквартально.",
+        "forecast": "Публичные прогнозы ВВП/инфляции зафиксированы; систематический скоринг реализованных прогнозов не стандартизирован публично.",
+        "staff":    "Всемирный банк: ~15 000 сотрудников; Development Economics: сотни аналитиков.",
+        "access":   "data.worldbank.org: открытый API v2 с документацией; WDI-пакет на R/Python. Прогнозные данные частично.",
+        "brand":    "Глобальный авторитет; данные WDI — стандарт для исследований; цитируется всеми."
+      }
+    },
+    {
+      "id": "oxford_econ",
+      "name": "Oxford Economics — Global Economic Model",
+      "country": "GBR",
+      "url": "https://www.oxfordeconomics.com/global-economic-model/",
+      "scores": {
+        "valid":    3,
+        "transp":   2,
+        "science":  4,
+        "cover":    5,
+        "data":     4,
+        "freq":     4,
+        "forecast": 3,
+        "staff":    4,
+        "access":   3,
+        "brand":    4
+      },
+      "evidence": {
+        "valid":    "Oxford Economics публикует forecast accuracy reports ежегодно; OOS-тестирование задокументировано для ключевых переменных; полной предрегистрации нет.",
+        "transp":   "Global Model описан в маркетинговых материалах; формулы не открыты публично; код и параметры закрыты.",
+        "science":  "Структурная макро-модель с 80 странами; интегрирован с отраслевыми моделями; параметры калиброваны. Нет полного внешнего рецензирования.",
+        "cover":    "80+ стран в полном Global Model; дополнительные страны через агрегаты регионов.",
+        "data":     "Глубокий архив: 200+ показателей на страну; PIT-архив для подписчиков; собственные данные + Bloomberg/CEIC.",
+        "freq":     "Еженедельные и ежемесячные обновления для подписчиков; Global Model прогоняется еженедельно.",
+        "forecast": "Публичные прогнозы публикуются; скоринг реализованных прогнозов в ежегодных отчётах; ≥3 подтверждённых с оценкой.",
+        "staff":    "Oxford Economics: ~300 аналитиков и экономистов по всему миру.",
+        "access":   "Платная подписка; портал с данными; нет публичного API; клиентские пакеты.",
+        "brand":    "Регулярные цитаты в FT/Bloomberg; клиенты — Fortune-500 компании, правительства."
+      }
+    },
+    {
+      "id": "moodys_analytics",
+      "name": "Moody's Analytics — Global Macro Model",
+      "country": "USA",
+      "url": "https://www.moodysanalytics.com/product-list/economic-forecasting",
+      "scores": {
+        "valid":    3,
+        "transp":   2,
+        "science":  4,
+        "cover":    5,
+        "data":     5,
+        "freq":     4,
+        "forecast": 3,
+        "staff":    4,
+        "access":   3,
+        "brand":    4
+      },
+      "evidence": {
+        "valid":    "Moody's Analytics публикует forecast accuracy reports; bespoke backtesting по запросу клиентов; предрегистрации нет.",
+        "transp":   "Описание модели в whitepaper-ах; формулы и параметры закрыты; код проприетарный.",
+        "science":  "Econometric Advisor Model — структурная; Global Macro Model охватывает 60+ стран; объединяет структурные и VAR-компоненты.",
+        "cover":    "56 стран в полном Global Macro Model; регионы дополнительно.",
+        "data":     "Собственный DataBuffet: 1,5+ млрд временных рядов; BIS, IMF, Eurostat; PIT-архивы для подписчиков.",
+        "freq":     "Ежемесячные обновления прогнозов; DataBuffet обновляется еженедельно для ключевых рядов.",
+        "forecast": "Forecast Hub с историей прогнозов; скоринг по ключевым переменным; ≥3 реализованных со скорингом.",
+        "staff":    "Moody's Analytics: 1000+ аналитиков; дочерняя структура Moody's Corp.",
+        "access":   "Платная подписка; DataBuffet API; клиентские пакеты; нет бесплатного API.",
+        "brand":    "Регулярные цитаты Bloomberg/Reuters; Moody's — глобальный бренд; клиенты — банки, страховые, госструктуры."
+      }
+    },
+    {
+      "id": "consensus_econ",
+      "name": "Consensus Economics",
+      "country": "GBR",
+      "url": "https://www.consensuseconomics.com/",
+      "scores": {
+        "valid":    2,
+        "transp":   1,
+        "science":  2,
+        "cover":    4,
+        "data":     3,
+        "freq":     3,
+        "forecast": 3,
+        "staff":    3,
+        "access":   2,
+        "brand":    4
+      },
+      "evidence": {
+        "valid":    "Consensus Economics — агрегатор прогнозов; собственной OOS-валидации нет; точность консенсуса задокументирована в академической литературе.",
+        "transp":   "Метод: простой консенсус (медиана/средняя) прогнозов профессиональных аналитиков. Нет структурной модели, нет формул.",
+        "science":  "Нет структурной модели; агрегирование прогнозов — эвристика. Consensus как бенчмарк хорошо изучен академически.",
+        "cover":    "85+ стран в Global Consensus Forecasts; EM-специализация.",
+        "data":     "Собирает прогнозы 700+ аналитиков; история прогнозов; не источник первичных данных.",
+        "freq":     "Ежемесячные выпуски; исторический архив прогнозов.",
+        "forecast": "История реализованных прогнозов доступна подписчикам; скоринг по консенсусу; ≥3 реализованных.",
+        "staff":    "Небольшая компания (~50 сотрудников); основана в 1989 году.",
+        "access":   "Только печатные выпуски и Excel-файлы; нет API.",
+        "brand":    "Consensus Economics — стандарт в профессиональном прогнозировании; цитируется в Bloomberg/FT как 'consensus forecast'."
+      }
+    },
+    {
+      "id": "eiu",
+      "name": "EIU — Economist Intelligence Unit",
+      "country": "GBR",
+      "url": "https://www.eiu.com/",
+      "scores": {
+        "valid":    2,
+        "transp":   2,
+        "science":  3,
+        "cover":    5,
+        "data":     4,
+        "freq":     3,
+        "forecast": 2,
+        "staff":    4,
+        "access":   3,
+        "brand":    5
+      },
+      "evidence": {
+        "valid":    "EIU публикует ежегодные сравнения прогнозов; нет предрегистрации; систематического OOS-скоринга публично нет.",
+        "transp":   "EIU описывает подход в Country Reports; конкретных формул нет; эксперт-аналитические модели.",
+        "science":  "Структурные компоненты в Country Model; данные WHO/WB/IMF как входы; эконометрика + экспертные оценки.",
+        "cover":    "200 стран и территорий — один из наиболее широких охватов.",
+        "data":     "EIU Data Tool: 1500+ показателей на страну; история с 1980-х; ежемесячные обновления.",
+        "freq":     "Country Reports обновляются ежемесячно; макро-прогнозы ежеквартально.",
+        "forecast": "Прогнозы публикуются регулярно; систематический журнал с фиксацией до исхода не стандартизирован публично.",
+        "staff":    "EIU: 650+ аналитиков в 200 странах; структура The Economist Group.",
+        "access":   "Платная подписка; Data Tool; API для корпоративных клиентов.",
+        "brand":    "The Economist Group — один из сильнейших редакционных брендов; EIU — стандарт для страновых рисков."
+      }
+    },
+    {
+      "id": "oecd_eo",
+      "name": "OECD — Economic Outlook",
+      "country": "INT",
+      "url": "https://www.oecd.org/economic-outlook/",
+      "scores": {
+        "valid":    4,
+        "transp":   4,
+        "science":  5,
+        "cover":    4,
+        "data":     5,
+        "freq":     2,
+        "forecast": 3,
+        "staff":    5,
+        "access":   4,
+        "brand":    5
+      },
+      "evidence": {
+        "valid":    "OECD публикует forecast evaluation papers (Vogel 2007, Turner 2016); OOS-сравнения с другими организациями; отрицательные результаты известны.",
+        "transp":   "NiGEM используется совместно с NIESR; OECD Interim model описан в Working Papers; значительная прозрачность.",
+        "science":  "OECD использует NiGEM и собственные PAGE/Interlink модели; рецензируемые публикации; структурные оценки с интервалами.",
+        "cover":    "38 стран-членов OECD + 20 ключевых нечленов (G20 и др.) — около 60 стран.",
+        "data":     "OECD.Stat: 800+ баз данных; OECD ICIO 2025 — открытые MRIO-таблицы 81×50; бесплатно.",
+        "freq":     "Два выпуска OECD Economic Outlook в год (май, ноябрь) + промежуточные оценки.",
+        "forecast": "История прогнозов опубликована; академический скоринг задокументирован; ≥3 реализованных со скорингом.",
+        "staff":    "OECD: ~3700 сотрудников; Economics Department: ~300 экономистов.",
+        "access":   "OECD.Stat API; OECD Data Explorer; большинство данных бесплатно.",
+        "brand":    "Межправительственная организация; цитируется G7/G20; авторитет для политики."
+      }
+    },
+    {
+      "id": "cambridge_e3me",
+      "name": "Cambridge Econometrics — E3ME",
+      "country": "GBR",
+      "url": "https://www.camecon.com/how/e3me-model/",
+      "scores": {
+        "valid":    4,
+        "transp":   3,
+        "science":  5,
+        "cover":    5,
+        "data":     4,
+        "freq":     2,
+        "forecast": 2,
+        "staff":    3,
+        "access":   2,
+        "brand":    3
+      },
+      "evidence": {
+        "valid":    "E3ME имеет несколько peer-reviewed публикаций с OOS-тестами (Pollitt et al., Energy Economics, 2019); отрицательные результаты публикуются в рабочих документах.",
+        "transp":   "E3ME Technical Manual публично доступен; формулы открыты; параметры частично; код закрыт.",
+        "science":  "Post-Keynesian структурная MRIO-модель с энергетическим/климатическим блоком; рецензируемые публикации в Energy Economics, Ecological Economics.",
+        "cover":    "59 стран; глобальное покрытие E3G компонента.",
+        "data":     "Eurostat, IEA, UN Comtrade; собственный архив с 1970-х; PIT-данные частично.",
+        "freq":     "Ежегодные сценарные обновления; не реальное время.",
+        "forecast": "Сценарные проекции, а не прогнозы с журналом; публичный скоринг не систематизирован.",
+        "staff":    "Cambridge Econometrics: ~60 сотрудников; академический spin-off.",
+        "access":   "Платный доступ; публикуются отчёты; API нет.",
+        "brand":    "Признан в академическом и policy-сообществе; специализация энергетика/климат."
+      }
+    },
+    {
+      "id": "niesr_nigem",
+      "name": "NIESR — NiGEM",
+      "country": "GBR",
+      "url": "https://www.niesr.ac.uk/nigem-global-model",
+      "scores": {
+        "valid":    4,
+        "transp":   4,
+        "science":  5,
+        "cover":    5,
+        "data":     4,
+        "freq":     3,
+        "forecast": 3,
+        "staff":    3,
+        "access":   2,
+        "brand":    4
+      },
+      "evidence": {
+        "valid":    "NiGEM имеет обширную историю публикаций с OOS-тестами; Barrel et al. (2004, 2010) — рецензируемые валидации; негативные сценарии публикуются.",
+        "transp":   "NiGEM Manual публично доступен; уравнения и параметры открыты; код закрыт для лицензиатов.",
+        "science":  "New Keynesian структурная модель с 60+ странами; рецензируемые публикации NIESR Economic Review; модель используется BoE, ЕЦБ, МВФ.",
+        "cover":    "60+ стран; используется OECD, UK OBR, MPC.",
+        "data":     "Eurostat/OECD/IMF данные; собственные оценки параметров; PIT для исторических прогнозов.",
+        "freq":     "Ежемесячные прогоны для подписчиков NiGEM; публичные прогнозы ежеквартально.",
+        "forecast": "NIESR публикует квартальные Economic Outlooks; история прогнозов; ≥3 реализованных со скорингом.",
+        "staff":    "NIESR: ~50 исследователей; академический некоммерческий институт с 1938 года.",
+        "access":   "Платная лицензия NiGEM для исследователей; API нет; публичные отчёты.",
+        "brand":    "NiGEM — один из самых авторитетных структурных макро-движков; используется центробанками."
+      }
+    },
+    {
+      "id": "bloomberg_econ",
+      "name": "Bloomberg Economics",
+      "country": "USA",
+      "url": "https://www.bloomberg.com/professional/product/bloomberg-economics/",
+      "scores": {
+        "valid":    3,
+        "transp":   1,
+        "science":  3,
+        "cover":    5,
+        "data":     5,
+        "freq":     5,
+        "forecast": 3,
+        "staff":    4,
+        "access":   3,
+        "brand":    5
+      },
+      "evidence": {
+        "valid":    "Bloomberg Economics публикует forecast accuracy сравнения; полного pre-registration нет; OOS частично задокументированы во внутренних отчётах.",
+        "transp":   "Методология закрыта; публикуются выводы, не модели; код проприетарный.",
+        "science":  "Комбинация структурных и ML-моделей; Big Data компоненты; не раскрыто публично.",
+        "cover":    "190+ стран через Bloomberg terminal data.",
+        "data":     "Bloomberg Terminal: 100+ млн временных рядов; реальное время; PIT-архивы; закрытый источник.",
+        "freq":     "Real-time в Bloomberg Terminal; ежедневные обновления экономических данных.",
+        "forecast": "SHOK (сценарный движок), ECFC (consensus forecast) — публичные компоненты; скоринг в Bloomberg Professional.",
+        "staff":    "Bloomberg LP: ~20 000 сотрудников; Bloomberg Economics: ~100+ экономистов.",
+        "access":   "Bloomberg Terminal (платный ~$25k/год); Bloomberg API; нет публичного бесплатного доступа.",
+        "brand":    "Bloomberg — глобальный стандарт финансовой информации; цитируется всеми участниками рынка."
+      }
+    },
+    {
+      "id": "fitch_solutions",
+      "name": "Fitch Solutions — Country Risk & Industry",
+      "country": "GBR",
+      "url": "https://www.fitchsolutions.com/",
+      "scores": {
+        "valid":    2,
+        "transp":   2,
+        "science":  3,
+        "cover":    5,
+        "data":     4,
+        "freq":     3,
+        "forecast": 2,
+        "staff":    4,
+        "access":   3,
+        "brand":    4
+      },
+      "evidence": {
+        "valid":    "Fitch Solutions публикует ретроспективные сравнения прогнозов; нет предрегистрации; систематического OOS-скоринга публично нет.",
+        "transp":   "Country Risk описан в методологических документах; конкретные формулы не открыты.",
+        "science":  "Комбинация эконометрических моделей и экспертных оценок; отраслевые модели структурированы.",
+        "cover":    "200 стран в Country Risk service.",
+        "data":     "Данные IMF/WB/Eurostat; собственные оценки; ежемесячные обновления.",
+        "freq":     "Ежемесячные Country Risk Reports; данные обновляются еженедельно.",
+        "forecast": "Публичные страновые прогнозы; журнал не публичный; скоринг не стандартизирован.",
+        "staff":    "Fitch Solutions: 400+ аналитиков; дочерняя структура Fitch Group.",
+        "access":   "Платная подписка; API для данных; клиентский портал.",
+        "brand":    "Fitch Group — один из «большой тройки» рейтинговых агентств; высокое доверие в финансах."
+      }
+    },
+    {
+      "id": "focus_economics",
+      "name": "FocusEconomics",
+      "country": "ESP",
+      "url": "https://www.focus-economics.com/",
+      "scores": {
+        "valid":    2,
+        "transp":   1,
+        "science":  2,
+        "cover":    5,
+        "data":     3,
+        "freq":     3,
+        "forecast": 3,
+        "staff":    3,
+        "access":   3,
+        "brand":    3
+      },
+      "evidence": {
+        "valid":    "FocusEconomics — агрегатор консенсуса; публикует accuracy reports; собственной структурной валидации нет.",
+        "transp":   "Метод: консенсус прогнозов аналитиков; нет собственной структурной модели.",
+        "science":  "Нет собственной структурной модели; агрегирование + экспертные оценки.",
+        "cover":    "127 стран в Global Consensus Forecasts.",
+        "data":     "История консенсус-прогнозов с 1995 года; 1300+ показателей; нет PIT-архива первичных данных.",
+        "freq":     "Ежемесячные обновления Consensus Forecast.",
+        "forecast": "Архив консенсус-прогнозов; скоринг задокументирован частично; ≥3 реализованных со сравнением.",
+        "staff":    "~50-100 сотрудников; коммерческий агрегатор.",
+        "access":   "Платная подписка; API для данных; публичные сводки бесплатно.",
+        "brand":    "Признан в деловой прессе как источник консенсус-прогнозов по EM-странам."
+      }
+    },
+    {
+      "id": "sp_global_mi",
+      "name": "S&P Global Market Intelligence",
+      "country": "USA",
+      "url": "https://www.spglobal.com/marketintelligence/en/",
+      "scores": {
+        "valid":    3,
+        "transp":   2,
+        "science":  3,
+        "cover":    5,
+        "data":     5,
+        "freq":     4,
+        "forecast": 2,
+        "staff":    5,
+        "access":   4,
+        "brand":    5
+      },
+      "evidence": {
+        "valid":    "S&P Global публикует model validation reports для клиентов; внешняя независимая проверка стандартная практика; публичного предрегистра нет.",
+        "transp":   "Методология частично описана; проприетарные модели; API хорошо документирован.",
+        "science":  "Econometric + ML-модели; Global Link Model (GLM); отраслевые эконометрические модели.",
+        "cover":    "190+ стран через S&P Capital IQ и Market Intelligence.",
+        "data":     "S&P Capital IQ: 135+ млн компаний, реальное время, закрытый источник; Panjiva для торговых потоков.",
+        "freq":     "Еженедельные и ежедневные обновления данных; ежемесячные прогнозы.",
+        "forecast": "Economic Research публикует прогнозы; публичный журнал с фиксацией до исхода не стандартизирован.",
+        "staff":    "S&P Global: 35 000+ сотрудников; Market Intelligence: несколько тысяч аналитиков.",
+        "access":   "Платная подписка; S&P Capital IQ API; Xpressfeed.",
+        "brand":    "S&P Global — один из крупнейших финансово-информационных провайдеров; S&P 500 — глобальный ориентир."
+      }
+    },
+    {
+      "id": "amfe_now",
+      "name": "AMFE — сейчас (декабрь 2026)",
+      "country": "RUS",
+      "url": "https://flumos1.github.io/AMFE/",
+      "scores": {
+        "valid":    3,
+        "transp":   4,
+        "science":  4,
+        "cover":    4,
+        "data":     4,
+        "freq":     2,
+        "forecast": 2,
+        "staff":    1,
+        "access":   3,
+        "brand":    1
+      },
+      "evidence": {
+        "valid":    "OOS на двух+ независимых базах (FIGARO 2019 + OECD ICIO 2025); протоколы v1–v5.0.1 предрегистрированы и заморожены (SHA `48c2f6a1`); отрицательные результаты публикуются (D4 RESEARCH_ONLY, финансовый OOS не лучше RW, нефть OOS_PARTIAL). Нет ≥3 реализованных forward-прогнозов со скорингом (C6: 0/12) → уровень 5 недостижим.",
+        "transp":   "Формулы, параметры и протоколы открыты в docs/ (220 файлов); данные MRIO открыты частично (сырые не в git, только SHA-256 и агрегаты); код частично открыт (src/). Уровень 4 по рубрике.",
+        "science":  "17 структурных блоков: MRIO (Леонтьев), SFC (запасы/потоки), GVAR (53 страны), ABM, рынки, обучение; параметры калиброваны с интервалами; тесты на нескольких MRIO-базах (FIGARO/OECD/WIOD). Нет внешней рецензии в peer-reviewed журнале → уровень 4.",
+        "cover":    "Макрослой: ~190 стран через агрегаты WB/IMF; MRIO-ядро: 50 стран (FIGARO) / 81 страна (OECD ICIO 2025). Иран отсутствует отдельно (IRN→ROW). Уровень 4 по рубрике (100–149 детально).",
+        "data":     "MRIO: FIGARO 2019 50×64, OECD ICIO 2025 81×50 (28 лет), WIOD 2016 44×56; PIT-архив ALFRED: 147 квартальных дат на ряд; реконструкция PIT 1990–1996; 87 сверенных пар. 3/17 источников VERIFIED, 12 — CATALOGUED. Менее 10% без подтверждения в ядре → уровень 4.",
+        "freq":     "Еженедельные forward-прогнозы в C6-журнале (11 строк); ежеквартальный пересчёт P2; 26 волн разработки. Нет автоматического ежемесячного прогона с тремя подряд. Уровень 2 честно.",
+        "forecast": "C6-журнал открыт: 11 строк, 0 разрешённых прогнозов (C6: 0/12, 1/4 периодов). T1 CANDIDATE, ENSEMBLE_REGIME_V4 SHADOW_TEST. Прогнозы зафиксированы до исхода, но ≥3 реализованных со скорингом ещё не накоплено → уровень 2.",
+        "staff":    "1 автор (независимый исследователь); LLM-ревью как инструмент, не заменяет человека. Человеческая подпись: SIGNED_BY_HUMAN для docs/160 (2026-11-20). Уровень 1 по рубрике.",
+        "access":   "Forecast API v2 + шлюз (research-прототип); Client Pack v2 (DOCX/PDF/XLSX/JSON/HTML); FLAKS MVP; Simulator UI; публичный сайт RU+EN. Нет публичного open API с SLA и SDK. Уровень 3.",
+        "brand":    "Публичный сайт с декабря 2026; внешних упоминаний в деловой прессе нет; 480+ коммитов на GitHub. Уровень 1 по рубрике."
+      }
+    },
+    {
+      "id": "amfe_plan",
+      "name": "AMFE — после G6 / beta 2.0 (план)",
+      "country": "RUS",
+      "url": "https://flumos1.github.io/AMFE/",
+      "scores": {
+        "valid":    4,
+        "transp":   4,
+        "science":  5,
+        "cover":    4,
+        "data":     4,
+        "freq":     3,
+        "forecast": 3,
+        "staff":    2,
+        "access":   4,
+        "brand":    2
+      },
+      "evidence": {
+        "valid":    "После C6 (12 прогнозов, 4 периода, ~2027-05): ≥3 реализованных со скорингом + предрегистрированные протоколы + отрицательные результаты → уровень 4. Уровень 5 потребует внешнего независимого воспроизведения.",
+        "transp":   "Без изменений: формулы/параметры/протоколы открыты, данные частично, код закрыт частично. Уровень 4.",
+        "science":  "После внешней рецензии G6 (beta 2.0 + внешний аудит) → уровень 5 при наличии peer-reviewed публикации или внешней рецензии.",
+        "cover":    "Без изменений: 81–190 стран в зависимости от слоя. Уровень 4.",
+        "data":     "Без изменений в плане до G6. Уровень 4.",
+        "freq":     "После автоматического еженедельного forward-прогона и трёх подряд зафиксированных runs → уровень 3.",
+        "forecast": "После C6: ≥3 реализованных forward-прогнозов со скорингом → уровень 3.",
+        "staff":    "Возможны первые платящие клиенты/партнёры как beta-пользователи; пилоты по FLAKS → уровень 2.",
+        "access":   "Forecast API v2 публичная спека + ключи/квоты + мониторинг → уровень 4.",
+        "brand":    "После G6 и первых клиентов: отраслевые упоминания → уровень 2."
+      }
+    }
+  ]
+}

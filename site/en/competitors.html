@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Competitors — AMFE</title>
+<meta name="description" content="AMFE competitive ranking: 10 criteria, 13 macro-forecasting structures, AMFE's place in the market. Author's assessment, not an external audit.">
+<meta name="theme-color" content="#0a0f1a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Competitors — AMFE">
+<meta property="og:description" content="AMFE competitive ranking: 10 criteria, 13 macro-forecasting structures, AMFE's place in the market.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+(function(){var r=document.documentElement,k='amfe-theme',t=null;try{t=localStorage.getItem(k)}catch(e){}
+if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}
+r.setAttribute('data-theme',t);
+function sync(b){if(!b)return;var light=r.getAttribute('data-theme')==='light';
+b.setAttribute('aria-pressed',light?'true':'false');
+b.setAttribute('aria-label',light?'Dark theme':'Light theme');
+b.setAttribute('title',light?'Dark theme':'Light theme');}
+document.addEventListener('click',function(ev){var b=ev.target.closest?ev.target.closest('.theme-toggle'):null;if(!b)return;
+var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);
+try{localStorage.setItem(k,n)}catch(e){}r.style.colorScheme=n;sync(b);});
+document.addEventListener('DOMContentLoaded',function(){r.style.colorScheme=r.getAttribute('data-theme');
+sync(document.querySelector('.theme-toggle'));});
+})();
+</script>
+<style>
+.score-bar-wrap{display:flex;align-items:center;gap:6px;min-width:80px}
+.score-bar{flex:1;height:6px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:3px;transition:width .4s ease}
+.score-num{font-family:var(--font-mono,ui-monospace,monospace);font-size:11px;font-weight:700;color:var(--emerald);min-width:18px;text-align:right}
+.rank-col{font-family:var(--font-mono,ui-monospace,monospace);font-size:11px;color:var(--muted);white-space:nowrap}
+.rank-col.rank-amfe{color:var(--amber);font-weight:700}
+.total-score{font-family:var(--font-mono,ui-monospace,monospace);font-size:13px;font-weight:700;color:var(--emerald)}
+.total-score.amfe-score{color:var(--amber)}
+.total-score.amfe-plan-score{color:#60a5fa}
+.org-name{font-weight:600;font-size:13px;color:var(--fg,#e9eef6);white-space:nowrap}
+.org-name.amfe-row{color:var(--amber)}
+.org-name.amfe-plan-row{color:#60a5fa}
+.crit-grid{display:flex;gap:3px;flex-wrap:nowrap}
+.crit-cell{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:28px}
+.crit-label{font-family:var(--font-mono,ui-monospace,monospace);font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.crit-val{font-family:var(--font-mono,ui-monospace,monospace);font-size:11px;font-weight:700;width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.cv-0{background:rgba(107,114,128,.15);color:var(--muted)}
+.cv-1{background:rgba(107,114,128,.20);color:#9ca3af}
+.cv-2{background:rgba(245,158,11,.12);color:#f59e0b}
+.cv-3{background:rgba(245,158,11,.22);color:#fbbf24}
+.cv-4{background:rgba(16,185,129,.18);color:#34d399}
+.cv-5{background:rgba(16,185,129,.30);color:#10b981;border:1px solid rgba(16,185,129,.4)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);font-family:var(--font-mono,ui-monospace,monospace)}
+.legend-dot{width:12px;height:12px;border-radius:3px}
+tr.amfe-highlight td{background:rgba(245,158,11,.05);border-top:1px solid rgba(245,158,11,.2);border-bottom:1px solid rgba(245,158,11,.2)}
+tr.amfe-plan-highlight td{background:rgba(96,165,250,.04);border-top:1px solid rgba(96,165,250,.15);border-bottom:1px solid rgba(96,165,250,.15)}
+.gap-table{width:100%;border-collapse:collapse;font-size:13px}
+.gap-table th,.gap-table td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--border,rgba(255,255,255,.07));vertical-align:top}
+.gap-table thead th{font-family:var(--font-mono,ui-monospace,monospace);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--panel2,#0d1424)}
+.gap-table tbody tr:last-child td{border-bottom:none}
+.gap-table tbody tr:hover td{background:rgba(255,255,255,.02)}
+.plus{color:#34d399;font-weight:700}.minus{color:#f87171;font-weight:700}.eq{color:var(--muted)}
+.weights-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.weight-pill{font-family:var(--font-mono,ui-monospace,monospace);font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:4px;background:rgba(16,185,129,.1);color:var(--emerald);border:1px solid rgba(16,185,129,.2)}
+@media(max-width:900px){.crit-grid{overflow-x:auto}.hide-mobile{display:none!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M3 16h26M16 3c5 4 8 8 8 13s-3 9-8 13c-5-4-8-8-8-13s3-9 8-13z" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
+        <circle cx="24" cy="9" r="3.2" class="brand-dot"/>
+      </svg>
+      <span class="brand-text">AMFE · research model of the world economy</span>
+    </a>
+    <span class="build-stamp" title="Snapshot date">updated 2026-12-08</span>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="model.html">Model</a>
+      <a href="forecast.html">Forecast</a>
+      <a href="scenarios.html">Scenarios</a>
+      <a href="data.html">Data</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="docs.html">Docs</a>
+      <a href="status.html">Status</a>
+      <a href="science.html">Science</a>
+      <a href="references.html">References</a>
+      <a href="commercial.html">Commercial</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="competitors.html" class="active">Competitors</a>
+    </nav>
+    <div class="lang-switch" aria-label="Language">
+      <a href="../competitors.html" hreflang="ru" lang="ru">RU</a>
+      <span class="current" lang="en">EN</span>
+    </div>
+    <button class="theme-toggle" type="button" aria-label="Light theme" aria-pressed="false" title="Light theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+<section>
+  <p class="kicker">AMFE · competitive analysis · December 2026</p>
+  <h1>AMFE's place in the macro-forecasting market</h1>
+  <p class="lead">10 criteria, 13 competing structures, honest scores. <strong>Author's assessment, not an external audit.</strong> AMFE scores are held to a stricter standard: underrating self is safer than overrating — overstatement gets found first.</p>
+  <div class="badges" style="margin-top:16px">
+    <span class="badge badge-warn">RESEARCH_ONLY</span>
+    <span class="badge">admission=false</span>
+    <span class="badge badge-ok">December 2026</span>
+  </div>
+</section>
+
+<aside class="callout callout-warn">
+  <p><strong>This is the author's assessment, not an external audit.</strong> Competitor scores are derived from public sources (websites, whitepapers, academic publications), cross-checked in December 2026. Closed organisations (Goldman Sachs, Bloomberg) are scored conservatively. Scores may become stale as competitors update their methodologies.</p>
+</aside>
+
+<section>
+  <h2>Criteria and weights</h2>
+  <p style="font-size:13px;color:rgba(233,238,246,.65);margin-bottom:16px">Two profiles: <strong style="color:var(--emerald)">researcher</strong> (w_r) — scientific rigour, data, validation; <strong style="color:var(--amber)">client</strong> (w_c) — coverage, data, frequency, accessibility. Total score = sum(score × weight) / 100.</p>
+  <div class="weights-row" role="list" aria-label="Criteria weights">
+    <span class="weight-pill" role="listitem">valid · 15/5</span>
+    <span class="weight-pill" role="listitem">transp · 10/5</span>
+    <span class="weight-pill" role="listitem">science · 10/5</span>
+    <span class="weight-pill" role="listitem">cover · 8/15</span>
+    <span class="weight-pill" role="listitem">data · 12/20</span>
+    <span class="weight-pill" role="listitem">freq · 8/15</span>
+    <span class="weight-pill" role="listitem">forecast · 12/10</span>
+    <span class="weight-pill" role="listitem">staff · 5/10</span>
+    <span class="weight-pill" role="listitem">access · 10/10</span>
+    <span class="weight-pill" role="listitem">brand · 10/5</span>
+  </div>
+  <div class="legend" aria-label="Score legend">
+    <span class="legend-item"><span class="legend-dot cv-0"></span>0 — none</span>
+    <span class="legend-item"><span class="legend-dot cv-1"></span>1 — rudimentary</span>
+    <span class="legend-item"><span class="legend-dot cv-2"></span>2 — basic</span>
+    <span class="legend-item"><span class="legend-dot cv-3"></span>3 — adequate</span>
+    <span class="legend-item"><span class="legend-dot cv-4"></span>4 — strong</span>
+    <span class="legend-item"><span class="legend-dot cv-5"></span>5 — benchmark</span>
+  </div>
+</section>
+
+<section>
+  <h2>Ranking table</h2>
+  <div class="table-wrap" style="overflow-x:auto">
+    <table id="rating-table" aria-label="AMFE competitive ranking">
+      <caption style="text-align:left;padding:10px 12px;font-family:var(--font-mono,monospace);font-size:11px;color:var(--muted);letter-spacing:.06em">
+        13 competitors + AMFE now + AMFE roadmap · sorted by researcher score · December 2026
+      </caption>
+      <thead>
+        <tr>
+          <th style="width:36px">#</th>
+          <th>Organisation</th>
+          <th class="hide-mobile" style="width:52px;text-align:center">Score<br><small style="font-weight:400">res.</small></th>
+          <th class="hide-mobile" style="width:52px;text-align:center">Score<br><small style="font-weight:400">cli.</small></th>
+          <th>Criteria (10)</th>
+        </tr>
+      </thead>
+      <tbody id="rating-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Where AMFE leads and lags</h2>
+  <p style="font-size:13px;color:rgba(233,238,246,.65);margin-bottom:20px">AMFE (now) vs top tier by criterion. "Top-3" = IMF / WB / OECD median.</p>
+  <div class="table-wrap">
+    <table class="gap-table" aria-label="AMFE gap analysis vs top-3">
+      <thead>
+        <tr><th>Criterion</th><th>AMFE now</th><th>Top-3 median</th><th>Gap</th><th>Comment</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>valid</strong> — Testing against data</td>
+          <td><span class="crit-val cv-3" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px">3</span></td>
+          <td>4–5</td><td><span class="minus">−1 … −2</span></td>
+          <td>No ≥3 realised forward forecasts with scoring (C6: 0/12). Path: accumulate C6 by May 2027.</td>
+        </tr>
+        <tr>
+          <td><strong>transp</strong> — Transparency</td>
+          <td><span class="crit-val cv-4" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px">4</span></td>
+          <td>4</td><td><span class="eq">0</span></td>
+          <td>Formulas / protocols open in docs/ (220 files). <strong style="color:var(--emerald)">On par with leaders.</strong></td>
+        </tr>
+        <tr>
+          <td><strong>science</strong> — Scientific model</td>
+          <td><span class="crit-val cv-4" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px">4</span></td>
+          <td>5</td><td><span class="minus">−1</span></td>
+          <td>17 structural blocks, calibrated parameters. No peer-reviewed publication yet → −1. Path: external review at G6.</td>
+        </tr>
+        <tr>
+          <td><strong>cover</strong> — Country coverage</td>
+          <td><span class="crit-val cv-4" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px">4</span></td>
+          <td>5</td><td><span class="minus">−1</span></td>
+          <td>MRIO core: 81 countries (OECD ICIO 2025); macro layer ~190. Level 4.</td>
+        </tr>
+        <tr>
+          <td><strong>data</strong> — Depth of data</td>
+          <td><span class="crit-val cv-4" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px">4</span></td>
+          <td>5</td><td><span class="minus">−1</span></td>
+          <td>PIT archive ALFRED (147 vintage dates per series), 1990–1996 reconstruction. No BIS/paid real-time sources.</td>
+        </tr>
+        <tr>
+          <td><strong>freq</strong> — Update frequency</td>
+          <td><span class="crit-val cv-2" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px">2</span></td>
+          <td>3–4</td><td><span class="minus">−1 … −2</span></td>
+          <td>No automated monthly run with three consecutive logged runs. <strong style="color:var(--amber)">Weak point.</strong> Path: weekly CI run after G6.</td>
+        </tr>
+        <tr>
+          <td><strong>forecast</strong> — Realised forecasts</td>
+          <td><span class="crit-val cv-2" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px">2</span></td>
+          <td>3</td><td><span class="minus">−1</span></td>
+          <td>C6 log open (11 rows), 0/12 cleared. Forecasts fixed before outcome. <strong style="color:var(--amber)">Weak point.</strong> Path: ~2027-05.</td>
+        </tr>
+        <tr>
+          <td><strong>staff</strong> — Team / resources</td>
+          <td><span class="crit-val cv-1" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px">1</span></td>
+          <td>4–5</td><td><span class="minus">−3 … −4</span></td>
+          <td>1 author. Structural gap — not quickly closed. Offset by transparency and strict protocols.</td>
+        </tr>
+        <tr>
+          <td><strong>access</strong> — Accessibility / API</td>
+          <td><span class="crit-val cv-3" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px">3</span></td>
+          <td>3–4</td><td><span class="eq">0 … −1</span></td>
+          <td>Forecast API v2 + gateway (research prototype); Client Pack v2; public site RU+EN. No open API with SLA yet.</td>
+        </tr>
+        <tr>
+          <td><strong>brand</strong> — Brand / trust</td>
+          <td><span class="crit-val cv-1" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px">1</span></td>
+          <td>4–5</td><td><span class="minus">−3 … −4</span></td>
+          <td>Young project. Structural gap — only time and publications close it. Path: G6 + first clients.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Growth levers</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-label">Priority 1 · time-dependent</div>
+      <h3>C6 log → forecast +1</h3>
+      <p>12 cleared forecasts + ≥4 target periods. Gate date estimate: <strong>2027-05-07</strong>. Unlocks forecast: 2→3 and valid: 3→4.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Priority 2 · people-dependent</div>
+      <h3>External review G6 → science +1</h3>
+      <p>Peer-reviewed publication or external audit of beta 2.0. Moves science: 4→5. The key academic argument.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Priority 3 · technical</div>
+      <h3>Weekly CI run → freq +1</h3>
+      <p>Automated weekly run with three consecutive logged runs. Moves freq: 2→3. No new data required.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Structural · cannot be rushed</div>
+      <h3>Team and brand</h3>
+      <p>staff (1→2) — first beta users / G6 partners. brand (1→2) — first industry press mentions after G6.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Already at leader level</div>
+      <h3>Transparency = 4</h3>
+      <p>Formulas, parameters, protocols open in docs/ (220 files). transp=4 — higher than Goldman Sachs, Moody's, Bloomberg.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Already at leader level</div>
+      <h3>Data = 4</h3>
+      <p>PIT archive ALFRED 147 vintage dates per series, 1990–1996 reconstruction, MRIO 81 countries. data=4 — on par with Oxford Economics and OECD.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Honest note</h2>
+  <div class="card" style="border-left:3px solid var(--amber);border-radius:var(--radius)">
+    <p><strong style="color:var(--amber)">AMFE now is one person against institutions with decades of history and hundreds of analysts.</strong> The staff and brand gap is structural and closes only with time. The offset: higher transparency and stricter protocols than competitors.</p>
+    <p>Where AMFE leads right now: <strong style="color:var(--emerald)">protocols are pre-registered and frozen</strong> (competitors do not do this systematically); <strong style="color:var(--emerald)">negative results are published</strong> (D4 RESEARCH_ONLY, financial OOS no better than random walk — stated plainly); <strong style="color:var(--emerald)">the C6 log is open before outcomes</strong> (Bloomberg and Oxford do not publish this systematically).</p>
+    <p>This does not make AMFE better than IMF at scale. It makes AMFE <em>verifiable</em>.</p>
+    <p class="muted" style="margin-top:12px">Author's assessment, not an external audit · December 2026 · source: <code>data/competitors_amfe.json</code></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-chips">
+      <span class="chip">RESEARCH_ONLY</span>
+      <span class="chip">admission=false</span>
+      <span class="chip">author's assessment</span>
+      <span class="chip">not an external audit</span>
+    </p>
+    <p><strong>Disclaimer.</strong> Competitor scores are the author's assessment based on public sources, December 2026. Not an independent audit of any organisation mentioned. Scores may become stale as competitors update methodologies or products.</p>
+    <p class="muted">Snapshot: 2026-12-08 · <code>data/competitors_amfe.json</code> · <a href="../index.html">Home</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var W_R={valid:15,transp:10,science:10,cover:8,data:12,freq:8,forecast:12,staff:5,access:10,brand:10};
+  var W_C={valid:5,transp:5,science:5,cover:15,data:20,freq:15,forecast:10,staff:10,access:10,brand:5};
+  var CRIT_IDS=['valid','transp','science','cover','data','freq','forecast','staff','access','brand'];
+  var CRIT_ABBR={valid:'VAL',transp:'TRN',science:'SCI',cover:'COV',data:'DAT',freq:'FRQ',forecast:'FCS',staff:'STF',access:'ACC',brand:'BRD'};
+  var ORGS=[
+    {id:'imf_weo',name:'IMF — World Economic Outlook',amfe:false,plan:false,scores:{valid:4,transp:4,science:5,cover:5,data:5,freq:2,forecast:3,staff:5,access:3,brand:5}},
+    {id:'oecd_eo',name:'OECD — Economic Outlook',amfe:false,plan:false,scores:{valid:4,transp:4,science:5,cover:4,data:5,freq:2,forecast:3,staff:5,access:4,brand:5}},
+    {id:'niesr_nigem',name:'NIESR — NiGEM',amfe:false,plan:false,scores:{valid:4,transp:4,science:5,cover:5,data:4,freq:3,forecast:3,staff:3,access:2,brand:4}},
+    {id:'cambridge_e3me',name:'Cambridge Econometrics — E3ME',amfe:false,plan:false,scores:{valid:4,transp:3,science:5,cover:5,data:4,freq:2,forecast:2,staff:3,access:2,brand:3}},
+    {id:'wb_gep',name:'World Bank — Global Economic Prospects',amfe:false,plan:false,scores:{valid:3,transp:4,science:4,cover:5,data:5,freq:2,forecast:2,staff:5,access:4,brand:5}},
+    {id:'oxford_econ',name:'Oxford Economics — Global Model',amfe:false,plan:false,scores:{valid:3,transp:2,science:4,cover:5,data:4,freq:4,forecast:3,staff:4,access:3,brand:4}},
+    {id:'moodys_analytics',name:"Moody's Analytics — Global Macro",amfe:false,plan:false,scores:{valid:3,transp:2,science:4,cover:5,data:5,freq:4,forecast:3,staff:4,access:3,brand:4}},
+    {id:'eiu',name:'EIU — Economist Intelligence Unit',amfe:false,plan:false,scores:{valid:2,transp:2,science:3,cover:5,data:4,freq:3,forecast:2,staff:4,access:3,brand:5}},
+    {id:'bloomberg_econ',name:'Bloomberg Economics',amfe:false,plan:false,scores:{valid:3,transp:1,science:3,cover:5,data:5,freq:5,forecast:3,staff:4,access:3,brand:5}},
+    {id:'sp_global_mi',name:'S&P Global Market Intelligence',amfe:false,plan:false,scores:{valid:3,transp:2,science:3,cover:5,data:5,freq:4,forecast:2,staff:5,access:4,brand:5}},
+    {id:'consensus_econ',name:'Consensus Economics',amfe:false,plan:false,scores:{valid:2,transp:1,science:2,cover:4,data:3,freq:3,forecast:3,staff:3,access:2,brand:4}},
+    {id:'fitch_solutions',name:'Fitch Solutions — Country Risk',amfe:false,plan:false,scores:{valid:2,transp:2,science:3,cover:5,data:4,freq:3,forecast:2,staff:4,access:3,brand:4}},
+    {id:'focus_economics',name:'FocusEconomics',amfe:false,plan:false,scores:{valid:2,transp:1,science:2,cover:5,data:3,freq:3,forecast:3,staff:3,access:3,brand:3}},
+    {id:'amfe_now',name:'AMFE — now (December 2026)',amfe:true,plan:false,scores:{valid:3,transp:4,science:4,cover:4,data:4,freq:2,forecast:2,staff:1,access:3,brand:1}},
+    {id:'amfe_plan',name:'AMFE — after G6 / beta 2.0 (roadmap)',amfe:false,plan:true,scores:{valid:4,transp:4,science:5,cover:4,data:4,freq:3,forecast:3,staff:2,access:4,brand:2}}
+  ];
+  function calcScore(scores,weights){
+    var total=0,maxTotal=0;
+    CRIT_IDS.forEach(function(id){total+=(scores[id]||0)*weights[id];maxTotal+=5*weights[id];});
+    return Math.round(total/maxTotal*100);
+  }
+  ORGS.forEach(function(o){o.scoreR=calcScore(o.scores,W_R);o.scoreC=calcScore(o.scores,W_C);});
+  var sorted=ORGS.slice().sort(function(a,b){return b.scoreR-a.scoreR;});
+  var tbody=document.getElementById('rating-tbody');
+  if(!tbody)return;
+  sorted.forEach(function(org,idx){
+    var tr=document.createElement('tr');
+    if(org.amfe)tr.className='amfe-highlight';
+    if(org.plan)tr.className='amfe-plan-highlight';
+    var rankClass=org.amfe?'rank-col rank-amfe':'rank-col';
+    var nameClass=org.amfe?'org-name amfe-row':(org.plan?'org-name amfe-plan-row':'org-name');
+    var scoreClass=org.amfe?'total-score amfe-score':(org.plan?'total-score amfe-plan-score':'total-score');
+    var critHtml='<div class="crit-grid" aria-label="Scores by criterion">';
+    CRIT_IDS.forEach(function(id){
+      var v=org.scores[id]||0;
+      critHtml+='<div class="crit-cell" title="'+id+': '+v+'/5">';
+      critHtml+='<span class="crit-label">'+CRIT_ABBR[id]+'</span>';
+      critHtml+='<span class="crit-val cv-'+v+'" aria-label="'+id+' '+v+'">'+v+'</span>';
+      critHtml+='</div>';
+    });
+    critHtml+='</div>';
+    var barColor=org.amfe?'var(--amber)':(org.plan?'#60a5fa':'var(--emerald)');
+    tr.innerHTML=
+      '<td><span class="'+rankClass+'">'+(idx+1)+'</span></td>'+
+      '<td><span class="'+nameClass+'">'+org.name+'</span></td>'+
+      '<td class="hide-mobile" style="text-align:center">'+
+        '<div class="score-bar-wrap">'+
+          '<div class="score-bar"><div class="score-bar-fill" style="width:'+org.scoreR+'%;background:'+barColor+';"></div></div>'+
+          '<span class="'+scoreClass+'">'+org.scoreR+'</span>'+
+        '</div>'+
+      '</td>'+
+      '<td class="hide-mobile" style="text-align:center"><span class="total-score" style="font-size:11px;color:var(--muted)">'+org.scoreC+'</span></td>'+
+      '<td>'+critHtml+'</td>';
+    tbody.appendChild(tr);
+  });
+  var amfeRank=sorted.findIndex(function(o){return o.amfe;})+1;
+  var rankNote=document.createElement('p');
+  rankNote.style.cssText='font-size:13px;color:rgba(233,238,246,.65);margin:12px 0 0;font-family:var(--font-mono,monospace)';
+  rankNote.innerHTML='AMFE now: rank <strong style="color:var(--amber)">'+amfeRank+'</strong> of '+sorted.length+
+    ' by researcher profile · author\'s assessment, not an external audit';
+  var tableSection=tbody.closest('section');
+  if(tableSection)tableSection.appendChild(rankNote);
+})();
+</script>
+</body>
+</html>
