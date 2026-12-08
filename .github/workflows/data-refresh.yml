@@ -8,6 +8,12 @@ name: Data refresh (automated retrieval, no human download)
 on:
   schedule:
     - cron: '0 5 1 * *'
+    # Mid-month refresh: the CPI for the previous month is released around the 10th (08:30 ET),
+    # and the monthly forward-registry run is on the 15th at 14:00 UTC. Without this run the
+    # monthly job restores the artifact of the 1st, which predates the release, and fails on the
+    # current-month origin with OriginOutOfRangeError. If the BLS schedules a release on the 15th,
+    # rerun this workflow manually after 13:30 UTC.
+    - cron: '0 5 15 * *'
   workflow_dispatch:
 
 permissions:

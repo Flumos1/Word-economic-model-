@@ -1,7 +1,7 @@
 {
  "schema": "amfe.agent_library.v1",
- "updated_at": "2026-12-08T10:02:40Z",
- "entries": 97,
+ "updated_at": "2026-12-08T16:36:43Z",
+ "entries": 98,
  "open_questions": [
   {
    "id": "mem-dense-vintages-0023",
@@ -49,7 +49,7 @@
  "by_role": {
   "accounting-core": 8,
   "baseline-models": 5,
-  "dense-vintages": 38,
+  "dense-vintages": 39,
   "evaluation-harness": 10,
   "lead": 9,
   "licence-auditor": 4,
@@ -64,7 +64,7 @@
   "lesson": 16,
   "open_question": 7,
   "role": 9,
-  "status": 10,
+  "status": 11,
   "task": 9
  },
  "by_tag": {
@@ -82,13 +82,13 @@
   "block-15": 1,
   "block15": 1,
   "block17": 2,
-  "blockers": 5,
+  "blockers": 6,
   "blocks": 3,
   "bridge": 6,
   "bug": 1,
   "business": 2,
   "c4": 1,
-  "c6": 4,
+  "c6": 5,
   "cache": 3,
   "candidates": 1,
   "canonical-write": 1,
@@ -101,6 +101,7 @@
   "country": 4,
   "crm": 2,
   "data": 2,
+  "data-plan": 1,
   "decision": 1,
   "demo": 1,
   "determinism": 1,
