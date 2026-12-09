@@ -121,7 +121,7 @@ code{font-family:var(--font-mono);font-size:.6875rem;background:rgba(255,255,255
 .footer-links a:hover{color:var(--text)}
 </style>
 </head>
-<body>
+<body><!-- QS-CANARY: AMFE-2026-12-09-177584f71cc07367 --><span style="display:none" data-canary="AMFE-2026-12-09-177584f71cc07367" aria-hidden="true">© AMFE 2026-12-09 AMFE-202</span>
 <a href="#main" class="skip-link">Перейти к содержимому</a>
 
 <header class="site-header" role="banner">
@@ -373,6 +373,38 @@ code{font-family:var(--font-mono);font-size:.6875rem;background:rgba(255,255,255
     </section>
 
   </div>
+<section class="card" style="margin-top:16px">
+    <h2>Цена и окупаемость</h2>
+    <p class="lead">Что вы покупаете, зачем и за сколько. Цены — гипотезы B2B-позиционирования, не обещание выручки.</p>
+    <div style="overflow:auto">
+      <table class="track" style="margin-top:10px">
+        <tr><th>Уровень</th><th>Кому</th><th>Цена (гипотеза)</th><th>Что входит</th></tr>
+        <tr><td><b>Free</b></td><td>витрина, журналисты</td><td>$0</td><td>публичные сценарии, методология</td></tr>
+        <tr><td><b>Research</b></td><td>фонды, банки (диагностика)</td><td>$5–30 тыс./проект</td><td>отчёт по стране/театру, интервалы, источники</td></tr>
+        <tr><td><b>Commercial</b></td><td>банки, страховщики, корпорации</td><td>$40–300 тыс./год</td><td>монитор, сценарии, API</td></tr>
+        <tr><td><b>Enterprise</b></td><td>госструктуры, холдинги</td><td>$500 тыс.–2 млн/год</td><td>закрытый контур, данные клиента, SLA, NDA</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>Калькулятор окупаемости</h2>
+    <p class="muted" style="font-size:13px">Иллюстрация экспозиции под риском, не обещание экономии. Гипотеза B2B.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:720px;margin-top:10px">
+      <label style="font-size:12px;color:var(--muted)">Экспозиция, USD млн<input id="roi-exp" type="number" value="500" min="0" step="10" style="display:block;width:100%;margin-top:4px;padding:8px;background:var(--panel2,#111827);color:var(--ink,#e9eef6);border:1px solid var(--line,#26303f);border-radius:4px"></label>
+      <label style="font-size:12px;color:var(--muted)">Стран присутствия<input id="roi-countries" type="number" value="12" min="1" style="display:block;width:100%;margin-top:4px;padding:8px;background:var(--panel2,#111827);color:var(--ink,#e9eef6);border:1px solid var(--line,#26303f);border-radius:4px"></label>
+      <label style="font-size:12px;color:var(--muted)">Вероятность события/год, %<input id="roi-prob" type="number" value="8" min="0" max="100" style="display:block;width:100%;margin-top:4px;padding:8px;background:var(--panel2,#111827);color:var(--ink,#e9eef6);border:1px solid var(--line,#26303f);border-radius:4px"></label>
+      <label style="font-size:12px;color:var(--muted)">Тариф, USD тыс./год<input id="roi-price" type="number" value="60" min="1" step="5" style="display:block;width:100%;margin-top:4px;padding:8px;background:var(--panel2,#111827);color:var(--ink,#e9eef6);border:1px solid var(--line,#26303f);border-radius:4px"></label>
+    </div>
+    <div id="roi-out" style="margin-top:14px;font-family:var(--mono,monospace);font-size:13px;line-height:1.9"></div>
+  </section>
+  <script>
+  (function(){function f(n){return n.toLocaleString('ru-RU',{maximumFractionDigits:0});}
+  function c(){var e=+document.getElementById('roi-exp').value||0,cnt=+document.getElementById('roi-countries').value||1,p=(+document.getElementById('roi-prob').value||0)/100,pr=+document.getElementById('roi-price').value||0;
+  var sh=Math.min(0.15,0.03+cnt*0.004),risk=e*p*sh*0.5*1000,roi=pr>0?risk/pr:0;
+  document.getElementById('roi-out').innerHTML='Экспозиция под риском (оценка): <b>$'+f(risk)+' тыс.</b><br>Цена: <b>$'+f(pr)+' тыс./год</b><br>Кратность при одном событии: <b>'+(roi>0?roi.toFixed(1):'—')+'×</b>';}
+  ['roi-exp','roi-countries','roi-prob','roi-price'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('input',c);});c();})();
+  </script>
 </main>
 
 <footer class="site-footer" role="contentinfo">
