@@ -4,686 +4,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>AMFE: исследовательская модель мировой экономики</title>
-<meta name="description" content="AMFE — исследовательская модель мировой экономики: межстрановые таблицы затрат–выпуск FIGARO, WIOD и OECD ICIO, прогноз инфляции США CPI и сценарные отчёты. Не допуск и не инвестиционная рекомендация.">
+<title>Условия, лицензии и защита ИС — AMFE</title>
+<meta name="description" content="AMFE: что открыто, что защищено, условия использования, лицензии источников, уровни доступа. Честная страница об интеллектуальной собственности проекта.">
 <meta name="theme-color" content="#0a0f1a">
-<meta property="og:type" content="website">
-<meta property="og:title" content="AMFE: исследовательская модель мировой экономики">
-<meta property="og:description" content="AMFE — исследовательская модель мировой экономики: межстрановые таблицы затрат–выпуск FIGARO, WIOD и OECD ICIO, прогноз инфляции США CPI и сценарные отчёты. Не допуск и не инвестиционная рекомендация.">
-<meta property="og:locale" content="ru_RU">
-<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/style.css">
 <style>
-/* ═══════════════════════════════════════════════
-   AMFE — макроэкономическая сеть / design layer
-   встроен в index.html, не трогает assets/style.css
-   ═══════════════════════════════════════════════ */
+:root{--bg:#0a0f1a;--panel:#111827;--panel2:#0d1424;--emerald:#10b981;--emerald-d:#059669;--amber:#f59e0b;--amber-d:#d97706;--text:#e9eef6;--muted:#6b7280;--border:rgba(255,255,255,0.07);--font-sans:'Inter',system-ui,-apple-system,sans-serif;--font-mono:'JetBrains Mono','Fira Code',ui-monospace,monospace;--radius:12px;--radius-sm:8px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background-color:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px;line-height:1.65;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(16,185,129,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(16,185,129,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;top:-180px;left:50%;transform:translateX(-50%);width:900px;height:500px;background:radial-gradient(ellipse,rgba(16,185,129,0.07) 0%,transparent 70%);pointer-events:none;z-index:0}
+:root[data-theme="light"]{--bg:#f6f8fc;--panel:#ffffff;--panel2:#f1f4f9;--text:#0f172a;--muted:#52607a;--border:rgba(0,0,0,0.09);--emerald:#047857;--emerald-d:#065f46;--amber:#d97706;--amber-d:#b45309}
+:root[data-theme="light"] body::before{background-image:linear-gradient(rgba(4,120,87,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(4,120,87,0.04) 1px,transparent 1px)}
+:root[data-theme="light"] body::after{background:radial-gradient(ellipse,rgba(4,120,87,0.05) 0%,transparent 70%)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.skip-link{position:absolute;top:-99px;left:16px;background:var(--emerald);color:#000;padding:6px 14px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;z-index:999;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:8px}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(10,15,26,0.88);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid var(--border)}
+:root[data-theme="light"] .site-header{background:rgba(246,248,252,0.90)}
+.header-inner{display:flex;align-items:center;gap:20px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);flex-shrink:0}
+.brand-mark{width:32px;height:32px;color:var(--emerald);flex-shrink:0}
+.brand-dot{fill:var(--amber)}
+.brand-text{font-size:14px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.build-stamp{font-family:var(--font-mono);font-size:11px;color:var(--muted);white-space:nowrap;margin-left:auto}
+.site-header nav{display:flex;gap:2px;flex-wrap:wrap}
+.site-header nav a{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;padding:5px 11px;border-radius:var(--radius-sm);transition:color .15s,background .15s}
+.site-header nav a:hover{color:var(--text);background:rgba(255,255,255,0.06)}
+.site-header nav a.active{color:var(--emerald);background:rgba(16,185,129,0.1)}
+:root[data-theme="light"] .site-header nav a.active{color:var(--emerald);background:rgba(4,120,87,0.1)}
+.lang-switch{display:flex;gap:4px;font-size:12px;font-weight:600}
+.lang-switch .current{color:var(--emerald)}
+.lang-switch a{color:var(--muted);text-decoration:none;transition:color .15s}
+.lang-switch a:hover{color:var(--text)}
+.theme-toggle{background:none;border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex-shrink:0;transition:color .15s,border-color .15s,background .3s}
+.theme-toggle:hover{color:var(--text);border-color:rgba(255,255,255,0.18)}
+.theme-toggle svg{width:16px;height:16px}
+[data-theme='dark'] .icon-sun,[data-theme='light'] .icon-moon{display:none}
+main{padding:48px 0 80px;position:relative;z-index:1}
+.page-hero{padding:56px 0 40px}
+.kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--emerald);margin-bottom:14px}
+h1{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;color:var(--text);margin-bottom:16px}
+.lead{font-size:15px;color:rgba(233,238,246,0.75);line-height:1.7;max-width:60rem}
+:root[data-theme="light"] .lead{color:var(--muted)}
+section{margin:0 0 3rem}
+h2{font-size:1.0625rem;font-weight:700;letter-spacing:-.01em;color:var(--text);margin:2.5rem 0 1.25rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.625rem}
+h2::before{content:'';display:inline-block;width:3px;height:1em;background:linear-gradient(to bottom,var(--emerald),var(--amber));border-radius:2px;flex-shrink:0}
+h2 .sec-icon{font-size:1.1em;line-height:1}
+h3{font-size:.9375rem;font-weight:700;color:var(--text);margin:1.5rem 0 .5rem}
+p{margin:.55rem 0;max-width:62rem}
+a{color:var(--emerald);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:#34d399}
+:root[data-theme="light"] a:hover{color:var(--emerald-d)}
+ul,ol{margin:.6rem 0 .6rem 1.4rem;max-width:62rem}
+li{margin:.35rem 0;line-height:1.6}
+code{font-family:var(--font-mono);font-size:.6875rem;background:rgba(255,255,255,0.05);padding:.0625rem .3125rem;border-radius:3px}
+:root[data-theme="light"] code{background:rgba(0,0,0,0.06)}
 
-/* --- tokens --- */
-:root {
-  --bg:        #0a0f1a;
-  --panel:     #111827;
-  --panel2:    #0d1424;
-  --emerald:   #10b981;
-  --emerald-d: #059669;
-  --amber:     #f59e0b;
-  --amber-d:   #d97706;
-  --text:      #e9eef6;
-  --muted:     #6b7280;
-  --border:    rgba(255,255,255,0.07);
-  --glow-em:   rgba(16,185,129,0.18);
-  --glow-am:   rgba(245,158,11,0.18);
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
-  --radius:    12px;
-  --radius-sm: 8px;
-}
+/* cards grid */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.875rem;margin:1.25rem 0}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem 1.375rem;transition:border-color .2s,box-shadow .2s,transform .2s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--emerald),transparent);opacity:0;transition:opacity .2s}
+.card:hover{border-color:rgba(16,185,129,0.3);box-shadow:0 4px 24px rgba(16,185,129,0.08);transform:translateY(-1px)}
+.card:hover::before{opacity:1}
+.card-icon{font-size:1.5rem;margin-bottom:.6rem;line-height:1}
+.card-title{font-size:.9375rem;font-weight:700;color:var(--text);margin-bottom:.4rem}
+.card p{font-size:.8125rem;color:rgba(233,238,246,.65);line-height:1.6;margin:0}
+:root[data-theme="light"] .card p{color:var(--muted)}
 
-/* --- reset & base --- */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* license table */
+.lic-table{width:100%;border-collapse:collapse;font-size:.8125rem;margin:1rem 0}
+.lic-table th{text-align:left;padding:.5rem .875rem;font-family:var(--font-mono);font-size:.625rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--panel2);border-bottom:1px solid var(--border)}
+.lic-table td{padding:.625rem .875rem;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;line-height:1.5}
+.lic-table tr:last-child td{border-bottom:none}
+.lic-table tr:hover td{background:rgba(16,185,129,0.03)}
+:root[data-theme="light"] .lic-table td{border-bottom:1px solid rgba(0,0,0,0.05)}
+.tag{display:inline-block;font-family:var(--font-mono);font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:3px}
+.tag-open{background:rgba(16,185,129,0.12);color:var(--emerald);border:1px solid rgba(16,185,129,0.3)}
+.tag-closed{background:rgba(245,158,11,0.12);color:var(--amber);border:1px solid rgba(245,158,11,0.3)}
+.tag-block{background:rgba(248,113,113,0.1);color:#f87171;border:1px solid rgba(248,113,113,0.25)}
 
-html { scroll-behavior: smooth; }
+/* notice */
+.notice{background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.25);border-radius:var(--radius-sm);padding:1rem 1.25rem;margin:1.5rem 0;font-size:.875rem;color:rgba(233,238,246,0.8);line-height:1.6}
+.notice strong{color:var(--amber)}
+:root[data-theme="light"] .notice{color:var(--muted)}
 
-body {
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.65;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
+/* contact card */
+.contact-card{background:var(--panel);border:1px solid rgba(16,185,129,0.2);border-radius:var(--radius);padding:1.5rem 1.75rem;display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;margin:1.25rem 0}
+.contact-icon{font-size:2rem;flex-shrink:0}
+.contact-title{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.25rem}
+.contact-email{font-family:var(--font-mono);font-size:.875rem;color:var(--emerald)}
 
-/* isoline grid background */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(16,185,129,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16,185,129,0.03) 1px, transparent 1px);
-  background-size: 48px 48px;
-  pointer-events: none;
-  z-index: 0;
-}
+/* scroll-reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
-/* subtle radial glow at top */
-body::after {
-  content: '';
-  position: fixed;
-  top: -180px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 900px;
-  height: 500px;
-  background: radial-gradient(ellipse, rgba(16,185,129,0.07) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
+/* footer */
+.site-footer{border-top:1px solid var(--border);padding:2rem 0;margin-top:4rem;position:relative;z-index:1}
+.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;align-items:center}
+.footer-note{font-size:.75rem;color:var(--muted);line-height:1.6;max-width:44rem}
+.footer-links{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.footer-links a{font-size:.75rem;color:var(--muted);text-decoration:none;transition:color .15s}
+.footer-links a:hover{color:var(--text)}
 
-/* --- layout --- */
-.wrap {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 24px;
-  position: relative;
-  z-index: 1;
-}
-
-/* --- skip link --- */
-.skip-link {
-  position: absolute;
-  top: -99px;
-  left: 16px;
-  background: var(--emerald);
-  color: #000;
-  padding: 6px 14px;
-  border-radius: var(--radius-sm);
-  font-size: 13px;
-  font-weight: 600;
-  z-index: 999;
-  text-decoration: none;
-  transition: top .15s;
-}
-.skip-link:focus { top: 8px; }
-
-/* ══════════════ HEADER ══════════════ */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(10,15,26,0.88);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border-bottom: 1px solid var(--border);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  flex-wrap: wrap;
-}
-
-/* brand */
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: var(--text);
-  flex-shrink: 0;
-}
-.brand-mark {
-  width: 32px;
-  height: 32px;
-  color: var(--emerald);
-  flex-shrink: 0;
-}
-.brand-dot { fill: var(--amber); }
-.brand-text {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: .01em;
-  white-space: nowrap;
-}
-.brand-sub { display: none; }
-
-.build-stamp {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-  white-space: nowrap;
-  margin-left: auto;
-}
-
-/* nav */
-.site-header nav {
-  display: flex;
-  gap: 2px;
-  flex-wrap: wrap;
-}
-.site-header nav a {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--muted);
-  text-decoration: none;
-  padding: 5px 11px;
-  border-radius: var(--radius-sm);
-  transition: color .15s, background .15s;
-}
-.site-header nav a:hover {
-  color: var(--text);
-  background: rgba(255,255,255,0.06);
-}
-.site-header nav a.active {
-  color: var(--emerald);
-  background: rgba(16,185,129,0.1);
-}
-
-.lang-switch {
-  display: flex;
-  gap: 4px;
-  font-size: 12px;
-  font-weight: 600;
-}
-.lang-switch .current { color: var(--emerald); }
-.lang-switch a {
-  color: var(--muted);
-  text-decoration: none;
-  transition: color .15s;
-}
-.lang-switch a:hover { color: var(--text); }
-
-.theme-toggle {
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--muted);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  transition: color .15s, border-color .15s;
-}
-.theme-toggle:hover { color: var(--text); border-color: rgba(255,255,255,0.18); }
-.theme-toggle svg { width: 16px; height: 16px; }
-
-[data-theme='dark'] .icon-sun,
-[data-theme='light'] .icon-moon { display: none; }
-
-/* ══════════════ HERO ══════════════ */
-.hero {
-  display: grid;
-  grid-template-columns: 1fr 480px;
-  gap: 48px;
-  align-items: center;
-  padding: 72px 0 56px;
-}
-
-.hero-copy { max-width: 560px; }
-
-.kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--emerald);
-  margin-bottom: 16px;
-}
-
-.hero-copy h1 {
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -.02em;
-  color: var(--text);
-  margin-bottom: 20px;
-}
-
-.lead {
-  font-size: 15px;
-  color: rgba(233,238,246,0.75);
-  margin-bottom: 20px;
-  line-height: 1.7;
-}
-
-/* badges */
-.badges {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-  margin-bottom: 28px;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  padding: 3px 9px;
-  border-radius: 4px;
-  background: rgba(107,114,128,0.15);
-  color: var(--muted);
-  border: 1px solid rgba(107,114,128,0.25);
-}
-.badge::before {
-  content: '';
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--muted);
-}
-.badge-warn {
-  background: rgba(245,158,11,0.12);
-  color: var(--amber);
-  border-color: rgba(245,158,11,0.3);
-  animation: pulse-amber 2.4s ease-in-out infinite;
-}
-.badge-warn::before {
-  background: var(--amber);
-  animation: blink 1.2s step-end infinite;
-}
-.badge-ok {
-  background: rgba(16,185,129,0.12);
-  color: var(--emerald);
-  border-color: rgba(16,185,129,0.3);
-}
-.badge-ok::before { background: var(--emerald); }
-
-@keyframes pulse-amber {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0); }
-  50%       { box-shadow: 0 0 0 4px rgba(245,158,11,0.12); }
-}
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
-}
-
-/* hero actions */
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 9px 20px;
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-  border: 1px solid var(--border);
-  color: var(--text);
-  background: rgba(255,255,255,0.05);
-  transition: background .15s, border-color .15s, box-shadow .15s;
-  cursor: pointer;
-}
-.btn:hover {
-  background: rgba(255,255,255,0.1);
-  border-color: rgba(255,255,255,0.15);
-}
-.btn-primary {
-  background: var(--emerald);
-  border-color: var(--emerald);
-  color: #000;
-  font-weight: 700;
-}
-.btn-primary:hover {
-  background: #0ea874;
-  border-color: #0ea874;
-  box-shadow: 0 0 20px rgba(16,185,129,0.35);
-}
-.btn-ghost {
-  background: transparent;
-  border-color: rgba(245,158,11,0.4);
-  color: var(--amber);
-}
-.btn-ghost:hover {
-  background: rgba(245,158,11,0.08);
-  border-color: var(--amber);
-}
-
-/* hero SVG art */
-.hero-art {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.hero-svg {
-  width: 100%;
-  max-width: 480px;
-  filter: drop-shadow(0 0 32px rgba(16,185,129,0.12));
-}
-.hero-globe {
-  color: rgba(233,238,246,0.12);
-}
-.hero-network {
-  stroke-dasharray: 400;
-  stroke-dashoffset: 400;
-  animation: draw-network 2.4s ease forwards .4s;
-}
-@keyframes draw-network {
-  to { stroke-dashoffset: 0; }
-}
-
-/* ══════════════ METRICS BAR ══════════════ */
-.metrics {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  margin-bottom: 32px;
-}
-.metric {
-  background: var(--panel);
-  padding: 20px 24px;
-  transition: background .15s;
-}
-.metric:hover { background: #141d2f; }
-.metric-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-.metric-value {
-  font-family: var(--font-mono);
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--emerald);
-  line-height: 1;
-  margin-bottom: 4px;
-}
-.metric-note {
-  font-size: 11px;
-  color: var(--muted);
-  line-height: 1.4;
-}
-
-/* ══════════════ CALLOUT ══════════════ */
-.callout {
-  border-radius: var(--radius);
-  padding: 16px 20px;
-  font-size: 13px;
-  line-height: 1.6;
-  margin-bottom: 40px;
-  border: 1px solid;
-}
-.callout-warn {
-  background: rgba(245,158,11,0.07);
-  border-color: rgba(245,158,11,0.25);
-  color: rgba(233,238,246,0.8);
-}
-.callout-warn strong { color: var(--amber); }
-
-/* ══════════════ SECTIONS ══════════════ */
-main > section {
-  margin-bottom: 56px;
-  position: relative;
-  z-index: 1;
-}
-
-main > section > h2 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: -.01em;
-  color: var(--text);
-  margin-bottom: 20px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-main > section > h2::before {
-  content: '';
-  display: inline-block;
-  width: 3px;
-  height: 1em;
-  background: linear-gradient(to bottom, var(--emerald), var(--amber));
-  border-radius: 2px;
-  flex-shrink: 0;
-}
-
-/* ══════════════ CARDS / FEATURES ══════════════ */
-.features {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px 22px;
-  transition: border-color .2s, box-shadow .2s, transform .2s;
-  position: relative;
-  overflow: hidden;
-}
-.card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--emerald), transparent);
-  opacity: 0;
-  transition: opacity .2s;
-}
-.card:hover {
-  border-color: rgba(16,185,129,0.3);
-  box-shadow: 0 4px 24px rgba(16,185,129,0.08), 0 1px 4px rgba(0,0,0,0.4);
-  transform: translateY(-2px);
-}
-.card:hover::before { opacity: 1; }
-
-.card-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--emerald);
-  margin-bottom: 8px;
-}
-.card h3 {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 10px;
-  line-height: 1.3;
-}
-.card p {
-  font-size: 13px;
-  color: rgba(233,238,246,0.65);
-  line-height: 1.6;
-  margin-bottom: 8px;
-}
-.card p:last-child { margin-bottom: 0; }
-.card a {
-  color: var(--emerald);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 500;
-  transition: color .15s;
-}
-.card a:hover { color: #34d399; }
-
-.card-value {
-  font-family: var(--font-mono);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--amber);
-  line-height: 1.2;
-  margin-bottom: 6px;
-}
-
-/* ══════════════ CTA BAND ══════════════ */
-.cta-band {
-  background: linear-gradient(135deg, #0d1424 0%, #111827 50%, #0a1118 100%);
-  border: 1px solid rgba(16,185,129,0.2);
-  border-radius: var(--radius);
-  padding: 36px 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-  flex-wrap: wrap;
-  position: relative;
-  overflow: hidden;
-}
-.cta-band::before {
-  content: '';
-  position: absolute;
-  top: -60px; right: -60px;
-  width: 240px; height: 240px;
-  background: radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%);
-  pointer-events: none;
-}
-.cta-band h2 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 8px;
-  border: none;
-  padding: 0;
-}
-.cta-band h2::before { display: none; }
-.cta-band p {
-  font-size: 13px;
-  color: rgba(233,238,246,0.65);
-  max-width: 480px;
-}
-
-/* ══════════════ LINKS LIST ══════════════ */
-.links {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.links li {
-  font-size: 14px;
-  color: rgba(233,238,246,0.7);
-  padding: 12px 16px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  border-left: 3px solid var(--emerald-d);
-  transition: border-color .15s, background .15s;
-}
-.links li:hover {
-  background: #141d2f;
-  border-left-color: var(--emerald);
-}
-.links a {
-  color: var(--emerald);
-  font-weight: 600;
-  text-decoration: none;
-}
-.links a:hover { text-decoration: underline; }
-
-/* ══════════════ MUTED ══════════════ */
-.muted {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* ══════════════ FOOTER ══════════════ */
-.site-footer {
-  border-top: 1px solid var(--border);
-  margin-top: 48px;
-  background: var(--panel2);
-  position: relative;
-  z-index: 1;
-}
-.footer-inner {
-  padding-top: 28px;
-  padding-bottom: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.footer-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-.chip {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  padding: 3px 9px;
-  border-radius: 4px;
-  background: rgba(107,114,128,0.12);
-  color: var(--muted);
-  border: 1px solid var(--border);
-}
-.site-footer p {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.6;
-}
-.site-footer strong { color: rgba(233,238,246,0.6); }
-.site-footer code {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  background: rgba(255,255,255,0.05);
-  padding: 1px 5px;
-  border-radius: 3px;
-}
-
-/* ══════════════ RESPONSIVE ══════════════ */
-@media (max-width: 900px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding: 48px 0 40px;
-  }
-  .hero-art { order: -1; }
-  .hero-svg { max-width: 320px; }
-  .features { grid-template-columns: repeat(2, 1fr); }
-  .metrics  { grid-template-columns: repeat(2, 1fr); }
-  .grid     { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 600px) {
-  .features, .grid { grid-template-columns: 1fr; }
-  .metrics         { grid-template-columns: 1fr; }
-  .cta-band        { padding: 24px 20px; }
-  .header-inner    { gap: 12px; }
-  .build-stamp     { display: none; }
-}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.contact-card{flex-direction:column;align-items:flex-start}}
 </style>
 <script>
 (function(){var r=document.documentElement,k='amfe-theme',t=null;try{t=localStorage.getItem(k)}catch(e){}
@@ -691,92 +117,284 @@ if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-co
 r.setAttribute('data-theme',t);
 function sync(b){if(!b)return;var light=r.getAttribute('data-theme')==='light';
 b.setAttribute('aria-pressed',light?'true':'false');
-b.setAttribute('aria-label',light?'Тёмная тема':'Светлая тема');
-b.setAttribute('title',light?'Тёмная тема':'Светлая тема');}
-document.addEventListener('click',function(ev){var b=ev.target.closest?ev.target.closest('.theme-toggle'):null;if(!b)return;
+b.setAttribute('aria-label',light?'Тёмная тема':'Светлая тема');}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.theme-toggle');if(!b)return;
 var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);
 try{localStorage.setItem(k,n)}catch(e){}r.style.colorScheme=n;sync(b);});
 document.addEventListener('DOMContentLoaded',function(){r.style.colorScheme=r.getAttribute('data-theme');
-sync(document.querySelector('.theme-toggle'));});
+sync(document.querySelector('.theme-toggle'));
+// scroll-reveal
+var io=window.IntersectionObserver&&new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(function(el){if(io)io.observe(el);else el.classList.add('visible');});
+});
 })();
 </script>
 </head>
-<body><!-- QS-CANARY: AMFE-2026-12-09-b578cd3ccb5aea69 --><span style="display:none" data-canary="AMFE-2026-12-09-b578cd3ccb5aea69" aria-hidden="true">© AMFE 2026-12-09 AMFE-202</span>
-<a class="skip-link" href="#main">К содержимому</a>
+<body><!-- QS-CANARY: AMFE-2026-12-09-6f953162bcfbf613 --><span style="display:none" data-canary="AMFE-2026-12-09-6f953162bcfbf613" aria-hidden="true">c</span>
+<a href="#main" class="skip-link">Перейти к содержимому</a>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="index.html">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/>
-        <path d="M3 16h26M16 3c5 4 8 8 8 13s-3 9-8 13c-5-4-8-8-8-13s3-9 8-13z" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
-        <circle cx="24" cy="9" r="3.2" class="brand-dot"/>
-      </svg>
-      <span class="brand-text">AMFE · исследовательская модель мировой экономики<span class="brand-sub"> · исследовательская модель</span></span>
-    </a>
-    <span class="build-stamp" title="Дата сборки снимка">обновлено 2026-12-02</span>
-    <nav aria-label="Основная навигация">
-      <a href="index.html" class="active">Главная</a>
-      <a href="model.html">Модель</a>
-      <a href="forecast.html">Прогноз</a>
-      <a href="scenarios.html">Сценарии</a>
-      <a href="data.html">Данные</a>
-      <a href="methodology.html">Методология</a>
-      <a href="docs.html">Документы</a>
-      <a href="status.html">Статус</a>
-      <a href="science.html">Наука</a>
-      <a href="references.html">Литература</a>
-      <a href="commercial.html">Коммерция</a>
-      <a href="roadmap.html">План</a>
-      <a href="competitors.html">Конкуренты</a>
-      <a href="process.html">Как работаем</a>
-      <a href="terms.html">Условия</a>
-    </nav>
-    <div class="lang-switch" aria-label="Язык">
-      <span class="current" lang="ru">RU</span>
-      <a href="en/index.html" hreflang="en" lang="en">EN</a>
+<header class="site-header" role="banner">
+  <div class="wrap">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="AMFE — на главную">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M3 16h26M16 3c5 4 8 8 8 13s-3 9-8 13c-5-4-8-8-8-13s3-9 8-13z" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
+          <circle cx="24" cy="9" r="3.2" class="brand-dot"/>
+        </svg>
+        <span class="brand-text">AMFE</span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="model.html">Модель</a>
+        <a href="forecast.html">Прогноз</a>
+        <a href="scenarios.html">Сценарии</a>
+        <a href="data.html">Данные</a>
+        <a href="methodology.html">Методология</a>
+        <a href="science.html">Наука</a>
+        <a href="commercial.html">Коммерция</a>
+        <a href="terms.html" class="active" aria-current="page">Условия</a>
+      </nav>
+      <div class="lang-switch" aria-label="Язык">
+        <span class="current" lang="ru">RU</span>
+        <a href="en/terms.html" hreflang="en" lang="en">EN</a>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Светлая тема" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+        <svg class="icon-sun"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <span class="build-stamp">2026-12-09</span>
     </div>
-    <button class="theme-toggle" type="button" aria-label="Светлая тема" aria-pressed="false" title="Светлая тема">
-      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
   </div>
 </header>
 
-<main class="wrap" id="main">
-<section class="card lime"><h2>Что открыто</h2>
-<p>Методология 17 блоков, формулы (Леонтьев, SFC, GVAR), протоколы оценки v4/v5, публичные отчёты и отрицательные результаты. Открытость — основа доверия.</p>
-</section>
-<section class="card"><h2>Что защищено</h2>
-<p>Данные провайдеров по лицензиям, накопленная PIT-база и винтажи, калибровки, фирменный стиль и тексты сайта.</p>
-</section>
-<section class="card"><h2>Условия использования</h2>
-<p>Запрещено перепродавать данные и выдавать материалы за свои; цитирование с указанием источника разрешено; коммерческое использование — по лицензии.</p>
-</section>
-<section class="card"><h2>Авторское право</h2>
-<p>© 2026 AMFE. Права на оформление и тексты защищены; данные — по лицензиям источников.</p>
-</section>
-<section class="card"><h2>Почему копирование сайта не даёт продукт</h2>
-<p>Вёрстку можно скопировать, но не PIT-архивы, калибровки и протоколы проверки. Ценность — в проверяемости и истории. Каждая страница несёт невидимый маркер.</p>
-</section>
-<section class="card"><h2>Уровни лицензий</h2>
-<p><b>Free</b> — витрина. <b>Research</b> — Client Pack, отчёты. <b>Commercial</b> — использование в продуктах клиента. <b>Enterprise</b> — API, закрытый контур, SLA.</p>
-</section>
-<section class="card"><h2>Контакт</h2>
-<p><a href="mailto:braimstill@gmail.com">braimstill@gmail.com</a></p>
-</section>
+<main id="main">
+  <div class="wrap">
 
+    <div class="page-hero reveal">
+      <p class="kicker">AMFE · Интеллектуальная собственность и лицензии</p>
+      <h1>Условия использования и защита ИС</h1>
+      <p class="lead">Честная страница о том, что открыто, что защищено и на каких условиях можно использовать материалы проекта. Без юридического жаргона, но с точными границами.</p>
+    </div>
+
+    <!-- 1. ЧТО ОТКРЫТО -->
+    <section id="open" aria-labelledby="h-open">
+      <h2 id="h-open"><span class="sec-icon" aria-hidden="true">📖</span> 1. Что открыто</h2>
+      <p>Следующие материалы AMFE публикуются открыто и доступны без запроса:</p>
+      <div class="cards">
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true">⚗️</div>
+          <div class="card-title">Методология</div>
+          <p>Архитектура модели: 17 блоков, IO/SFC-ядро, GVAR, протоколы допуска C1–C6, статусы CANDIDATE/RESEARCH_ONLY. Описание публично на <a href="methodology.html">methodology.html</a>.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true">📐</div>
+          <div class="card-title">Формулы и теория</div>
+          <p>Решение Леонтьева, SFC-балансы, GVAR-спецификация, протоколы v4/v5. Формулы и научная основа — на <a href="science.html">science.html</a> и в препринте.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true">🗂️</div>
+          <div class="card-title">Публичные отчёты и сценарии</div>
+          <p>8 сценариев energy/import/FX на реальной FIGARO 2019; прогноз CPI T1 с 19 квантилями; журнал прогнозов. Все — на сайте с явными допущениями.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true">❌</div>
+          <div class="card-title">Отрицательные результаты</div>
+          <p>Статус CANDIDATE (не ADMITTED); ограничения сравнительной статики; где модель не работает — опубликовано открыто. Честность важнее маркетинга.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true">📊</div>
+          <div class="card-title">Производные метрики</div>
+          <p>Scorecard 313 PIT-точек, сценарные таблицы, квантили прогноза — публикуются по <strong>CC BY 4.0</strong>. Сырые данные FIGARO/WIOD на сайте не публикуются.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true">📋</div>
+          <div class="card-title">Реестр источников</div>
+          <p>Список 10/17 верифицированных источников с лицензиями и ограничениями — на <a href="data.html">data.html</a>. Коммерческое использование — по условиям каждого источника.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ЧТО ЗАЩИЩЕНО -->
+    <section id="protected" aria-labelledby="h-protected">
+      <h2 id="h-protected"><span class="sec-icon" aria-hidden="true">🔒</span> 2. Что защищено</h2>
+      <div class="notice" role="note">
+        <strong>Важно:</strong> защита распространяется на авторские материалы AMFE, а не на данные сторонних провайдеров. Данные источников — по лицензиям этих источников.
+      </div>
+      <div class="cards">
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true">🗄️</div>
+          <div class="card-title">Данные провайдеров (закрытые лицензии)</div>
+          <p>Сырые данные FIGARO (Eurostat), WIOD, OECD ICIO, FRED/ALFRED не перераспределяются. Коммерческое использование производных — по запросу лицензии у провайдера. <span class="tag tag-closed">лицензия провайдера</span></p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true">🧮</div>
+          <div class="card-title">Накопленная PIT-база и калибровки</div>
+          <p>Временны́е ряды scorecard, параметры ансамблевых весов, калибровочные прогоны — внутренние данные проекта. Не публикуются и не передаются без NDA. <span class="tag tag-closed">закрыто</span></p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true">💻</div>
+          <div class="card-title">Код ядра модели</div>
+          <p>Исходный код вычислительного ядра закрыт. Методика и параметры открыты; рецензентам — по запросу. <span class="tag tag-closed">закрыто</span></p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true">🎨</div>
+          <div class="card-title">Фирменный стиль и тексты</div>
+          <p>Оформление сайта, тексты страниц, логотип AMFE, структура разделов — © 2026 AMFE. Копирование без разрешения запрещено. <span class="tag tag-closed">© AMFE</span></p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true">📦</div>
+          <div class="card-title">Протоколы проверки v4/v5</div>
+          <p>Детальные пошаговые протоколы верификации, внутренние чеклисты и критерии допуска C1–C6 — не публикуются. Общее описание — открыто. <span class="tag tag-closed">внутренние</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. УСЛОВИЯ ИСПОЛЬЗОВАНИЯ -->
+    <section id="usage" aria-labelledby="h-usage">
+      <h2 id="h-usage"><span class="sec-icon" aria-hidden="true">📜</span> 3. Условия использования</h2>
+      <h3>Разрешено</h3>
+      <ul>
+        <li>Ссылаться на публичные страницы сайта с указанием источника: «AMFE, amfe.research, дата обращения».</li>
+        <li>Цитировать формулы, методологические описания и числовые результаты с обязательной атрибуцией.</li>
+        <li>Использовать производные метрики (CC BY 4.0) в некоммерческих и исследовательских целях.</li>
+        <li>Преподавать и обсуждать методологию со ссылкой на источник.</li>
+      </ul>
+      <h3>Запрещено</h3>
+      <ul>
+        <li>Перепродавать материалы сайта или выдавать их за свои без договора.</li>
+        <li>Снимать копию сайта и публиковать под другим брендом.</li>
+        <li>Использовать прогнозы и сценарии AMFE как инвестиционную рекомендацию — это <strong>RESEARCH_ONLY</strong>, <code>admission=false</code>.</li>
+        <li>Утверждать, что AMFE «допустил» или «подтвердил» результат, если статус не ADMITTED.</li>
+        <li>Перераспределять сырые данные FIGARO, WIOD, OECD ICIO, FRED — это нарушение лицензий источников.</li>
+      </ul>
+    </section>
+
+    <!-- 4. АВТОРСКОЕ ПРАВО -->
+    <section id="copyright" aria-labelledby="h-copyright">
+      <h2 id="h-copyright"><span class="sec-icon" aria-hidden="true">©️</span> 4. Авторское право</h2>
+      <p><strong>© 2026 AMFE.</strong> Оформление сайта, тексты, структура разделов, логотип — все права защищены.</p>
+      <p><strong>Данные источников</strong> — по лицензиям провайдеров:</p>
+      <table class="lic-table" aria-label="Лицензии источников данных">
+        <thead>
+          <tr><th>Источник</th><th>Лицензия</th><th>Коммерческое использование</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Eurostat FIGARO</td><td>Eurostat Data Licence</td><td><span class="tag tag-block">требует разрешения</span></td></tr>
+          <tr><td>WIOD</td><td>Creative Commons BY 4.0</td><td><span class="tag tag-open">разрешено с атрибуцией</span></td></tr>
+          <tr><td>OECD ICIO</td><td>OECD Terms & Conditions</td><td><span class="tag tag-block">требует разрешения</span></td></tr>
+          <tr><td>FRED / ALFRED (St. Louis Fed)</td><td>Public Domain / FRED ToS</td><td><span class="tag tag-open">открыто</span></td></tr>
+          <tr><td>Производные метрики AMFE</td><td>CC BY 4.0</td><td><span class="tag tag-open">открыто с атрибуцией</span></td></tr>
+          <tr><td>Тексты и оформление сайта</td><td>© 2026 AMFE</td><td><span class="tag tag-block">все права защищены</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 5. ПОЧЕМУ КОПИРОВАНИЕ САЙТА НЕ ДАЁТ ПРОДУКТ -->
+    <section id="why-copy-fails" aria-labelledby="h-copy">
+      <h2 id="h-copy"><span class="sec-icon" aria-hidden="true">🧩</span> 5. Почему копирование сайта не даёт продукт</h2>
+      <p>Вёрстка сайта копируется. Продукт — нет. Вот что остаётся за забором:</p>
+      <div class="cards">
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true">📂</div>
+          <div class="card-title">PIT-архивы не публичны</div>
+          <p>Накопленная база точечных исторических данных scorecard — внутренний актив. Без неё невозможно воспроизвести ансамблевые прогнозы и калибровки.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true">⚙️</div>
+          <div class="card-title">Калибровки не копируются</div>
+          <p>Параметры ансамблевых весов (ENSEMBLE_INVERSE_MSE и др.) получены через итерационную калибровку на реальных исходах. Числа на сайте — результат, не инструкция.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true">🔍</div>
+          <div class="card-title">Протоколы проверки внутренние</div>
+          <p>Критерии допуска C1–C6, пошаговые чеклисты и решения по каждому прогону — внутренняя документация. Общее описание открыто, детали — нет.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true">📜</div>
+          <div class="card-title">Лицензии данных не переходят</div>
+          <p>Лицензии Eurostat FIGARO и OECD ICIO не передаются с копией сайта. Коммерческое использование сырых данных требует отдельного соглашения с провайдером.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" aria-hidden="true">🔐</div>
+          <div class="card-title">Код ядра закрыт</div>
+          <p>Вычислительное ядро модели не публично. Формулы открыты, реализация — нет. Воспроизведение методики требует независимой реализации.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. УРОВНИ ЛИЦЕНЗИЙ -->
+    <section id="licenses" aria-labelledby="h-licenses">
+      <h2 id="h-licenses"><span class="sec-icon" aria-hidden="true">🏷️</span> 6. Уровни доступа</h2>
+      <div class="notice" role="note">
+        <strong>Статус:</strong> уровни — гипотеза позиционирования. Клиентов 0, платежей 0. Коммерческие переговоры ведёт владелец; агенты письма не отправляют.
+      </div>
+      <table class="lic-table" aria-label="Уровни доступа AMFE">
+        <thead>
+          <tr><th>Уровень</th><th>Кому</th><th>Что входит</th><th>Цена (гипотеза)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Free</strong></td>
+            <td>Все: исследователи, журналисты, витрина</td>
+            <td>Публичные сценарии, методология, прогноз CPI (CANDIDATE), производные метрики CC BY 4.0</td>
+            <td><span class="tag tag-open">$0</span></td>
+          </tr>
+          <tr>
+            <td><strong>Research</strong><br><small style="color:var(--muted)">Client Pack</small></td>
+            <td>Фонды, банки (диагностика), академические группы</td>
+            <td>Отчёт по стране/сценарию, интервалы, источники, список допущений; NDA</td>
+            <td><span class="tag tag-closed">$5–30 тыс./проект — ГИПОТЕЗА</span></td>
+          </tr>
+          <tr>
+            <td><strong>Commercial</strong></td>
+            <td>Банки, страховщики, корпорации</td>
+            <td>Мониторинг сценариев, сырьевые шоки через IO, прогноз CPI, API производных метрик</td>
+            <td><span class="tag tag-closed">$40–300 тыс./год — ГИПОТЕЗА</span></td>
+          </tr>
+          <tr>
+            <td><strong>Enterprise</strong></td>
+            <td>Госструктуры, крупные холдинги</td>
+            <td>Закрытый контур, данные клиента, SLA, NDA, кастомные сценарии, поддержка</td>
+            <td><span class="tag tag-block">$500 тыс.–2 млн/год — ГИПОТЕЗА</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 7. КОНТАКТ -->
+    <section id="contact" aria-labelledby="h-contact">
+      <h2 id="h-contact"><span class="sec-icon" aria-hidden="true">✉️</span> 7. Контакт</h2>
+      <p>По вопросам лицензирования, коммерческого использования, пилотных проектов и NDA:</p>
+      <div class="contact-card reveal">
+        <div class="contact-icon" aria-hidden="true">📬</div>
+        <div>
+          <div class="contact-title">AMFE — владелец проекта</div>
+          <a class="contact-email" href="mailto:braimstill@gmail.com">braimstill@gmail.com</a>
+          <p style="font-size:.8125rem;color:var(--muted);margin-top:.4rem;margin-bottom:0">Агенты письма не отправляют. Коммерческие переговоры ведёт владелец лично.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <p class="footer-chips">
-      <span class="chip">RESEARCH_ONLY</span>
-      <span class="chip">admission=false</span>
-      <span class="chip">не прогноз</span>
-    </p>
-    <p><strong>Дисклеймер.</strong> Это исследовательский артефакт, а не допущенная модель и не инвестиционная рекомендация. Статусы не присваиваются сайтом. Страницы содержат только собственные прогнозы и производные метрики проекта; сырых сторонних данных здесь нет.</p>
-    <p class="muted">Снимок: 2026-12-02T19:11:55Z · статический сайт: один встроенный скрипт темы, без внешних ресурсов · собран <code>tools/site_build.py</code>.</p>
+<footer class="site-footer" role="contentinfo">
+  <div class="wrap">
+    <div class="footer-inner">
+      <p class="footer-note">
+        © 2026 AMFE · Все права на оформление защищены ·
+        <code>admission=false</code> · <code>RESEARCH_ONLY</code> ·
+        Не инвестиционная рекомендация.
+      </p>
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="science.html">Наука</a>
+        <a href="commercial.html">Коммерция</a>
+        <a href="terms.html" aria-current="page">Условия</a>
+        <a href="en/terms.html" hreflang="en">EN</a>
+      </div>
+    </div>
   </div>
 </footer>
 
