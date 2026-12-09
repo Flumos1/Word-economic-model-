@@ -1,0 +1,100 @@
+<main id="main">
+  <div class="wrap">
+
+    <div class="page-hero">
+      <p class="kicker">AMFE ┬╖ ╨Ъ╨╛╨╝╨╝╨╡╤А╤З╨╡╤Б╨║╨╕╨╡ ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╤П</p>
+      <h1>25 ╨╛╤Д╤Д╨╡╤А╨╛╨▓ ╨┤╨╗╤П ╨╛╤А╨│╨░╨╜╨╕╨╖╨░╤Ж╨╕╨╣</h1>
+      <p class="lead">
+        ╨д╨╕╨║╤Б╨╕╤А╨╛╨▓╨░╨╜╨╜╤Л╨╡ list prices ╨┤╨╗╤П B2B/B2G discovery. ╨Т╤Б╨╡ ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╤П тАФ <code>DRAFT</code>,
+        <code>RESEARCH_ONLY</code>, <code>admission=false</code>. ╨н╨║╨╛╨╜╨╛╨╝╨╕╤П, ╤В╨╛╤З╨╜╨╛╤Б╤В╤М ╨┐╤А╨╛╨│╨╜╨╛╨╖╨░ ╨╕
+        ╨┤╨╛╨┐╤Г╤Б╨║ ╨╝╨╛╨┤╨╡╨╗╨╕ ╨╜╨╡ ╨╛╨▒╨╡╤Й╨░╤О╤В╤Б╤П. ╨Я╨╛╨║╤Г╨┐╨░╤В╨╡╨╗╨╕ тАФ ╤В╨╕╨┐╤Л ╨╛╤А╨│╨░╨╜╨╕╨╖╨░╤Ж╨╕╨╣ ╨╕ ╨┤╨╛╨╗╨╢╨╜╨╛╤Б╤В╨╜╤Л╨╡ ╤А╨╛╨╗╨╕; ╨▒╨╡╨╖
+        ╨┐╨╡╤А╤Б╨╛╨╜╨░╨╗╤М╨╜╤Л╤Е ╨╕╨╝╤С╨╜, ╨║╨╛╨╜╤В╨░╨║╤В╨╛╨▓ ╨╕ ╨░╨▓╤В╨╛╨╝╨░╤В╨╕╤З╨╡╤Б╨║╨╛╨╣ ╤А╨░╤Б╤Б╤Л╨╗╨║╨╕.
+      </p>
+      <div class="badges">
+        <span class="badge badge-warn">DRAFT ┬╖ RESEARCH_ONLY</span>
+        <span class="badge badge-warn">admission=false ┬╖ sent=false</span>
+        <span class="badge badge-ok">25 ╨╛╤Д╤Д╨╡╤А╨╛╨▓ ┬╖ 3 ╤Ж╨╡╨╜╨╛╨▓╤Л╨╡ ╨┐╨╛╨╗╨╛╤Б╤Л</span>
+      </div>
+    </div>
+
+    <!-- 1. ╨ж╨Х╨Э╨Ю╨Т╨л╨Х ╨Я╨Ю╨Ы╨Ю╨б╨л -->
+    <section id="pricing" aria-labelledby="h-pricing">
+      <h2 id="h-pricing">1. ╨ж╨╡╨╜╨╛╨▓╤Л╨╡ ╨┐╨╛╨╗╨╛╤Б╤Л</h2>
+      <p>
+        ╨н╤В╨╛ ╨╜╨░╤И╨╕ ╤Д╨╕╨║╤Б╨╕╤А╨╛╨▓╨░╨╜╨╜╤Л╨╡ list prices ╨╖╨░ ╤Г╨║╨░╨╖╨░╨╜╨╜╤Л╨╣ scope, ╨▓ USD ╨┤╨╛ ╨╜╨░╨╗╨╛╨│╨╛╨▓. ╨Э╨╡ ╤А╤Л╨╜╨╛╤З╨╜╤Л╨╡
+        ╨▒╨╡╨╜╤З╨╝╨░╤А╨║╨╕ ╨╕ ╨╜╨╡ ╨╛╤Ж╨╡╨╜╨║╨░ ╨▒╤О╨┤╨╢╨╡╤В╨░ ╨┐╨╛╨║╤Г╨┐╨░╤В╨╡╨╗╤П. ╨Т╨╜╨╡╤И╨╜╨╕╨╡ ╨╗╨╕╤Ж╨╡╨╜╨╖╨╕╨╕ ╨╜╨░ ╨┤╨░╨╜╨╜╤Л╨╡, ╤О╤А╨╕╨┤╨╕╤З╨╡╤Б╨║╨░╤П
+        ╤А╨░╨▒╨╛╤В╨░ ╨╕ ╤А╨░╨▒╨╛╤В╤Л ╨▓╨╜╨╡ scope тАФ ╨╛╤В╨┤╨╡╨╗╤М╨╜╨╛.
+      </p>
+      <div class="price-bands" role="list">
+        <div class="price-band" role="listitem">
+          <div class="band-label">╨Я╨╛╨╗╨╛╤Б╨░ A ┬╖ discovery</div>
+          <div class="band-price">7 500тАУ10 000 <span class="currency">USD</span></div>
+          <div class="band-weeks">2тАУ4 ╨╜╨╡╨┤╨╡╨╗╨╕</div>
+          <div class="band-count">5 ╨╛╤Д╤Д╨╡╤А╨╛╨▓</div>
+        </div>
+        <div class="price-band" role="listitem">
+          <div class="band-label">╨Я╨╛╨╗╨╛╤Б╨░ B ┬╖ ╨░╨╜╨░╨╗╨╕╤В╨╕╨║╨░</div>
+          <div class="band-price">15 000тАУ25 000 <span class="currency">USD</span></div>
+          <div class="band-weeks">4тАУ6 ╨╜╨╡╨┤╨╡╨╗╤М</div>
+          <div class="band-count">18 ╨╛╤Д╤Д╨╡╤А╨╛╨▓</div>
+        </div>
+        <div class="price-band" role="listitem">
+          <div class="band-label">╨Я╨╛╨╗╨╛╤Б╨░ C ┬╖ ╨╕╨╜╤В╨╡╨│╤А╨╕╤А╨╛╨▓╨░╨╜╨╜╤Л╨╣</div>
+          <div class="band-price">20 000тАУ30 000 <span class="currency">USD</span></div>
+          <div class="band-weeks">8тАУ12 ╨╜╨╡╨┤╨╡╨╗╤М</div>
+          <div class="band-count">2 ╨╛╤Д╤Д╨╡╤А╨░</div>
+        </div>
+        <div class="price-band" role="listitem">
+          <div class="band-label">API / ╨╗╨╕╤Ж╨╡╨╜╨╖╨╕╤П</div>
+          <div class="band-price">25 000тАУ80 000 <span class="currency">USD</span></div>
+          <div class="band-weeks">6тАУ12 ╨╝╨╡╤Б╤П╤Ж╨╡╨▓</div>
+          <div class="band-count">╨Я╨╛ ╨╖╨░╨┐╤А╨╛╤Б╤Г</div>
+        </div>
+      </div>
+      <p style="font-size:.8125rem;color:var(--muted);">
+        ╨Т╤Б╨╡ ╤Ж╨╡╨╜╤Л ╨▒╨╡╨╖ ╨Э╨Ф╨б. ╨Я╤А╨╕ ╨╕╨╖╨╝╨╡╨╜╨╡╨╜╨╕╨╕ scope тАФ ╨╛╤В╨┤╨╡╨╗╤М╨╜╨░╤П ╤Б╨╝╨╡╤В╨░. ╨Я╨╕╨╗╨╛╤В ╨╖╨░╤Б╤З╨╕╤В╤Л╨▓╨░╨╡╤В╤Б╤П ╨┐╤А╨╕ ╨┐╨╡╤А╨╡╤Е╨╛╨┤╨╡
+        ╨║ ╨│╨╛╨┤╨╛╨▓╨╛╨╣ ╨╗╨╕╤Ж╨╡╨╜╨╖╨╕╨╕.
+      </p>
+    </section>
+
+    <!-- 2. ╨Я╨Ю╨Ъ╨г╨Я╨Р╨в╨Х╨Ы╨Ш -->
+    <section id="buyers" aria-labelledby="h-buyers">
+      <h2 id="h-buyers">2. ╨ж╨╡╨╗╨╡╨▓╤Л╨╡ ╨╛╤А╨│╨░╨╜╨╕╨╖╨░╤Ж╨╕╨╕</h2>
+      <p>
+        ╨Я╨╛╨║╤Г╨┐╨░╤В╨╡╨╗╨╕ тАФ ╨╛╤А╨│╨░╨╜╨╕╨╖╨░╤Ж╨╕╨╕ ╤Б ╤Д╨╛╤А╨╝╨░╨╗╤М╨╜╤Л╨╝ ╨▒╤О╨┤╨╢╨╡╤В╨╛╨╝ ╨╕ procurement path. ╨г╨║╨░╨╖╨░╨╜╤Л ╤В╨╕╨┐╤Л
+        ╨╛╤А╨│╨░╨╜╨╕╨╖╨░╤Ж╨╕╨╣ ╨╕ ╨┤╨╛╨╗╨╢╨╜╨╛╤Б╤В╨╜╤Л╨╡ ╤А╨╛╨╗╨╕; ╨┐╨╡╤А╤Б╨╛╨╜╨░╨╗╤М╨╜╤Л╨╡ ╨┤╨░╨╜╨╜╤Л╨╡ ╨╜╨╡ ╤Б╨╛╨▒╨╕╤А╨░╤О╤В╤Б╤П.
+      </p>
+      <div class="seg-grid" role="list">
+        <div class="seg-card" role="listitem">
+          <div class="seg-icon" aria-hidden="true">ЁЯПЫя╕П</div>
+          <div class="seg-name">╨б╤Г╨▓╨╡╤А╨╡╨╜╨╜╤Л╨╡ ╨╕ ╨┐╨╡╨╜╤Б╨╕╨╛╨╜╨╜╤Л╨╡ ╤Д╨╛╨╜╨┤╤Л</div>
+          <div class="seg-roles">Director of Risk ┬╖ Head of Macro Analytics ┬╖ CIO ┬╖ Investment Committee</div>
+        </div>
+        <div class="seg-card" role="listitem">
+          <div class="seg-icon" aria-hidden="true">ЁЯПж</div>
+          <div class="seg-name">╨С╨░╨╜╨║╨╕ ╤А╨░╨╖╨▓╨╕╤В╨╕╤П ╨╕ ╨Ь╨д╨Ю</div>
+          <div class="seg-roles">Director of Country Risk ┬╖ Economic Department ┬╖ Head of Guarantees</div>
+        </div>
+        <div class="seg-card" role="listitem">
+          <div class="seg-icon" aria-hidden="true">тЪб</div>
+          <div class="seg-name">╨Э╨░╤Ж╨╕╨╛╨╜╨░╨╗╤М╨╜╤Л╨╡ ╤Н╨╜╨╡╤А╨│╨╛╨║╨╛╨╝╨┐╨░╨╜╨╕╨╕</div>
+          <div class="seg-roles">Director of Strategy ┬╖ Head of Capital Planning ┬╖ Director of Procurement</div>
+        </div>
+        <div class="seg-card" role="listitem">
+          <div class="seg-icon" aria-hidden="true">ЁЯПв</div>
+          <div class="seg-name">╨Ь╨╕╨╜╨╕╤Б╤В╨╡╤А╤Б╤В╨▓╨░ ╤Д╨╕╨╜╨░╨╜╤Б╨╛╨▓ / ╨ж╨С</div>
+          <div class="seg-roles">Director of Budget ┬╖ Head of Macroprudential ┬╖ Financial Stability Dept.</div>
+        </div>
+        <div class="seg-card" role="listitem">
+          <div class="seg-icon" aria-hidden="true">ЁЯЫбя╕П</div>
+          <div class="seg-name">╨н╨Ъ╨Р ╨╕ ╤Б╤В╤А╨░╤Е╨╛╨▓╤Л╨╡ ╨║╨╛╨╝╨┐╨░╨╜╨╕╨╕</div>
+          <div class="seg-roles">Head of Country Risk ┬╖ Enterprise Risk ┬╖ Scenario Modelling</div>
+        </div>
+        <div class="seg-card" role="listitem">
+          <div class="seg-icon" aria-hidden="true">ЁЯПн</div>
+          <div class="seg-name">╨Ъ╤А╤Г╨┐╨╜╤Л╨╡ ╨┐╤А╨╛╨╕╨╖╨▓╨╛╨┤╨╕╤В╨╡╨╗╨╕ / utilities</div>
+          <div class="seg-roles">CFO ┬╖ Director of Procurement ┬╖ Supply-Chain Risk ┬╖ Fuel Portfolio</div>
+        </div>
+        <div class="seg-card" role="listitem">
+          <div class="seg-icon" aria-hidden="true">ЁЯМР</div>
+          <div class="seg-name">╨Р╨│╨╡╨╜╤В╤Б╤В╨▓╨░
