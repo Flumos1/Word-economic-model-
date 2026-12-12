@@ -117,21 +117,21 @@
     "data_plan": {
       "file": "protocols/data_plan.json",
       "plan_id": "AMFE-DATA-PLAN",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "series": 19,
       "vintage_series": 18,
       "rate_limit_seconds": 2.0,
-      "sha256": "7269bfa4b4cf5423b2204208090e64ccf8d74c5d5a7c22174ee523353743ce2d"
+      "sha256": "0b265a07989ede2fd4540f5b09741eb841722004d35b9c5f8781b83f8def7080"
     },
     "data_log": {
       "file": "protocols/data_log.json",
-      "generated_at": "2026-11-12T09:17:57Z",
+      "generated_at": "2026-12-12T13:50:34Z",
       "entries": 37,
       "latest_files": 19,
       "vintage_sets": 18,
       "failures": 0,
       "vintage_check_all": true,
-      "sha256": "81947fc0adbb251792156de800c2915f4b4362bfcd5dfbb7569157e59eacd6ab"
+      "sha256": "b828f73774853686cf62bc374bb997b7cd1db858836bfa5f71907acdaf3acb88"
     },
     "r2_gate_report": {
       "file": "protocols/r2_gate_report.json",

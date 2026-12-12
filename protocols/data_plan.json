@@ -1,7 +1,7 @@
 {
   "plan_id": "AMFE-DATA-PLAN",
-  "version": "0.4.0",
-  "purpose": "Automated retrieval plan for the R2 data gate and the REAL_TIME evaluation (protocol v4, D-132). Every series is registered OPEN; retrieval is one series per request, rate-limited, without the FRED API service. Latest files come from the public FRED CSV endpoint. Vintage sets come from the ALFRED download-data form: the planned dates are a dense quarter-end grid 1990-03-31..2026-09-30 (147 dates); each planned date is mapped to the latest ACTUAL ALFRED vintage date at or before it (never a future date), the mapped dates are requested in batches of at most 40 per form POST, and the zipped CSVs are merged into one archive with one column per vintage (vintage_check: no observation later than its vintage date). The plan also carries the BEA/BLS/Fed/Census series needed for the world-core calibration and the V2 expenditure checks (docs/92): the same 147 quarter-end dates are planned for them, but ALFRED vintage depth differs by series (for example A191RL1Q225SBEA vintages start in 2014 and RSAFS in 2001; the planned dates before the first actual vintage stay unmapped and are reported in the log). The R2 gate checks a compact spot-check view of the archive (at most 36 dated columns spanning 1990-2026, at least 18 of them before 2000) because a form request carries a limited number of dates.",
+  "version": "0.4.1",
+  "purpose": "Automated retrieval plan for the R2 data gate and the REAL_TIME evaluation (protocol v4, D-132). Every series is registered OPEN; retrieval is one series per request, rate-limited, without the FRED API service. Latest files come from the public FRED CSV endpoint. Vintage sets come from the ALFRED download-data form: the planned dates are a dense quarter-end grid 1990-03-31..2026-12-31 (148 dates); each planned date is mapped to the latest ACTUAL ALFRED vintage date at or before it (never a future date), the mapped dates are requested in batches of at most 40 per form POST, and the zipped CSVs are merged into one archive with one column per vintage (vintage_check: no observation later than its vintage date). The plan also carries the BEA/BLS/Fed/Census series needed for the world-core calibration and the V2 expenditure checks (docs/92): the same 148 quarter-end dates are planned for them, but ALFRED vintage depth differs by series (for example A191RL1Q225SBEA vintages start in 2014 and RSAFS in 2001; the planned dates before the first actual vintage stay unmapped and are reported in the log). The R2 gate checks a compact spot-check view of the archive (at most 36 dated columns spanning 1990-2026, at least 18 of them before 2000) because a form request carries a limited number of dates.",
   "rate_limit_seconds": 2.0,
   "user_agent": "AMFE-research/0.1 (+https://github.com/Flumos1/Word-economic-model-)",
   "series": [
@@ -156,10 +156,11 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "purpose": "T1 target and inputs",
-      "vintage_grid": "quarter-end 1990-03-31..2026-09-30 (147 planned dates)",
+      "vintage_grid": "quarter-end 1990-03-31..2026-12-31 (148 planned dates)",
       "licence_label": "Public Domain: Citation Requested",
       "source": "U.S. Bureau of Labor Statistics"
     },
@@ -314,10 +315,11 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "purpose": "T1 core target and inputs",
-      "vintage_grid": "quarter-end 1990-03-31..2026-09-30 (147 planned dates)",
+      "vintage_grid": "quarter-end 1990-03-31..2026-12-31 (148 planned dates)",
       "licence_label": "Public Domain: Citation Requested",
       "source": "U.S. Bureau of Labor Statistics"
     },
@@ -472,10 +474,11 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "purpose": "T2 target and inputs",
-      "vintage_grid": "quarter-end 1990-03-31..2026-09-30 (147 planned dates)",
+      "vintage_grid": "quarter-end 1990-03-31..2026-12-31 (148 planned dates)",
       "licence_label": "Public Domain: Citation Requested",
       "source": "U.S. Bureau of Economic Analysis"
     },
@@ -630,10 +633,11 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "purpose": "BVAR, SAHM and own-nowcast inputs",
-      "vintage_grid": "quarter-end 1990-03-31..2026-09-30 (147 planned dates)",
+      "vintage_grid": "quarter-end 1990-03-31..2026-12-31 (148 planned dates)",
       "licence_label": "Public Domain: Citation Requested",
       "source": "U.S. Bureau of Labor Statistics"
     },
@@ -788,10 +792,11 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "purpose": "BVAR, PROBIT and own-nowcast inputs",
-      "vintage_grid": "quarter-end 1990-03-31..2026-09-30 (147 planned dates)",
+      "vintage_grid": "quarter-end 1990-03-31..2026-12-31 (148 planned dates)",
       "licence_label": "Public Domain: Citation Requested",
       "source": "Board of Governors of the Federal Reserve System"
     },
@@ -946,10 +951,11 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "purpose": "BVAR, PROBIT and own-nowcast inputs",
-      "vintage_grid": "quarter-end 1990-03-31..2026-09-30 (147 planned dates)",
+      "vintage_grid": "quarter-end 1990-03-31..2026-12-31 (148 planned dates)",
       "licence_label": "Public Domain: Citation Requested",
       "source": "Board of Governors of the Federal Reserve System"
     },
@@ -1104,7 +1110,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "purpose": "nominal government consumption expenditures and gross investment (BEA NIPA table 3.1); denominator candidate for the government share",
       "licence_label": "Public Domain: Citation Requested",
@@ -1261,7 +1268,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "purpose": "real government consumption expenditures and gross investment (BEA); used for the real government share of GDP in the world-core calibration",
       "licence_label": "Public Domain: Citation Requested",
@@ -1418,7 +1426,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "purpose": "real gross private domestic investment (BEA); investment share of real GDP",
       "licence_label": "Public Domain: Citation Requested",
@@ -1575,7 +1584,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "purpose": "real exports of goods and services (BEA); net-export share input",
       "licence_label": "Public Domain: Citation Requested",
@@ -1732,7 +1742,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "purpose": "real imports of goods and services (BEA); import share of real GDP",
       "licence_label": "Public Domain: Citation Requested",
@@ -1889,7 +1900,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "purpose": "GDP implicit price deflator (BEA); nominal/real bridge for the expenditure identity",
       "licence_label": "Public Domain: Citation Requested",
@@ -2046,7 +2058,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "purpose": "real GDP growth, percent change from preceding quarter at an annual rate (BEA); V2 growth-approximation check",
       "licence_label": "Public Domain: Citation Requested",
@@ -2203,7 +2216,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "purpose": "core PCE price index (BEA); alternative inflation measure for the fiscal/monetary layer",
       "licence_label": "Public Domain: Citation Requested",
@@ -2360,7 +2374,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "purpose": "all employees, total nonfarm (BLS CES); labour input denominator for the productivity trend and the NAIRU-adjacent labour indicators",
       "licence_label": "Public Domain: Citation Requested",
@@ -2517,7 +2532,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "purpose": "industrial production total index (Federal Reserve G.17); activity measure for the physical layer",
       "licence_label": "Public Domain: Citation Requested",
@@ -2674,7 +2690,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "purpose": "advance retail sales, retail trade and food services (Census MARTS); demand indicator for V2",
       "licence_label": "Public Domain: Citation Requested",
@@ -2831,7 +2848,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "purpose": "real personal consumption expenditures, quarterly, BEA NIPA (chain 2017$); the C component of the real expenditure identity Y=C+I+G+NX for the V2 additivity check",
       "licence_label": "Public Domain: Citation Requested",

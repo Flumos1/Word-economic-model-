@@ -9,7 +9,7 @@ The suite is offline and standard-library only:
   three-status V2 vocabulary and the explicit NOT_APPLICABLE rows;
 * failure modes: missing required series (strict error vs. PARTIAL report);
 * repository coverage: every calibration series is in ``protocols/data_plan.json`` with an OPEN
-  register entry and the dense 147-date vintage grid.
+  register entry and the dense 148-date vintage grid.
 """
 from __future__ import annotations
 
@@ -359,16 +359,16 @@ class PlanCoverage(unittest.TestCase):
         register = json.loads((ROOT / "protocols" / "licence_register.json").read_text(encoding="utf-8"))
         statuses = {entry["id"]: entry["status"] for entry in register["entries"]}
         series = {entry["id"]: entry for entry in plan["series"]}
-        self.assertEqual(plan["version"], "0.4.0")
+        self.assertEqual(plan["version"], "0.4.1")
         for series_id in REQUIRED + OPTIONAL:
             self.assertIn(series_id, series, series_id)
             entry = series[series_id]
             self.assertIn(entry["register"], statuses, series_id)
             self.assertEqual(statuses[entry["register"]], "OPEN", series_id)
             self.assertTrue(entry["url"].startswith("https://fred.stlouisfed.org/"), series_id)
-            self.assertEqual(len(entry["vintages"]), 147, series_id)
+            self.assertEqual(len(entry["vintages"]), 148, series_id)
             self.assertEqual(entry["vintages"][0], "1990-03-31", series_id)
-            self.assertEqual(entry["vintages"][-1], "2026-09-30", series_id)
+            self.assertEqual(entry["vintages"][-1], "2026-12-31", series_id)
             self.assertIn("licence_label", entry, series_id)
         # the retrieval-only chronology stays without vintage retrieval
         self.assertEqual(series["USREC"]["vintages"], [])

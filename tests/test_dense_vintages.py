@@ -21,7 +21,7 @@ import fetch_data  # noqa: E402
 
 PLAN = json.loads((ROOT / "protocols" / "data_plan.json").read_text(encoding="utf-8"))
 VINTAGE_SERIES = [s["id"] for s in PLAN["series"] if s.get("vintages")]
-EXPECTED_GRID = []  # quarter-end 1990-03-31 .. 2026-09-30
+EXPECTED_GRID = []  # quarter-end 1990-03-31 .. 2026-12-31
 
 
 def _build_grid() -> list:
@@ -33,7 +33,7 @@ def _build_grid() -> list:
         else:
             day = date(year, month + 1, 1) - timedelta(days=1)
         iso = day.isoformat()
-        if iso > "2026-09-30":
+        if iso > "2026-12-31":
             break
         if iso >= "1990-03-31":
             out.append(iso)
@@ -76,13 +76,13 @@ class DensePlan(unittest.TestCase):
                 self.assertEqual(planned, [], "USREC stays without vintage retrieval")
                 continue
             self.assertEqual(planned, EXPECTED_GRID, series["id"])
-            self.assertEqual(len(planned), 147, series["id"])
+            self.assertEqual(len(planned), 148, series["id"])
             self.assertEqual(planned[0], "1990-03-31", series["id"])
-            self.assertEqual(planned[-1], "2026-09-30", series["id"])
+            self.assertEqual(planned[-1], "2026-12-31", series["id"])
             for tag in planned:
                 day = date.fromisoformat(tag)
                 self.assertIn(day.month, (3, 6, 9, 12), tag)
-                self.assertLessEqual(tag, "2026-09-30")
+                self.assertLessEqual(tag, "2026-12-31")
 
     def test_plan_carries_the_retrieval_rules(self):
         self.assertIn("latest ACTUAL ALFRED vintage date at or before", PLAN["purpose"])
@@ -133,10 +133,10 @@ class Batching(unittest.TestCase):
     def test_chunks_never_exceed_the_form_limit_and_cover_every_date(self):
         dates = EXPECTED_GRID
         chunks = fetch_data.chunk_dates(dates)
-        self.assertEqual([len(c) for c in chunks], [40, 40, 40, 27])
+        self.assertEqual([len(c) for c in chunks], [40, 40, 40, 28])
         self.assertTrue(all(len(c) <= fetch_data.VINTAGE_CHUNK_DATES for c in chunks))
         self.assertEqual([d for chunk in chunks for d in chunk], dates)
-        self.assertEqual(sum(len(c) for c in chunks), 147)
+        self.assertEqual(sum(len(c) for c in chunks), 148)
 
 
 class Merge(unittest.TestCase):
@@ -226,7 +226,7 @@ class OfflineDryRun(unittest.TestCase):
         vintage_series = [s for s in PLAN["series"] if s.get("vintages")]
         self.assertGreaterEqual(len(vintage_series), 6)
         self.assertEqual(sum(len(s.get("vintages", [])) for s in PLAN["series"]),
-                         len(vintage_series) * 147)
+                         len(vintage_series) * 148)
 
 
 class ChunkedFetch(unittest.TestCase):

@@ -2,12 +2,12 @@
   "log_id": "AMFE-DATA-LOG",
   "tool": "tools/fetch_data.py",
   "protocol": "protocols/evaluation_protocol_v4.json",
-  "generated_at": "2026-11-12T09:17:57Z",
+  "generated_at": "2026-12-12T13:50:34Z",
   "no_human_download": true,
   "include_vintages": true,
   "rate_limit_seconds": 2.0,
-  "plan": "/home/runner/work/Word-economic-model-/Word-economic-model-/protocols/data_plan.json",
-  "plan_version": "0.4.0",
+  "plan": "H:/Мировая экономика модель/protocols/data_plan.json",
+  "plan_version": "0.4.1",
   "retrieval": {
     "mapping": "planned date -> latest actual ALFRED vintage date at or before it",
     "chunk_dates_per_request": 40,
@@ -21,12 +21,12 @@
       "register": "ALFRED:CPIAUCSL",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
-      "retrieved_at": "2026-11-12T09:14:15Z",
-      "bytes": 17782,
-      "sha256": "c9be2d4909ffd28d91f07df5d113151b0fe7ba602144ee6fd453d3bc8426efde",
+      "retrieved_at": "2026-12-12T13:43:38Z",
+      "bytes": 17801,
+      "sha256": "4e5106a77e46ea483177288858343ee0d4d121dad1db846e6176d6ea50659080",
       "file": "data/raw/CPIAUCSL/latest.csv",
-      "rows": 958,
-      "last_observation": "2026-10-01",
+      "rows": 959,
+      "last_observation": "2026-11-01",
       "first_observation": "1947-01-01",
       "is_csv": true
     },
@@ -35,9 +35,9 @@
       "register": "ALFRED:CPIAUCSL",
       "vintage": "set",
       "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=CPIAUCSL",
-      "retrieved_at": "2026-11-12T09:14:28Z",
-      "bytes": 18566,
-      "sha256": "daa433c51f790670434335e2b43de1cdcc7b35c2ac9116ffa61033badb229be3",
+      "retrieved_at": "2026-12-12T13:43:52Z",
+      "bytes": 18708,
+      "sha256": "334906e00954e38a1c4365b49e6a4dcdcee1776753cf8564f01e88c3c77cc94e",
       "file": "data/raw/CPIAUCSL/vintages.zip",
       "planned_vintages": [
         "1990-03-31",
@@ -186,7 +186,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "vintage_dates": [
         "1990-03-20",
@@ -335,7 +336,8 @@
         "2025-12-18",
         "2026-03-11",
         "2026-06-10",
-        "2026-09-11"
+        "2026-09-11",
+        "2026-12-10"
       ],
       "unmapped_planned_dates": [],
       "available_vintage_dates": [
@@ -1009,10 +1011,11 @@
         "2026-08-12",
         "2026-09-11",
         "2026-10-14",
-        "2026-11-10"
+        "2026-11-10",
+        "2026-12-10"
       ],
-      "vintage_count": 147,
-      "rows": 956,
+      "vintage_count": 148,
+      "rows": 959,
       "vintage_last_observation": {
         "1990-03-20": "1990-02-01",
         "1990-06-15": "1990-05-01",
@@ -1160,7 +1163,8 @@
         "2025-12-18": "2025-11-01",
         "2026-03-11": "2026-02-01",
         "2026-06-10": "2026-05-01",
-        "2026-09-11": "2026-08-01"
+        "2026-09-11": "2026-08-01",
+        "2026-12-10": "2026-11-01"
       },
       "vintage_check": true,
       "is_csv": true,
@@ -1170,8 +1174,8 @@
           "requested_dates": 40,
           "first_requested": "1990-03-20",
           "last_requested": "1999-12-14",
-          "bytes": 8187,
-          "sha256": "16b8bccddcf75c9d0fdf96385b7bb9e7691cdcb4c9881483dcc517708d59cb8c",
+          "bytes": 8190,
+          "sha256": "7cfdd373c4dc70588a04b99d2b28e01f68e9480e38359a3d1d8c1044712b9b00",
           "vintage_count": 40,
           "rows": 635,
           "split": false
@@ -1181,8 +1185,8 @@
           "requested_dates": 40,
           "first_requested": "2000-03-17",
           "last_requested": "2009-12-16",
-          "bytes": 10130,
-          "sha256": "e029d8bc15503690974f857bb87c86f8e70f1455b9e4385aafff77205779c98e",
+          "bytes": 10129,
+          "sha256": "e257d5e017c3305bc5984b7347d73218303f5773ed888583ad10be39f62d7092",
           "vintage_count": 40,
           "rows": 755,
           "split": false
@@ -1192,29 +1196,29 @@
           "requested_dates": 40,
           "first_requested": "2010-03-18",
           "last_requested": "2019-12-11",
-          "bytes": 11600,
-          "sha256": "1841168936f38aaaf37a1f9bc1c5789d8f0295c2cc3647ea09b2ce549f88779a",
+          "bytes": 11599,
+          "sha256": "dca1fb1f78c2bb90e8ad1364d833627964cc2470f0c251c6b6950de6126c864b",
           "vintage_count": 40,
           "rows": 875,
           "split": false
         },
         {
           "index": 4,
-          "requested_dates": 27,
+          "requested_dates": 28,
           "first_requested": "2020-03-11",
-          "last_requested": "2026-09-11",
-          "bytes": 10711,
-          "sha256": "9ec86edbc08ddc4ceb01a271a8267ca6d3d5f3cabfa23a7230fb1045ffda691b",
-          "vintage_count": 27,
-          "rows": 956,
+          "last_requested": "2026-12-10",
+          "bytes": 10760,
+          "sha256": "54ee8c2f9d668034133e4f9d6e35845ad4b89f743940853b291b5708cd079e76",
+          "vintage_count": 28,
+          "rows": 959,
           "split": false
         }
       ],
       "merged": {
         "from_chunks": 4,
-        "vintage_count": 147,
-        "rows": 956,
-        "sha256": "daa433c51f790670434335e2b43de1cdcc7b35c2ac9116ffa61033badb229be3"
+        "vintage_count": 148,
+        "rows": 959,
+        "sha256": "334906e00954e38a1c4365b49e6a4dcdcee1776753cf8564f01e88c3c77cc94e"
       }
     },
     {
@@ -1222,12 +1226,12 @@
       "register": "ALFRED:CPILFESL",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPILFESL",
-      "retrieved_at": "2026-11-12T09:14:28Z",
-      "bytes": 15622,
-      "sha256": "b9f2504703e841cc721242ffab7c638f2e26a97baec9783502c8b606e352f58c",
+      "retrieved_at": "2026-12-12T13:44:00Z",
+      "bytes": 15641,
+      "sha256": "abff017b57d7cae6951060865e5ea43a15ce17375b9a3573f1c89b8c5ccd925c",
       "file": "data/raw/CPILFESL/latest.csv",
-      "rows": 838,
-      "last_observation": "2026-10-01",
+      "rows": 839,
+      "last_observation": "2026-11-01",
       "first_observation": "1957-01-01",
       "is_csv": true
     },
@@ -1236,9 +1240,9 @@
       "register": "ALFRED:CPILFESL",
       "vintage": "set",
       "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=CPILFESL",
-      "retrieved_at": "2026-11-12T09:14:38Z",
-      "bytes": 15601,
-      "sha256": "00ef56bc4fed602abe138f35760962bc49a217406b618ec1d010138cf388ae34",
+      "retrieved_at": "2026-12-12T13:44:14Z",
+      "bytes": 15686,
+      "sha256": "aa9061c261af60b5ec57868ea3e4157a470368dd753a13a79d0ea35f4c6147d2",
       "file": "data/raw/CPILFESL/vintages.zip",
       "planned_vintages": [
         "1990-03-31",
@@ -1387,7 +1391,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "vintage_dates": [
         "1996-12-12",
@@ -1509,7 +1514,8 @@
         "2025-12-18",
         "2026-03-11",
         "2026-06-10",
-        "2026-09-11"
+        "2026-09-11",
+        "2026-12-10"
       ],
       "unmapped_planned_dates": [
         "1990-03-31",
@@ -1918,10 +1924,11 @@
         "2026-08-12",
         "2026-09-11",
         "2026-10-14",
-        "2026-11-10"
+        "2026-11-10",
+        "2026-12-10"
       ],
-      "vintage_count": 120,
-      "rows": 836,
+      "vintage_count": 121,
+      "rows": 839,
       "vintage_last_observation": {
         "1996-12-12": "1996-11-01",
         "1997-03-19": "1997-02-01",
@@ -2042,7 +2049,8 @@
         "2025-12-18": "2025-11-01",
         "2026-03-11": "2026-02-01",
         "2026-06-10": "2026-05-01",
-        "2026-09-11": "2026-08-01"
+        "2026-09-11": "2026-08-01",
+        "2026-12-10": "2026-11-01"
       },
       "vintage_check": true,
       "is_csv": true,
@@ -2052,8 +2060,8 @@
           "requested_dates": 40,
           "first_requested": "1996-12-12",
           "last_requested": "2006-09-15",
-          "bytes": 6363,
-          "sha256": "d7ef78af85b938fc621683bab964af60859d5d9a382e8a0fcfbc82e5b8067aca",
+          "bytes": 6361,
+          "sha256": "da24b8c9504e7cb164da7f472a55807453481ade68caa5935a7c2e9f17168251",
           "vintage_count": 40,
           "rows": 596,
           "split": false
@@ -2063,8 +2071,8 @@
           "requested_dates": 40,
           "first_requested": "2006-12-15",
           "last_requested": "2016-09-16",
-          "bytes": 9854,
-          "sha256": "742411ae1b7828d6ba6112f084c7be70865ff1965fe57496d2bfb142a40f8b7c",
+          "bytes": 9851,
+          "sha256": "19a1b8b17cfea85e04d5d7d16e9f711b750e4f4755ed86ff396984d118a557fa",
           "vintage_count": 40,
           "rows": 716,
           "split": false
@@ -2074,18 +2082,29 @@
           "requested_dates": 40,
           "first_requested": "2016-12-15",
           "last_requested": "2026-09-11",
-          "bytes": 10515,
-          "sha256": "4eef89b84bf6c109af9e4c918ae2e9c4b889fcdca5870e1d39c9cfe96b68d760",
+          "bytes": 10512,
+          "sha256": "7d0bbd573b1350952675049abbd726b2ea52a61adcea6586a959ec4321f82f6c",
           "vintage_count": 40,
           "rows": 836,
+          "split": false
+        },
+        {
+          "index": 4,
+          "requested_dates": 1,
+          "first_requested": "2026-12-10",
+          "last_requested": "2026-12-10",
+          "bytes": 4939,
+          "sha256": "b060464441029f4fac46bb9b6f9cca30284349637481c01c404dcb005e0b33a4",
+          "vintage_count": 1,
+          "rows": 839,
           "split": false
         }
       ],
       "merged": {
-        "from_chunks": 3,
-        "vintage_count": 120,
-        "rows": 836,
-        "sha256": "00ef56bc4fed602abe138f35760962bc49a217406b618ec1d010138cf388ae34"
+        "from_chunks": 4,
+        "vintage_count": 121,
+        "rows": 839,
+        "sha256": "aa9061c261af60b5ec57868ea3e4157a470368dd753a13a79d0ea35f4c6147d2"
       }
     },
     {
@@ -2093,9 +2112,9 @@
       "register": "ALFRED:GDPC1",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
-      "retrieved_at": "2026-11-12T09:14:38Z",
+      "retrieved_at": "2026-12-12T13:44:22Z",
       "bytes": 6548,
-      "sha256": "1c6c6e9f59e383e20c849dd299175c7a307526c09abdc18f18da9754fc5b3343",
+      "sha256": "594247814923b76d0e9bc868d8e4f8c7fe67c7353cb6f98230c031690c23f6aa",
       "file": "data/raw/GDPC1/latest.csv",
       "rows": 319,
       "last_observation": "2026-07-01",
@@ -2107,9 +2126,9 @@
       "register": "ALFRED:GDPC1",
       "vintage": "set",
       "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=GDPC1",
-      "retrieved_at": "2026-11-12T09:14:51Z",
-      "bytes": 22813,
-      "sha256": "be09007a10bf3845d41c752fb33366cbc0e16624b3c6c2571a7407567b117eee",
+      "retrieved_at": "2026-12-12T13:44:36Z",
+      "bytes": 22903,
+      "sha256": "ac616db66546528151b5fe9d5aa231ff4c8965e8ce15a94b87a421b47ffd0a51",
       "file": "data/raw/GDPC1/vintages.zip",
       "planned_vintages": [
         "1990-03-31",
@@ -2258,7 +2277,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "vintage_dates": [
         "1991-12-20",
@@ -2400,7 +2420,8 @@
         "2025-12-23",
         "2026-03-13",
         "2026-06-25",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-11-25"
       ],
       "unmapped_planned_dates": [
         "1990-03-31",
@@ -2831,10 +2852,11 @@
         "2026-07-30",
         "2026-08-26",
         "2026-09-30",
-        "2026-10-29"
+        "2026-10-29",
+        "2026-11-25"
       ],
-      "vintage_count": 140,
-      "rows": 318,
+      "vintage_count": 141,
+      "rows": 319,
       "vintage_last_observation": {
         "1991-12-20": "1991-07-01",
         "1992-03-26": "1991-10-01",
@@ -2975,7 +2997,8 @@
         "2025-12-23": "2025-07-01",
         "2026-03-13": "2025-10-01",
         "2026-06-25": "2026-01-01",
-        "2026-09-30": "2026-04-01"
+        "2026-09-30": "2026-04-01",
+        "2026-11-25": "2026-07-01"
       },
       "vintage_check": true,
       "is_csv": true,
@@ -2986,7 +3009,7 @@
           "first_requested": "1991-12-20",
           "last_requested": "2001-09-28",
           "bytes": 7193,
-          "sha256": "c4a3a6fa3acb8dfd464d1f45f7011ae8c98e1d68a7a25530de267b594154eb83",
+          "sha256": "603f710fd6db7e632c6da4e4a4cf7c3afd8650f27c1cb412999e8f4fc0cbf716",
           "vintage_count": 40,
           "rows": 218,
           "split": false
@@ -2997,7 +3020,7 @@
           "first_requested": "2001-12-21",
           "last_requested": "2011-09-29",
           "bytes": 7017,
-          "sha256": "f30fecb46709301e2327a08654fcf525e2a17a1bd0f689f17e205a00407e62fe",
+          "sha256": "d5402cc50dc45b1ae8952704c0974d64ee37d0e46721badf554b3a04fa95f3cc",
           "vintage_count": 40,
           "rows": 258,
           "split": false
@@ -3007,29 +3030,29 @@
           "requested_dates": 40,
           "first_requested": "2011-12-22",
           "last_requested": "2021-09-30",
-          "bytes": 11006,
-          "sha256": "8d39e50ce388c6d17de2e547a7c3ce65a4f9ac1b06c97b69aa1bf773cee399b8",
+          "bytes": 11005,
+          "sha256": "bb99c02c98fc80a94911183495a96a6855a83e6ffc4bb149cdd56e57d51e12d7",
           "vintage_count": 40,
           "rows": 298,
           "split": false
         },
         {
           "index": 4,
-          "requested_dates": 20,
+          "requested_dates": 21,
           "first_requested": "2021-12-22",
-          "last_requested": "2026-09-30",
-          "bytes": 6947,
-          "sha256": "15195f623976608ab205138f34bd08cd51172c6f0b893bbb83c70d9387f4a224",
-          "vintage_count": 20,
-          "rows": 318,
+          "last_requested": "2026-11-25",
+          "bytes": 6940,
+          "sha256": "c68c4cd2127f37253511a503675840df845f6bb1c9cf386ceed2d99b63c79121",
+          "vintage_count": 21,
+          "rows": 319,
           "split": false
         }
       ],
       "merged": {
         "from_chunks": 4,
-        "vintage_count": 140,
-        "rows": 318,
-        "sha256": "be09007a10bf3845d41c752fb33366cbc0e16624b3c6c2571a7407567b117eee"
+        "vintage_count": 141,
+        "rows": 319,
+        "sha256": "ac616db66546528151b5fe9d5aa231ff4c8965e8ce15a94b87a421b47ffd0a51"
       }
     },
     {
@@ -3037,12 +3060,12 @@
       "register": "ALFRED:UNRATE",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
-      "retrieved_at": "2026-11-12T09:14:51Z",
-      "bytes": 14226,
-      "sha256": "fb669461abc34e00324b940be6bad1c7f89117652f28587196a7b8bf4a9f56a1",
+      "retrieved_at": "2026-12-12T13:44:45Z",
+      "bytes": 14241,
+      "sha256": "2e01edb288c3e74a52da35706133d763ec6b488b56d5edb51a0ef57fa01e7754",
       "file": "data/raw/UNRATE/latest.csv",
-      "rows": 946,
-      "last_observation": "2026-10-01",
+      "rows": 947,
+      "last_observation": "2026-11-01",
       "first_observation": "1948-01-01",
       "is_csv": true
     },
@@ -3051,9 +3074,9 @@
       "register": "ALFRED:UNRATE",
       "vintage": "set",
       "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=UNRATE",
-      "retrieved_at": "2026-11-12T09:15:04Z",
-      "bytes": 9883,
-      "sha256": "0ef42f97d3e9fbbbbc3178d7f2530c92c9c2d84c03f370c44184ff0ca676ac0b",
+      "retrieved_at": "2026-12-12T13:44:59Z",
+      "bytes": 9914,
+      "sha256": "a4f370c95b08220cd5705eab60d5074774ebd0c29461da8a0dcc40c32f1ed182",
       "file": "data/raw/UNRATE/vintages.zip",
       "planned_vintages": [
         "1990-03-31",
@@ -3202,7 +3225,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "vintage_dates": [
         "1990-03-09",
@@ -3351,7 +3375,8 @@
         "2025-12-16",
         "2026-03-06",
         "2026-06-05",
-        "2026-09-04"
+        "2026-09-04",
+        "2026-12-04"
       ],
       "unmapped_planned_dates": [],
       "available_vintage_dates": [
@@ -4155,10 +4180,11 @@
         "2026-08-07",
         "2026-09-04",
         "2026-10-02",
-        "2026-11-06"
+        "2026-11-06",
+        "2026-12-04"
       ],
-      "vintage_count": 147,
-      "rows": 944,
+      "vintage_count": 148,
+      "rows": 947,
       "vintage_last_observation": {
         "1990-03-09": "1990-02-01",
         "1990-06-01": "1990-05-01",
@@ -4306,7 +4332,8 @@
         "2025-12-16": "2025-11-01",
         "2026-03-06": "2026-02-01",
         "2026-06-05": "2026-05-01",
-        "2026-09-04": "2026-08-01"
+        "2026-09-04": "2026-08-01",
+        "2026-12-04": "2026-11-01"
       },
       "vintage_check": true,
       "is_csv": true,
@@ -4316,8 +4343,8 @@
           "requested_dates": 40,
           "first_requested": "1990-03-09",
           "last_requested": "1999-12-03",
-          "bytes": 5213,
-          "sha256": "e5daa72f9e4332bffd116e6d21a03ed8c3db4bb881b705f53e66af14dda564fc",
+          "bytes": 5212,
+          "sha256": "b4220fbfeab16f0453bfea8bebb3bd6022788d7478b00628851a6b2794f795ed",
           "vintage_count": 40,
           "rows": 623,
           "split": false
@@ -4327,8 +4354,8 @@
           "requested_dates": 40,
           "first_requested": "2000-03-03",
           "last_requested": "2009-12-04",
-          "bytes": 5768,
-          "sha256": "bca13ef4fe25b424c31301feacd798486352658484933e441ba400509dc17518",
+          "bytes": 5767,
+          "sha256": "bcd784df1c6d48f99e3d4c48f2d8f0b7d5a92a07f35083db5dfd424cea20b971",
           "vintage_count": 40,
           "rows": 743,
           "split": false
@@ -4338,29 +4365,29 @@
           "requested_dates": 40,
           "first_requested": "2010-03-05",
           "last_requested": "2019-12-06",
-          "bytes": 6683,
-          "sha256": "b2e3438ececad1fc258c1ba9570e308c55433ea91f51971c5504312940ae68e4",
+          "bytes": 6682,
+          "sha256": "19abecaaf9500f77ad81b6958b069af1e340a3357c0f45fd869ef0687ab9b8fb",
           "vintage_count": 40,
           "rows": 863,
           "split": false
         },
         {
           "index": 4,
-          "requested_dates": 27,
+          "requested_dates": 28,
           "first_requested": "2020-03-06",
-          "last_requested": "2026-09-04",
-          "bytes": 5997,
-          "sha256": "0fe79b930da537ca924ac1a394f1c76dd6e31e7702e818fe85fdb2ad8e2a37a7",
-          "vintage_count": 27,
-          "rows": 944,
+          "last_requested": "2026-12-04",
+          "bytes": 6019,
+          "sha256": "cb34a967625f1d7befeb94480a952a78c0da1d90e7755dfa26f098502be6cb44",
+          "vintage_count": 28,
+          "rows": 947,
           "split": false
         }
       ],
       "merged": {
         "from_chunks": 4,
-        "vintage_count": 147,
-        "rows": 944,
-        "sha256": "0ef42f97d3e9fbbbbc3178d7f2530c92c9c2d84c03f370c44184ff0ca676ac0b"
+        "vintage_count": 148,
+        "rows": 947,
+        "sha256": "a4f370c95b08220cd5705eab60d5074774ebd0c29461da8a0dcc40c32f1ed182"
       }
     },
     {
@@ -4368,12 +4395,12 @@
       "register": "ALFRED:GS10",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GS10",
-      "retrieved_at": "2026-11-12T09:15:04Z",
-      "bytes": 14222,
-      "sha256": "018e609eb98c52ec8d2cf0ea9f8e1450c24974c31cca455cc19717a77703af78",
+      "retrieved_at": "2026-12-12T13:45:08Z",
+      "bytes": 14238,
+      "sha256": "8c689104d326b3d239b5cfd4af2c6e6843aee6f8cb50d9476447a0adeaf8157a",
       "file": "data/raw/GS10/latest.csv",
-      "rows": 883,
-      "last_observation": "2026-10-01",
+      "rows": 884,
+      "last_observation": "2026-11-01",
       "first_observation": "1953-04-01",
       "is_csv": true
     },
@@ -4382,9 +4409,9 @@
       "register": "ALFRED:GS10",
       "vintage": "set",
       "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=GS10",
-      "retrieved_at": "2026-11-12T09:15:15Z",
-      "bytes": 8987,
-      "sha256": "bff20b82cb7d542f6c4ae03fd3cf2e716473575506ffff708e19a107d618cd2d",
+      "retrieved_at": "2026-12-12T13:45:21Z",
+      "bytes": 9015,
+      "sha256": "6063802f4f7d282dad31911a36758254813b3a8882e03a97c2fb866aa145cf24",
       "file": "data/raw/GS10/vintages.zip",
       "planned_vintages": [
         "1990-03-31",
@@ -4533,7 +4560,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "vintage_dates": [
         "1996-12-03",
@@ -4655,7 +4683,8 @@
         "2025-12-01",
         "2026-03-02",
         "2026-06-01",
-        "2026-09-01"
+        "2026-09-01",
+        "2026-12-01"
       ],
       "unmapped_planned_dates": [
         "1990-03-31",
@@ -5046,10 +5075,11 @@
         "2026-08-03",
         "2026-09-01",
         "2026-10-01",
-        "2026-11-02"
+        "2026-11-02",
+        "2026-12-01"
       ],
-      "vintage_count": 120,
-      "rows": 881,
+      "vintage_count": 121,
+      "rows": 884,
       "vintage_last_observation": {
         "1996-12-03": "1996-11-01",
         "1997-03-04": "1997-02-01",
@@ -5170,7 +5200,8 @@
         "2025-12-01": "2025-11-01",
         "2026-03-02": "2026-02-01",
         "2026-06-01": "2026-05-01",
-        "2026-09-01": "2026-08-01"
+        "2026-09-01": "2026-08-01",
+        "2026-12-01": "2026-11-01"
       },
       "vintage_check": true,
       "is_csv": true,
@@ -5180,8 +5211,8 @@
           "requested_dates": 40,
           "first_requested": "1996-12-03",
           "last_requested": "2006-09-05",
-          "bytes": 5628,
-          "sha256": "20d01ef452ada0a861c6458789525f7383f9345d8b0ad960699df20dad6c03c1",
+          "bytes": 5626,
+          "sha256": "258895e268fb91db2e03f4cc334d0236f79b6f4b2fd130292686ddc2ef312e34",
           "vintage_count": 40,
           "rows": 641,
           "split": false
@@ -5191,8 +5222,8 @@
           "requested_dates": 40,
           "first_requested": "2006-12-04",
           "last_requested": "2016-09-06",
-          "bytes": 6325,
-          "sha256": "b8187822eda66df5e08265241a462471d57a4108bfad0263855a5ac3cd29b094",
+          "bytes": 6327,
+          "sha256": "3cf78f179db812572e892577511eefbf7772d51e0400ecceee73719828fc610c",
           "vintage_count": 40,
           "rows": 761,
           "split": false
@@ -5202,18 +5233,29 @@
           "requested_dates": 40,
           "first_requested": "2016-12-01",
           "last_requested": "2026-09-01",
-          "bytes": 7345,
-          "sha256": "5ab2a88df45769a1e0bff6edf6b3a5cbbc84660ba771810c52490a75bfee9189",
+          "bytes": 7344,
+          "sha256": "0cea75d1ea7423acef16f8be9ef9c6c91fd58790cdd236de2aae190ac648b31a",
           "vintage_count": 40,
           "rows": 881,
+          "split": false
+        },
+        {
+          "index": 4,
+          "requested_dates": 1,
+          "first_requested": "2026-12-01",
+          "last_requested": "2026-12-01",
+          "bytes": 4774,
+          "sha256": "5b1ab946d32d73b5fdb32796b0f8e2a227a6ce4a27ae9fc2ba2d9c0359d82953",
+          "vintage_count": 1,
+          "rows": 884,
           "split": false
         }
       ],
       "merged": {
-        "from_chunks": 3,
-        "vintage_count": 120,
-        "rows": 881,
-        "sha256": "bff20b82cb7d542f6c4ae03fd3cf2e716473575506ffff708e19a107d618cd2d"
+        "from_chunks": 4,
+        "vintage_count": 121,
+        "rows": 884,
+        "sha256": "6063802f4f7d282dad31911a36758254813b3a8882e03a97c2fb866aa145cf24"
       }
     },
     {
@@ -5221,12 +5263,12 @@
       "register": "ALFRED:TB3MS",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TB3MS",
-      "retrieved_at": "2026-11-12T09:15:15Z",
-      "bytes": 17881,
-      "sha256": "33fae406051a658c316580f8e8b5e461157e6663bc03b35648cc7cd3e89ee26b",
+      "retrieved_at": "2026-12-12T13:45:31Z",
+      "bytes": 17897,
+      "sha256": "276cea746442ecdea400333337901c0c566676a3b8e1626db2f6700ab2932f91",
       "file": "data/raw/TB3MS/latest.csv",
-      "rows": 1114,
-      "last_observation": "2026-10-01",
+      "rows": 1115,
+      "last_observation": "2026-11-01",
       "first_observation": "1934-01-01",
       "is_csv": true
     },
@@ -5235,9 +5277,9 @@
       "register": "ALFRED:TB3MS",
       "vintage": "set",
       "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=TB3MS",
-      "retrieved_at": "2026-11-12T09:15:26Z",
-      "bytes": 10381,
-      "sha256": "7abdd61c7b18b3a19935a1abbc16af16031a2ddad90012c4ae3b7b22ebc9569c",
+      "retrieved_at": "2026-12-12T13:45:45Z",
+      "bytes": 10402,
+      "sha256": "cc2732fa05615c0355e6f571a85b2f022078a3237f471c5d1704b7ee0783bc2f",
       "file": "data/raw/TB3MS/vintages.zip",
       "planned_vintages": [
         "1990-03-31",
@@ -5386,7 +5428,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "vintage_dates": [
         "1996-12-03",
@@ -5508,7 +5551,8 @@
         "2025-12-01",
         "2026-03-02",
         "2026-06-01",
-        "2026-09-01"
+        "2026-09-01",
+        "2026-12-01"
       ],
       "unmapped_planned_dates": [
         "1990-03-31",
@@ -5900,10 +5944,11 @@
         "2026-08-03",
         "2026-09-01",
         "2026-10-01",
-        "2026-11-02"
+        "2026-11-02",
+        "2026-12-01"
       ],
-      "vintage_count": 120,
-      "rows": 1112,
+      "vintage_count": 121,
+      "rows": 1115,
       "vintage_last_observation": {
         "1996-12-03": "1996-11-01",
         "1997-03-04": "1997-02-01",
@@ -6024,7 +6069,8 @@
         "2025-12-01": "2025-11-01",
         "2026-03-02": "2026-02-01",
         "2026-06-01": "2026-05-01",
-        "2026-09-01": "2026-08-01"
+        "2026-09-01": "2026-08-01",
+        "2026-12-01": "2026-11-01"
       },
       "vintage_check": true,
       "is_csv": true,
@@ -6034,8 +6080,8 @@
           "requested_dates": 40,
           "first_requested": "1996-12-03",
           "last_requested": "2006-09-05",
-          "bytes": 6672,
-          "sha256": "0b52a1f5376a14babef3b6337092999b84d688f78d6f16c5a8937a65f0283088",
+          "bytes": 6669,
+          "sha256": "0da4ecfeec14714bf3cd601fbd7f153f9afa11f3e51015bd6b707b4faf7c7f49",
           "vintage_count": 40,
           "rows": 872,
           "split": false
@@ -6045,8 +6091,8 @@
           "requested_dates": 40,
           "first_requested": "2006-12-04",
           "last_requested": "2016-09-06",
-          "bytes": 7245,
-          "sha256": "f97ccc7104f66ec335520d66bcd5c584d8b8d753732f8dea2743f082daba97ca",
+          "bytes": 7244,
+          "sha256": "d39b6c15957f8139f8fd46e2e8f6d4b7d91b23a35d63a9b1d13d85a3fb81508e",
           "vintage_count": 40,
           "rows": 992,
           "split": false
@@ -6056,18 +6102,29 @@
           "requested_dates": 40,
           "first_requested": "2016-12-01",
           "last_requested": "2026-09-01",
-          "bytes": 8090,
-          "sha256": "6f5781ea8ba2a40085b7e97c12d49af94e0cbc09483a41f163fda7401b3ce5de",
+          "bytes": 8089,
+          "sha256": "f25756967b9f2a192acfb0218f5dc68f433c7558114ae87020927b3a9ba1e848",
           "vintage_count": 40,
           "rows": 1112,
+          "split": false
+        },
+        {
+          "index": 4,
+          "requested_dates": 1,
+          "first_requested": "2026-12-01",
+          "last_requested": "2026-12-01",
+          "bytes": 5292,
+          "sha256": "4ad0d1acec2d7411cd48810ec5468cb6d5297b541c1565a9946f0a2a8dc03e03",
+          "vintage_count": 1,
+          "rows": 1115,
           "split": false
         }
       ],
       "merged": {
-        "from_chunks": 3,
-        "vintage_count": 120,
-        "rows": 1112,
-        "sha256": "7abdd61c7b18b3a19935a1abbc16af16031a2ddad90012c4ae3b7b22ebc9569c"
+        "from_chunks": 4,
+        "vintage_count": 121,
+        "rows": 1115,
+        "sha256": "cc2732fa05615c0355e6f571a85b2f022078a3237f471c5d1704b7ee0783bc2f"
       }
     },
     {
@@ -6075,9 +6132,9 @@
       "register": "BEA_PRIMARY",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GCE",
-      "retrieved_at": "2026-11-12T09:15:26Z",
+      "retrieved_at": "2026-12-12T13:45:54Z",
       "bytes": 6202,
-      "sha256": "665600d2c5bb3f4862e4260d8c4b92ae7017f4cf56b968328cde026d9711b75a",
+      "sha256": "4c1066d18a03767c7412ebb2cb998a5bf441d1ee3bdc77c6e16ac70e01b5420f",
       "file": "data/raw/GCE/latest.csv",
       "rows": 319,
       "last_observation": "2026-07-01",
@@ -6089,9 +6146,9 @@
       "register": "BEA_PRIMARY",
       "vintage": "set",
       "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=GCE",
-      "retrieved_at": "2026-11-12T09:15:39Z",
-      "bytes": 14840,
-      "sha256": "475eeccb03c25f1f622d44d70458a52f25782ddae08aedb2db0ea1ca42a5b94f",
+      "retrieved_at": "2026-12-12T13:46:08Z",
+      "bytes": 14932,
+      "sha256": "420da4dfe2746052556a433a8378b24852532ee176d3ef17a74281d877535cf0",
       "file": "data/raw/GCE/vintages.zip",
       "planned_vintages": [
         "1990-03-31",
@@ -6240,7 +6297,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "vintage_dates": [
         "1990-03-28",
@@ -6389,7 +6447,8 @@
         "2025-12-23",
         "2026-03-13",
         "2026-06-25",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-11-25"
       ],
       "unmapped_planned_dates": [],
       "available_vintage_dates": [
@@ -7161,10 +7220,11 @@
         "2026-07-30",
         "2026-08-26",
         "2026-09-30",
-        "2026-10-29"
+        "2026-10-29",
+        "2026-11-25"
       ],
-      "vintage_count": 147,
-      "rows": 318,
+      "vintage_count": 148,
+      "rows": 319,
       "vintage_last_observation": {
         "1990-03-28": "1989-10-01",
         "1990-06-21": "1990-01-01",
@@ -7312,7 +7372,8 @@
         "2025-12-23": "2025-07-01",
         "2026-03-13": "2025-10-01",
         "2026-06-25": "2026-01-01",
-        "2026-09-30": "2026-04-01"
+        "2026-09-30": "2026-04-01",
+        "2026-11-25": "2026-07-01"
       },
       "vintage_check": true,
       "is_csv": true,
@@ -7323,7 +7384,7 @@
           "first_requested": "1990-03-28",
           "last_requested": "1999-12-22",
           "bytes": 5338,
-          "sha256": "10b37303ecb070d1c787ed1169ba82ffba131476874393e40a564d4e728a6687",
+          "sha256": "a467d1a735f36c32df38ed64ee415c2277fee02941dd916fe677b96a77f03cd0",
           "vintage_count": 40,
           "rows": 211,
           "split": false
@@ -7334,7 +7395,7 @@
           "first_requested": "2000-03-30",
           "last_requested": "2009-12-22",
           "bytes": 5119,
-          "sha256": "9fb1274286083584e663e3fee6ce41a8b6df5e4416735450abe151112a32a675",
+          "sha256": "1eda992532352e0b423dad90ab214c9f08130b668a507f95f881be674aac446c",
           "vintage_count": 40,
           "rows": 251,
           "split": false
@@ -7345,28 +7406,28 @@
           "first_requested": "2010-03-26",
           "last_requested": "2019-12-20",
           "bytes": 7948,
-          "sha256": "0b4d084c2e35f95dd87e1ab1d6a4d3719d3c95ba2e559227d36771917cae8026",
+          "sha256": "885f0360136ead32ec771e698179c2f8147a0e4c3fff46344121d1661c5adee7",
           "vintage_count": 40,
           "rows": 291,
           "split": false
         },
         {
           "index": 4,
-          "requested_dates": 27,
+          "requested_dates": 28,
           "first_requested": "2020-03-26",
-          "last_requested": "2026-09-30",
-          "bytes": 5531,
-          "sha256": "e72da60eb4f0a4068d1e594b0d57237a4cdaaaebd64981581f7f1722b46eca5f",
-          "vintage_count": 27,
-          "rows": 318,
+          "last_requested": "2026-11-25",
+          "bytes": 5643,
+          "sha256": "c57af1898b4485f54801244d2317a29c5fb7824ba50666e2cfaca3221dcef0ca",
+          "vintage_count": 28,
+          "rows": 319,
           "split": false
         }
       ],
       "merged": {
         "from_chunks": 4,
-        "vintage_count": 147,
-        "rows": 318,
-        "sha256": "475eeccb03c25f1f622d44d70458a52f25782ddae08aedb2db0ea1ca42a5b94f"
+        "vintage_count": 148,
+        "rows": 319,
+        "sha256": "420da4dfe2746052556a433a8378b24852532ee176d3ef17a74281d877535cf0"
       }
     },
     {
@@ -7374,9 +7435,9 @@
       "register": "BEA_PRIMARY",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GCEC1",
-      "retrieved_at": "2026-11-12T09:15:39Z",
+      "retrieved_at": "2026-12-12T13:46:17Z",
       "bytes": 6384,
-      "sha256": "5cfda8c6b010d1e1915cfba6490cb6fc6879b929bf7e964a96ec9b801defbb94",
+      "sha256": "c3927ba01d078d662bbdfcbf5dfc076d7c0b27353dc3dae294c7cc20803cabcd",
       "file": "data/raw/GCEC1/latest.csv",
       "rows": 319,
       "last_observation": "2026-07-01",
@@ -7388,9 +7449,9 @@
       "register": "BEA_PRIMARY",
       "vintage": "set",
       "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=GCEC1",
-      "retrieved_at": "2026-11-12T09:15:52Z",
-      "bytes": 20193,
-      "sha256": "f303cfa69680d44a5d2b756f90d17c04702ab0ea89fb3a70f7f92776e307f3ff",
+      "retrieved_at": "2026-12-12T13:46:31Z",
+      "bytes": 20299,
+      "sha256": "21a2f5d6fe08f7ffe47c1b919e1acd24e8fc384315c21c1cd14174fbf49d8792",
       "file": "data/raw/GCEC1/vintages.zip",
       "planned_vintages": [
         "1990-03-31",
@@ -7539,7 +7600,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "vintage_dates": [
         "1990-03-28",
@@ -7688,7 +7750,8 @@
         "2025-12-23",
         "2026-03-13",
         "2026-06-25",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-11-25"
       ],
       "unmapped_planned_dates": [],
       "available_vintage_dates": [
@@ -8387,10 +8450,11 @@
         "2026-07-30",
         "2026-08-26",
         "2026-09-30",
-        "2026-10-29"
+        "2026-10-29",
+        "2026-11-25"
       ],
-      "vintage_count": 147,
-      "rows": 318,
+      "vintage_count": 148,
+      "rows": 319,
       "vintage_last_observation": {
         "1990-03-28": "1989-10-01",
         "1990-06-21": "1990-01-01",
@@ -8538,7 +8602,8 @@
         "2025-12-23": "2025-07-01",
         "2026-03-13": "2025-10-01",
         "2026-06-25": "2026-01-01",
-        "2026-09-30": "2026-04-01"
+        "2026-09-30": "2026-04-01",
+        "2026-11-25": "2026-07-01"
       },
       "vintage_check": true,
       "is_csv": true,
@@ -8548,8 +8613,8 @@
           "requested_dates": 40,
           "first_requested": "1990-03-28",
           "last_requested": "1999-12-22",
-          "bytes": 5948,
-          "sha256": "4017124f9d5b8c863847b26a35d6f559cb8fb60e0ac6c33bc7a2bb989d023c0d",
+          "bytes": 5946,
+          "sha256": "18bc727e1b27e8dae8c743d13974e2b8c2a3be9e3c2cbc8db4ffb145db6d4d01",
           "vintage_count": 40,
           "rows": 211,
           "split": false
@@ -8559,8 +8624,8 @@
           "requested_dates": 40,
           "first_requested": "2000-03-30",
           "last_requested": "2009-12-22",
-          "bytes": 6607,
-          "sha256": "8992029b91b4e969f2ed26bee0076ab9da35d0fc54ca963e2af8a64d167637fa",
+          "bytes": 6606,
+          "sha256": "028963795dc889ae3f1aa82ea6c5c8add0cde5fa2eaf1691e08252aaeba942c6",
           "vintage_count": 40,
           "rows": 251,
           "split": false
@@ -8570,29 +8635,29 @@
           "requested_dates": 40,
           "first_requested": "2010-03-26",
           "last_requested": "2019-12-20",
-          "bytes": 8617,
-          "sha256": "8dc61a67a24cdcbde0933f35b19c1491bec6af80a4afe75ab05951835a8b8853",
+          "bytes": 8616,
+          "sha256": "816f8b6bd5e468ea89c3d7bdd1197ea5b9f6eef49ae1db42b08f8438ffb323cd",
           "vintage_count": 40,
           "rows": 291,
           "split": false
         },
         {
           "index": 4,
-          "requested_dates": 27,
+          "requested_dates": 28,
           "first_requested": "2020-03-26",
-          "last_requested": "2026-09-30",
-          "bytes": 8040,
-          "sha256": "7c391cfba12481131bf96c265efe12b6627c36ebf3e5af00c64c99cac07445c3",
-          "vintage_count": 27,
-          "rows": 318,
+          "last_requested": "2026-11-25",
+          "bytes": 8168,
+          "sha256": "692241738bc51041fee9f7839f0d1c65aca932416f43b2ed3760fa8e60bd9981",
+          "vintage_count": 28,
+          "rows": 319,
           "split": false
         }
       ],
       "merged": {
         "from_chunks": 4,
-        "vintage_count": 147,
-        "rows": 318,
-        "sha256": "f303cfa69680d44a5d2b756f90d17c04702ab0ea89fb3a70f7f92776e307f3ff"
+        "vintage_count": 148,
+        "rows": 319,
+        "sha256": "21a2f5d6fe08f7ffe47c1b919e1acd24e8fc384315c21c1cd14174fbf49d8792"
       }
     },
     {
@@ -8600,9 +8665,9 @@
       "register": "BEA_PRIMARY",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GPDIC1",
-      "retrieved_at": "2026-11-12T09:15:52Z",
+      "retrieved_at": "2026-12-12T13:46:40Z",
       "bytes": 6261,
-      "sha256": "74739900ecdd754bc2e3d2530953c9c37e92b4af11ed3f07679ab695ce7fb424",
+      "sha256": "642c285d620cc32e1e35501ff4bc4c036ba2cbca91c33a313cf977d1352de210",
       "file": "data/raw/GPDIC1/latest.csv",
       "rows": 319,
       "last_observation": "2026-07-01",
@@ -8614,9 +8679,9 @@
       "register": "BEA_PRIMARY",
       "vintage": "set",
       "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=GPDIC1",
-      "retrieved_at": "2026-11-12T09:16:05Z",
-      "bytes": 18695,
-      "sha256": "705caf7b15971a806cc8d62949df4b05aa952c937169a0c12435da4966cd483a",
+      "retrieved_at": "2026-12-12T13:46:54Z",
+      "bytes": 18784,
+      "sha256": "e5d035bc14b5ae249fda988d687b03785984dd061a5f499d046acb0c2014619a",
       "file": "data/raw/GPDIC1/vintages.zip",
       "planned_vintages": [
         "1990-03-31",
@@ -8765,7 +8830,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "vintage_dates": [
         "1990-03-28",
@@ -8914,7 +8980,8 @@
         "2025-12-23",
         "2026-03-13",
         "2026-06-25",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-11-25"
       ],
       "unmapped_planned_dates": [],
       "available_vintage_dates": [
@@ -9623,10 +9690,11 @@
         "2026-07-30",
         "2026-08-26",
         "2026-09-30",
-        "2026-10-29"
+        "2026-10-29",
+        "2026-11-25"
       ],
-      "vintage_count": 147,
-      "rows": 318,
+      "vintage_count": 148,
+      "rows": 319,
       "vintage_last_observation": {
         "1990-03-28": "1989-10-01",
         "1990-06-21": "1990-01-01",
@@ -9774,7 +9842,8 @@
         "2025-12-23": "2025-07-01",
         "2026-03-13": "2025-10-01",
         "2026-06-25": "2026-01-01",
-        "2026-09-30": "2026-04-01"
+        "2026-09-30": "2026-04-01",
+        "2026-11-25": "2026-07-01"
       },
       "vintage_check": true,
       "is_csv": true,
@@ -9784,8 +9853,8 @@
           "requested_dates": 40,
           "first_requested": "1990-03-28",
           "last_requested": "1999-12-22",
-          "bytes": 6065,
-          "sha256": "df2d127a674ea57be9c4e001a393c95ffc1b5efef36f5e6d2f4d3d966dc932e0",
+          "bytes": 6062,
+          "sha256": "09d889352aaba3d399eec4f3f27b757cf4089c8be3c4f257a3bce776614a4de4",
           "vintage_count": 40,
           "rows": 211,
           "split": false
@@ -9796,7 +9865,7 @@
           "first_requested": "2000-03-30",
           "last_requested": "2009-12-22",
           "bytes": 5916,
-          "sha256": "a0b8901422a3600323237e30659e44ad2d87482f91f4e4502722aa50b158ff43",
+          "sha256": "8756d721cb299b5ee98f4fe4b809f5f35b1a6ea4dfeecd151b895ef80c0af9e8",
           "vintage_count": 40,
           "rows": 251,
           "split": false
@@ -9806,29 +9875,29 @@
           "requested_dates": 40,
           "first_requested": "2010-03-26",
           "last_requested": "2019-12-20",
-          "bytes": 9152,
-          "sha256": "c4d0b0ea1d78b1d63d7a74fae83ae0583d149c287e102fee4f162ba775ca1fb6",
+          "bytes": 9151,
+          "sha256": "606682e1533d148862bcc057d4460cd7f64b52cead8a351678d4096fde91aaf8",
           "vintage_count": 40,
           "rows": 291,
           "split": false
         },
         {
           "index": 4,
-          "requested_dates": 27,
+          "requested_dates": 28,
           "first_requested": "2020-03-26",
-          "last_requested": "2026-09-30",
-          "bytes": 6749,
-          "sha256": "e41f1447958bf56285ee61b43e4bd5c7a0ef34d1f3ac0f1457e69bd23b62489e",
-          "vintage_count": 27,
-          "rows": 318,
+          "last_requested": "2026-11-25",
+          "bytes": 6831,
+          "sha256": "7837f52971cb2ed4bb256f110708eca01404b2fb32ef13929dd84a77ffde6539",
+          "vintage_count": 28,
+          "rows": 319,
           "split": false
         }
       ],
       "merged": {
         "from_chunks": 4,
-        "vintage_count": 147,
-        "rows": 318,
-        "sha256": "705caf7b15971a806cc8d62949df4b05aa952c937169a0c12435da4966cd483a"
+        "vintage_count": 148,
+        "rows": 319,
+        "sha256": "e5d035bc14b5ae249fda988d687b03785984dd061a5f499d046acb0c2014619a"
       }
     },
     {
@@ -9836,9 +9905,9 @@
       "register": "BEA_PRIMARY",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXPGSC1",
-      "retrieved_at": "2026-11-12T09:16:05Z",
+      "retrieved_at": "2026-12-12T13:47:05Z",
       "bytes": 6156,
-      "sha256": "eb6cdd1dc01743dbfafd3619a38194142e1d0eb09ce32e5dc99f576c3f47163f",
+      "sha256": "3f3d8e0771373b323c160883e8f7d4bdb092da274fd36b60d533d7e2d69b05b9",
       "file": "data/raw/EXPGSC1/latest.csv",
       "rows": 319,
       "last_observation": "2026-07-01",
@@ -9850,9 +9919,9 @@
       "register": "BEA_PRIMARY",
       "vintage": "set",
       "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=EXPGSC1",
-      "retrieved_at": "2026-11-12T09:16:18Z",
-      "bytes": 18794,
-      "sha256": "99ac4a1dcda0f9ac3c63f566c1905bb9d5e77c698dced5719a29339bf1618328",
+      "retrieved_at": "2026-12-12T13:47:21Z",
+      "bytes": 18900,
+      "sha256": "b9bec05ff7cdaf139a79528d1c70e3fa3a10203f4097fee8a718dc6301687bd9",
       "file": "data/raw/EXPGSC1/vintages.zip",
       "planned_vintages": [
         "1990-03-31",
@@ -10001,7 +10070,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "vintage_dates": [
         "1991-12-04",
@@ -10143,7 +10213,8 @@
         "2025-12-23",
         "2026-03-13",
         "2026-06-25",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-11-25"
       ],
       "unmapped_planned_dates": [
         "1990-03-31",
@@ -10570,10 +10641,11 @@
         "2026-07-30",
         "2026-08-26",
         "2026-09-30",
-        "2026-10-29"
+        "2026-10-29",
+        "2026-11-25"
       ],
-      "vintage_count": 140,
-      "rows": 318,
+      "vintage_count": 141,
+      "rows": 319,
       "vintage_last_observation": {
         "1991-12-04": "1991-07-01",
         "1992-03-26": "1991-10-01",
@@ -10714,7 +10786,8 @@
         "2025-12-23": "2025-07-01",
         "2026-03-13": "2025-10-01",
         "2026-06-25": "2026-01-01",
-        "2026-09-30": "2026-04-01"
+        "2026-09-30": "2026-04-01",
+        "2026-11-25": "2026-07-01"
       },
       "vintage_check": true,
       "is_csv": true,
@@ -10724,8 +10797,8 @@
           "requested_dates": 40,
           "first_requested": "1991-12-04",
           "last_requested": "2001-09-28",
-          "bytes": 5386,
-          "sha256": "4a33b706ea390154f11190ff777924ad872d435ad866bd2faa443b2e7a5ecd23",
+          "bytes": 5385,
+          "sha256": "408d619af16d739ee7d242f1675cc403974b53515dd9da7c24abf67bac89bf83",
           "vintage_count": 40,
           "rows": 218,
           "split": false
@@ -10736,7 +10809,7 @@
           "first_requested": "2001-12-21",
           "last_requested": "2011-09-29",
           "bytes": 6016,
-          "sha256": "ae47b9bb12a9a19910ce57ba9770224b49d8db8a4f07339923f24a613d30af26",
+          "sha256": "4db5578248bc5c2c7a6d042f18c4b92499896ad69ce573d919d8ea74a201d6fe",
           "vintage_count": 40,
           "rows": 258,
           "split": false
@@ -10746,29 +10819,29 @@
           "requested_dates": 40,
           "first_requested": "2011-12-22",
           "last_requested": "2021-09-30",
-          "bytes": 9866,
-          "sha256": "fd1dea2197b8a4011a1fee4415ee553cfbe18c338d3ac3492e5a98de98a4f31f",
+          "bytes": 9865,
+          "sha256": "7ed8e382c1dc83db3b72e8cfe5fb528820d6c29d1fb58ac0f5fe127cbac23a3a",
           "vintage_count": 40,
           "rows": 298,
           "split": false
         },
         {
           "index": 4,
-          "requested_dates": 20,
+          "requested_dates": 21,
           "first_requested": "2021-12-22",
-          "last_requested": "2026-09-30",
-          "bytes": 6342,
-          "sha256": "40b975193bb3078c1393fddefaa5231d72a937837b38455057857f8849159b8d",
-          "vintage_count": 20,
-          "rows": 318,
+          "last_requested": "2026-11-25",
+          "bytes": 6447,
+          "sha256": "3fdab1e4bfe74b5f7bcbd0fa9e359eb177c0706f801589a6a63d027f182fe85b",
+          "vintage_count": 21,
+          "rows": 319,
           "split": false
         }
       ],
       "merged": {
         "from_chunks": 4,
-        "vintage_count": 140,
-        "rows": 318,
-        "sha256": "99ac4a1dcda0f9ac3c63f566c1905bb9d5e77c698dced5719a29339bf1618328"
+        "vintage_count": 141,
+        "rows": 319,
+        "sha256": "b9bec05ff7cdaf139a79528d1c70e3fa3a10203f4097fee8a718dc6301687bd9"
       }
     },
     {
@@ -10776,9 +10849,9 @@
       "register": "BEA_PRIMARY",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IMPGSC1",
-      "retrieved_at": "2026-11-12T09:16:18Z",
+      "retrieved_at": "2026-12-12T13:47:31Z",
       "bytes": 6172,
-      "sha256": "f98e053b23756e8b33127aa25d5cc87c4d1261fb50dd4fa435b34d8593f017d1",
+      "sha256": "0ce9bb2463cba0ff41ea81db798644e9bfc14160026f0b3c6fc42ed8d55c8361",
       "file": "data/raw/IMPGSC1/latest.csv",
       "rows": 319,
       "last_observation": "2026-07-01",
@@ -10790,9 +10863,9 @@
       "register": "BEA_PRIMARY",
       "vintage": "set",
       "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=IMPGSC1",
-      "retrieved_at": "2026-11-12T09:16:31Z",
-      "bytes": 18594,
-      "sha256": "98761409bfea2ce3e8e8b41dd58ef5454d0d7f3d30ebe641d9203c9d9562544b",
+      "retrieved_at": "2026-12-12T13:47:46Z",
+      "bytes": 18704,
+      "sha256": "6e5c94ff346340a85d8874777f4799cfb845d505b0f3f9b44a947226896c4f97",
       "file": "data/raw/IMPGSC1/vintages.zip",
       "planned_vintages": [
         "1990-03-31",
@@ -10941,7 +11014,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "vintage_dates": [
         "1991-12-04",
@@ -11083,7 +11157,8 @@
         "2025-12-23",
         "2026-03-13",
         "2026-06-25",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-11-25"
       ],
       "unmapped_planned_dates": [
         "1990-03-31",
@@ -11507,10 +11582,11 @@
         "2026-07-30",
         "2026-08-26",
         "2026-09-30",
-        "2026-10-29"
+        "2026-10-29",
+        "2026-11-25"
       ],
-      "vintage_count": 140,
-      "rows": 318,
+      "vintage_count": 141,
+      "rows": 319,
       "vintage_last_observation": {
         "1991-12-04": "1991-07-01",
         "1992-03-26": "1991-10-01",
@@ -11651,7 +11727,8 @@
         "2025-12-23": "2025-07-01",
         "2026-03-13": "2025-10-01",
         "2026-06-25": "2026-01-01",
-        "2026-09-30": "2026-04-01"
+        "2026-09-30": "2026-04-01",
+        "2026-11-25": "2026-07-01"
       },
       "vintage_check": true,
       "is_csv": true,
@@ -11662,7 +11739,7 @@
           "first_requested": "1991-12-04",
           "last_requested": "2001-09-28",
           "bytes": 5006,
-          "sha256": "7b1ee7889436d5073a934756872e02f2061146c27041a6d73e5b569061e99724",
+          "sha256": "fb6caab537a7262fe1ee38653ed0d6c9b7cd690b9011eaabd39bcf1b876b60ea",
           "vintage_count": 40,
           "rows": 218,
           "split": false
@@ -11672,8 +11749,8 @@
           "requested_dates": 40,
           "first_requested": "2001-12-21",
           "last_requested": "2011-09-29",
-          "bytes": 6120,
-          "sha256": "1c143af06afabf1400c314bcfa893e285b9dab2b26ce91be54fdcc6f462d3260",
+          "bytes": 6118,
+          "sha256": "b797bcfc9fa1b7bcbad58e434bff3521460136279e68d904e6b7c2685405a087",
           "vintage_count": 40,
           "rows": 258,
           "split": false
@@ -11684,28 +11761,28 @@
           "first_requested": "2011-12-22",
           "last_requested": "2021-09-30",
           "bytes": 10005,
-          "sha256": "e1c5004dd8236bbdb7aa04aa27bc187ee608c1e7b5e434b20b35540171d77f78",
+          "sha256": "05c2693fb89c22a3e99dd0a91295e1a05830b54b0abb969401eb5201efbf4187",
           "vintage_count": 40,
           "rows": 298,
           "split": false
         },
         {
           "index": 4,
-          "requested_dates": 20,
+          "requested_dates": 21,
           "first_requested": "2021-12-22",
-          "last_requested": "2026-09-30",
-          "bytes": 6465,
-          "sha256": "7d88b92c14a40ba8f2b1f62ca83e6e130f7bced0c988720e444a76b6fb0adccb",
-          "vintage_count": 20,
-          "rows": 318,
+          "last_requested": "2026-11-25",
+          "bytes": 6566,
+          "sha256": "69b1fb6cba8fb448d08c95b0308cf5054cd2999731739920ab07a111abd41a6f",
+          "vintage_count": 21,
+          "rows": 319,
           "split": false
         }
       ],
       "merged": {
         "from_chunks": 4,
-        "vintage_count": 140,
-        "rows": 318,
-        "sha256": "98761409bfea2ce3e8e8b41dd58ef5454d0d7f3d30ebe641d9203c9d9562544b"
+        "vintage_count": 141,
+        "rows": 319,
+        "sha256": "6e5c94ff346340a85d8874777f4799cfb845d505b0f3f9b44a947226896c4f97"
       }
     },
     {
@@ -11713,9 +11790,9 @@
       "register": "BEA_PRIMARY",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPDEF",
-      "retrieved_at": "2026-11-12T09:16:31Z",
+      "retrieved_at": "2026-12-12T13:47:57Z",
       "bytes": 5803,
-      "sha256": "30bb0472781765e94efbbeaf63f0056106c5ff3786f6713485d3daff182b6010",
+      "sha256": "f887848c64efee21318470b6e5c637edbde85503ef0d5893128c2a3f8cf74eff",
       "file": "data/raw/GDPDEF/latest.csv",
       "rows": 319,
       "last_observation": "2026-07-01",
@@ -11727,9 +11804,9 @@
       "register": "BEA_PRIMARY",
       "vintage": "set",
       "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=GDPDEF",
-      "retrieved_at": "2026-11-12T09:16:43Z",
-      "bytes": 17246,
-      "sha256": "89f191eb2d0e53f3431c95c9993ee1d85eff4b80db1f360633dfbc11542d1ab0",
+      "retrieved_at": "2026-12-12T13:48:12Z",
+      "bytes": 17297,
+      "sha256": "3fd27c014e7ee44f0f980ba282772335ddfee86e85129bfc3cc8aec520e6ae78",
       "file": "data/raw/GDPDEF/vintages.zip",
       "planned_vintages": [
         "1990-03-31",
@@ -11878,7 +11955,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "vintage_dates": [
         "1991-12-04",
@@ -12020,7 +12098,8 @@
         "2025-12-23",
         "2026-03-13",
         "2026-06-25",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-11-25"
       ],
       "unmapped_planned_dates": [
         "1990-03-31",
@@ -12417,10 +12496,11 @@
         "2026-07-30",
         "2026-08-26",
         "2026-09-30",
-        "2026-10-29"
+        "2026-10-29",
+        "2026-11-25"
       ],
-      "vintage_count": 140,
-      "rows": 318,
+      "vintage_count": 141,
+      "rows": 319,
       "vintage_last_observation": {
         "1991-12-04": "1991-07-01",
         "1992-02-28": "1991-10-01",
@@ -12561,7 +12641,8 @@
         "2025-12-23": "2025-07-01",
         "2026-03-13": "2025-10-01",
         "2026-06-25": "2026-01-01",
-        "2026-09-30": "2026-04-01"
+        "2026-09-30": "2026-04-01",
+        "2026-11-25": "2026-07-01"
       },
       "vintage_check": true,
       "is_csv": true,
@@ -12571,8 +12652,8 @@
           "requested_dates": 40,
           "first_requested": "1991-12-04",
           "last_requested": "2001-09-28",
-          "bytes": 5657,
-          "sha256": "2d37da26712a634f0697fad86ada70ac73bb31d233946a9e863ee28caad1c6be",
+          "bytes": 5658,
+          "sha256": "d773669dac725e898089a4e77a4c8fb47711bd46bf0f0d1d4365d6d48ef59ecf",
           "vintage_count": 40,
           "rows": 218,
           "split": false
@@ -12583,7 +12664,7 @@
           "first_requested": "2001-12-21",
           "last_requested": "2011-09-29",
           "bytes": 6553,
-          "sha256": "83bb408b76c13d29ec66bdf718fac2ddbc656aa03e250b5824aa04a7a66ba700",
+          "sha256": "e398c499732ed33a0b84dca47dcf267f17c14630db11d021fe9e576cf4320c58",
           "vintage_count": 40,
           "rows": 258,
           "split": false
@@ -12594,28 +12675,28 @@
           "first_requested": "2011-12-22",
           "last_requested": "2021-09-30",
           "bytes": 8213,
-          "sha256": "1ca8d71d8cb0141db263b987468fbdc33a98f4a01b554f73341b6f6e2f36f16c",
+          "sha256": "be30cf59e556631b9a2719eb44a9a670c4ee8bc21bf4755d3e4f29e444ad698d",
           "vintage_count": 40,
           "rows": 298,
           "split": false
         },
         {
           "index": 4,
-          "requested_dates": 20,
+          "requested_dates": 21,
           "first_requested": "2021-12-22",
-          "last_requested": "2026-09-30",
-          "bytes": 5515,
-          "sha256": "45a92a78bd98e9b94562d5d3fcd04aece29818167f13e1b7f1a0cdde9d6f3372",
-          "vintage_count": 20,
-          "rows": 318,
+          "last_requested": "2026-11-25",
+          "bytes": 5542,
+          "sha256": "0d5ceff02c8689fd9ae4963703369a844a6e85de7f1b0e7f5ea739d8a39f1773",
+          "vintage_count": 21,
+          "rows": 319,
           "split": false
         }
       ],
       "merged": {
         "from_chunks": 4,
-        "vintage_count": 140,
-        "rows": 318,
-        "sha256": "89f191eb2d0e53f3431c95c9993ee1d85eff4b80db1f360633dfbc11542d1ab0"
+        "vintage_count": 141,
+        "rows": 319,
+        "sha256": "3fd27c014e7ee44f0f980ba282772335ddfee86e85129bfc3cc8aec520e6ae78"
       }
     },
     {
@@ -12623,9 +12704,9 @@
       "register": "BEA_PRIMARY",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=A191RL1Q225SBEA",
-      "retrieved_at": "2026-11-12T09:16:43Z",
+      "retrieved_at": "2026-12-12T13:48:22Z",
       "bytes": 4860,
-      "sha256": "1af2590d79adb8d3c6fad4328d306c96bb6ed9980120eae58bb9471fffbb0562",
+      "sha256": "a95e99cd367eff78b2657ac9bcfd865b0d6d15e667e910c641ff3f173717c41d",
       "file": "data/raw/A191RL1Q225SBEA/latest.csv",
       "rows": 318,
       "last_observation": "2026-07-01",
@@ -12637,9 +12718,9 @@
       "register": "BEA_PRIMARY",
       "vintage": "set",
       "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=A191RL1Q225SBEA",
-      "retrieved_at": "2026-11-12T09:16:51Z",
-      "bytes": 4394,
-      "sha256": "0b028429ce439c4b850f311db499467225d26f499f4b914513f15fce73035275",
+      "retrieved_at": "2026-12-12T13:48:31Z",
+      "bytes": 4608,
+      "sha256": "cfe3d88913dcae79576ad40cb113c9fc3e5ff6a6f06d875df66dc50890c15d56",
       "file": "data/raw/A191RL1Q225SBEA/vintages.zip",
       "planned_vintages": [
         "1990-03-31",
@@ -12788,7 +12869,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "vintage_dates": [
         "2014-09-26",
@@ -12839,7 +12921,8 @@
         "2025-12-23",
         "2026-03-13",
         "2026-06-25",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-11-25"
       ],
       "unmapped_planned_dates": [
         "1990-03-31",
@@ -13069,10 +13152,11 @@
         "2026-06-25",
         "2026-07-30",
         "2026-09-30",
-        "2026-10-29"
+        "2026-10-29",
+        "2026-11-25"
       ],
-      "vintage_count": 49,
-      "rows": 317,
+      "vintage_count": 50,
+      "rows": 318,
       "vintage_last_observation": {
         "2014-09-26": "2014-04-01",
         "2014-12-23": "2014-07-01",
@@ -13122,7 +13206,8 @@
         "2025-12-23": "2025-07-01",
         "2026-03-13": "2025-10-01",
         "2026-06-25": "2026-01-01",
-        "2026-09-30": "2026-04-01"
+        "2026-09-30": "2026-04-01",
+        "2026-11-25": "2026-07-01"
       },
       "vintage_check": true,
       "is_csv": true,
@@ -13132,29 +13217,29 @@
           "requested_dates": 40,
           "first_requested": "2014-09-26",
           "last_requested": "2024-06-27",
-          "bytes": 4831,
-          "sha256": "0d917228843ea0d49d01cdf3c0afa11b77cf4ba55151f5316ba3135b7f555819",
+          "bytes": 4829,
+          "sha256": "59240ab80cd3992c00937e8881dfd477a293b694e02610806ed610b788386eae",
           "vintage_count": 40,
           "rows": 308,
           "split": false
         },
         {
           "index": 2,
-          "requested_dates": 9,
+          "requested_dates": 10,
           "first_requested": "2024-09-26",
-          "last_requested": "2026-09-30",
-          "bytes": 3058,
-          "sha256": "78854bec3d027d26f03cd386b0daa3e922ed3ff83edd4a25387238ac588a6d92",
-          "vintage_count": 9,
-          "rows": 317,
+          "last_requested": "2026-11-25",
+          "bytes": 3077,
+          "sha256": "7423db2d94ddcfc1544385157147dc912e68a2576a6ec5169e7828d34bf7ee52",
+          "vintage_count": 10,
+          "rows": 318,
           "split": false
         }
       ],
       "merged": {
         "from_chunks": 2,
-        "vintage_count": 49,
-        "rows": 317,
-        "sha256": "0b028429ce439c4b850f311db499467225d26f499f4b914513f15fce73035275"
+        "vintage_count": 50,
+        "rows": 318,
+        "sha256": "cfe3d88913dcae79576ad40cb113c9fc3e5ff6a6f06d875df66dc50890c15d56"
       }
     },
     {
@@ -13162,12 +13247,12 @@
       "register": "BEA_PRIMARY",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPILFE",
-      "retrieved_at": "2026-11-12T09:16:51Z",
-      "bytes": 14771,
-      "sha256": "8aa0635d4a3e066a0365551faeabc030547a7a313c58c3b18f87b7f0ff1d5f18",
+      "retrieved_at": "2026-12-12T13:48:40Z",
+      "bytes": 14790,
+      "sha256": "9700c9781bf6a026b042523fc0e63bb79e4e6f872fd088d3ba7ebf26edbbc355",
       "file": "data/raw/PCEPILFE/latest.csv",
-      "rows": 813,
-      "last_observation": "2026-09-01",
+      "rows": 814,
+      "last_observation": "2026-10-01",
       "first_observation": "1959-01-01",
       "is_csv": true
     },
@@ -13176,9 +13261,9 @@
       "register": "BEA_PRIMARY",
       "vintage": "set",
       "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=PCEPILFE",
-      "retrieved_at": "2026-11-12T09:17:02Z",
-      "bytes": 33734,
-      "sha256": "3b85d66ed8a206028583d1414faa48038f92a530ffceadd7736f94c43006ec6a",
+      "retrieved_at": "2026-12-12T13:48:52Z",
+      "bytes": 33900,
+      "sha256": "6d99f84c38e80b9315b4b36d80a869b1ac02c55d73cf8a4745de7e0a291b3fa1",
       "file": "data/raw/PCEPILFE/vintages.zip",
       "planned_vintages": [
         "1990-03-31",
@@ -13327,7 +13412,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "vintage_dates": [
         "2000-09-29",
@@ -13434,7 +13520,8 @@
         "2025-12-23",
         "2026-03-13",
         "2026-06-25",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-11-25"
       ],
       "unmapped_planned_dates": [
         "1990-03-31",
@@ -13797,10 +13884,11 @@
         "2026-07-30",
         "2026-08-26",
         "2026-09-30",
-        "2026-10-29"
+        "2026-10-29",
+        "2026-11-25"
       ],
-      "vintage_count": 105,
-      "rows": 812,
+      "vintage_count": 106,
+      "rows": 814,
       "vintage_last_observation": {
         "2000-09-29": "2000-08-01",
         "2000-12-22": "2000-11-01",
@@ -13906,7 +13994,8 @@
         "2025-12-23": "2025-09-01",
         "2026-03-13": "2026-01-01",
         "2026-06-25": "2026-05-01",
-        "2026-09-30": "2026-08-01"
+        "2026-09-30": "2026-08-01",
+        "2026-11-25": "2026-10-01"
       },
       "vintage_check": true,
       "is_csv": true,
@@ -13916,8 +14005,8 @@
           "requested_dates": 40,
           "first_requested": "2000-09-29",
           "last_requested": "2010-06-28",
-          "bytes": 13064,
-          "sha256": "83c4abb589658e93d51114b3af2217838c54287911a04f74a169039990ebe3fa",
+          "bytes": 13063,
+          "sha256": "63e208e011204907fddc471be3d0895e79e10f25b482adcb459e9f6d9706ac5f",
           "vintage_count": 40,
           "rows": 617,
           "split": false
@@ -13927,29 +14016,29 @@
           "requested_dates": 40,
           "first_requested": "2010-08-30",
           "last_requested": "2020-06-26",
-          "bytes": 18488,
-          "sha256": "a5de19b9bc2e1a13df3cd3d6cf43e722ff32a3fa87f6ab9726c05b9aea729f65",
+          "bytes": 18489,
+          "sha256": "b698e2f0caed3573c25fdd96ddf5666ad9f65e511bf0d79b45b460dbdff01d8f",
           "vintage_count": 40,
           "rows": 737,
           "split": false
         },
         {
           "index": 3,
-          "requested_dates": 25,
+          "requested_dates": 26,
           "first_requested": "2020-08-28",
-          "last_requested": "2026-09-30",
-          "bytes": 15384,
-          "sha256": "1163bd994bc671964e30279b9998f06feb2c9b34b603cbe177da7fd12e09c033",
-          "vintage_count": 25,
-          "rows": 812,
+          "last_requested": "2026-11-25",
+          "bytes": 15413,
+          "sha256": "d2d33a759ee67588da676f5336d07b32383151885769eac79104ce7a2aea57bf",
+          "vintage_count": 26,
+          "rows": 814,
           "split": false
         }
       ],
       "merged": {
         "from_chunks": 3,
-        "vintage_count": 105,
-        "rows": 812,
-        "sha256": "3b85d66ed8a206028583d1414faa48038f92a530ffceadd7736f94c43006ec6a"
+        "vintage_count": 106,
+        "rows": 814,
+        "sha256": "6d99f84c38e80b9315b4b36d80a869b1ac02c55d73cf8a4745de7e0a291b3fa1"
       }
     },
     {
@@ -13957,12 +14046,12 @@
       "register": "BLS_PRIMARY",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS",
-      "retrieved_at": "2026-11-12T09:17:02Z",
-      "bytes": 18423,
-      "sha256": "968f9252d00246e2b6cf40307e01eef7a413ec936fcc45c7498347a509a2dc32",
+      "retrieved_at": "2026-12-12T13:49:01Z",
+      "bytes": 18441,
+      "sha256": "29bdd624081ff5b8fbe062c0ef67afc6107c523b4d42407e6f10f089d2b12ad1",
       "file": "data/raw/PAYEMS/latest.csv",
-      "rows": 1054,
-      "last_observation": "2026-10-01",
+      "rows": 1055,
+      "last_observation": "2026-11-01",
       "first_observation": "1939-01-01",
       "is_csv": true
     },
@@ -13971,9 +14060,9 @@
       "register": "BLS_PRIMARY",
       "vintage": "set",
       "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=PAYEMS",
-      "retrieved_at": "2026-11-12T09:17:16Z",
-      "bytes": 35571,
-      "sha256": "13e3f53c703295c43a3a703ac61bf7493e0f833d8232ff73d2693f5c08cab714",
+      "retrieved_at": "2026-12-12T13:49:15Z",
+      "bytes": 35570,
+      "sha256": "fb4393d7096d95a8197e09b23f23cee09c72e22c11b15d6cd07432372d99016f",
       "file": "data/raw/PAYEMS/vintages.zip",
       "planned_vintages": [
         "1990-03-31",
@@ -14122,7 +14211,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "vintage_dates": [
         "1990-03-09",
@@ -14271,7 +14361,8 @@
         "2025-12-16",
         "2026-03-06",
         "2026-06-05",
-        "2026-09-04"
+        "2026-09-04",
+        "2026-12-04"
       ],
       "unmapped_planned_dates": [],
       "available_vintage_dates": [
@@ -15135,10 +15226,11 @@
         "2026-08-07",
         "2026-09-04",
         "2026-10-02",
-        "2026-11-06"
+        "2026-11-06",
+        "2026-12-04"
       ],
-      "vintage_count": 147,
-      "rows": 1052,
+      "vintage_count": 148,
+      "rows": 1055,
       "vintage_last_observation": {
         "1990-03-09": "1990-02-01",
         "1990-06-01": "1990-05-01",
@@ -15286,7 +15378,8 @@
         "2025-12-16": "2025-11-01",
         "2026-03-06": "2026-02-01",
         "2026-06-05": "2026-05-01",
-        "2026-09-04": "2026-08-01"
+        "2026-09-04": "2026-08-01",
+        "2026-12-04": "2026-11-01"
       },
       "vintage_check": true,
       "is_csv": true,
@@ -15296,8 +15389,8 @@
           "requested_dates": 40,
           "first_requested": "1990-03-09",
           "last_requested": "1999-12-03",
-          "bytes": 12630,
-          "sha256": "d5bcc477530923d68d20e193b12955ae04f85cdfb0da4bf4b3ccbeda1b05454b",
+          "bytes": 12629,
+          "sha256": "6acd53248f5b0498a330f9574111c11a250cdbe332c055ded22d2b8ae278ca89",
           "vintage_count": 40,
           "rows": 731,
           "split": false
@@ -15307,8 +15400,8 @@
           "requested_dates": 40,
           "first_requested": "2000-03-03",
           "last_requested": "2009-12-04",
-          "bytes": 14755,
-          "sha256": "02f2942fefb9d029222088cf09bfe6158dab9770f5d1832868576e297fba5b09",
+          "bytes": 14753,
+          "sha256": "ab794f111ebaa8c3ab4676fbf9c75f388068805b1ab3aaa696339a2d16966ec5",
           "vintage_count": 40,
           "rows": 851,
           "split": false
@@ -15318,29 +15411,29 @@
           "requested_dates": 40,
           "first_requested": "2010-03-05",
           "last_requested": "2019-12-06",
-          "bytes": 18355,
-          "sha256": "0c8f63b17c64c99de328967c864b2adb72b9cff414d81d5d7b83b776d03633f8",
+          "bytes": 18354,
+          "sha256": "a64154fecdd3d53b4de1922a7790735017fa7d2b1d9ae39726ea3058676ae40e",
           "vintage_count": 40,
           "rows": 971,
           "split": false
         },
         {
           "index": 4,
-          "requested_dates": 27,
+          "requested_dates": 28,
           "first_requested": "2020-03-06",
-          "last_requested": "2026-09-04",
-          "bytes": 14233,
-          "sha256": "2124003853b881345320535f34c83eb58e8e1bffaa26b0a7ff6143c58508d713",
-          "vintage_count": 27,
-          "rows": 1052,
+          "last_requested": "2026-12-04",
+          "bytes": 14267,
+          "sha256": "61c900f24705ce78598e0fa70592d357875f569fe05b3975186b8015d298fbdb",
+          "vintage_count": 28,
+          "rows": 1055,
           "split": false
         }
       ],
       "merged": {
         "from_chunks": 4,
-        "vintage_count": 147,
-        "rows": 1052,
-        "sha256": "13e3f53c703295c43a3a703ac61bf7493e0f833d8232ff73d2693f5c08cab714"
+        "vintage_count": 148,
+        "rows": 1055,
+        "sha256": "fb4393d7096d95a8197e09b23f23cee09c72e22c11b15d6cd07432372d99016f"
       }
     },
     {
@@ -15348,12 +15441,12 @@
       "register": "FRED_ALFRED_SERVICES",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDPRO",
-      "retrieved_at": "2026-11-12T09:17:16Z",
-      "bytes": 24460,
-      "sha256": "0fc53a503386efaf83f17cf0cc6d77b3980830a91c9dfa9ebab97b4cf1aa5feb",
+      "retrieved_at": "2026-12-12T13:49:24Z",
+      "bytes": 24442,
+      "sha256": "a21151ab655b27472b4f1d0a0ff5d6f72d85f99334ca2b9527cc4d6629465554",
       "file": "data/raw/INDPRO/latest.csv",
-      "rows": 1293,
-      "last_observation": "2026-09-01",
+      "rows": 1294,
+      "last_observation": "2026-10-01",
       "first_observation": "1919-01-01",
       "is_csv": true
     },
@@ -15362,9 +15455,9 @@
       "register": "FRED_ALFRED_SERVICES",
       "vintage": "set",
       "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=INDPRO",
-      "retrieved_at": "2026-11-12T09:17:32Z",
-      "bytes": 122175,
-      "sha256": "d387e94e72a52b583fc3e0bd16159235febb0ba586f6a7a13a66572c7860a1d3",
+      "retrieved_at": "2026-12-12T13:49:41Z",
+      "bytes": 125865,
+      "sha256": "edbad20b6c7117f0481119404ac5e697176c9ab3e6bc41b308849c703478ccc4",
       "file": "data/raw/INDPRO/vintages.zip",
       "planned_vintages": [
         "1990-03-31",
@@ -15513,7 +15606,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "vintage_dates": [
         "1990-03-16",
@@ -15662,7 +15756,8 @@
         "2025-12-23",
         "2026-03-16",
         "2026-06-15",
-        "2026-09-18"
+        "2026-09-18",
+        "2026-11-24"
       ],
       "unmapped_planned_dates": [],
       "available_vintage_dates": [
@@ -16889,10 +16984,12 @@
         "2026-07-17",
         "2026-08-18",
         "2026-09-18",
-        "2026-10-16"
+        "2026-10-16",
+        "2026-11-17",
+        "2026-11-24"
       ],
-      "vintage_count": 147,
-      "rows": 1292,
+      "vintage_count": 148,
+      "rows": 1294,
       "vintage_last_observation": {
         "1990-03-16": "1990-02-01",
         "1990-06-15": "1990-05-01",
@@ -17040,7 +17137,8 @@
         "2025-12-23": "2025-11-01",
         "2026-03-16": "2026-02-01",
         "2026-06-15": "2026-05-01",
-        "2026-09-18": "2026-08-01"
+        "2026-09-18": "2026-08-01",
+        "2026-11-24": "2026-10-01"
       },
       "vintage_check": true,
       "is_csv": true,
@@ -17050,8 +17148,8 @@
           "requested_dates": 40,
           "first_requested": "1990-03-16",
           "last_requested": "1999-12-15",
-          "bytes": 16245,
-          "sha256": "f2a03e5ea5df88b6e67226076a868a71238085f7158fe948916d14cf7f203176",
+          "bytes": 16244,
+          "sha256": "43b6265b6ee764b7aa78b2e9bfe78d6f667736747ee4d7c71066c29ddbcde289",
           "vintage_count": 40,
           "rows": 971,
           "split": false
@@ -17061,8 +17159,8 @@
           "requested_dates": 40,
           "first_requested": "2000-03-15",
           "last_requested": "2009-12-15",
-          "bytes": 41082,
-          "sha256": "7e87eb5852cd3b63729d3aad144fd8e793828f4dabbf917ddd2a218a75f385a3",
+          "bytes": 41084,
+          "sha256": "080c1308ca5d5027ad73f40a606d371a3ad3b5943206d6301549fb1943c02f60",
           "vintage_count": 40,
           "rows": 1091,
           "split": false
@@ -17072,29 +17170,29 @@
           "requested_dates": 40,
           "first_requested": "2010-03-15",
           "last_requested": "2019-12-17",
-          "bytes": 51048,
-          "sha256": "4a0ebc86a93a307ba7d9538e4a847fef7f0d007c9193c576040c54ce06248824",
+          "bytes": 51051,
+          "sha256": "e7ae8a36a30e330a17fce77a7cdb4957ff5089382b61090d97b29e35e76aa402",
           "vintage_count": 40,
           "rows": 1211,
           "split": false
         },
         {
           "index": 4,
-          "requested_dates": 27,
+          "requested_dates": 28,
           "first_requested": "2020-03-17",
-          "last_requested": "2026-09-18",
-          "bytes": 34978,
-          "sha256": "90c66a08b6dc204a15245c6935b6f677b59cd3c702055149842abdefa49b81c4",
-          "vintage_count": 27,
-          "rows": 1292,
+          "last_requested": "2026-11-24",
+          "bytes": 38878,
+          "sha256": "6f2070ec375eea99b9f1688fd97b94172ff9090fc6fb00c887169d808634a0df",
+          "vintage_count": 28,
+          "rows": 1294,
           "split": false
         }
       ],
       "merged": {
         "from_chunks": 4,
-        "vintage_count": 147,
-        "rows": 1292,
-        "sha256": "d387e94e72a52b583fc3e0bd16159235febb0ba586f6a7a13a66572c7860a1d3"
+        "vintage_count": 148,
+        "rows": 1294,
+        "sha256": "edbad20b6c7117f0481119404ac5e697176c9ab3e6bc41b308849c703478ccc4"
       }
     },
     {
@@ -17102,12 +17200,12 @@
       "register": "FRED_ALFRED_SERVICES",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RSAFS",
-      "retrieved_at": "2026-11-12T09:17:32Z",
-      "bytes": 7529,
-      "sha256": "627d8bb386ac80f4aede3a9496b63040df584875fb766d455b08ebd84311468f",
+      "retrieved_at": "2026-12-12T13:49:49Z",
+      "bytes": 7547,
+      "sha256": "11a3814ee337c3a62451392eae730c95a2318905d6d35c940500f504db76041c",
       "file": "data/raw/RSAFS/latest.csv",
-      "rows": 417,
-      "last_observation": "2026-09-01",
+      "rows": 418,
+      "last_observation": "2026-10-01",
       "first_observation": "1992-01-01",
       "is_csv": true
     },
@@ -17116,9 +17214,9 @@
       "register": "FRED_ALFRED_SERVICES",
       "vintage": "set",
       "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=RSAFS",
-      "retrieved_at": "2026-11-12T09:17:42Z",
-      "bytes": 21902,
-      "sha256": "2675be8642c883ec7c01efef45d0b777362f692e798aaad181d744f29ccddd6c",
+      "retrieved_at": "2026-12-12T13:50:00Z",
+      "bytes": 22143,
+      "sha256": "dccbc581ae0ecda985e0e9e31a53a369063c73ac53eb3609b2e2a5ec5c356d97",
       "file": "data/raw/RSAFS/vintages.zip",
       "planned_vintages": [
         "1990-03-31",
@@ -17267,7 +17365,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "vintage_dates": [
         "2001-06-13",
@@ -17371,7 +17470,8 @@
         "2025-12-16",
         "2026-03-06",
         "2026-06-17",
-        "2026-09-28"
+        "2026-09-28",
+        "2026-11-17"
       ],
       "unmapped_planned_dates": [
         "1990-03-31",
@@ -17746,10 +17846,11 @@
         "2026-08-14",
         "2026-09-16",
         "2026-09-28",
-        "2026-10-15"
+        "2026-10-15",
+        "2026-11-17"
       ],
-      "vintage_count": 102,
-      "rows": 416,
+      "vintage_count": 103,
+      "rows": 418,
       "vintage_last_observation": {
         "2001-06-13": "2001-05-01",
         "2001-09-14": "2001-08-01",
@@ -17852,7 +17953,8 @@
         "2025-12-16": "2025-10-01",
         "2026-03-06": "2026-01-01",
         "2026-06-17": "2026-05-01",
-        "2026-09-28": "2026-08-01"
+        "2026-09-28": "2026-08-01",
+        "2026-11-17": "2026-10-01"
       },
       "vintage_check": true,
       "is_csv": true,
@@ -17863,7 +17965,7 @@
           "first_requested": "2001-06-13",
           "last_requested": "2011-03-11",
           "bytes": 8488,
-          "sha256": "d6e1cbf8991532d587bbf801de4252bb4b76ef16726d334147b99c6ab551e4b3",
+          "sha256": "f871b2860a7e685f939e77d7a1f0903a70ea094d2c8c23f31f444b30b113fee3",
           "vintage_count": 40,
           "rows": 230,
           "split": false
@@ -17873,29 +17975,29 @@
           "requested_dates": 40,
           "first_requested": "2011-06-14",
           "last_requested": "2021-03-16",
-          "bytes": 10374,
-          "sha256": "1934510ef6feb61bf0f4f4cb450ddee370705f8a9ce4d059cd3d47174b44dc83",
+          "bytes": 10373,
+          "sha256": "89d87ad4741ed04c46aae995897ea8dcf66802653c18cd5b4484eac754a0dfe3",
           "vintage_count": 40,
           "rows": 350,
           "split": false
         },
         {
           "index": 3,
-          "requested_dates": 22,
+          "requested_dates": 23,
           "first_requested": "2021-06-15",
-          "last_requested": "2026-09-28",
-          "bytes": 9073,
-          "sha256": "6799aa0ef2b9b0b9fc39aefe71e9f568c8da05de4801e48624c02a592ad3d792",
-          "vintage_count": 22,
-          "rows": 416,
+          "last_requested": "2026-11-17",
+          "bytes": 9288,
+          "sha256": "c6cee98cf4c648f4e9ccc6c04844c8064337a22609ad92a6f214d5403eacc8ce",
+          "vintage_count": 23,
+          "rows": 418,
           "split": false
         }
       ],
       "merged": {
         "from_chunks": 3,
-        "vintage_count": 102,
-        "rows": 416,
-        "sha256": "2675be8642c883ec7c01efef45d0b777362f692e798aaad181d744f29ccddd6c"
+        "vintage_count": 103,
+        "rows": 418,
+        "sha256": "dccbc581ae0ecda985e0e9e31a53a369063c73ac53eb3609b2e2a5ec5c356d97"
       }
     },
     {
@@ -17903,9 +18005,9 @@
       "register": "BEA_PRIMARY",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCECC96",
-      "retrieved_at": "2026-11-12T09:17:42Z",
+      "retrieved_at": "2026-12-12T13:50:08Z",
       "bytes": 6498,
-      "sha256": "361ddbb2d04c18d51f5ab9f5d6dd90625e92ecbe70563ac476cf6552d6e11980",
+      "sha256": "d9201dea998417afd2db28faae7463727b50575853775025704574432e1d6efe",
       "file": "data/raw/PCECC96/latest.csv",
       "rows": 319,
       "last_observation": "2026-07-01",
@@ -17917,9 +18019,9 @@
       "register": "BEA_PRIMARY",
       "vintage": "set",
       "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=PCECC96",
-      "retrieved_at": "2026-11-12T09:17:55Z",
-      "bytes": 22893,
-      "sha256": "3d842442ab4ef2dfa833fa985427fdb93beb7c4eae2d8421e8b04df9d35a8dd2",
+      "retrieved_at": "2026-12-12T13:50:22Z",
+      "bytes": 22978,
+      "sha256": "f11918275db8bcbaee399c6cbddaababb09ce23fe5ab2dbdced37c7a32a3e317",
       "file": "data/raw/PCECC96/vintages.zip",
       "planned_vintages": [
         "1990-03-31",
@@ -18068,7 +18170,8 @@
         "2025-12-31",
         "2026-03-31",
         "2026-06-30",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-12-31"
       ],
       "vintage_dates": [
         "1990-03-28",
@@ -18217,7 +18320,8 @@
         "2025-12-23",
         "2026-03-13",
         "2026-06-25",
-        "2026-09-30"
+        "2026-09-30",
+        "2026-11-25"
       ],
       "unmapped_planned_dates": [],
       "available_vintage_dates": [
@@ -18923,10 +19027,11 @@
         "2026-07-30",
         "2026-08-26",
         "2026-09-30",
-        "2026-10-29"
+        "2026-10-29",
+        "2026-11-25"
       ],
-      "vintage_count": 147,
-      "rows": 318,
+      "vintage_count": 148,
+      "rows": 319,
       "vintage_last_observation": {
         "1990-03-28": "1989-10-01",
         "1990-06-21": "1990-01-01",
@@ -19074,7 +19179,8 @@
         "2025-12-23": "2025-07-01",
         "2026-03-13": "2025-10-01",
         "2026-06-25": "2026-01-01",
-        "2026-09-30": "2026-04-01"
+        "2026-09-30": "2026-04-01",
+        "2026-11-25": "2026-07-01"
       },
       "vintage_check": true,
       "is_csv": true,
@@ -19084,8 +19190,8 @@
           "requested_dates": 40,
           "first_requested": "1990-03-28",
           "last_requested": "1999-12-22",
-          "bytes": 6695,
-          "sha256": "6b816425ed6560bc023e5bf4128fce54262fa801dba17c3d9323088997e51604",
+          "bytes": 6694,
+          "sha256": "e847d6e8f60f9684b5cbcb76f231161cbd39f721ca0956549fd482eb4a442103",
           "vintage_count": 40,
           "rows": 211,
           "split": false
@@ -19095,8 +19201,8 @@
           "requested_dates": 40,
           "first_requested": "2000-03-30",
           "last_requested": "2009-12-22",
-          "bytes": 6693,
-          "sha256": "e077a7995a4dbc23fb3719f60ca2a7a9d293f89475f183ba66ad9f99bf5f501e",
+          "bytes": 6691,
+          "sha256": "5736284f980a8bf656daa1ce5779bf765c044e7faa43e15fbe87f97266d6cd31",
           "vintage_count": 40,
           "rows": 251,
           "split": false
@@ -19106,29 +19212,29 @@
           "requested_dates": 40,
           "first_requested": "2010-03-26",
           "last_requested": "2019-12-20",
-          "bytes": 9859,
-          "sha256": "6f955d1415d29c18e4a3765ff8e0ec7d45b6ad1731abb4aa8298b6124f4e6814",
+          "bytes": 9858,
+          "sha256": "63486d9bfcd5e8a4be9b6dac0e93090481c0445a4c7086ea006826715849cb81",
           "vintage_count": 40,
           "rows": 291,
           "split": false
         },
         {
           "index": 4,
-          "requested_dates": 27,
+          "requested_dates": 28,
           "first_requested": "2020-03-26",
-          "last_requested": "2026-09-30",
-          "bytes": 8593,
-          "sha256": "8cfd0d042763658d1c02e13ea020e1a246c888a3ccdce32e94907ba570fad6e5",
-          "vintage_count": 27,
-          "rows": 318,
+          "last_requested": "2026-11-25",
+          "bytes": 8642,
+          "sha256": "447ea41a8dd6ff94d31e70e23b3b92884bbeb5b7e8c578ab2f9e1733c7bc59d1",
+          "vintage_count": 28,
+          "rows": 319,
           "split": false
         }
       ],
       "merged": {
         "from_chunks": 4,
-        "vintage_count": 147,
-        "rows": 318,
-        "sha256": "3d842442ab4ef2dfa833fa985427fdb93beb7c4eae2d8421e8b04df9d35a8dd2"
+        "vintage_count": 148,
+        "rows": 319,
+        "sha256": "f11918275db8bcbaee399c6cbddaababb09ce23fe5ab2dbdced37c7a32a3e317"
       }
     },
     {
@@ -19136,12 +19242,12 @@
       "register": "ALFRED:USREC",
       "vintage": "latest",
       "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=USREC",
-      "retrieved_at": "2026-11-12T09:17:55Z",
-      "bytes": 26842,
-      "sha256": "7d28698513be7460870afa883c2325d3502ddaecd6b1e781ed5f655126341b44",
+      "retrieved_at": "2026-12-12T13:50:32Z",
+      "bytes": 26855,
+      "sha256": "30b9e2eab8edc85be57f44080107f65f21b48efc05cb74a81066f4efa8bf0b2c",
       "file": "data/raw/USREC/latest.csv",
-      "rows": 2063,
-      "last_observation": "2026-10-01",
+      "rows": 2064,
+      "last_observation": "2026-11-01",
       "first_observation": "1854-12-01",
       "is_csv": true
     }
@@ -19155,10 +19261,10 @@
       {
         "series": "CPIAUCSL",
         "file": "data/raw/gate/CPIAUCSL/vintages.zip",
-        "bytes": 12259,
-        "sha256": "df53a8a6cc53e59956c9ca5e437598b32642bdaa5c7542038f2e8a2fe5d0c404",
+        "bytes": 12286,
+        "sha256": "38ef40b0f54d2c121cbd52f8f28f4bd296e1c18150d814ab36588613ab511d43",
         "vintage_count": 36,
-        "rows": 956,
+        "rows": 959,
         "vintage_dates": [
           "1990-03-20",
           "1990-09-18",
@@ -19180,31 +19286,31 @@
           "1999-12-14",
           "2000-03-17",
           "2001-09-18",
-          "2003-03-21",
+          "2003-06-17",
           "2004-12-17",
           "2006-06-14",
           "2007-12-14",
-          "2009-06-17",
+          "2009-09-16",
           "2011-03-17",
           "2012-09-14",
-          "2014-03-18",
-          "2015-09-16",
+          "2014-06-17",
+          "2015-12-15",
           "2017-06-14",
-          "2018-12-12",
-          "2020-06-10",
-          "2021-12-10",
+          "2019-03-12",
+          "2020-09-11",
+          "2022-03-10",
           "2023-09-13",
-          "2025-03-12",
-          "2026-09-11"
+          "2025-06-11",
+          "2026-12-10"
         ]
       },
       {
         "series": "CPILFESL",
         "file": "data/raw/gate/CPILFESL/vintages.zip",
-        "bytes": 11918,
-        "sha256": "acfd9bf56e56c09f09ff591ea353be6332565d37113f09494ba9e86bdd983190",
+        "bytes": 11957,
+        "sha256": "9b91559744aad0b6f241c1f6b28f9b1f1dba37ffbf4f8a74101484e1968bb96f",
         "vintage_count": 36,
-        "rows": 836,
+        "rows": 839,
         "vintage_dates": [
           "1996-12-12",
           "1997-03-19",
@@ -19222,35 +19328,35 @@
           "2000-03-17",
           "2001-06-15",
           "2002-09-18",
-          "2003-09-16",
+          "2003-12-16",
           "2004-12-17",
           "2006-03-16",
           "2007-06-15",
           "2008-09-16",
           "2009-12-16",
-          "2010-12-15",
-          "2012-03-16",
-          "2013-06-18",
+          "2011-03-17",
+          "2012-06-14",
+          "2013-09-17",
           "2014-09-17",
           "2015-12-15",
-          "2016-12-15",
-          "2018-03-13",
-          "2019-06-12",
-          "2020-09-11",
-          "2021-12-10",
+          "2017-03-15",
+          "2018-06-12",
+          "2019-09-12",
+          "2020-12-10",
+          "2022-03-10",
           "2023-03-14",
-          "2024-03-12",
-          "2025-06-11",
-          "2026-09-11"
+          "2024-06-12",
+          "2025-09-11",
+          "2026-12-10"
         ]
       },
       {
         "series": "GDPC1",
         "file": "data/raw/gate/GDPC1/vintages.zip",
-        "bytes": 17431,
-        "sha256": "37a7b88d4a3dc8111c0630b2448723aa8f18e520ce7e9829c8dea3c9febd284e",
+        "bytes": 17420,
+        "sha256": "288bc15c2f88d635fc403302de643e74136a512e971bc9f016d85967153ba278",
         "vintage_count": 36,
-        "rows": 318,
+        "rows": 319,
         "vintage_dates": [
           "1991-12-20",
           "1992-06-25",
@@ -19272,31 +19378,31 @@
           "1999-12-22",
           "2000-03-30",
           "2001-09-28",
-          "2003-03-27",
+          "2003-06-26",
           "2004-12-22",
           "2006-06-29",
           "2007-12-20",
-          "2009-06-25",
+          "2009-09-30",
           "2011-03-25",
           "2012-09-27",
-          "2014-03-27",
-          "2015-09-25",
+          "2014-06-25",
+          "2015-12-22",
           "2017-06-29",
-          "2018-12-21",
-          "2020-06-25",
-          "2021-12-22",
+          "2019-03-28",
+          "2020-09-30",
+          "2022-03-30",
           "2023-09-28",
-          "2025-03-27",
-          "2026-09-30"
+          "2025-06-26",
+          "2026-11-25"
         ]
       },
       {
         "series": "UNRATE",
         "file": "data/raw/gate/UNRATE/vintages.zip",
-        "bytes": 6854,
-        "sha256": "e80e069e058eecc5fd6bdf31852dec380ba09615fae9c4ac3272b460d28d0441",
+        "bytes": 6852,
+        "sha256": "0b150ea18c07be93b80cbe81d9a6f0eeb81c155d021e90397445186377e8d052",
         "vintage_count": 36,
-        "rows": 944,
+        "rows": 947,
         "vintage_dates": [
           "1990-03-09",
           "1990-09-07",
@@ -19318,31 +19424,31 @@
           "1999-12-03",
           "2000-03-03",
           "2001-09-07",
-          "2003-03-07",
+          "2003-06-06",
           "2004-12-03",
           "2006-06-02",
           "2007-12-07",
-          "2009-06-05",
+          "2009-09-04",
           "2011-03-04",
           "2012-09-07",
-          "2014-03-07",
-          "2015-09-04",
+          "2014-06-06",
+          "2015-12-04",
           "2017-06-02",
-          "2018-12-07",
-          "2020-06-05",
-          "2021-12-03",
+          "2019-03-08",
+          "2020-09-04",
+          "2022-03-04",
           "2023-09-01",
-          "2025-03-07",
-          "2026-09-04"
+          "2025-06-06",
+          "2026-12-04"
         ]
       },
       {
         "series": "GS10",
         "file": "data/raw/gate/GS10/vintages.zip",
-        "bytes": 7074,
-        "sha256": "a01caf4ef5dad7ccc104702c22eb8945450fd097ad1796af0d31a566b57aab48",
+        "bytes": 7094,
+        "sha256": "4e086e43b013d9387ea7dfea14ebd0f12d9002de0e81c1a6239f54030fd4b731",
         "vintage_count": 36,
-        "rows": 881,
+        "rows": 884,
         "vintage_dates": [
           "1996-12-03",
           "1997-03-04",
@@ -19360,35 +19466,35 @@
           "2000-03-07",
           "2001-06-05",
           "2002-09-03",
-          "2003-09-02",
+          "2003-12-01",
           "2004-12-06",
           "2006-03-06",
           "2007-06-04",
           "2008-09-02",
           "2009-12-07",
-          "2010-12-06",
-          "2012-03-05",
-          "2013-06-10",
+          "2011-03-07",
+          "2012-06-04",
+          "2013-09-03",
           "2014-09-02",
           "2015-12-07",
-          "2016-12-01",
-          "2018-03-01",
-          "2019-06-03",
-          "2020-09-01",
-          "2021-12-01",
+          "2017-03-01",
+          "2018-06-01",
+          "2019-09-03",
+          "2020-12-01",
+          "2022-03-01",
           "2023-03-01",
-          "2024-03-01",
-          "2025-06-02",
-          "2026-09-01"
+          "2024-06-03",
+          "2025-09-02",
+          "2026-12-01"
         ]
       },
       {
         "series": "TB3MS",
         "file": "data/raw/gate/TB3MS/vintages.zip",
-        "bytes": 8057,
-        "sha256": "13e249e7b8d39a1e05d47c7c98f2a92088bb56e7e4e4ad5a1f87b85dfa2fdef3",
+        "bytes": 8075,
+        "sha256": "91941d2e1a7faf5fa02fd9a1e2699e2ef1c9dc626fb3b0b56dc0c17fe3e8f130",
         "vintage_count": 36,
-        "rows": 1112,
+        "rows": 1115,
         "vintage_dates": [
           "1996-12-03",
           "1997-03-04",
@@ -19406,35 +19512,35 @@
           "2000-03-07",
           "2001-06-05",
           "2002-09-03",
-          "2003-09-02",
+          "2003-12-01",
           "2004-12-06",
           "2006-03-06",
           "2007-06-04",
           "2008-09-02",
           "2009-12-07",
-          "2010-12-06",
-          "2012-03-05",
-          "2013-06-10",
+          "2011-03-07",
+          "2012-06-04",
+          "2013-09-03",
           "2014-09-02",
           "2015-12-07",
-          "2016-12-01",
-          "2018-03-01",
-          "2019-06-03",
-          "2020-09-01",
-          "2021-12-01",
+          "2017-03-01",
+          "2018-06-01",
+          "2019-09-03",
+          "2020-12-01",
+          "2022-03-01",
           "2023-03-01",
-          "2024-03-01",
-          "2025-06-02",
-          "2026-09-01"
+          "2024-06-03",
+          "2025-09-02",
+          "2026-12-01"
         ]
       },
       {
         "series": "GCE",
         "file": "data/raw/gate/GCE/vintages.zip",
-        "bytes": 10884,
-        "sha256": "8b7bdeca096a36fb2effec8f78d909fe4efdc6ce0d74c4b966396116bf5241de",
+        "bytes": 10885,
+        "sha256": "2e2823c39ce3663d00e7e916e7329e54e0a7df0897b2e9f191849ed738cc876e",
         "vintage_count": 36,
-        "rows": 318,
+        "rows": 319,
         "vintage_dates": [
           "1990-03-28",
           "1990-09-25",
@@ -19456,31 +19562,31 @@
           "1999-12-22",
           "2000-03-30",
           "2001-09-28",
-          "2003-03-27",
+          "2003-06-26",
           "2004-12-22",
           "2006-06-29",
           "2007-12-20",
-          "2009-06-25",
+          "2009-09-30",
           "2011-03-25",
           "2012-09-27",
-          "2014-03-27",
-          "2015-08-27",
+          "2014-06-25",
+          "2015-12-22",
           "2017-06-29",
-          "2018-12-21",
-          "2020-06-25",
-          "2021-12-22",
+          "2019-03-28",
+          "2020-09-30",
+          "2022-03-30",
           "2023-09-28",
-          "2025-03-27",
-          "2026-09-30"
+          "2025-06-26",
+          "2026-11-25"
         ]
       },
       {
         "series": "GCEC1",
         "file": "data/raw/gate/GCEC1/vintages.zip",
-        "bytes": 15317,
-        "sha256": "24ad7dfce76acf676dc80833c89219d73a1d56986bbd18e3cc89aa4cdf2bb7ae",
+        "bytes": 15281,
+        "sha256": "71d86e5e90d45e18724354617f9a6dfcbc81fb7679c2b0cf5edb8e410cb219dc",
         "vintage_count": 36,
-        "rows": 318,
+        "rows": 319,
         "vintage_dates": [
           "1990-03-28",
           "1990-09-25",
@@ -19502,31 +19608,31 @@
           "1999-12-22",
           "2000-03-30",
           "2001-09-28",
-          "2003-03-27",
+          "2003-06-26",
           "2004-12-22",
           "2006-06-29",
           "2007-12-20",
-          "2009-06-25",
+          "2009-09-30",
           "2011-03-25",
           "2012-09-27",
-          "2014-03-27",
-          "2015-09-25",
+          "2014-06-25",
+          "2015-12-22",
           "2017-06-29",
-          "2018-12-21",
-          "2020-06-25",
-          "2021-12-22",
+          "2019-03-28",
+          "2020-09-30",
+          "2022-03-30",
           "2023-09-28",
-          "2025-03-27",
-          "2026-09-30"
+          "2025-06-26",
+          "2026-11-25"
         ]
       },
       {
         "series": "GPDIC1",
         "file": "data/raw/gate/GPDIC1/vintages.zip",
-        "bytes": 13825,
-        "sha256": "69b055a89ab98b162f65c9e2c8535c44b8f7852c1f6ec32102cb942f02a748ea",
+        "bytes": 13881,
+        "sha256": "9633677298b5e98836ac88c4671ad07fdd6d376ac08321d9d01b180c50a33e05",
         "vintage_count": 36,
-        "rows": 318,
+        "rows": 319,
         "vintage_dates": [
           "1990-03-28",
           "1990-09-25",
@@ -19548,31 +19654,31 @@
           "1999-12-22",
           "2000-03-30",
           "2001-09-28",
-          "2003-03-27",
+          "2003-06-26",
           "2004-12-22",
           "2006-06-29",
           "2007-12-20",
-          "2009-06-25",
+          "2009-09-30",
           "2011-03-25",
           "2012-09-27",
-          "2014-03-27",
-          "2015-09-25",
+          "2014-06-25",
+          "2015-12-22",
           "2017-06-29",
-          "2018-12-21",
-          "2020-06-25",
-          "2021-12-22",
+          "2019-03-28",
+          "2020-09-30",
+          "2022-03-30",
           "2023-09-28",
-          "2025-03-27",
-          "2026-09-30"
+          "2025-06-26",
+          "2026-11-25"
         ]
       },
       {
         "series": "EXPGSC1",
         "file": "data/raw/gate/EXPGSC1/vintages.zip",
-        "bytes": 13789,
-        "sha256": "34630f2b4caaa21ca600b31ceec6fd5f62c84c0ffc79bbf3564b465bcafc690e",
+        "bytes": 13753,
+        "sha256": "0c3fccd58da679505c7b1161773a61bd04413b16f37c20a019aacf1f48b9da0a",
         "vintage_count": 36,
-        "rows": 318,
+        "rows": 319,
         "vintage_dates": [
           "1991-12-04",
           "1992-06-25",
@@ -19594,31 +19700,31 @@
           "1999-12-22",
           "2000-03-30",
           "2001-09-28",
-          "2003-03-27",
+          "2003-06-26",
           "2004-12-22",
           "2006-05-25",
           "2007-12-20",
-          "2009-06-25",
+          "2009-09-30",
           "2011-03-25",
           "2012-09-27",
-          "2014-03-27",
-          "2015-09-25",
+          "2014-06-25",
+          "2015-12-22",
           "2017-06-29",
-          "2018-12-21",
-          "2020-06-25",
-          "2021-12-22",
+          "2019-03-28",
+          "2020-09-30",
+          "2022-03-30",
           "2023-09-28",
-          "2025-03-27",
-          "2026-09-30"
+          "2025-06-26",
+          "2026-11-25"
         ]
       },
       {
         "series": "IMPGSC1",
         "file": "data/raw/gate/IMPGSC1/vintages.zip",
-        "bytes": 13787,
-        "sha256": "d5a48cef38387ef8418fd68bfce2d9990d7e748255d901797e7ac9f8bf355a04",
+        "bytes": 13736,
+        "sha256": "5be62cd0beb51bf6833d74cd77340d47f911ad9fb3990e24a5dc29cb3c27907b",
         "vintage_count": 36,
-        "rows": 318,
+        "rows": 319,
         "vintage_dates": [
           "1991-12-04",
           "1992-06-25",
@@ -19640,31 +19746,31 @@
           "1999-12-22",
           "2000-03-30",
           "2001-09-28",
-          "2003-03-27",
+          "2003-06-26",
           "2004-12-22",
           "2006-06-29",
           "2007-12-20",
-          "2009-06-25",
+          "2009-09-30",
           "2011-03-25",
           "2012-09-27",
-          "2014-03-27",
-          "2015-09-25",
+          "2014-06-25",
+          "2015-12-22",
           "2017-06-29",
-          "2018-12-21",
-          "2020-06-25",
-          "2021-12-22",
+          "2019-03-28",
+          "2020-09-30",
+          "2022-03-30",
           "2023-09-28",
-          "2025-03-27",
-          "2026-09-30"
+          "2025-06-26",
+          "2026-11-25"
         ]
       },
       {
         "series": "GDPDEF",
         "file": "data/raw/gate/GDPDEF/vintages.zip",
-        "bytes": 13785,
-        "sha256": "2f7d30ca621ff7f80cd91c9eebebe45e0a16d11b8408eb11d838e010359d7059",
+        "bytes": 13673,
+        "sha256": "435479593c9c8a49d962ec6f459883846236001761f5f57beb3fdc1038063298",
         "vintage_count": 36,
-        "rows": 318,
+        "rows": 319,
         "vintage_dates": [
           "1991-12-04",
           "1992-04-28",
@@ -19686,77 +19792,77 @@
           "1999-12-22",
           "2000-03-30",
           "2001-09-28",
-          "2003-03-27",
+          "2003-06-26",
           "2004-12-22",
           "2006-06-29",
           "2007-12-20",
-          "2009-06-25",
+          "2009-09-30",
           "2011-03-25",
           "2012-09-27",
-          "2014-03-27",
-          "2015-09-25",
+          "2014-06-25",
+          "2015-12-22",
           "2017-06-29",
-          "2018-12-21",
-          "2020-06-25",
-          "2021-12-22",
+          "2019-03-28",
+          "2020-09-30",
+          "2022-03-30",
           "2023-09-28",
-          "2025-03-27",
-          "2026-09-30"
+          "2025-06-26",
+          "2026-11-25"
         ]
       },
       {
         "series": "A191RL1Q225SBEA",
         "file": "data/raw/gate/A191RL1Q225SBEA/vintages.zip",
-        "bytes": 4223,
-        "sha256": "c0a1b160242688866bd2e42c3ea06b99f034a1c04c4914d43e5ee6424216fb91",
+        "bytes": 4251,
+        "sha256": "f78bc797252b6af294dfbd4939d901b476f90cd7cbb0c67dc4459457bae0e4ac",
         "vintage_count": 36,
-        "rows": 317,
+        "rows": 318,
         "vintage_dates": [
           "2014-09-26",
           "2014-12-23",
           "2015-06-24",
           "2015-09-25",
-          "2015-12-22",
+          "2016-03-25",
           "2016-06-28",
           "2016-09-29",
           "2017-03-30",
           "2017-06-29",
-          "2017-09-28",
+          "2017-12-21",
           "2018-03-28",
           "2018-06-28",
-          "2018-08-29",
+          "2018-12-21",
           "2019-03-28",
-          "2019-05-30",
+          "2019-08-29",
           "2019-11-27",
           "2020-01-30",
-          "2020-05-28",
+          "2020-09-30",
           "2020-12-22",
-          "2021-03-25",
           "2021-04-29",
+          "2021-09-30",
           "2021-12-22",
-          "2022-03-30",
+          "2022-06-29",
           "2022-09-29",
-          "2022-12-22",
           "2023-03-30",
+          "2023-06-29",
           "2023-09-28",
-          "2023-12-21",
           "2024-03-28",
-          "2024-09-26",
+          "2024-06-27",
           "2024-12-19",
+          "2025-03-27",
           "2025-06-26",
-          "2025-09-25",
           "2025-12-23",
-          "2026-06-25",
-          "2026-09-30"
+          "2026-03-13",
+          "2026-09-30",
+          "2026-11-25"
         ]
       },
       {
         "series": "PCEPILFE",
         "file": "data/raw/gate/PCEPILFE/vintages.zip",
-        "bytes": 30126,
-        "sha256": "696445bab871839d2200891580385caab65976b337f19a28e18c166fa28394de",
+        "bytes": 29918,
+        "sha256": "6c4019a2c87b8c5c8b6342fa400ca210b993a55c475a84ae7af7a55c8ac56784",
         "vintage_count": 36,
-        "rows": 812,
+        "rows": 814,
         "vintage_dates": [
           "2000-09-29",
           "2001-05-29",
@@ -19776,33 +19882,33 @@
           "2011-12-23",
           "2012-09-28",
           "2013-06-27",
-          "2013-12-23",
-          "2014-09-29",
-          "2015-06-25",
-          "2016-03-28",
-          "2016-12-22",
-          "2017-09-29",
-          "2018-06-29",
-          "2019-03-29",
-          "2019-12-20",
-          "2020-08-28",
-          "2021-06-25",
-          "2022-03-31",
-          "2022-12-23",
-          "2023-09-29",
-          "2024-06-28",
-          "2025-03-28",
-          "2025-12-23",
-          "2026-09-30"
+          "2014-03-28",
+          "2014-12-23",
+          "2015-09-28",
+          "2016-06-29",
+          "2017-03-31",
+          "2017-12-22",
+          "2018-09-28",
+          "2019-06-28",
+          "2020-03-27",
+          "2020-12-23",
+          "2021-08-27",
+          "2022-06-30",
+          "2023-03-31",
+          "2023-12-22",
+          "2024-09-27",
+          "2025-06-27",
+          "2026-03-13",
+          "2026-11-25"
         ]
       },
       {
         "series": "PAYEMS",
         "file": "data/raw/gate/PAYEMS/vintages.zip",
-        "bytes": 26120,
-        "sha256": "6335a7798e519a4bdd0a60791a4b185595f148f3c5e3aae7535dcd9dbd860717",
+        "bytes": 26630,
+        "sha256": "6d9e911116c067b4e5ff50b67c2e54dd09deff1fdc801e961e5df8cf95a1bcfe",
         "vintage_count": 36,
-        "rows": 1052,
+        "rows": 1055,
         "vintage_dates": [
           "1990-03-09",
           "1990-09-07",
@@ -19824,31 +19930,31 @@
           "1999-12-03",
           "2000-03-03",
           "2001-09-07",
-          "2003-03-07",
+          "2003-06-06",
           "2004-12-03",
           "2006-06-02",
           "2007-12-07",
-          "2009-06-05",
+          "2009-09-04",
           "2011-03-04",
           "2012-09-07",
-          "2014-03-07",
-          "2015-09-04",
+          "2014-06-06",
+          "2015-12-04",
           "2017-06-02",
-          "2018-12-07",
-          "2020-06-05",
-          "2021-12-03",
+          "2019-03-08",
+          "2020-09-04",
+          "2022-03-04",
           "2023-09-01",
-          "2025-03-07",
-          "2026-09-04"
+          "2025-06-06",
+          "2026-12-04"
         ]
       },
       {
         "series": "INDPRO",
         "file": "data/raw/gate/INDPRO/vintages.zip",
-        "bytes": 69407,
-        "sha256": "38c7548815c58a43cf40ec3988e98caebc01a5ea7ecd1c1ad154f044c0e1ffb5",
+        "bytes": 68348,
+        "sha256": "d97eacbe02dad3bbf28804428a1b2141aa31e6c922b006b671dc35b492c16680",
         "vintage_count": 36,
-        "rows": 1292,
+        "rows": 1294,
         "vintage_dates": [
           "1990-03-16",
           "1990-09-14",
@@ -19870,38 +19976,38 @@
           "1999-12-15",
           "2000-03-15",
           "2001-09-14",
-          "2003-03-14",
+          "2003-06-17",
           "2004-12-22",
           "2006-06-15",
           "2007-12-14",
-          "2009-06-16",
+          "2009-09-16",
           "2011-03-25",
           "2012-09-14",
-          "2014-03-17",
-          "2015-09-15",
+          "2014-06-16",
+          "2015-12-16",
           "2017-06-15",
-          "2018-12-14",
-          "2020-06-16",
-          "2021-12-16",
+          "2019-03-27",
+          "2020-09-15",
+          "2022-03-17",
           "2023-09-15",
-          "2025-03-18",
-          "2026-09-18"
+          "2025-06-17",
+          "2026-11-24"
         ]
       },
       {
         "series": "RSAFS",
         "file": "data/raw/gate/RSAFS/vintages.zip",
-        "bytes": 17918,
-        "sha256": "04a6aa5e5ecda55ec2f2e537f4bbd629b6263ed6fcb4307e38f6e3f23a90a84f",
+        "bytes": 17824,
+        "sha256": "d0f9fcb113f9662c9dd65a744c16dbd4cc397294051ac83dae3ac721d0e540f5",
         "vintage_count": 36,
-        "rows": 416,
+        "rows": 418,
         "vintage_dates": [
           "2001-06-13",
           "2002-03-13",
           "2002-12-12",
           "2003-09-12",
           "2004-06-14",
-          "2004-12-13",
+          "2005-03-31",
           "2005-09-14",
           "2006-06-13",
           "2007-03-29",
@@ -19910,37 +20016,37 @@
           "2009-06-11",
           "2010-03-12",
           "2010-12-14",
-          "2011-06-14",
-          "2012-03-13",
-          "2012-12-13",
-          "2013-09-13",
+          "2011-09-14",
+          "2012-06-13",
+          "2013-03-13",
+          "2013-12-12",
           "2014-06-12",
           "2015-03-12",
           "2015-12-11",
           "2016-09-15",
-          "2017-03-15",
-          "2017-12-14",
-          "2018-09-14",
-          "2019-06-14",
-          "2020-03-17",
-          "2020-12-16",
-          "2021-09-16",
-          "2022-06-15",
+          "2017-06-14",
+          "2018-03-14",
+          "2018-12-14",
+          "2019-09-13",
+          "2020-06-16",
+          "2021-03-16",
+          "2021-12-15",
+          "2022-09-15",
           "2023-03-15",
-          "2023-09-14",
-          "2024-06-18",
-          "2025-03-17",
-          "2025-12-16",
-          "2026-09-28"
+          "2023-12-14",
+          "2024-09-17",
+          "2025-06-17",
+          "2026-03-06",
+          "2026-11-17"
         ]
       },
       {
         "series": "PCECC96",
         "file": "data/raw/gate/PCECC96/vintages.zip",
-        "bytes": 16994,
-        "sha256": "39b85dc41c3069559a7917b8770a0018fe48dc9101914ff2414b693cb5e0547f",
+        "bytes": 16918,
+        "sha256": "8ee1a89b557e89f50165daa1ae93f7f1e742e3dfb30ba2d44274db7fcb054f19",
         "vintage_count": 36,
-        "rows": 318,
+        "rows": 319,
         "vintage_dates": [
           "1990-03-28",
           "1990-09-25",
@@ -19962,22 +20068,22 @@
           "1999-12-22",
           "2000-03-30",
           "2001-09-28",
-          "2003-03-27",
+          "2003-06-26",
           "2004-12-22",
           "2006-06-29",
           "2007-12-20",
-          "2009-06-25",
+          "2009-09-30",
           "2011-03-25",
           "2012-09-27",
-          "2014-03-27",
-          "2015-09-25",
+          "2014-06-25",
+          "2015-12-22",
           "2017-06-29",
-          "2018-12-21",
-          "2020-06-25",
-          "2021-12-22",
+          "2019-03-28",
+          "2020-09-30",
+          "2022-03-30",
           "2023-09-28",
-          "2025-03-27",
-          "2026-09-30"
+          "2025-06-26",
+          "2026-11-25"
         ]
       }
     ]
