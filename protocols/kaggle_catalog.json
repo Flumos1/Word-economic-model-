@@ -1,0 +1,13 @@
+{
+  "schema": "AMFE-KAGGLE-CATALOG/1.0",
+  "status": "RESEARCH_ONLY",
+  "admission": false,
+  "projects": ["AMFE", "MLO", "DREAM"],
+  "datasets": [],
+  "rules": {
+    "raw_data_policy": "download_to_local_cache_only",
+    "secret_policy": "KAGGLE_API_TOKEN_or_local_kaggle_credentials_never_committed",
+    "pit": "unknown_available_at_excludes_real_time_backtests",
+    "promotion": "requires_license_source_lineage_hash_schema_and_oos_review"
+  }
+}
