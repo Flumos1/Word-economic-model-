@@ -3,7 +3,7 @@
   "title": "AMFE country rating — institutional economic environment",
   "year": 2025,
   "coverage": 80,
-  "method": "Equal-weight min-max normalization of six World Bank WGI estimates across this fixed 80-country snapshot; score 0–100. Comparative research snapshot, not GDP, welfare, credit or investment rating.",
+  "method": "Country score: WGI institutional profile. Coalition score: participation-weighted PPP GDP scale multiplied by a bounded WGI mobilisation factor; coalition shares are normalised within the two selected sides and therefore sum to 100. This is a research scenario index, not a GDP forecast, credit rating or military power estimate.",
   "dimensions": [
     "voice",
     "stability",
@@ -52,7 +52,8 @@
         "rule_of_law": 2.01,
         "corruption": 2.259
       },
-      "rank": 1
+      "rank": 1,
+      "gdp_ppp_2024_usd": 483764583912
     },
     {
       "iso3": "FIN",
@@ -76,7 +77,8 @@
         "rule_of_law": 2.012,
         "corruption": 2.138
       },
-      "rank": 2
+      "rank": 2,
+      "gdp_ppp_2024_usd": 366065163904
     },
     {
       "iso3": "NOR",
@@ -100,7 +102,8 @@
         "rule_of_law": 1.941,
         "corruption": 1.93
       },
-      "rank": 3
+      "rank": 3,
+      "gdp_ppp_2024_usd": 588750471306
     },
     {
       "iso3": "LUX",
@@ -124,7 +127,8 @@
         "rule_of_law": 1.708,
         "corruption": 1.925
       },
-      "rank": 4
+      "rank": 4,
+      "gdp_ppp_2024_usd": 105667605468
     },
     {
       "iso3": "CHE",
@@ -148,7 +152,8 @@
         "rule_of_law": 1.738,
         "corruption": 1.983
       },
-      "rank": 5
+      "rank": 5,
+      "gdp_ppp_2024_usd": 877753767387
     },
     {
       "iso3": "NZL",
@@ -172,7 +177,8 @@
         "rule_of_law": 1.656,
         "corruption": 1.887
       },
-      "rank": 6
+      "rank": 6,
+      "gdp_ppp_2024_usd": 295150254933
     },
     {
       "iso3": "SWE",
@@ -196,7 +202,8 @@
         "rule_of_law": 1.739,
         "corruption": 1.955
       },
-      "rank": 7
+      "rank": 7,
+      "gdp_ppp_2024_usd": 752795158344
     },
     {
       "iso3": "SGP",
@@ -220,7 +227,8 @@
         "rule_of_law": 1.489,
         "corruption": 1.973
       },
-      "rank": 8
+      "rank": 8,
+      "gdp_ppp_2024_usd": 924612573514
     },
     {
       "iso3": "AUS",
@@ -244,7 +252,8 @@
         "rule_of_law": 1.459,
         "corruption": 1.838
       },
-      "rank": 9
+      "rank": 9,
+      "gdp_ppp_2024_usd": 1961194326932
     },
     {
       "iso3": "NLD",
@@ -268,7 +277,8 @@
         "rule_of_law": 1.673,
         "corruption": 1.874
       },
-      "rank": 10
+      "rank": 10,
+      "gdp_ppp_2024_usd": 1533375443144
     },
     {
       "iso3": "ISL",
@@ -292,7 +302,8 @@
         "rule_of_law": 1.611,
         "corruption": 1.824
       },
-      "rank": 11
+      "rank": 11,
+      "gdp_ppp_2024_usd": 32296993855
     },
     {
       "iso3": "JPN",
@@ -316,7 +327,8 @@
         "rule_of_law": 1.542,
         "corruption": 1.455
       },
-      "rank": 12
+      "rank": 12,
+      "gdp_ppp_2024_usd": 6714043512607
     },
     {
       "iso3": "IRL",
@@ -340,7 +352,8 @@
         "rule_of_law": 1.549,
         "corruption": 1.51
       },
-      "rank": 13
+      "rank": 13,
+      "gdp_ppp_2024_usd": 759615017802
     },
     {
       "iso3": "CAN",
@@ -364,7 +377,8 @@
         "rule_of_law": 1.477,
         "corruption": 1.595
       },
-      "rank": 14
+      "rank": 14,
+      "gdp_ppp_2024_usd": 2701978839989
     },
     {
       "iso3": "EST",
@@ -388,7 +402,8 @@
         "rule_of_law": 1.434,
         "corruption": 1.637
       },
-      "rank": 15
+      "rank": 15,
+      "gdp_ppp_2024_usd": 69160179531
     },
     {
       "iso3": "DEU",
@@ -412,7 +427,8 @@
         "rule_of_law": 1.604,
         "corruption": 1.676
       },
-      "rank": 16
+      "rank": 16,
+      "gdp_ppp_2024_usd": 6176636770148
     },
     {
       "iso3": "AUT",
@@ -436,7 +452,8 @@
         "rule_of_law": 1.651,
         "corruption": 1.302
       },
-      "rank": 17
+      "rank": 17,
+      "gdp_ppp_2024_usd": 695456204579
     },
     {
       "iso3": "GBR",
@@ -460,7 +477,8 @@
         "rule_of_law": 1.268,
         "corruption": 1.531
       },
-      "rank": 18
+      "rank": 18,
+      "gdp_ppp_2024_usd": 4353581177831
     },
     {
       "iso3": "LTU",
@@ -484,7 +502,8 @@
         "rule_of_law": 1.371,
         "corruption": 1.02
       },
-      "rank": 19
+      "rank": 19,
+      "gdp_ppp_2024_usd": 160875274926
     },
     {
       "iso3": "BEL",
@@ -508,7 +527,8 @@
         "rule_of_law": 1.266,
         "corruption": 1.364
       },
-      "rank": 20
+      "rank": 20,
+      "gdp_ppp_2024_usd": 880200003407
     },
     {
       "iso3": "CZE",
@@ -532,7 +552,8 @@
         "rule_of_law": 1.17,
         "corruption": 0.782
       },
-      "rank": 21
+      "rank": 21,
+      "gdp_ppp_2024_usd": 628403287253
     },
     {
       "iso3": "KOR",
@@ -556,7 +577,8 @@
         "rule_of_law": 1.195,
         "corruption": 0.924
       },
-      "rank": 22
+      "rank": 22,
+      "gdp_ppp_2024_usd": 3159472343387
     },
     {
       "iso3": "URY",
@@ -580,7 +602,8 @@
         "rule_of_law": 0.939,
         "corruption": 1.556
       },
-      "rank": 23
+      "rank": 23,
+      "gdp_ppp_2024_usd": 123938232024
     },
     {
       "iso3": "LVA",
@@ -604,7 +627,8 @@
         "rule_of_law": 1.073,
         "corruption": 0.77
       },
-      "rank": 24
+      "rank": 24,
+      "gdp_ppp_2024_usd": 81873163245
     },
     {
       "iso3": "FRA",
@@ -628,7 +652,8 @@
         "rule_of_law": 0.97,
         "corruption": 1.242
       },
-      "rank": 25
+      "rank": 25,
+      "gdp_ppp_2024_usd": 4286160804064
     },
     {
       "iso3": "PRT",
@@ -652,7 +677,8 @@
         "rule_of_law": 1.046,
         "corruption": 0.772
       },
-      "rank": 26
+      "rank": 26,
+      "gdp_ppp_2024_usd": 561605132240
     },
     {
       "iso3": "SVN",
@@ -676,7 +702,8 @@
         "rule_of_law": 0.922,
         "corruption": 0.627
       },
-      "rank": 27
+      "rank": 27,
+      "gdp_ppp_2024_usd": 122475674025
     },
     {
       "iso3": "CHL",
@@ -700,7 +727,8 @@
         "rule_of_law": 0.68,
         "corruption": 1.099
       },
-      "rank": 28
+      "rank": 28,
+      "gdp_ppp_2024_usd": 712932938839
     },
     {
       "iso3": "POL",
@@ -724,7 +752,8 @@
         "rule_of_law": 0.569,
         "corruption": 0.848
       },
-      "rank": 29
+      "rank": 29,
+      "gdp_ppp_2024_usd": 1874118068301
     },
     {
       "iso3": "ESP",
@@ -748,7 +777,8 @@
         "rule_of_law": 0.869,
         "corruption": 0.653
       },
-      "rank": 30
+      "rank": 30,
+      "gdp_ppp_2024_usd": 2836346104923
     },
     {
       "iso3": "CYP",
@@ -772,7 +802,8 @@
         "rule_of_law": 0.739,
         "corruption": 0.535
       },
-      "rank": 31
+      "rank": 31,
+      "gdp_ppp_2024_usd": 61312827973
     },
     {
       "iso3": "ITA",
@@ -796,7 +827,8 @@
         "rule_of_law": 0.585,
         "corruption": 0.584
       },
-      "rank": 32
+      "rank": 32,
+      "gdp_ppp_2024_usd": 3672334968238
     },
     {
       "iso3": "USA",
@@ -820,7 +852,8 @@
         "rule_of_law": 0.791,
         "corruption": 0.865
       },
-      "rank": 33
+      "rank": 33,
+      "gdp_ppp_2024_usd": 29298012999999
     },
     {
       "iso3": "MLT",
@@ -844,7 +877,8 @@
         "rule_of_law": 0.666,
         "corruption": 0.177
       },
-      "rank": 34
+      "rank": 34,
+      "gdp_ppp_2024_usd": 39855071468
     },
     {
       "iso3": "ARE",
@@ -868,7 +902,8 @@
         "rule_of_law": 0.543,
         "corruption": 1.152
       },
-      "rank": 35
+      "rank": 35,
+      "gdp_ppp_2024_usd": 871702497011
     },
     {
       "iso3": "ISR",
@@ -892,7 +927,8 @@
         "rule_of_law": 0.677,
         "corruption": 0.957
       },
-      "rank": 36
+      "rank": 36,
+      "gdp_ppp_2024_usd": 572904642516
     },
     {
       "iso3": "HRV",
@@ -916,7 +952,8 @@
         "rule_of_law": 0.421,
         "corruption": 0.128
       },
-      "rank": 37
+      "rank": 37,
+      "gdp_ppp_2024_usd": 191573331317
     },
     {
       "iso3": "SVK",
@@ -940,7 +977,8 @@
         "rule_of_law": 0.45,
         "corruption": 0.056
       },
-      "rank": 38
+      "rank": 38,
+      "gdp_ppp_2024_usd": 259427658332
     },
     {
       "iso3": "MYS",
@@ -964,7 +1002,8 @@
         "rule_of_law": 0.408,
         "corruption": 0.564
       },
-      "rank": 39
+      "rank": 39,
+      "gdp_ppp_2024_usd": 1380903612305
     },
     {
       "iso3": "GRC",
@@ -988,7 +1027,8 @@
         "rule_of_law": 0.285,
         "corruption": 0.25
       },
-      "rank": 40
+      "rank": 40,
+      "gdp_ppp_2024_usd": 459604712611
     },
     {
       "iso3": "MNE",
@@ -1012,7 +1052,8 @@
         "rule_of_law": 0.208,
         "corruption": 0.075
       },
-      "rank": 41
+      "rank": 41,
+      "gdp_ppp_2024_usd": 21239022450
     },
     {
       "iso3": "ROU",
@@ -1036,7 +1077,8 @@
         "rule_of_law": 0.297,
         "corruption": -0.003
       },
-      "rank": 42
+      "rank": 42,
+      "gdp_ppp_2024_usd": 934999930675
     },
     {
       "iso3": "HUN",
@@ -1060,7 +1102,8 @@
         "rule_of_law": 0.216,
         "corruption": 0.002
       },
-      "rank": 43
+      "rank": 43,
+      "gdp_ppp_2024_usd": 464144179174
     },
     {
       "iso3": "SAU",
@@ -1084,7 +1127,8 @@
         "rule_of_law": 0.274,
         "corruption": 0.806
       },
-      "rank": 44
+      "rank": 44,
+      "gdp_ppp_2024_usd": 2539369804792
     },
     {
       "iso3": "MKD",
@@ -1108,7 +1152,8 @@
         "rule_of_law": -0.142,
         "corruption": -0.298
       },
-      "rank": 45
+      "rank": 45,
+      "gdp_ppp_2024_usd": 49249522331
     },
     {
       "iso3": "ALB",
@@ -1132,7 +1177,8 @@
         "rule_of_law": -0.039,
         "corruption": -0.301
       },
-      "rank": 46
+      "rank": 46,
+      "gdp_ppp_2024_usd": 63473513071
     },
     {
       "iso3": "BGR",
@@ -1156,7 +1202,8 @@
         "rule_of_law": -0.046,
         "corruption": -0.289
       },
-      "rank": 47
+      "rank": 47,
+      "gdp_ppp_2024_usd": 270343833634
     },
     {
       "iso3": "ARG",
@@ -1180,7 +1227,8 @@
         "rule_of_law": -0.102,
         "corruption": -0.386
       },
-      "rank": 48
+      "rank": 48,
+      "gdp_ppp_2024_usd": 1392608159721
     },
     {
       "iso3": "GHA",
@@ -1204,7 +1252,8 @@
         "rule_of_law": -0.001,
         "corruption": -0.111
       },
-      "rank": 49
+      "rank": 49,
+      "gdp_ppp_2024_usd": 277181782542
     },
     {
       "iso3": "ZAF",
@@ -1228,7 +1277,8 @@
         "rule_of_law": 0.041,
         "corruption": -0.133
       },
-      "rank": 50
+      "rank": 50,
+      "gdp_ppp_2024_usd": 990744568514
     },
     {
       "iso3": "PAN",
@@ -1252,7 +1302,8 @@
         "rule_of_law": -0.303,
         "corruption": -0.557
       },
-      "rank": 51
+      "rank": 51,
+      "gdp_ppp_2024_usd": 187078139095
     },
     {
       "iso3": "MDA",
@@ -1276,7 +1327,8 @@
         "rule_of_law": -0.153,
         "corruption": -0.254
       },
-      "rank": 52
+      "rank": 52,
+      "gdp_ppp_2024_usd": 44831019342
     },
     {
       "iso3": "IND",
@@ -1300,7 +1352,8 @@
         "rule_of_law": -0.129,
         "corruption": -0.279
       },
-      "rank": 53
+      "rank": 53,
+      "gdp_ppp_2024_usd": 15551990799136
     },
     {
       "iso3": "LKA",
@@ -1324,7 +1377,8 @@
         "rule_of_law": -0.207,
         "corruption": -0.283
       },
-      "rank": 54
+      "rank": 54,
+      "gdp_ppp_2024_usd": 344105104200
     },
     {
       "iso3": "THA",
@@ -1348,7 +1402,8 @@
         "rule_of_law": -0.122,
         "corruption": -0.495
       },
-      "rank": 55
+      "rank": 55,
+      "gdp_ppp_2024_usd": 1785194726242
     },
     {
       "iso3": "IDN",
@@ -1372,7 +1427,8 @@
         "rule_of_law": -0.255,
         "corruption": -0.514
       },
-      "rank": 56
+      "rank": 56,
+      "gdp_ppp_2024_usd": 4669750008876
     },
     {
       "iso3": "VNM",
@@ -1396,7 +1452,8 @@
         "rule_of_law": -0.175,
         "corruption": -0.106
       },
-      "rank": 57
+      "rank": 57,
+      "gdp_ppp_2024_usd": 1654976987627
     },
     {
       "iso3": "BRA",
@@ -1420,7 +1477,8 @@
         "rule_of_law": -0.486,
         "corruption": -0.381
       },
-      "rank": 58
+      "rank": 58,
+      "gdp_ppp_2024_usd": 4742602740468
     },
     {
       "iso3": "CHN",
@@ -1444,7 +1502,8 @@
         "rule_of_law": -0.429,
         "corruption": 0.071
       },
-      "rank": 59
+      "rank": 59,
+      "gdp_ppp_2024_usd": 38238902604243
     },
     {
       "iso3": "SRB",
@@ -1468,7 +1527,8 @@
         "rule_of_law": -0.321,
         "corruption": -0.602
       },
-      "rank": 60
+      "rank": 60,
+      "gdp_ppp_2024_usd": 216248987968
     },
     {
       "iso3": "KAZ",
@@ -1492,7 +1552,8 @@
         "rule_of_law": -0.409,
         "corruption": -0.262
       },
-      "rank": 61
+      "rank": 61,
+      "gdp_ppp_2024_usd": 843272304926
     },
     {
       "iso3": "PHL",
@@ -1516,7 +1577,8 @@
         "rule_of_law": -0.471,
         "corruption": -0.574
       },
-      "rank": 62
+      "rank": 62,
+      "gdp_ppp_2024_usd": 1368554635188
     },
     {
       "iso3": "MAR",
@@ -1540,7 +1602,8 @@
         "rule_of_law": -0.341,
         "corruption": -0.503
       },
-      "rank": 63
+      "rank": 63,
+      "gdp_ppp_2024_usd": 403355259929
     },
     {
       "iso3": "PER",
@@ -1564,7 +1627,8 @@
         "rule_of_law": -0.659,
         "corruption": -0.755
       },
-      "rank": 64
+      "rank": 64,
+      "gdp_ppp_2024_usd": 611879061140
     },
     {
       "iso3": "COL",
@@ -1588,7 +1652,8 @@
         "rule_of_law": -0.628,
         "corruption": -0.309
       },
-      "rank": 65
+      "rank": 65,
+      "gdp_ppp_2024_usd": 1186738261093
     },
     {
       "iso3": "BIH",
@@ -1612,7 +1677,8 @@
         "rule_of_law": -0.34,
         "corruption": -0.48
       },
-      "rank": 66
+      "rank": 66,
+      "gdp_ppp_2024_usd": 79574675069
     },
     {
       "iso3": "TUN",
@@ -1636,7 +1702,8 @@
         "rule_of_law": -0.391,
         "corruption": -0.204
       },
-      "rank": 67
+      "rank": 67,
+      "gdp_ppp_2024_usd": 178534905334
     },
     {
       "iso3": "UKR",
@@ -1660,7 +1727,8 @@
         "rule_of_law": -0.788,
         "corruption": -0.691
       },
-      "rank": 68
+      "rank": 68,
+      "gdp_ppp_2024_usd": 659616920504
     },
     {
       "iso3": "KEN",
@@ -1684,7 +1752,8 @@
         "rule_of_law": -0.474,
         "corruption": -0.855
       },
-      "rank": 69
+      "rank": 69,
+      "gdp_ppp_2024_usd": 375260973445
     },
     {
       "iso3": "MEX",
@@ -1708,7 +1777,8 @@
         "rule_of_law": -1.168,
         "corruption": -0.942
       },
-      "rank": 70
+      "rank": 70,
+      "gdp_ppp_2024_usd": 3378877367982
     },
     {
       "iso3": "TUR",
@@ -1732,7 +1802,8 @@
         "rule_of_law": -0.812,
         "corruption": -0.528
       },
-      "rank": 71
+      "rank": 71,
+      "gdp_ppp_2024_usd": 3858852700979
     },
     {
       "iso3": "DZA",
@@ -1756,7 +1827,8 @@
         "rule_of_law": -0.652,
         "corruption": -0.531
       },
-      "rank": 72
+      "rank": 72,
+      "gdp_ppp_2024_usd": 826100849354
     },
     {
       "iso3": "EGY",
@@ -1780,7 +1852,8 @@
         "rule_of_law": -0.688,
         "corruption": -0.701
       },
-      "rank": 73
+      "rank": 73,
+      "gdp_ppp_2024_usd": 2228429994810
     },
     {
       "iso3": "BGD",
@@ -1804,7 +1877,8 @@
         "rule_of_law": -0.91,
         "corruption": -0.984
       },
-      "rank": 74
+      "rank": 74,
+      "gdp_ppp_2024_usd": 1676747750351
     },
     {
       "iso3": "BLR",
@@ -1828,7 +1902,8 @@
         "rule_of_law": -1.227,
         "corruption": -0.572
       },
-      "rank": 75
+      "rank": 75,
+      "gdp_ppp_2024_usd": 302896269295
     },
     {
       "iso3": "ETH",
@@ -1852,7 +1927,8 @@
         "rule_of_law": -0.938,
         "corruption": -0.374
       },
-      "rank": 76
+      "rank": 76,
+      "gdp_ppp_2024_usd": 434781603499
     },
     {
       "iso3": "NGA",
@@ -1876,7 +1952,8 @@
         "rule_of_law": -0.951,
         "corruption": -1.068
       },
-      "rank": 77
+      "rank": 77,
+      "gdp_ppp_2024_usd": 2117352870850
     },
     {
       "iso3": "RUS",
@@ -1900,7 +1977,8 @@
         "rule_of_law": -1.272,
         "corruption": -0.983
       },
-      "rank": 78
+      "rank": 78,
+      "gdp_ppp_2024_usd": 6968620322317
     },
     {
       "iso3": "PAK",
@@ -1924,7 +2002,8 @@
         "rule_of_law": -1.067,
         "corruption": -1.069
       },
-      "rank": 79
+      "rank": 79,
+      "gdp_ppp_2024_usd": 1573745745234
     },
     {
       "iso3": "IRN",
@@ -1948,7 +2027,11 @@
         "rule_of_law": -1.217,
         "corruption": -1.142
       },
-      "rank": 80
+      "rank": 80,
+      "gdp_ppp_2024_usd": 1822449658109
     }
-  ]
+  ],
+  "economic_scale_source": "World Bank indicator NY.GDP.MKTP.PP.CD, 2024, current international dollars",
+  "economic_scale_source_url": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;LUX;CHE;NZL;SWE;SGP;AUS;NLD;ISL;JPN;IRL;CAN;EST;DEU;AUT;GBR;LTU;BEL;CZE;KOR;URY;LVA;FRA;PRT;SVN;CHL;POL;ESP;CYP;ITA;USA;MLT;ARE;ISR;HRV;SVK;MYS;GRC;MNE;ROU;HUN;SAU;MKD;ALB;BGR;ARG;GHA;ZAF;PAN;MDA;IND;LKA;THA;IDN;VNM;BRA;CHN;SRB;KAZ;PHL;MAR;PER;COL;BIH;TUN;UKR;KEN;MEX;TUR;DZA;EGY;BGD;BLR;ETH;NGA;RUS;PAK;IRN/indicator/NY.GDP.MKTP.PP.CD?format=json&per_page=1000&date=2024",
+  "coverage_note": "80-country fixed snapshot; WGI 2025 and PPP GDP 2024 are different vintages and are labelled explicitly."
 }
