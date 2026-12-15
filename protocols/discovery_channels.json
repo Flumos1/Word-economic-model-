@@ -9,6 +9,7 @@
     "admission": false,
     "datasets_reviewed": [],
     "catalog_path": "protocols/kaggle_catalog.json",
+    "registry_path": "protocols/kaggle_registry.json",
     "review_fields": ["owner_slug", "dataset_version", "original_publisher", "upstream_url", "dataset_license", "retrieved_at", "sha256", "observation_period", "available_at", "vintage"],
     "pit_rule_en": "Unknown historical availability excludes a dataset from real-time backtests. An upload date does not establish the original release vintage.",
     "pit_rule_ru": "Если неизвестно, когда значения стали доступны, набор исключается из бэктестов реального времени. Дата загрузки на платформу не подтверждает винтаж первоисточника."

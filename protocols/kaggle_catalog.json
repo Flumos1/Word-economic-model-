@@ -1,5 +1,6 @@
 {
   "schema": "AMFE-KAGGLE-CATALOG/1.0",
+  "registry": "protocols/kaggle_registry.json",
   "status": "RESEARCH_ONLY",
   "admission": false,
   "projects": ["AMFE", "MLO", "DREAM"],

@@ -1,0 +1,38 @@
+{
+  "schema": "AMFE-KAGGLE-REGISTRY/1.0.0",
+  "registry_id": "KAGGLE_AMFE_MLO_DREAM",
+  "status": "RESEARCH_ONLY",
+  "admission": false,
+  "updated_at": "2026-12-15",
+  "records": [],
+  "field_definitions": {
+    "KAGGLE_DATASET_ID": "Stable Kaggle dataset slug: owner/dataset.",
+    "KAGGLE_OWNER_SLUG": "Kaggle owner or organisation slug.",
+    "KAGGLE_DATASET_VERSION": "Kaggle dataset version number or null until retrieved.",
+    "KAGGLE_DATASET_URL": "Canonical Kaggle dataset URL.",
+    "KAGGLE_TITLE": "Dataset title as returned by Kaggle metadata.",
+    "KAGGLE_ORIGINAL_PUBLISHER": "Original publisher of the underlying data, not merely the uploader.",
+    "KAGGLE_UPSTREAM_URL": "Primary upstream source URL or null if unknown.",
+    "KAGGLE_DATASET_LICENSE": "Exact licence string from Kaggle metadata and/or upstream source.",
+    "KAGGLE_LICENSE_STATUS": "UNREVIEWED, REVIEWED_OPEN, REVIEWED_RESTRICTED, or BLOCKED.",
+    "KAGGLE_RETRIEVED_AT": "UTC timestamp when the local archive was downloaded.",
+    "KAGGLE_SHA256": "SHA-256 of the downloaded archive or canonical local artifact.",
+    "KAGGLE_OBSERVATION_PERIOD": "Explicit period covered by observations.",
+    "KAGGLE_AVAILABLE_AT": "Earliest defensible public availability date for the observations; null when unknown.",
+    "KAGGLE_VINTAGE": "PIT vintage identifier/date or UNKNOWN.",
+    "KAGGLE_PIT_USABLE": "True only when availability and revision/vintage evidence are documented.",
+    "KAGGLE_SCHEMA_STATUS": "UNREVIEWED, REVIEWED, or REJECTED.",
+    "KAGGLE_LINEAGE_STATUS": "UNREVIEWED, TRACEABLE, PARTIAL, or UNKNOWN.",
+    "KAGGLE_PROJECTS": "AMFE, MLO, DREAM, or a subset.",
+    "KAGGLE_ALLOWED_ROLE": "DISCOVERY, CHALLENGER, COMPUTE, or none.",
+    "KAGGLE_STATUS": "CATALOGUED, LOCAL_ONLY, VERIFIED, BLOCKED, or REJECTED.",
+    "KAGGLE_NOTES": "Human review notes and explicit limitations."
+  },
+  "allowed_values": {
+    "KAGGLE_LICENSE_STATUS": ["UNREVIEWED", "REVIEWED_OPEN", "REVIEWED_RESTRICTED", "BLOCKED"],
+    "KAGGLE_SCHEMA_STATUS": ["UNREVIEWED", "REVIEWED", "REJECTED"],
+    "KAGGLE_LINEAGE_STATUS": ["UNREVIEWED", "TRACEABLE", "PARTIAL", "UNKNOWN"],
+    "KAGGLE_ALLOWED_ROLE": ["DISCOVERY", "CHALLENGER", "COMPUTE", "NONE"],
+    "KAGGLE_STATUS": ["CATALOGUED", "LOCAL_ONLY", "VERIFIED", "BLOCKED", "REJECTED"]
+  }
+}
