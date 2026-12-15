@@ -137,7 +137,7 @@ BUYERS_RU = """
     </div>
     <div>
       <strong>\u0426\u0435\u043d\u043d\u043e\u0441\u0442\u044c</strong>
-      <p>\u0421\u043a\u043e\u0440\u043e\u0441\u0442\u044c \u043e\u0431\u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u044f \u0430\u043b\u043b\u043e\u043a\u0430\u0446\u0438\u0438 \u043f\u0435\u0440\u0435\u0434 \u0438\u043d\u0432\u0435\u0441\u0442\u0438\u0446\u0438\u043e\u043d\u043d\u044b\u043c \u043a\u043e\u043c\u0438\u0442\u0435\u0442\u043e\u043c. \u0412\u0442\u043e\u0440\u0438\u0447\u043d\u044b\u0435 \u044d\u0444\u0444\u0435\u043a\u0442\u044b \u0448\u043e\u043a\u0430 \u0447\u0435\u0440\u0435\u0437 IO \u00e2\u0080\u0094 \u043d\u0435 \u0442\u043e\u043b\u044c\u043a\u043e \u043f\u0440\u044f\u043c\u044b\u0435.</p>
+      <p>\u0421\u043a\u043e\u0440\u043e\u0441\u0442\u044c \u043e\u0431\u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u044f \u0430\u043b\u043b\u043e\u043a\u0430\u0446\u0438\u0438 \u043f\u0435\u0440\u0435\u0434 \u0438\u043d\u0432\u0435\u0441\u0442\u0438\u0446\u0438\u043e\u043d\u043d\u044b\u043c \u043a\u043e\u043c\u0438\u0442\u0435\u0442\u043e\u043c. \u0412\u0442\u043e\u0440\u0438\u0447\u043d\u044b\u0435 \u044d\u0444\u0444\u0435\u043a\u0442\u044b \u0448\u043e\u043a\u0430 \u0447\u0435\u0440\u0435\u0437 IO &mdash; \u043d\u0435 \u0442\u043e\u043b\u044c\u043a\u043e \u043f\u0440\u044f\u043c\u044b\u0435.</p>
     </div>
     <div>
       <strong>\u0426\u0435\u043d\u0430 (\u0413\u0418\u041f\u041e\u0422\u0415\u0417\u0410, \u043f\u0438\u043b\u043e\u0442 $5&ndash;15\u043a)</strong>
@@ -264,7 +264,7 @@ BUYERS_RU = """
     <li><strong>PIT-\u043a\u043e\u0440\u0440\u0435\u043a\u0442\u043d\u043e\u0441\u0442\u044c</strong>: \u043a\u0430\u0436\u0434\u043e\u0435 \u0447\u0438\u0441\u043b\u043e \u0441\u043e\u0434\u0435\u0440\u0436\u0438\u0442 \u0432\u0438\u043d\u0442\u0430\u0436 \u0438 \u0434\u0430\u0442\u0443 \u044d\u043c\u0438\u0441\u0441\u0438\u0438; 313 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u043d\u044b\u0445 \u0442\u043e\u0447\u0435\u043a.</li>
     <li><strong>\u041f\u0440\u043e\u0442\u043e\u043a\u043e\u043b\u044b v4/v5</strong>: \u043f\u0440\u043e\u0442\u043e\u043a\u043e\u043b \u0434\u043e \u0440\u0430\u0441\u0447\u0451\u0442\u0430, \u043f\u0440\u0435\u0434\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044f, SHA-256.</li>
     <li><strong>\u041e\u0442\u0440\u0438\u0446\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u0435 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u044b</strong>: \u0432\u0441\u0435 \u043f\u0440\u043e\u043c\u0430\u0445\u0438 \u0438 \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d\u0438\u044f \u043f\u0443\u0431\u043b\u0438\u043a\u0443\u044e\u0442\u0441\u044f; \u043d\u0435\u0442 \u0441\u043a\u0440\u044b\u0442\u044b\u0445 \u043d\u0435\u0443\u0434\u0430\u0447.</li>
-    <li><strong>CANDIDATE \u00e2\u0089\u00a0 ADMITTED</strong>: \u0441\u0442\u0430\u0442\u0443\u0441 \u043e\u043f\u0443\u0431\u043b\u0438\u043a\u043e\u0432\u0430\u043d, \u043d\u0435 \u0441\u043a\u0440\u044b\u0442; \u043f\u043e\u043a\u0443\u043f\u0430\u0442\u0435\u043b\u044c \u0432\u0438\u0434\u0438\u0442 \u0440\u0438\u0441\u043a \u0434\u043e \u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0430.</li>
+    <li><strong>CANDIDATE &ne; ADMITTED</strong>: \u0441\u0442\u0430\u0442\u0443\u0441 \u043e\u043f\u0443\u0431\u043b\u0438\u043a\u043e\u0432\u0430\u043d, \u043d\u0435 \u0441\u043a\u0440\u044b\u0442; \u043f\u043e\u043a\u0443\u043f\u0430\u0442\u0435\u043b\u044c \u0432\u0438\u0434\u0438\u0442 \u0440\u0438\u0441\u043a \u0434\u043e \u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0430.</li>
   </ul>
   <p>\u0421\u0441\u044b\u043b\u043a\u0438: <a href="commercial.html">\u0426\u0435\u043d\u044b \u0438 ROI</a> &middot; <a href="science.html">\u041d\u0430\u0443\u043a\u0430</a> &middot; <a href="process.html">\u041a\u0430\u043a \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u043c</a></p>
 </section>
@@ -564,7 +564,7 @@ BUYERS_EN = """
     <li><strong>Negative results published</strong>: all misses and limitations are public; no hidden failures.</li>
     <li><strong>CANDIDATE &ne; ADMITTED</strong>: status is published, not hidden; buyer sees risk before contract.</li>
   </ul>
-  <p>See also: <a href="../commercial.html">Prices &amp; ROI</a> &middot; <a href="../science.html">Science</a> &middot; <a href="process.html">How we work</a></p>
+  <p>See also: <a href="commercial.html">Prices &amp; ROI</a> &middot; <a href="science.html">Science</a> &middot; <a href="process.html">How we work</a></p>
 </section>
 """
 
@@ -662,10 +662,10 @@ PRODUCTS_EN = """
 <section class="card" id="links">
   <h2>See also</h2>
   <ul>
-    <li><a href="../science.html">Science</a> &mdash; 17-block methodology</li>
-    <li><a href="../references.html">References</a> &mdash; FIGARO, WIOD, protocols</li>
-    <li><a href="../commercial.html">Commercial terms</a> &mdash; 25 offers, price bands</li>
-    <li><a href="../roadmap.html">Roadmap</a> &mdash; G4, C6, path to LIMITED_DEPLOYMENT</li>
+    <li><a href="science.html">Science</a> &mdash; 17-block methodology</li>
+    <li><a href="references.html">References</a> &mdash; FIGARO, WIOD, protocols</li>
+    <li><a href="commercial.html">Commercial terms</a> &mdash; 25 offers, price bands</li>
+    <li><a href="roadmap.html">Roadmap</a> &mdash; G4, C6, path to LIMITED_DEPLOYMENT</li>
     <li><a href="competitors.html">Competitors</a> &mdash; positioning</li>
     <li><a href="buyers.html">For whom</a> &mdash; buyers, cases, first steps</li>
   </ul>
