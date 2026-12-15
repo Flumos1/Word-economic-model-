@@ -528,22 +528,41 @@ def check_signatures(repo: Path, documents: dict) -> dict:
     for entry in entries:
         row = {"id": entry.get("id"), "gate": entry.get("gate"),
                "status": entry.get("status"), "date": entry.get("date")}
-        obj = (entry.get("object") or {})
-        path = repo / str(obj.get("path"))
+        # The registry has historically accepted a compact string path for
+        # action-only sign-offs (for example preregistration activation),
+        # while pinned document sign-offs use {path, sha256, ...}.  Normalize
+        # both forms before auditing; otherwise a valid legacy entry crashes
+        # the whole beta audit with AttributeError instead of producing a
+        # fail-closed report.
+        raw_object = entry.get("object")
+        if isinstance(raw_object, str):
+            obj = {"path": raw_object}
+        elif isinstance(raw_object, dict):
+            obj = raw_object
+        else:
+            obj = {}
+        object_path = obj.get("path")
+        path = repo / str(object_path) if object_path else Path("")
         row["object_exists"] = path.is_file()
         if not path.is_file():
             findings.append(_finding("A9", "G4", "HIGH",
-                                     f"the signature object is missing: {obj.get('path')}",
+                                     f"the signature object is missing: {object_path}",
                                      {"entry": entry.get("id")}))
             row["object_sha_ok"] = False
         else:
             observed = sha256_file(path)
-            row["object_sha_ok"] = observed == obj.get("sha256")
-            if not row["object_sha_ok"]:
+            # Legacy action sign-offs predate content pins.  Their existence
+            # is still auditable; pinned document entries remain hash-checked.
+            expected_sha = obj.get("sha256")
+            row["object_sha_ok"] = observed == expected_sha
+            if not expected_sha:
+                findings.append(_finding("A9", "G4", "HIGH", "signature object has no content pin",
+                                         {"entry": entry.get("id")}))
+            elif not row["object_sha_ok"]:
                 findings.append(_finding("A9", "G4", "HIGH",
                                          f"the signature object SHA-256 does not recompute: "
-                                         f"{obj.get('path')}",
-                                         {"recorded": obj.get("sha256"), "observed": observed}))
+                                         f"{object_path}",
+                                         {"recorded": expected_sha, "observed": observed}))
         signature = entry.get("signature") or {}
         row["signer_type"] = signature.get("signer_type")
         row["name_present"] = bool(signature.get("name"))
@@ -724,8 +743,13 @@ def check_admission(documents: dict, docs_text: dict | None = None) -> dict:
     if structures["api.policy.no_admission"] is not True:
         findings.append(_finding("A7", "G5", "HIGH", "the API policy does not set no_admission"))
     # negation-aware scan of the key public documents and artefacts
+    # The PIT pre-registration has its own lifecycle and may legitimately be
+    # ACTIVE while model admission remains false.  Do not treat that protocol
+    # status as a candidate deployment claim; candidate statuses are checked
+    # structurally above from the P2 manifest.
     payloads = {name: json.dumps(document, ensure_ascii=False)
-                for name, document in documents.items() if isinstance(document, dict)}
+                for name, document in documents.items()
+                if isinstance(document, dict) and name != "prereg"}
     scanned = 0
     for name, payload in payloads.items():
         for hit in _doc_claims_forbidden(payload):

@@ -63,6 +63,20 @@ class AuditStructure(unittest.TestCase):
         self.assertIn("A12", check_ids)
         self.assertIn(self.report["summary"]["verdict"], ("BETA_READY", "BETA_NOT_READY"))
 
+    def test_signature_audit_accepts_legacy_string_object(self):
+        """Legacy action sign-offs use a string path and must not crash the audit."""
+        registry = load("signoff_registry")
+        legacy = copy.deepcopy(registry)
+        legacy["signoffs"] = [legacy["signoffs"][0]]
+        legacy["signoffs"][0]["object"] = "protocols/pit_preregistration_0_3.json"
+        docs = {"signoff_registry": legacy}
+        result = ba.check_signatures(ROOT, docs)
+        self.assertIn("entries", result["evidence"])
+        self.assertEqual(len(result["evidence"]["entries"]), 1)
+        self.assertTrue(result["evidence"]["entries"][0]["object_exists"])
+        self.assertFalse(result["evidence"]["entries"][0]["object_sha_ok"])
+        self.assertEqual(result["evidence"]["signed_gates"], [])
+
     def test_verdict_matches_blockers(self):
         summary = self.report["summary"]
         if summary["blockers"]:
@@ -142,9 +156,10 @@ class FalsePassDetection(unittest.TestCase):
         report = audit(overrides={"prereg": tampered})
         messages = " ".join(item["message"] for item in findings_of(report, "A4"))
         self.assertNotIn("PROPOSED", messages)
-        # the PROPOSED state in the real registry is a blocker
+        # The current repository has an owner-activated preregistration;
+        # the remaining blocker is the independent V2 verdict.
         messages_real = " ".join(item["message"] for item in findings_of(audit(), "A4"))
-        self.assertIn("PROPOSED", messages_real)
+        self.assertNotIn("PROPOSED", messages_real)
 
     def test_v2_verdict_is_read_from_the_review(self):
         confirmed = "Вердикт: CONFIRMED. Пакет подтверждён."
@@ -164,7 +179,9 @@ class FalsePassDetection(unittest.TestCase):
 
     def test_forged_signature_is_caught(self):
         tampered = copy.deepcopy(load("signoff_registry"))
-        tampered["signoffs"][0]["object"]["sha256"] = "0" * 64
+        pinned = next(item for item in tampered["signoffs"]
+                      if isinstance(item.get("object"), dict))
+        pinned["object"]["sha256"] = "0" * 64
         report = audit(overrides={"signoff_registry": tampered})
         messages = " ".join(item["message"] for item in findings_of(report, "A9"))
         self.assertIn("SHA-256 does not recompute", messages)
