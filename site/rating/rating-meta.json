@@ -1,0 +1,13 @@
+{
+  "schema": "AMFE-COUNTRY-RATING-META/1.0.0",
+  "dataset": "World Bank Worldwide Governance Indicators, 2025",
+  "retrieved_at": "2026-12-15",
+  "countries": 80,
+  "indicators": 6,
+  "observations": 480,
+  "missing_cells": 0,
+  "license": "World Bank WGI, CC BY 4.0, attribution required",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "method_note": "Fixed country set includes European and non-European economies; min-max bounds are calculated within this snapshot.",
+  "source_sha256": "6ab1ea2cbfa800bd02c00d99ecb977f30d67d173e7600da53a8b05058c1f3ed6"
+}
