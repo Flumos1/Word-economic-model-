@@ -1,0 +1,807 @@
+{
+  "schema": "AMFE-EPI-RAW/1.0.0",
+  "indicators": {
+    "gdp_ppp": "NY.GDP.MKTP.PP.CD",
+    "gdp_nominal": "NY.GDP.MKTP.CD",
+    "population": "SP.POP.TOTL",
+    "trade": "NE.TRD.GNFS.CD",
+    "manufacturing": "NV.IND.MANF.CD",
+    "rd_pct": "GB.XPD.RSDV.GD"
+  },
+  "countries": {
+    "DNK": {
+      "gdp_ppp": 460445058423.324,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 404651706117.557,
+      "gdp_nominal_year": 2023,
+      "population": 5946952.0,
+      "population_year": 2023,
+      "manufacturing": 66177847057.9441,
+      "manufacturing_year": 2023
+    },
+    "FIN": {
+      "gdp_ppp": 354393161505.558,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 295191741637.26,
+      "gdp_nominal_year": 2023,
+      "population": 5583911.0,
+      "population_year": 2023,
+      "manufacturing": 42731736156.8635,
+      "manufacturing_year": 2023
+    },
+    "NOR": {
+      "gdp_ppp": 594836234715.422,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 502197633322.816,
+      "gdp_nominal_year": 2023,
+      "population": 5519601.0,
+      "population_year": 2023,
+      "manufacturing": 28328747238.8767,
+      "manufacturing_year": 2023
+    },
+    "LUX": {
+      "gdp_ppp": 101694636711.411,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 88788881539.3937,
+      "gdp_nominal_year": 2023,
+      "population": 666430.0,
+      "population_year": 2023,
+      "manufacturing": 3597140681.89418,
+      "manufacturing_year": 2023
+    },
+    "CHE": {
+      "gdp_ppp": 835013969788.183,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 928435275851.707,
+      "gdp_nominal_year": 2023,
+      "population": 8888822.0,
+      "population_year": 2023,
+      "manufacturing": 179713353515.342,
+      "manufacturing_year": 2023
+    },
+    "NZL": {
+      "gdp_ppp": 285738436246.213,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 256372177757.764,
+      "gdp_nominal_year": 2023,
+      "population": 5200000.0,
+      "population_year": 2023,
+      "manufacturing": 21193990133.6663,
+      "manufacturing_year": 2023
+    },
+    "SWE": {
+      "gdp_ppp": 721315715902.549,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 578990915246.07,
+      "gdp_nominal_year": 2023,
+      "population": 10536632.0,
+      "population_year": 2023,
+      "manufacturing": 77550847437.8492,
+      "manufacturing_year": 2023
+    },
+    "SGP": {
+      "gdp_ppp": 856451638819.689,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 511181761243.76,
+      "gdp_nominal_year": 2023,
+      "population": 5917648.0,
+      "population_year": 2023,
+      "manufacturing": 85530549976.2803,
+      "manufacturing_year": 2023
+    },
+    "AUS": {
+      "gdp_ppp": 1926784790365.08,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 1734451264655.6,
+      "gdp_nominal_year": 2023,
+      "population": 26659922.0,
+      "population_year": 2023,
+      "manufacturing": 91394419093.0016,
+      "manufacturing_year": 2023
+    },
+    "NLD": {
+      "gdp_ppp": 1437170091488.24,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 1135475867551.0,
+      "gdp_nominal_year": 2023,
+      "population": 17877117.0,
+      "population_year": 2023,
+      "manufacturing": 118901704617.649,
+      "manufacturing_year": 2023
+    },
+    "ISL": {
+      "gdp_ppp": 31723299258.7663,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 31701996433.7807,
+      "gdp_nominal_year": 2023,
+      "population": 385663.0,
+      "population_year": 2023,
+      "manufacturing": 2682892713.84046,
+      "manufacturing_year": 2023
+    },
+    "JPN": {
+      "gdp_ppp": 6565294640128.01,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 4384854269961.93,
+      "gdp_nominal_year": 2023,
+      "population": 124516650.0,
+      "population_year": 2023,
+      "manufacturing": 854533133748.176,
+      "manufacturing_year": 2023
+    },
+    "IRL": {
+      "gdp_ppp": 708773959826.188,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 567372737459.116,
+      "gdp_nominal_year": 2023,
+      "population": 5311538.0,
+      "population_year": 2023,
+      "manufacturing": 169102906085.256,
+      "manufacturing_year": 2023
+    },
+    "CAN": {
+      "gdp_ppp": 2601676541838.53,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 2196593836347.42,
+      "gdp_nominal_year": 2023,
+      "population": 40049088.0,
+      "population_year": 2023
+    },
+    "EST": {
+      "gdp_ppp": 66935925247.8679,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 41470344395.1086,
+      "gdp_nominal_year": 2023,
+      "population": 1370286.0,
+      "population_year": 2023,
+      "manufacturing": 4732644662.4295,
+      "manufacturing_year": 2023
+    },
+    "DEU": {
+      "gdp_ppp": 6018523537416.52,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 4562207532490.28,
+      "gdp_nominal_year": 2023,
+      "population": 83287273.0,
+      "population_year": 2023,
+      "manufacturing": 864093661090.211,
+      "manufacturing_year": 2023
+    },
+    "AUT": {
+      "gdp_ppp": 678135494455.28,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 516670509628.876,
+      "gdp_nominal_year": 2023,
+      "population": 9131761.0,
+      "population_year": 2023,
+      "manufacturing": 82364468844.6936,
+      "manufacturing_year": 2023
+    },
+    "GBR": {
+      "gdp_ppp": 4165470729171.24,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 3420796653789.08,
+      "gdp_nominal_year": 2023,
+      "population": 68526000.0,
+      "population_year": 2023,
+      "manufacturing": 281323871481.498,
+      "manufacturing_year": 2023
+    },
+    "LTU": {
+      "gdp_ppp": 151390159239.107,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 80356613554.5602,
+      "gdp_nominal_year": 2023,
+      "population": 2871585.0,
+      "population_year": 2023,
+      "manufacturing": 11990219166.5943,
+      "manufacturing_year": 2023
+    },
+    "BEL": {
+      "gdp_ppp": 855572977229.887,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 650779364363.737,
+      "gdp_nominal_year": 2023,
+      "population": 11779946.0,
+      "population_year": 2023,
+      "manufacturing": 77919028592.5504,
+      "manufacturing_year": 2023
+    },
+    "CZE": {
+      "gdp_ppp": 609064222115.211,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 345059295659.911,
+      "gdp_nominal_year": 2023,
+      "population": 10864042.0,
+      "population_year": 2023,
+      "manufacturing": 70506177335.1304,
+      "manufacturing_year": 2023
+    },
+    "KOR": {
+      "gdp_ppp": 2969845527350.41,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 1844800934391.54,
+      "gdp_nominal_year": 2023,
+      "population": 51712619.0,
+      "population_year": 2023,
+      "manufacturing": 469596698993.806,
+      "manufacturing_year": 2023
+    },
+    "URY": {
+      "gdp_ppp": 117043563303.118,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 79208725899.5531,
+      "gdp_nominal_year": 2023,
+      "population": 3388081.0,
+      "population_year": 2023,
+      "manufacturing": 7849852914.11992,
+      "manufacturing_year": 2023
+    },
+    "LVA": {
+      "gdp_ppp": 80592320917.1387,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 42779550936.838,
+      "gdp_nominal_year": 2023,
+      "population": 1883710.0,
+      "population_year": 2023,
+      "manufacturing": 4655164196.39224,
+      "manufacturing_year": 2023
+    },
+    "FRA": {
+      "gdp_ppp": 4165720740902.3,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 3056250648138.29,
+      "gdp_nominal_year": 2023,
+      "population": 68372286.0,
+      "population_year": 2023,
+      "manufacturing": 298556108971.574,
+      "manufacturing_year": 2023
+    },
+    "PRT": {
+      "gdp_ppp": 526796742406.973,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 292323800948.839,
+      "gdp_nominal_year": 2023,
+      "population": 10578174.0,
+      "population_year": 2023,
+      "manufacturing": 35315580633.2594,
+      "manufacturing_year": 2023
+    },
+    "SVN": {
+      "gdp_ppp": 119065338141.8,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 69255264238.3855,
+      "gdp_nominal_year": 2023,
+      "population": 2120461.0,
+      "population_year": 2023,
+      "manufacturing": 13518516682.6924,
+      "manufacturing_year": 2023
+    },
+    "CHL": {
+      "gdp_ppp": 652152910210.552,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 335802745366.38,
+      "gdp_nominal_year": 2023,
+      "population": 19658835.0,
+      "population_year": 2023,
+      "manufacturing": 32171468724.643,
+      "manufacturing_year": 2023
+    },
+    "POL": {
+      "gdp_ppp": 1778349511630.98,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 812451193396.143,
+      "gdp_nominal_year": 2023,
+      "population": 36687353.0,
+      "population_year": 2023,
+      "manufacturing": 141836650542.052,
+      "manufacturing_year": 2023
+    },
+    "ESP": {
+      "gdp_ppp": 2691365412053.06,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 1619481980719.64,
+      "gdp_nominal_year": 2023,
+      "population": 48352528.0,
+      "population_year": 2023,
+      "manufacturing": 177349680274.513,
+      "manufacturing_year": 2023
+    },
+    "CYP": {
+      "gdp_ppp": 57343530633.666,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 35075440602.5202,
+      "gdp_nominal_year": 2023,
+      "population": 1344976.0,
+      "population_year": 2023,
+      "manufacturing": 1628460835.40199,
+      "manufacturing_year": 2023
+    },
+    "ITA": {
+      "gdp_ppp": 3559677647109.66,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 2316882296366.32,
+      "gdp_nominal_year": 2023,
+      "population": 58984216.0,
+      "population_year": 2023,
+      "manufacturing": 358364212434.908,
+      "manufacturing_year": 2023
+    },
+    "USA": {
+      "gdp_ppp": 27811516999999.9,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 27811517000000.0,
+      "gdp_nominal_year": 2023,
+      "population": 336755052.0,
+      "population_year": 2023
+    },
+    "MLT": {
+      "gdp_ppp": 37089933820.0733,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 22625329775.6867,
+      "gdp_nominal_year": 2023,
+      "population": 552747.0,
+      "population_year": 2023,
+      "manufacturing": 1320877755.29414,
+      "manufacturing_year": 2023
+    },
+    "ARE": {
+      "gdp_ppp": 817937250430.128,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 522622268401.125,
+      "gdp_nominal_year": 2023,
+      "population": 10483751.0,
+      "population_year": 2023,
+      "manufacturing": 49432722603.9888,
+      "manufacturing_year": 2023
+    },
+    "ISR": {
+      "gdp_ppp": 544663843842.694,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 513393395491.904,
+      "gdp_nominal_year": 2023,
+      "population": 9849000.0,
+      "population_year": 2023,
+      "manufacturing": 58954709497.0667,
+      "manufacturing_year": 2023
+    },
+    "HRV": {
+      "gdp_ppp": 184337164582.215,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 85621337533.3348,
+      "gdp_nominal_year": 2023,
+      "population": 3859686.0,
+      "population_year": 2023,
+      "manufacturing": 10466680313.7257,
+      "manufacturing_year": 2023
+    },
+    "SVK": {
+      "gdp_ppp": 248895327471.854,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 133578518423.544,
+      "gdp_nominal_year": 2023,
+      "population": 5426740.0,
+      "population_year": 2023,
+      "manufacturing": 22503901146.2867,
+      "manufacturing_year": 2023
+    },
+    "MYS": {
+      "gdp_ppp": 1282002684291.74,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 399949418752.657,
+      "gdp_nominal_year": 2023,
+      "population": 35126298.0,
+      "population_year": 2023,
+      "manufacturing": 92069291629.6743,
+      "manufacturing_year": 2023
+    },
+    "GRC": {
+      "gdp_ppp": 443495290411.467,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 242946187738.269,
+      "gdp_nominal_year": 2023,
+      "population": 10407351.0,
+      "population_year": 2023,
+      "manufacturing": 21738590024.4631,
+      "manufacturing_year": 2023
+    },
+    "MNE": {
+      "gdp_ppp": 19867425734.8315,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 7643318276.40347,
+      "gdp_nominal_year": 2023,
+      "population": 623529.0,
+      "population_year": 2023,
+      "manufacturing": 221305196.263925,
+      "manufacturing_year": 2023
+    },
+    "ROU": {
+      "gdp_ppp": 876458840208.491,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 347757995758.914,
+      "gdp_nominal_year": 2023,
+      "population": 19061062.0,
+      "population_year": 2023,
+      "manufacturing": 48253262794.3073,
+      "manufacturing_year": 2023
+    },
+    "HUN": {
+      "gdp_ppp": 444849116289.335,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 213029511028.874,
+      "gdp_nominal_year": 2023,
+      "population": 9592186.0,
+      "population_year": 2023,
+      "manufacturing": 36581211500.4272,
+      "manufacturing_year": 2023
+    },
+    "SAU": {
+      "gdp_ppp": 2413917173181.58,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 1218584800000.0,
+      "gdp_nominal_year": 2023,
+      "population": 33702731.0,
+      "population_year": 2023,
+      "manufacturing": 193653600000.0,
+      "manufacturing_year": 2023
+    },
+    "MKD": {
+      "gdp_ppp": 46342710300.8617,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 15855131188.9092,
+      "gdp_nominal_year": 2023,
+      "population": 1827816.0,
+      "population_year": 2023,
+      "manufacturing": 2280893849.86708,
+      "manufacturing_year": 2023
+    },
+    "ALB": {
+      "gdp_ppp": 59923686142.1464,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 23491242727.4082,
+      "gdp_nominal_year": 2023,
+      "population": 2411658.0,
+      "population_year": 2023,
+      "manufacturing": 1692088577.674,
+      "manufacturing_year": 2023
+    },
+    "BGR": {
+      "gdp_ppp": 250316793450.96,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 102204457334.822,
+      "gdp_nominal_year": 2023,
+      "population": 6446596.0,
+      "population_year": 2023
+    },
+    "ARG": {
+      "gdp_ppp": 1377373008849.81,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 649461687959.174,
+      "gdp_nominal_year": 2023,
+      "population": 45538401.0,
+      "population_year": 2023,
+      "manufacturing": 107327116119.265,
+      "manufacturing_year": 2023
+    },
+    "GHA": {
+      "gdp_ppp": 255525972804.887,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 80547146875.9526,
+      "gdp_nominal_year": 2023,
+      "population": 33787914.0,
+      "population_year": 2023,
+      "manufacturing": 8974100974.25666,
+      "manufacturing_year": 2023
+    },
+    "ZAF": {
+      "gdp_ppp": 961603281287.569,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 381440724491.232,
+      "gdp_nominal_year": 2023,
+      "population": 63212384.0,
+      "population_year": 2023,
+      "manufacturing": 49511027220.0194,
+      "manufacturing_year": 2023
+    },
+    "PAN": {
+      "gdp_ppp": 177664712331.259,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 83812155200.0,
+      "gdp_nominal_year": 2023,
+      "population": 4458759.0,
+      "population_year": 2023,
+      "manufacturing": 4149500000.0,
+      "manufacturing_year": 2023
+    },
+    "MDA": {
+      "gdp_ppp": 43627018871.221,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 16711906746.2133,
+      "gdp_nominal_year": 2023,
+      "population": 2457783.0,
+      "population_year": 2023,
+      "manufacturing": 1395966337.25572,
+      "manufacturing_year": 2023
+    },
+    "IND": {
+      "gdp_ppp": 14169361699611.9,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 3500906030644.76,
+      "gdp_nominal_year": 2023,
+      "population": 1438069596.0,
+      "population_year": 2023,
+      "manufacturing": 466070154072.719,
+      "manufacturing_year": 2023
+    },
+    "LKA": {
+      "gdp_ppp": 319804100144.55,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 84080307355.5983,
+      "gdp_nominal_year": 2023,
+      "population": 22037000.0,
+      "population_year": 2023,
+      "manufacturing": 15111243608.8032,
+      "manufacturing_year": 2023
+    },
+    "THA": {
+      "gdp_ppp": 1692060914184.4,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 517013369475.121,
+      "gdp_nominal_year": 2023,
+      "population": 71702435.0,
+      "population_year": 2023,
+      "manufacturing": 129175006779.028,
+      "manufacturing_year": 2023
+    },
+    "IDN": {
+      "gdp_ppp": 4338308807417.93,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 1371166925749.88,
+      "gdp_nominal_year": 2023,
+      "population": 281190067.0,
+      "population_year": 2023,
+      "manufacturing": 255961883712.788,
+      "manufacturing_year": 2023
+    },
+    "VNM": {
+      "gdp_ppp": 1508684816246.35,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 433805036898.465,
+      "gdp_nominal_year": 2023,
+      "population": 100352192.0,
+      "population_year": 2023,
+      "manufacturing": 104602515525.578,
+      "manufacturing_year": 2023
+    },
+    "BRA": {
+      "gdp_ppp": 4474720701758.22,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 2191131765684.63,
+      "gdp_nominal_year": 2023,
+      "population": 211140729.0,
+      "population_year": 2023,
+      "manufacturing": 290394278088.572,
+      "manufacturing_year": 2023
+    },
+    "CHN": {
+      "gdp_ppp": 35549988086663.2,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 18270356654533.2,
+      "gdp_nominal_year": 2023,
+      "population": 1410710000.0,
+      "population_year": 2023,
+      "manufacturing": 4570224990167.98,
+      "manufacturing_year": 2023
+    },
+    "SRB": {
+      "gdp_ppp": 197218350304.081,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 81343999280.0179,
+      "gdp_nominal_year": 2023,
+      "population": 6623183.0,
+      "population_year": 2023,
+      "manufacturing": 10811074691.7613,
+      "manufacturing_year": 2023
+    },
+    "KAZ": {
+      "gdp_ppp": 783663069773.21,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 261840101059.923,
+      "gdp_nominal_year": 2023,
+      "population": 20330104.0,
+      "population_year": 2023,
+      "manufacturing": 32175404952.1555,
+      "manufacturing_year": 2023
+    },
+    "PHL": {
+      "gdp_ppp": 1263215410391.29,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 437055627245.138,
+      "gdp_nominal_year": 2023,
+      "population": 114891199.0,
+      "population_year": 2023,
+      "manufacturing": 70935554391.4031,
+      "manufacturing_year": 2023
+    },
+    "MAR": {
+      "gdp_ppp": 379200564157.857,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 146036093666.762,
+      "gdp_nominal_year": 2023,
+      "population": 37712505.0,
+      "population_year": 2023,
+      "manufacturing": 23061805464.9537,
+      "manufacturing_year": 2023
+    },
+    "PER": {
+      "gdp_ppp": 576782393044.635,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 268025009709.319,
+      "gdp_nominal_year": 2023,
+      "population": 33845617.0,
+      "population_year": 2023,
+      "manufacturing": 34035502718.3421,
+      "manufacturing_year": 2023
+    },
+    "COL": {
+      "gdp_ppp": 1113485546859.04,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 366901643683.302,
+      "gdp_nominal_year": 2023,
+      "population": 52321152.0,
+      "population_year": 2023,
+      "manufacturing": 39937539803.3498,
+      "manufacturing_year": 2023
+    },
+    "BIH": {
+      "gdp_ppp": 74455244050.19,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 27592361498.4057,
+      "gdp_nominal_year": 2023,
+      "population": 3185073.0,
+      "population_year": 2023,
+      "manufacturing": 3663308926.63786,
+      "manufacturing_year": 2023
+    },
+    "TUN": {
+      "gdp_ppp": 171442514675.941,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 48205328303.3398,
+      "gdp_nominal_year": 2023,
+      "population": 12200431.0,
+      "population_year": 2023,
+      "manufacturing": 7314448965.55787,
+      "manufacturing_year": 2023
+    },
+    "UKR": {
+      "gdp_ppp": 623390939737.444,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 181221517868.744,
+      "gdp_nominal_year": 2023,
+      "population": 37732836.0,
+      "population_year": 2023,
+      "manufacturing": 15064359718.8458,
+      "manufacturing_year": 2023
+    },
+    "KEN": {
+      "gdp_ppp": 349866773689.003,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 107500884685.013,
+      "gdp_nominal_year": 2023,
+      "population": 55339003.0,
+      "population_year": 2023,
+      "manufacturing": 8049060460.51216,
+      "manufacturing_year": 2023
+    },
+    "MEX": {
+      "gdp_ppp": 3267926340143.66,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 1794410347718.25,
+      "gdp_nominal_year": 2023,
+      "population": 129739759.0,
+      "population_year": 2023,
+      "manufacturing": 367228393413.781,
+      "manufacturing_year": 2023
+    },
+    "TUR": {
+      "gdp_ppp": 3685769235019.18,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 1141242864657.45,
+      "gdp_nominal_year": 2023,
+      "population": 85325965.0,
+      "population_year": 2023,
+      "manufacturing": 222184595472.195,
+      "manufacturing_year": 2023
+    },
+    "DZA": {
+      "gdp_ppp": 777329509754.195,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 247923887214.655,
+      "gdp_nominal_year": 2023,
+      "population": 46164219.0,
+      "population_year": 2023,
+      "manufacturing": 22611113674.9381,
+      "manufacturing_year": 2023
+    },
+    "EGY": {
+      "gdp_ppp": 2123505572183.05,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 395926071447.591,
+      "gdp_nominal_year": 2023,
+      "population": 114535772.0,
+      "population_year": 2023,
+      "manufacturing": 59641946440.1547,
+      "manufacturing_year": 2023
+    },
+    "BGD": {
+      "gdp_ppp": 1569834703342.05,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 437415333018.291,
+      "gdp_nominal_year": 2023,
+      "population": 171466990.0,
+      "population_year": 2023,
+      "manufacturing": 97727416239.7301,
+      "manufacturing_year": 2023
+    },
+    "BLR": {
+      "gdp_ppp": 283238528052.614,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 72478760370.4258,
+      "gdp_nominal_year": 2023,
+      "population": 9178298.0,
+      "population_year": 2023,
+      "manufacturing": 16060751159.6588,
+      "manufacturing_year": 2023
+    },
+    "ETH": {
+      "gdp_ppp": 394237719749.289,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 135874093203.18,
+      "gdp_nominal_year": 2023,
+      "population": 128691692.0,
+      "population_year": 2023,
+      "manufacturing": 6085809928.04584,
+      "manufacturing_year": 2023
+    },
+    "NGA": {
+      "gdp_ppp": 1985244857800.87,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 487387801877.803,
+      "gdp_nominal_year": 2023,
+      "population": 227882945.0,
+      "population_year": 2023,
+      "manufacturing": 45195964341.9412,
+      "manufacturing_year": 2023
+    },
+    "RUS": {
+      "gdp_ppp": 6480856591277.35,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 2046284838151.09,
+      "gdp_nominal_year": 2023,
+      "population": 143826130.0,
+      "population_year": 2023,
+      "manufacturing": 265156290849.678,
+      "manufacturing_year": 2023
+    },
+    "PAK": {
+      "gdp_ppp": 1489716315899.88,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 336686348609.266,
+      "gdp_nominal_year": 2023,
+      "population": 247504495.0,
+      "population_year": 2023,
+      "manufacturing": 45946890612.0771,
+      "manufacturing_year": 2023
+    },
+    "IRN": {
+      "gdp_ppp": 1715465961262.19,
+      "gdp_ppp_year": 2023,
+      "gdp_nominal": 457510482317.483,
+      "gdp_nominal_year": 2023,
+      "population": 90608707.0,
+      "population_year": 2023,
+      "manufacturing": 98918116740.459,
+      "manufacturing_year": 2023
+    }
+  }
+}

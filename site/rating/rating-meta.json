@@ -9,7 +9,7 @@
   "license": "World Bank WGI, CC BY 4.0, attribution required",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "method_note": "Fixed country set includes European and non-European economies; min-max bounds are calculated within this snapshot.",
-  "source_sha256": "0197c554327a31be18eed52353d2bfce5c04b6b2927b9210fe781980ac353bde",
+  "source_sha256": "6ccd27f3c2ebd4722ba8acec58a3e29a5f1ede031ad13527105169129444c76f",
   "economic_scale": "World Bank GDP, PPP (current international $), indicator NY.GDP.MKTP.PP.CD, 2024",
   "economic_scale_url": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;LUX;CHE;NZL;SWE;SGP;AUS;NLD;ISL;JPN;IRL;CAN;EST;DEU;AUT;GBR;LTU;BEL;CZE;KOR;URY;LVA;FRA;PRT;SVN;CHL;POL;ESP;CYP;ITA;USA;MLT;ARE;ISR;HRV;SVK;MYS;GRC;MNE;ROU;HUN;SAU;MKD;ALB;BGR;ARG;GHA;ZAF;PAN;MDA;IND;LKA;THA;IDN;VNM;BRA;CHN;SRB;KAZ;PHL;MAR;PER;COL;BIH;TUN;UKR;KEN;MEX;TUR;DZA;EGY;BGD;BLR;ETH;NGA;RUS;PAK;IRN/indicator/NY.GDP.MKTP.PP.CD?format=json&per_page=1000&date=2024",
   "economic_scale_missing_cells": 0
