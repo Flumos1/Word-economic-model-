@@ -1,0 +1,486 @@
+{
+  "schema": "AMFE-COUNTRY-RATING/1.0.0",
+  "title": "AMFE country rating — institutional economic environment",
+  "year": 2025,
+  "method": "Equal-weight min-max normalization of six World Bank WGI estimates across the 20-country snapshot; score 0–100. This is a comparative research snapshot, not a GDP, welfare, credit or investment rating.",
+  "dimensions": [
+    "voice",
+    "stability",
+    "effectiveness",
+    "regulatory",
+    "rule_of_law",
+    "corruption"
+  ],
+  "dimension_labels": {
+    "voice": "Voice & accountability",
+    "stability": "Political stability",
+    "effectiveness": "Government effectiveness",
+    "regulatory": "Regulatory quality",
+    "rule_of_law": "Rule of law",
+    "corruption": "Control of corruption"
+  },
+  "source": "data/public/worldbank_wgi_2025.csv",
+  "meta": "data/public/worldbank_wgi_2025.meta.json",
+  "countries": [
+    {
+      "iso3": "AUS",
+      "name": "Australia",
+      "year": 2025,
+      "dimensions": {
+        "voice": 96.2,
+        "stability": 78.3,
+        "effectiveness": 88.6,
+        "regulatory": 100.0,
+        "rule_of_law": 94.9,
+        "corruption": 100.0
+      },
+      "score": 93.0,
+      "values": {
+        "voice": 1.418,
+        "stability": 0.781,
+        "effectiveness": 1.751,
+        "regulatory": 1.669,
+        "rule_of_law": 1.459,
+        "corruption": 1.838
+      },
+      "rank": 1
+    },
+    {
+      "iso3": "JPN",
+      "name": "Japan",
+      "year": 2025,
+      "dimensions": {
+        "voice": 86.7,
+        "stability": 100.0,
+        "effectiveness": 100.0,
+        "regulatory": 84.4,
+        "rule_of_law": 97.8,
+        "corruption": 86.4
+      },
+      "score": 92.5,
+      "values": {
+        "voice": 1.107,
+        "stability": 1.259,
+        "effectiveness": 2.041,
+        "regulatory": 1.221,
+        "rule_of_law": 1.542,
+        "corruption": 1.455
+      },
+      "rank": 2
+    },
+    {
+      "iso3": "CAN",
+      "name": "Canada",
+      "year": 2025,
+      "dimensions": {
+        "voice": 98.6,
+        "stability": 79.6,
+        "effectiveness": 88.8,
+        "regulatory": 92.0,
+        "rule_of_law": 95.6,
+        "corruption": 91.4
+      },
+      "score": 91.0,
+      "values": {
+        "voice": 1.495,
+        "stability": 0.81,
+        "effectiveness": 1.757,
+        "regulatory": 1.441,
+        "rule_of_law": 1.477,
+        "corruption": 1.595
+      },
+      "rank": 3
+    },
+    {
+      "iso3": "DEU",
+      "name": "Germany",
+      "year": 2025,
+      "dimensions": {
+        "voice": 100.0,
+        "stability": 52.3,
+        "effectiveness": 78.3,
+        "regulatory": 84.2,
+        "rule_of_law": 100.0,
+        "corruption": 94.3
+      },
+      "score": 84.9,
+      "values": {
+        "voice": 1.542,
+        "stability": 0.208,
+        "effectiveness": 1.49,
+        "regulatory": 1.216,
+        "rule_of_law": 1.604,
+        "corruption": 1.676
+      },
+      "rank": 4
+    },
+    {
+      "iso3": "GBR",
+      "name": "United Kingdom",
+      "year": 2025,
+      "dimensions": {
+        "voice": 92.1,
+        "stability": 56.0,
+        "effectiveness": 68.2,
+        "regulatory": 92.7,
+        "rule_of_law": 88.3,
+        "corruption": 89.1
+      },
+      "score": 81.1,
+      "values": {
+        "voice": 1.284,
+        "stability": 0.29,
+        "effectiveness": 1.233,
+        "regulatory": 1.461,
+        "rule_of_law": 1.268,
+        "corruption": 1.531
+      },
+      "rank": 5
+    },
+    {
+      "iso3": "KOR",
+      "name": "Korea, Rep.",
+      "year": 2025,
+      "dimensions": {
+        "voice": 79.6,
+        "stability": 84.5,
+        "effectiveness": 78.8,
+        "regulatory": 76.7,
+        "rule_of_law": 85.8,
+        "corruption": 67.6
+      },
+      "score": 78.8,
+      "values": {
+        "voice": 0.876,
+        "stability": 0.917,
+        "effectiveness": 1.503,
+        "regulatory": 1.003,
+        "rule_of_law": 1.195,
+        "corruption": 0.924
+      },
+      "rank": 6
+    },
+    {
+      "iso3": "FRA",
+      "name": "France",
+      "year": 2025,
+      "dimensions": {
+        "voice": 88.3,
+        "stability": 38.7,
+        "effectiveness": 67.4,
+        "regulatory": 76.2,
+        "rule_of_law": 77.9,
+        "corruption": 78.9
+      },
+      "score": 71.2,
+      "values": {
+        "voice": 1.159,
+        "stability": -0.092,
+        "effectiveness": 1.211,
+        "regulatory": 0.989,
+        "rule_of_law": 0.97,
+        "corruption": 1.242
+      },
+      "rank": 7
+    },
+    {
+      "iso3": "POL",
+      "name": "Poland",
+      "year": 2025,
+      "dimensions": {
+        "voice": 77.9,
+        "stability": 74.4,
+        "effectiveness": 51.0,
+        "regulatory": 69.3,
+        "rule_of_law": 64.0,
+        "corruption": 64.9
+      },
+      "score": 66.9,
+      "values": {
+        "voice": 0.819,
+        "stability": 0.694,
+        "effectiveness": 0.796,
+        "regulatory": 0.789,
+        "rule_of_law": 0.569,
+        "corruption": 0.848
+      },
+      "rank": 8
+    },
+    {
+      "iso3": "ITA",
+      "name": "Italy",
+      "year": 2025,
+      "dimensions": {
+        "voice": 85.9,
+        "stability": 63.6,
+        "effectiveness": 56.1,
+        "regulatory": 62.6,
+        "rule_of_law": 64.6,
+        "corruption": 55.5
+      },
+      "score": 64.7,
+      "values": {
+        "voice": 1.081,
+        "stability": 0.457,
+        "effectiveness": 0.925,
+        "regulatory": 0.598,
+        "rule_of_law": 0.585,
+        "corruption": 0.584
+      },
+      "rank": 9
+    },
+    {
+      "iso3": "USA",
+      "name": "United States",
+      "year": 2025,
+      "dimensions": {
+        "voice": 72.6,
+        "stability": 29.2,
+        "effectiveness": 66.6,
+        "regulatory": 76.9,
+        "rule_of_law": 71.7,
+        "corruption": 65.5
+      },
+      "score": 63.8,
+      "values": {
+        "voice": 0.645,
+        "stability": -0.302,
+        "effectiveness": 1.191,
+        "regulatory": 1.006,
+        "rule_of_law": 0.791,
+        "corruption": 0.865
+      },
+      "rank": 10
+    },
+    {
+      "iso3": "SAU",
+      "name": "Saudi Arabia",
+      "year": 2025,
+      "dimensions": {
+        "voice": 0.0,
+        "stability": 43.7,
+        "effectiveness": 48.8,
+        "regulatory": 65.1,
+        "rule_of_law": 53.7,
+        "corruption": 63.4
+      },
+      "score": 45.8,
+      "values": {
+        "voice": -1.729,
+        "stability": 0.017,
+        "effectiveness": 0.74,
+        "regulatory": 0.669,
+        "rule_of_law": 0.274,
+        "corruption": 0.806
+      },
+      "rank": 11
+    },
+    {
+      "iso3": "ARG",
+      "name": "Argentina",
+      "year": 2025,
+      "dimensions": {
+        "voice": 66.5,
+        "stability": 50.2,
+        "effectiveness": 30.5,
+        "regulatory": 38.5,
+        "rule_of_law": 40.7,
+        "corruption": 21.2
+      },
+      "score": 41.3,
+      "values": {
+        "voice": 0.448,
+        "stability": 0.162,
+        "effectiveness": 0.276,
+        "regulatory": -0.093,
+        "rule_of_law": -0.102,
+        "corruption": -0.386
+      },
+      "rank": 12
+    },
+    {
+      "iso3": "ZAF",
+      "name": "South Africa",
+      "year": 2025,
+      "dimensions": {
+        "voice": 73.7,
+        "stability": 25.6,
+        "effectiveness": 18.8,
+        "regulatory": 39.4,
+        "rule_of_law": 45.6,
+        "corruption": 30.1
+      },
+      "score": 38.9,
+      "values": {
+        "voice": 0.681,
+        "stability": -0.382,
+        "effectiveness": -0.023,
+        "regulatory": -0.068,
+        "rule_of_law": 0.041,
+        "corruption": -0.133
+      },
+      "rank": 13
+    },
+    {
+      "iso3": "IND",
+      "name": "India",
+      "year": 2025,
+      "dimensions": {
+        "voice": 48.2,
+        "stability": 15.3,
+        "effectiveness": 39.5,
+        "regulatory": 35.8,
+        "rule_of_law": 39.8,
+        "corruption": 24.9
+      },
+      "score": 33.9,
+      "values": {
+        "voice": -0.152,
+        "stability": -0.608,
+        "effectiveness": 0.502,
+        "regulatory": -0.17,
+        "rule_of_law": -0.129,
+        "corruption": -0.279
+      },
+      "rank": 14
+    },
+    {
+      "iso3": "CHN",
+      "name": "China",
+      "year": 2025,
+      "dimensions": {
+        "voice": 0.3,
+        "stability": 43.9,
+        "effectiveness": 44.2,
+        "regulatory": 37.9,
+        "rule_of_law": 29.3,
+        "corruption": 37.4
+      },
+      "score": 32.2,
+      "values": {
+        "voice": -1.721,
+        "stability": 0.022,
+        "effectiveness": 0.624,
+        "regulatory": -0.111,
+        "rule_of_law": -0.429,
+        "corruption": 0.071
+      },
+      "rank": 15
+    },
+    {
+      "iso3": "BRA",
+      "name": "Brazil",
+      "year": 2025,
+      "dimensions": {
+        "voice": 65.8,
+        "stability": 25.4,
+        "effectiveness": 18.3,
+        "regulatory": 26.3,
+        "rule_of_law": 27.4,
+        "corruption": 21.3
+      },
+      "score": 30.8,
+      "values": {
+        "voice": 0.422,
+        "stability": -0.385,
+        "effectiveness": -0.036,
+        "regulatory": -0.442,
+        "rule_of_law": -0.486,
+        "corruption": -0.381
+      },
+      "rank": 16
+    },
+    {
+      "iso3": "IDN",
+      "name": "Indonesia",
+      "year": 2025,
+      "dimensions": {
+        "voice": 47.8,
+        "stability": 9.4,
+        "effectiveness": 29.7,
+        "regulatory": 45.4,
+        "rule_of_law": 35.4,
+        "corruption": 16.6
+      },
+      "score": 30.7,
+      "values": {
+        "voice": -0.166,
+        "stability": -0.739,
+        "effectiveness": 0.255,
+        "regulatory": 0.106,
+        "rule_of_law": -0.255,
+        "corruption": -0.514
+      },
+      "rank": 17
+    },
+    {
+      "iso3": "MEX",
+      "name": "Mexico",
+      "year": 2025,
+      "dimensions": {
+        "voice": 44.2,
+        "stability": 15.3,
+        "effectiveness": 12.6,
+        "regulatory": 33.6,
+        "rule_of_law": 3.6,
+        "corruption": 1.4
+      },
+      "score": 18.4,
+      "values": {
+        "voice": -0.282,
+        "stability": -0.608,
+        "effectiveness": -0.181,
+        "regulatory": -0.234,
+        "rule_of_law": -1.168,
+        "corruption": -0.942
+      },
+      "rank": 18
+    },
+    {
+      "iso3": "TUR",
+      "name": "Turkiye",
+      "year": 2025,
+      "dimensions": {
+        "voice": 18.8,
+        "stability": 2.9,
+        "effectiveness": 20.8,
+        "regulatory": 35.7,
+        "rule_of_law": 16.0,
+        "corruption": 16.1
+      },
+      "score": 18.4,
+      "values": {
+        "voice": -1.114,
+        "stability": -0.881,
+        "effectiveness": 0.029,
+        "regulatory": -0.172,
+        "rule_of_law": -0.812,
+        "corruption": -0.528
+      },
+      "rank": 19
+    },
+    {
+      "iso3": "RUS",
+      "name": "Russian Federation",
+      "year": 2025,
+      "dimensions": {
+        "voice": 8.8,
+        "stability": 0.0,
+        "effectiveness": 0.0,
+        "regulatory": 0.0,
+        "rule_of_law": 0.0,
+        "corruption": 0.0
+      },
+      "score": 1.5,
+      "values": {
+        "voice": -1.44,
+        "stability": -0.945,
+        "effectiveness": -0.501,
+        "regulatory": -1.195,
+        "rule_of_law": -1.272,
+        "corruption": -0.983
+      },
+      "rank": 20
+    }
+  ]
+}
