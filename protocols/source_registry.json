@@ -424,6 +424,96 @@
       "vintage_support": "none",
       "status": "VERIFIED",
       "notes": "Open replacement for the forecast part of IEA OMR (a different publisher and a different model; not an IEA WEO replacement). Pinned 2026-11-26: data/public/eia_steo_oil_forecast_2026_2027.csv (+ .meta.json), 6669 B, sha256 55bd1c01f4aef2b925e506c5e27ff9cd705e5b8cf063cd56b531a92c630f4f13, 60 rows, 4 series x 15 months (1 historical + 14 forecast). Source workbook STEO_m.xlsx 1096645 B, sha256 7d28012ff726ebeafd584905d842ded42bb3c9922550cb26e005af9cd4e27fb5, forecast month November 2026, last historical month 202610. One vintage only: no as-published archive, no PIT. See docs/252."
+    },
+    {
+      "source_id": "PENN_WORLD_TABLE",
+      "name": "Penn World Table 11.0",
+      "publisher": "Groningen Growth and Development Centre, University of Groningen",
+      "url": "https://www.rug.nl/ggdc/productivity/pwt/?lang=en",
+      "license": "CC BY 4.0: reuse for any purpose with attribution",
+      "access": "file",
+      "coverage": {
+        "geography": "global, by country",
+        "period": "annual, history from 1950",
+        "frequency": "annual"
+      },
+      "fields": [
+        "real GDP (output and expenditure side, PPP)",
+        "capital stock",
+        "employment and hours",
+        "human capital index",
+        "total factor productivity",
+        "price levels"
+      ],
+      "retrieved_at": null,
+      "vintage_support": "partial",
+      "status": "CATALOGUED",
+      "notes": "Licence checked 2026-12-17 on the PWT 11.0 page (CC BY 4.0). Candidate input for EPI economic-power criteria (productivity, capital, human capital). Earlier releases (PWT 10.0 and older) are published separately, so release vintages exist but they are not real-time PIT vintages. Not used for numbers yet."
+    },
+    {
+      "source_id": "MADDISON_PROJECT",
+      "name": "Maddison Project Database 2023",
+      "publisher": "Groningen Growth and Development Centre, University of Groningen (Bolt and van Zanden)",
+      "url": "https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023?lang=en",
+      "license": "CC BY 4.0: reuse for any purpose with attribution",
+      "access": "file",
+      "coverage": {
+        "geography": "global, by country",
+        "period": "selected years from AD 1, mostly continuous from 1820 to 2022",
+        "frequency": "annual"
+      },
+      "fields": [
+        "real GDP per capita (2011 PPP dollars)",
+        "population"
+      ],
+      "retrieved_at": null,
+      "vintage_support": "partial",
+      "status": "CATALOGUED",
+      "notes": "Licence checked 2026-12-17 on the 2023 release page (CC BY 4.0). Long-run rise and decline of economic power for EPI context. Releases 2010, 2013, 2018, 2020 and 2023 exist, release vintages only, no PIT. The IVM project lists the same source in data/ref/sources_terms.csv (id maddison). Not used for numbers yet."
+    },
+    {
+      "source_id": "CEPII_BACI",
+      "name": "CEPII BACI international trade database at the product level",
+      "publisher": "CEPII",
+      "url": "https://www.cepii.fr/cepii/en/bdd_modele/bdd_modele_item.asp?id=37",
+      "license": "Etalab Open Licence 2.0: reuse for any purpose with attribution (cite the source)",
+      "access": "file",
+      "coverage": {
+        "geography": "about 200 countries, bilateral",
+        "period": "annual, from 1995 (HS92)",
+        "frequency": "annual"
+      },
+      "fields": [
+        "bilateral trade value",
+        "bilateral trade quantity",
+        "about 5000 HS 6-digit products"
+      ],
+      "retrieved_at": null,
+      "vintage_support": "partial",
+      "status": "CATALOGUED",
+      "notes": "Licence checked 2026-12-17 in the CEPII BACI FAQ (Etalab Open Licence 2.0: any use authorised provided the source is mentioned). Built by CEPII from UN Comtrade (UN_COMTRADE in this registry) with reconciled mirror flows. Candidate for trade-dependency and chokepoint criteria of EPI and for blockade scenarios. Each yearly version is a separate release, no PIT. Not used for numbers yet."
+    },
+    {
+      "source_id": "HARVARD_ATLAS_ECI",
+      "name": "Harvard Growth Lab Atlas of Economic Complexity: complexity rankings and reconciled trade",
+      "publisher": "Growth Lab, Harvard Kennedy School",
+      "url": "https://atlas.hks.harvard.edu/data-downloads/",
+      "license": "CC0 1.0 public domain dedication for the Dataverse release Growth Projections and Complexity Rankings (doi:10.7910/DVN/XTAQMC, v12.0); trade files: check each Dataverse DOI before use",
+      "access": "file",
+      "coverage": {
+        "geography": "250 countries and territories",
+        "period": "annual, 1995-2024 (HS92); SITC from 1962",
+        "frequency": "annual"
+      },
+      "fields": [
+        "Economic Complexity Index",
+        "complexity outlook and growth projections",
+        "exports and imports by product"
+      ],
+      "retrieved_at": null,
+      "vintage_support": "partial",
+      "status": "CATALOGUED",
+      "notes": "Checked 2026-12-17: the data page calls the Atlas a freely available public resource and encourages reuse with citation; the rankings dataset on Harvard Dataverse carries CC0 1.0. Inputs are UN Comtrade, IMF DOTS and WEO, FRED PPI. Candidate for the EPI capability criterion (what a country can produce, not only how much). Dataverse versions give release vintages only, no PIT. Not used for numbers yet."
     }
   ]
 }

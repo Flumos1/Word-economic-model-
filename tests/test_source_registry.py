@@ -42,7 +42,7 @@ class RealRegistry(unittest.TestCase):
     def test_loads_and_has_the_required_sources(self):
         doc = document()
         self.assertEqual(doc["schema"], sr.SCHEMA)
-        self.assertEqual(len(doc["sources"]), 17)
+        self.assertEqual(len(doc["sources"]), 21)
         ids = [item["source_id"] for item in doc["sources"]]
         self.assertEqual(ids, sorted(ids))
         for required in ("EIA", "IEA", "OPEC", "USDA_PSD", "USDA_FAS_EXPORT_SALES",
@@ -52,10 +52,10 @@ class RealRegistry(unittest.TestCase):
 
     def test_status_and_access_distribution(self):
         counts = sr.counts(document())
-        self.assertEqual(counts["sources"], 17)
-        self.assertEqual(counts["by_status"], {"CATALOGUED": 3, "NOT_DOWNLOADED": 4,
+        self.assertEqual(counts["sources"], 21)
+        self.assertEqual(counts["by_status"], {"CATALOGUED": 7, "NOT_DOWNLOADED": 4,
                                                "ACCESS_VERIFIED": 0, "VERIFIED": 10})
-        self.assertEqual(counts["by_access"], {"api": 6, "file": 7, "paid": 4})
+        self.assertEqual(counts["by_access"], {"api": 6, "file": 11, "paid": 4})
         self.assertEqual(set(sr.missing(document())["verified"]),
                          {"BLS", "EIA", "EIA_STEO", "EUROSTAT", "FRED_ALFRED", "JODI_OIL",
                           "OECD_ICIO", "UN_COMTRADE", "USDA_PSD", "WORLD_BANK"})
@@ -88,7 +88,7 @@ class RealRegistry(unittest.TestCase):
     def test_validation_report(self):
         report = sr.validate_file(REGISTRY)
         self.assertTrue(report["valid"])
-        self.assertEqual(report["sources"], 17)
+        self.assertEqual(report["sources"], 21)
         self.assertEqual(report["errors"], [])
         self.assertEqual(sorted(report["verified"]),
                          ["BLS", "EIA", "EIA_STEO", "EUROSTAT", "FRED_ALFRED", "JODI_OIL",
@@ -217,7 +217,7 @@ class Views(unittest.TestCase):
         self.assertEqual(first["schema"], sr.EXPORT_SCHEMA)
         ids = [item["source_id"] for item in first["sources"]]
         self.assertEqual(ids, sorted(ids))
-        self.assertEqual(first["counts"]["sources"], 17)
+        self.assertEqual(first["counts"]["sources"], 21)
         self.assertNotIn("protocols/source_registry.json", json.dumps(first["sources"]))
 
     def test_template_is_valid_catalogued(self):
@@ -284,7 +284,7 @@ class Cli(unittest.TestCase):
         code, output = self._run("--missing", "--json")
         self.assertEqual(code, 0)
         payload = json.loads(output)
-        self.assertEqual(payload["missing"]["n_pending"], 7)
+        self.assertEqual(payload["missing"]["n_pending"], 11)
         self.assertEqual(payload["missing"]["verified"],
                          ["BLS", "EIA", "EIA_STEO", "EUROSTAT", "FRED_ALFRED", "JODI_OIL",
                           "OECD_ICIO", "UN_COMTRADE", "USDA_PSD", "WORLD_BANK"])

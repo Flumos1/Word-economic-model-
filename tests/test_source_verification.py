@@ -84,14 +84,14 @@ class RealRegistryDocket(unittest.TestCase):
 
     def test_counts_total_and_verdict_buckets(self):
         counts = self.report["counts"]
-        self.assertEqual(counts["total"], 17)
+        self.assertEqual(counts["total"], 21)
         self.assertEqual(counts["by_docket_verdict"],
-                         {"VERIFIED": 10, "PARTIAL": 0, "UNVERIFIED": 7})
+                         {"VERIFIED": 10, "PARTIAL": 0, "UNVERIFIED": 11})
         self.assertEqual(sum(counts["by_docket_verdict"].values()), counts["total"])
 
     def test_registry_status_counts_are_separate_from_the_docket_verdict(self):
         self.assertEqual(self.report["counts"]["by_registry_status"],
-                         {"CATALOGUED": 3, "NOT_DOWNLOADED": 4, "ACCESS_VERIFIED": 0,
+                         {"CATALOGUED": 7, "NOT_DOWNLOADED": 4, "ACCESS_VERIFIED": 0,
                           "VERIFIED": 10})
         self.assertEqual(self.report["verified"],
                          ["BLS", "EIA", "EIA_STEO", "EUROSTAT", "FRED_ALFRED", "JODI_OIL",
@@ -124,7 +124,7 @@ class RealRegistryDocket(unittest.TestCase):
 
     def test_gaps_cover_every_non_verified_source(self):
         gaps = self.report["gaps"]
-        self.assertEqual(len(gaps), 7)
+        self.assertEqual(len(gaps), 11)
         self.assertEqual([gap["source_id"] for gap in gaps],
                          sorted(set(self.by_id) - set(self.report["verified"])))
         for gap in gaps:
@@ -224,7 +224,7 @@ class LicenceMatrix(unittest.TestCase):
         flags = report["licence_matrix"]["class_flags"]
         self.assertEqual(flags["share_alike"], ["FAO_FAOSTAT"])
         self.assertEqual(report["counts"]["by_licence_class"],
-                         {"OPEN": 4, "ATTRIBUTION": 9, "RESTRICTED": 4, "UNKNOWN": 0})
+                         {"OPEN": 5, "ATTRIBUTION": 12, "RESTRICTED": 4, "UNKNOWN": 0})
 
 
 # ----------------------------------------------------------------------------------- fixtures
@@ -386,7 +386,7 @@ class NoNetwork(Workspace):
             raise AssertionError("network access attempted")
         with mock.patch("socket.socket", boom), mock.patch("socket.create_connection", boom):
             report = sv.build_docket(REGISTRY, LICENCES)
-        self.assertEqual(report["counts"]["total"], 17)
+        self.assertEqual(report["counts"]["total"], 21)
 
     def test_cli_runs_with_sockets_disabled(self):
         def boom(*args, **kwargs):  # pragma: no cover
@@ -430,15 +430,15 @@ class CommandLine(Workspace):
     def test_default_summary_exit_zero(self):
         code, out, _ = self.run_cli()
         self.assertEqual(code, 0)
-        self.assertIn("VERIFIED 7", out)
+        self.assertIn("VERIFIED 10", out)
         self.assertIn("PARTIAL 0", out)
-        self.assertIn("UNVERIFIED 7", out)
+        self.assertIn("UNVERIFIED 11", out)
         self.assertIn("Матрица", out)
 
     def test_check_mode_reports_ok(self):
         code, out, _ = self.run_cli("--check")
         self.assertEqual(code, 0)
-        self.assertIn("OK: 17", out)
+        self.assertIn("OK: 21", out)
         self.assertIn("нарушений нет", out)
 
     def test_json_mode_is_machine_readable(self):
@@ -467,7 +467,7 @@ class CommandLine(Workspace):
         code, _, _ = self.run_cli("--json", "--out", str(target))
         self.assertEqual(code, 0)
         payload = json.loads(target.read_text(encoding="utf-8"))
-        self.assertEqual(payload["counts"]["total"], 17)
+        self.assertEqual(payload["counts"]["total"], 21)
 
     def test_out_to_an_input_is_refused_without_writing(self):
         before = REGISTRY.read_bytes()
