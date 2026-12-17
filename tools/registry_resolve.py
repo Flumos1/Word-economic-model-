@@ -37,26 +37,38 @@ COMPARATOR_ARM = {"RMSE": "EQUAL_WEIGHT_POINT", "CRPS": "EQUAL_WEIGHT_DENSITY",
 
 
 def _identity(row: dict) -> tuple:
-    return (row.get("candidate_id"), row.get("target"), row.get("horizon"), row.get("origin"))
+    return (row.get("candidate_id"), row.get("target"), row.get("horizon"), row.get("origin"),
+            row.get("vintage_week"))
 
 
 def _pair_key(row: dict) -> tuple:
     return (row.get("target"), row.get("horizon"))
 
 
-def default_actual(target: str, origin: str, horizon: int) -> float | None:
+def default_actual(target: str, origin: str, horizon: int, *, as_of: date | None = None) -> float | None:
     """First-publication actual of the target period, or None while it is not published."""
     from amfe.evaluation.actuals import actual_pair
 
     pair = actual_pair(target, origin, horizon)
+    if as_of is not None and pair.get("primary") is not None:
+        # Missing or undated releases cannot support a point-in-time report.
+        try:
+            published = date.fromisoformat(str(pair.get("primary_vintage"))[:10])
+        except ValueError:
+            return None
+        if published > as_of:
+            return None
     return None if pair.get("primary") is None else float(pair["primary"])
 
 
-def collect(journal: Path) -> dict:
+def collect(journal: Path, *, as_of: date | None = None) -> dict:
     """Group journal rows: candidates, control arms and every pair present."""
     from registry import read_rows
 
     rows = read_rows(journal)
+    if as_of is not None:
+        rows = [row for row in rows if row.get("registered_at")
+                and date.fromisoformat(row["registered_at"][:10]) <= as_of]
     candidates: dict[tuple, dict] = {}
     arms: dict[tuple, dict] = {}
     pairs = set()
@@ -77,16 +89,19 @@ def resolve_rows(journal: Path, actual_for=default_actual) -> dict:
     The returned structure contains only forecasts from the journal and actuals as scalars; callers
     must report aggregates (relative loss, coverage, counts), never the values themselves.
     """
-    from registry import read_rows
+    return resolve_collected(collect(journal), actual_for)
 
-    data = collect(journal)
+
+def resolve_collected(data: dict, actual_for) -> dict:
+    """Score exactly the same journal snapshot used for the report counts."""
     resolved: list[dict] = []
     unresolved: list[dict] = []
-    for row in read_rows(journal):
+    for row in data["rows"]:
         target, horizon = _pair_key(row)
         actual = actual_for(target, row.get("origin"), int(horizon))
         item = {"candidate_id": row.get("candidate_id"), "target": target,
                 "horizon": int(horizon), "origin": row.get("origin"),
+                "vintage_week": row.get("vintage_week"),
                 "control_arm": bool(row.get("control_arm")),
                 "event_probability": row.get("event_probability"),
                 "point": row.get("point"),
@@ -103,10 +118,12 @@ def resolve_rows(journal: Path, actual_for=default_actual) -> dict:
             "rows": len(data["rows"])}
 
 
-def _comparator(resolved: list[dict], target: str, horizon: int, origin, arm: str) -> dict | None:
-    for item in resolved:
-        if (item["candidate_id"] == arm and item["target"] == target
-                and item["horizon"] == int(horizon) and item["origin"] == origin):
+def _comparator(resolved: list[dict], row: dict, arm: str) -> dict | None:
+    """Align control arms by release week, including legacy rows without a week."""
+    for item in reversed(resolved):
+        if (item["candidate_id"] == arm and _pair_key(item) == _pair_key(row)
+                and item["origin"] == row["origin"]
+                and item.get("vintage_week") == row.get("vintage_week")):
             return item
     return None
 
@@ -123,51 +140,29 @@ def c6_for_candidate(resolved: list[dict], candidate_id: str, target: str, horiz
          and item["horizon"] == int(horizon)),
         key=lambda item: item["origin"])
     actuals = [item["actual"] for item in rows]
-    if target == "T3_RECESSION":
-        probability = [float(item["event_probability"]) for item in rows]
-        comparator_p = []
-        for item in rows:
-            arm = _comparator(resolved, target, horizon, item["origin"],
-                              COMPARATOR_ARM["Brier"])
-            comparator_p.append(0.5 if arm is None or arm["event_probability"] is None
-                                else float(arm["event_probability"]))
+    event = target == "T3_RECESSION"
+    fields = ({"Brier": "event_probability"} if event else
+              {"RMSE": "point", "CRPS": "quantiles"})
+    controls = {loss: [(_comparator(resolved, row, COMPARATOR_ARM[loss]) or {}).get(field)
+                       for row in rows] for loss, field in fields.items()}
+    if not rows or any(value is None for series in controls.values() for value in series):
+        # Never substitute synthetic point, density or event forecasts for missing controls.
+        return {"candidate_id": candidate_id, "origins": [item["origin"] for item in rows],
+                "n_resolved": 0, "min_forecasts": MIN_FORWARD, "count_met": False,
+                "comparator_complete": False, "per_loss": {}, "coverage": None,
+                "coverage_met": False, "pass": False}
+    if event:
         check = evaluate.c6_forward_check(
-            target, actuals, candidate_probability=probability,
-            comparator_probability=comparator_p, min_forecasts=MIN_FORWARD)
+            target, actuals, candidate_probability=[float(item["event_probability"]) for item in rows],
+            comparator_probability=controls["Brier"], min_forecasts=MIN_FORWARD)
     else:
-        points = np.asarray([[float(item["point"])] for item in rows], dtype=float).ravel()
-        quantiles = np.asarray([item["quantiles"] for item in rows], dtype=float)
-        comparator_points, comparator_quantiles = [], []
-        for item in rows:
-            point_arm = _comparator(resolved, target, horizon, item["origin"],
-                                    COMPARATOR_ARM["RMSE"])
-            density_arm = _comparator(resolved, target, horizon, item["origin"],
-                                      COMPARATOR_ARM["CRPS"])
-            comparator_points.append(0.0 if point_arm is None or point_arm["point"] is None
-                                     else float(point_arm["point"]))
-            if density_arm is not None and density_arm["quantiles"] is not None:
-                comparator_quantiles.append([float(v) for v in density_arm["quantiles"]])
-            else:
-                comparator_quantiles.append(None)
-        usable = [i for i, q in enumerate(comparator_quantiles) if q is not None]
-        if len(usable) < len(rows):
-            # a pair without a complete control arm is reported but cannot pass C6
-            usable_all = False
-        else:
-            usable_all = True
-        comparator_q = ([comparator_quantiles[i] for i in usable] if usable
-                        else np.zeros((len(rows), 19)))
-        keep = usable if usable else list(range(len(rows)))
         check = evaluate.c6_forward_check(
-            target, [actuals[i] for i in keep],
-            candidate_point=points[keep],
-            candidate_quantiles=quantiles[keep],
-            comparator_point=np.asarray([comparator_points[i] for i in keep], dtype=float),
-            comparator_quantiles=np.asarray(comparator_q, dtype=float),
+            target, actuals, candidate_point=np.asarray([item["point"] for item in rows], dtype=float),
+            candidate_quantiles=np.asarray([item["quantiles"] for item in rows], dtype=float),
+            comparator_point=np.asarray(controls["RMSE"], dtype=float),
+            comparator_quantiles=np.asarray(controls["CRPS"], dtype=float),
             min_forecasts=MIN_FORWARD)
-        check["comparator_complete"] = usable_all
-        if not usable_all:
-            check["pass"] = False
+    check["comparator_complete"] = True
     check["candidate_id"] = candidate_id
     check["origins"] = [item["origin"] for item in rows]
     return check
@@ -246,21 +241,22 @@ def resolve_report(journal: Path, actual_for=default_actual) -> dict:
         if item["control_arm"]:
             continue
         target, horizon = item["target"], item["horizon"]
-        arm = _comparator(resolution["resolved"], target, horizon, item["origin"],
+        arm = _comparator(resolution["resolved"], item,
                           COMPARATOR_ARM["Brier" if target == "T3_RECESSION" else "CRPS"])
         entry = {"candidate_id": item["candidate_id"], "target": target, "horizon": horizon,
-                 "origin": item["origin"], "actual_available": True}
+                 "origin": item["origin"], "vintage_week": item.get("vintage_week"),
+                 "actual_available": True}
         if target == "T3_RECESSION":
             probability = np.asarray([item["event_probability"]], dtype=float)
-            comparator_p = np.asarray([0.5 if arm is None else arm["event_probability"]],
-                                      dtype=float)
             actuals = np.asarray([item["actual"]], dtype=float)
             entry["brier"] = evaluate.aggregate_loss(
                 "Brier", evaluate.observation_loss("Brier", actuals, probability=probability))
-            entry["comparator_brier"] = evaluate.aggregate_loss(
-                "Brier", evaluate.observation_loss("Brier", actuals, probability=comparator_p))
-            entry["cumulative_relative_loss"] = evaluate.relative_loss(
-                entry["brier"], entry["comparator_brier"]) if entry["comparator_brier"] > 0 else None
+            if arm is not None and arm.get("event_probability") is not None:
+                comparator_p = np.asarray([arm["event_probability"]], dtype=float)
+                entry["comparator_brier"] = evaluate.aggregate_loss(
+                    "Brier", evaluate.observation_loss("Brier", actuals, probability=comparator_p))
+                entry["cumulative_relative_loss"] = evaluate.relative_loss(
+                    entry["brier"], entry["comparator_brier"]) if entry["comparator_brier"] > 0 else None
             entry["calibration"] = evaluate.calibration_bins(probability, actuals)
         else:
             actuals = np.asarray([item["actual"]], dtype=float)
@@ -270,10 +266,11 @@ def resolve_report(journal: Path, actual_for=default_actual) -> dict:
                 "RMSE", evaluate.observation_loss("RMSE", actuals, point=point))
             entry["crps"] = evaluate.aggregate_loss(
                 "CRPS", evaluate.observation_loss("CRPS", actuals, quantiles=quantiles))
-            if arm is not None and arm["point"] is not None:
+            point_arm = _comparator(resolution["resolved"], item, COMPARATOR_ARM["RMSE"])
+            if point_arm is not None and point_arm["point"] is not None:
                 entry["comparator_rmse"] = evaluate.aggregate_loss(
                     "RMSE", evaluate.observation_loss(
-                        "RMSE", actuals, point=np.asarray([arm["point"]], dtype=float)))
+                        "RMSE", actuals, point=np.asarray([point_arm["point"]], dtype=float)))
                 entry["cumulative_relative_loss"] = evaluate.relative_loss(
                     entry["rmse"], entry["comparator_rmse"]) if entry["comparator_rmse"] > 0 else None
             if arm is not None and arm["quantiles"] is not None:

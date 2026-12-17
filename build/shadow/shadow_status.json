@@ -1,7 +1,7 @@
 {
  "schema": "AMFE-SHADOW-TRACK/1.0.0",
- "generated_at": "2026-12-08T16:01:59Z",
- "date": "2026-12-08",
+ "generated_at": "2026-12-17T13:00:55Z",
+ "date": "2026-12-17",
  "candidate": {
   "id": "ENSEMBLE_REGIME_V4",
   "status": "SHADOW_TEST",
@@ -17,32 +17,54 @@
   "horizon": 1
  },
  "journal": {
-  "rows_total": 11,
-  "rows_candidate": 1,
+  "rows_total": 15,
+  "rows_candidate": 2,
   "first_registered_at": "2026-11-14T09:15:00Z",
-  "last_registered_at": "2026-11-14T09:15:00Z",
-  "last_vintage_week": "2026-W46",
-  "days_since_last_row": 24
+  "last_registered_at": "2026-12-10T10:30:58Z",
+  "last_vintage_week": "2026-W50",
+  "days_since_last_row": 7
  },
  "c6": {
-  "n_resolved": 0,
+  "n_resolved": 1,
   "min_forecasts": 12,
   "count_met": false,
-  "distinct_target_periods": 1,
+  "distinct_target_periods": 2,
   "min_distinct_target_periods": 4,
   "distinct_periods_met": false,
-  "cumulative_relative_loss": {},
-  "coverage": null,
-  "coverage_met": true,
+  "cumulative_relative_loss": {
+   "RMSE": 0.1534898005511031,
+   "CRPS": 0.8177806491784858
+  },
+  "coverage": {
+   "nominal_0.50": {
+    "coverage": 1.0,
+    "nominal": 0.5,
+    "deviation": 0.5,
+    "within_tolerance": false
+   },
+   "nominal_0.80": {
+    "coverage": 1.0,
+    "nominal": 0.8,
+    "deviation": 0.19999999999999996,
+    "within_tolerance": false
+   },
+   "nominal_0.90": {
+    "coverage": 1.0,
+    "nominal": 0.9,
+    "deviation": 0.09999999999999998,
+    "within_tolerance": true
+   }
+  },
+  "coverage_met": false,
   "pass": false
  },
  "alerts": [],
- "status": "STARTING",
+ "status": "ON_TRACK",
  "projection": {
   "release_weeks_per_month": 2.5,
-  "rows_remaining": 12,
-  "months_to_min_forecasts": 4.8,
-  "estimated_gate_date": "2027-05-31",
+  "rows_remaining": 11,
+  "months_to_min_forecasts": 4.4,
+  "estimated_gate_date": "2027-05-28",
   "assumption": "weekly rows only in weeks with a first data release; about one month of resolution lag after the target period"
  },
  "rules": {
@@ -57,8 +79,8 @@
   "source": {
    "status": "build/shadow/shadow_status.json",
    "status_sha256": null,
-   "status_date": "2026-12-08",
-   "anchor_date": "2026-12-08",
+   "status_date": "2026-12-17",
+   "anchor_date": "2026-12-17",
    "candidate": "ENSEMBLE_REGIME_V4",
    "pair": {
     "target": "T1_CPI_YOY",
@@ -66,16 +88,16 @@
    }
   },
   "progress": {
-   "n_resolved": 0,
+   "n_resolved": 1,
    "min_forecasts": 12,
    "count_met": false,
-   "distinct_target_periods": 1,
+   "distinct_target_periods": 2,
    "min_distinct_target_periods": 4,
    "distinct_periods_met": false,
-   "rows_total": 11,
-   "rows_candidate": 1,
+   "rows_total": 15,
+   "rows_candidate": 2,
    "pending_unresolved": 1,
-   "registrations_needed": 11
+   "registrations_needed": 10
   },
   "projection": {
    "release_weeks_per_month": 2.5,
@@ -84,124 +106,114 @@
    "weeks": [
     {
      "sequence": 1,
-     "week": "2026-W51",
-     "week_start": "2026-12-14",
-     "week_index_from_anchor": 2,
-     "purpose": "REGISTRATION_WINDOW",
-     "row_status": "PROJECTED_NOT_REGISTERED",
-     "estimated_target_period": "2027-01",
-     "resolves_at": "2027-01-13"
-    },
-    {
-     "sequence": 2,
      "week": "2026-W53",
      "week_start": "2026-12-28",
-     "week_index_from_anchor": 3,
+     "week_index_from_anchor": 2,
      "purpose": "REGISTRATION_WINDOW",
      "row_status": "PROJECTED_NOT_REGISTERED",
      "estimated_target_period": "2027-01",
      "resolves_at": "2027-01-27"
     },
     {
+     "sequence": 2,
+     "week": "2027-W01",
+     "week_start": "2027-01-04",
+     "week_index_from_anchor": 3,
+     "purpose": "REGISTRATION_WINDOW",
+     "row_status": "PROJECTED_NOT_REGISTERED",
+     "estimated_target_period": "2027-02",
+     "resolves_at": "2027-02-03"
+    },
+    {
      "sequence": 3,
-     "week": "2027-W02",
-     "week_start": "2027-01-11",
+     "week": "2027-W03",
+     "week_start": "2027-01-18",
      "week_index_from_anchor": 5,
      "purpose": "REGISTRATION_WINDOW",
      "row_status": "PROJECTED_NOT_REGISTERED",
      "estimated_target_period": "2027-02",
-     "resolves_at": "2027-02-10"
+     "resolves_at": "2027-02-17"
     },
     {
      "sequence": 4,
-     "week": "2027-W04",
-     "week_start": "2027-01-25",
-     "week_index_from_anchor": 7,
-     "purpose": "REGISTRATION_WINDOW",
-     "row_status": "PROJECTED_NOT_REGISTERED",
-     "estimated_target_period": "2027-02",
-     "resolves_at": "2027-02-24"
-    },
-    {
-     "sequence": 5,
      "week": "2027-W05",
      "week_start": "2027-02-01",
-     "week_index_from_anchor": 9,
+     "week_index_from_anchor": 7,
      "purpose": "REGISTRATION_WINDOW",
      "row_status": "PROJECTED_NOT_REGISTERED",
      "estimated_target_period": "2027-03",
      "resolves_at": "2027-03-03"
     },
     {
-     "sequence": 6,
+     "sequence": 5,
      "week": "2027-W07",
      "week_start": "2027-02-15",
-     "week_index_from_anchor": 10,
+     "week_index_from_anchor": 9,
      "purpose": "REGISTRATION_WINDOW",
      "row_status": "PROJECTED_NOT_REGISTERED",
      "estimated_target_period": "2027-03",
      "resolves_at": "2027-03-17"
     },
     {
-     "sequence": 7,
-     "week": "2027-W09",
-     "week_start": "2027-03-01",
-     "week_index_from_anchor": 12,
+     "sequence": 6,
+     "week": "2027-W08",
+     "week_start": "2027-02-22",
+     "week_index_from_anchor": 10,
      "purpose": "REGISTRATION_WINDOW",
      "row_status": "PROJECTED_NOT_REGISTERED",
-     "estimated_target_period": "2027-04",
-     "resolves_at": "2027-03-31"
+     "estimated_target_period": "2027-03",
+     "resolves_at": "2027-03-24"
     },
     {
-     "sequence": 8,
+     "sequence": 7,
      "week": "2027-W10",
      "week_start": "2027-03-08",
-     "week_index_from_anchor": 14,
+     "week_index_from_anchor": 12,
      "purpose": "REGISTRATION_WINDOW",
      "row_status": "PROJECTED_NOT_REGISTERED",
      "estimated_target_period": "2027-04",
      "resolves_at": "2027-04-07"
     },
     {
-     "sequence": 9,
+     "sequence": 8,
      "week": "2027-W12",
      "week_start": "2027-03-22",
-     "week_index_from_anchor": 15,
+     "week_index_from_anchor": 14,
      "purpose": "REGISTRATION_WINDOW",
      "row_status": "PROJECTED_NOT_REGISTERED",
      "estimated_target_period": "2027-04",
      "resolves_at": "2027-04-21"
     },
     {
+     "sequence": 9,
+     "week": "2027-W13",
+     "week_start": "2027-03-29",
+     "week_index_from_anchor": 15,
+     "purpose": "REGISTRATION_WINDOW",
+     "row_status": "PROJECTED_NOT_REGISTERED",
+     "estimated_target_period": "2027-04",
+     "resolves_at": "2027-04-28"
+    },
+    {
      "sequence": 10,
-     "week": "2027-W14",
-     "week_start": "2027-04-05",
+     "week": "2027-W15",
+     "week_start": "2027-04-12",
      "week_index_from_anchor": 17,
      "purpose": "REGISTRATION_WINDOW",
      "row_status": "PROJECTED_NOT_REGISTERED",
      "estimated_target_period": "2027-05",
-     "resolves_at": "2027-05-05"
-    },
-    {
-     "sequence": 11,
-     "week": "2027-W16",
-     "week_start": "2027-04-19",
-     "week_index_from_anchor": 19,
-     "purpose": "REGISTRATION_WINDOW",
-     "row_status": "PROJECTED_NOT_REGISTERED",
-     "estimated_target_period": "2027-05",
-     "resolves_at": "2027-05-19"
+     "resolves_at": "2027-05-12"
     }
    ],
-   "weeks_to_12th_resolved": 23,
-   "date_12th_resolved": "2027-05-19",
-   "distinct_periods_needed": 3,
-   "date_distinct_periods_resolved": "2027-03-01",
-   "gate_date": "2027-05-19",
-   "months_to_gate": 5.4,
+   "weeks_to_12th_resolved": 21,
+   "date_12th_resolved": "2027-05-12",
+   "distinct_periods_needed": 2,
+   "date_distinct_periods_resolved": "2027-02-01",
+   "gate_date": "2027-05-12",
+   "months_to_gate": 4.9,
    "gate_reached": false,
-   "status_estimated_gate_date": "2027-05-31",
-   "shift_vs_status_days": -12,
+   "status_estimated_gate_date": "2027-05-28",
+   "shift_vs_status_days": -16,
    "estimate": true,
    "note": "дата — оценка по средней частоте релизов и лагу разрешения; реальные релизные недели подтверждает человек по календарю BLS/BEA (docs/119)"
   },
@@ -209,22 +221,12 @@
    {
     "code": "PROJECTION_SHIFT",
     "severity": "INFO",
-    "message": "календарь даёт дату гейта 2027-05-19 — на 12 дней раньше ориентира статуса 2027-05-31; разница объяснима: pending-строки уже зарегистрированы и учтены как разрешаемые"
-   },
-   {
-    "code": "MISSED_RELEASE_WARN",
-    "severity": "WARN",
-    "message": "нет новых строк 24 дн. (> 12): вероятно, релизная неделя пропущена"
+    "message": "календарь даёт дату гейта 2027-05-12 — на 16 дней раньше ориентира статуса 2027-05-28; разница объяснима: pending-строки уже зарегистрированы и учтены как разрешаемые"
    },
    {
     "code": "PENDING_RESOLUTION",
     "severity": "INFO",
     "message": "1 зарегистрированных строк(и) ждут публикации факта; они учтены в календаре, но ещё не разрешены"
-   },
-   {
-    "code": "STALE_STATUS",
-    "severity": "INFO",
-    "message": "последняя винтажная неделя 2026-W46 старше текущей 2026-W50; статус мог не обновиться"
    }
   ],
   "rules": {

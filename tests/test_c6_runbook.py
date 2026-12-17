@@ -11,6 +11,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import date
 from pathlib import Path
 
@@ -636,6 +637,12 @@ class NoMutationAndDeterminism(unittest.TestCase):
 
 # ------------------------------------------------------------------------------------------- CLI
 class Cli(unittest.TestCase):
+    def setUp(self):
+        # Synthetic November fixtures must not inherit later releases from data/raw.
+        lookup = patch.object(cal, "default_fact_lookup", new=facts({}))
+        lookup.start()
+        self.addCleanup(lookup.stop)
+
     def _week8(self, tmp) -> Fixture:
         return Fixture(tmp)
 

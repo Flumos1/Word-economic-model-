@@ -4,6 +4,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import date
 from pathlib import Path
 
@@ -89,17 +90,36 @@ class ShadowTrack(unittest.TestCase):
         self.assertEqual(document["journal"]["rows_candidate"], 1)
         self.assertEqual(document["journal"]["days_since_last_row"], 0)
 
+    def test_as_of_excludes_later_registrations_and_releases(self):
+        self._resolved_rows(n=1, comparator_point=3.02)
+        later = journal_row("ENSEMBLE_REGIME_V4", "2026-12", 3.0, week="2026-W50")
+        later["registered_at"] = "2026-12-10T10:30:58Z"
+        journal = self.tmp / "registry" / "forecasts.jsonl"
+        with journal.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(later) + "\n")
+        with patch("amfe.evaluation.actuals.actual_pair",
+                   return_value={"primary": 3.0, "primary_vintage": "2026-11-15"}):
+            def snapshot(day):
+                return shadow_track.build_status(self.tmp, "ENSEMBLE_REGIME_V4", "T1_CPI_YOY",
+                                                 1, today=date(2026, 11, day))
+            before = snapshot(14)
+            self.assertEqual(before["journal"]["rows_total"], 4)
+            self.assertEqual(before["journal"]["days_since_last_row"], 0)
+            self.assertEqual(before["c6"]["n_resolved"], 0)
+            self.assertEqual(snapshot(15)["c6"]["n_resolved"], 1)
+
     def test_on_track_when_losses_are_better(self):
         self._resolved_rows(n=6, candidate_point=3.00, comparator_point=3.02, candidate_quantiles=None)
-        registry_resolve.default_actual = lambda target, origin, horizon: 3.00
+        registry_resolve.default_actual = lambda target, origin, horizon, *, as_of: 3.00
         document = shadow_track.build_status(self.tmp, "ENSEMBLE_REGIME_V4", "T1_CPI_YOY", 1,
                                              today=date(2026, 11, 14))
         self.assertEqual(document["c6"]["n_resolved"], 6)
         self.assertEqual(document["status"], "ON_TRACK")
 
     def test_warn_on_loss_above_one(self):
-        self._resolved_rows(n=6, candidate_point=3.05, comparator_point=3.00)
-        registry_resolve.default_actual = lambda target, origin, horizon: 3.00
+        # A perfect comparator has zero loss and an undefined relative loss.
+        self._resolved_rows(n=6, candidate_point=3.05, comparator_point=3.049)
+        registry_resolve.default_actual = lambda target, origin, horizon, *, as_of: 3.00
         document = shadow_track.build_status(self.tmp, "ENSEMBLE_REGIME_V4", "T1_CPI_YOY", 1,
                                              today=date(2026, 11, 14))
         codes = {alert["code"]: alert["severity"] for alert in document["alerts"]}
@@ -107,8 +127,8 @@ class ShadowTrack(unittest.TestCase):
         self.assertEqual(document["status"], "WARN")
 
     def test_alert_on_loss_above_suspend_threshold(self):
-        self._resolved_rows(n=6, candidate_point=3.50, comparator_point=3.00)
-        registry_resolve.default_actual = lambda target, origin, horizon: 3.00
+        self._resolved_rows(n=6, candidate_point=3.50, comparator_point=3.01)
+        registry_resolve.default_actual = lambda target, origin, horizon, *, as_of: 3.00
         document = shadow_track.build_status(self.tmp, "ENSEMBLE_REGIME_V4", "T1_CPI_YOY", 1,
                                              today=date(2026, 11, 14))
         codes = {alert["code"]: alert["severity"] for alert in document["alerts"]}
@@ -116,7 +136,7 @@ class ShadowTrack(unittest.TestCase):
         self.assertEqual(document["status"], "ALERT")
 
     def test_cadence_alert(self):
-        registry_resolve.default_actual = lambda target, origin, horizon: None
+        registry_resolve.default_actual = lambda target, origin, horizon, *, as_of: None
         document = shadow_track.build_status(self.tmp, "ENSEMBLE_REGIME_V4", "T1_CPI_YOY", 1,
                                              today=date(2027, 1, 15))
         self.assertGreater(document["journal"]["days_since_last_row"], 35)
@@ -126,7 +146,7 @@ class ShadowTrack(unittest.TestCase):
     def test_coverage_alert_after_gate_size(self):
         self._resolved_rows(n=12, candidate_point=3.00, comparator_point=3.00,
                             candidate_quantiles=[1.0] * 19)
-        registry_resolve.default_actual = lambda target, origin, horizon: 3.5
+        registry_resolve.default_actual = lambda target, origin, horizon, *, as_of: 3.5
         document = shadow_track.build_status(self.tmp, "ENSEMBLE_REGIME_V4", "T1_CPI_YOY", 1,
                                              today=date(2026, 11, 14))
         self.assertFalse(document["c6"]["coverage_met"])

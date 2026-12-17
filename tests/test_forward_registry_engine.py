@@ -12,6 +12,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import date
 from pathlib import Path
 
@@ -153,8 +154,12 @@ class OriginGuardTest(unittest.TestCase):
         # October 2026 CPI is published on 2026-11-12, so the October origin cannot be recorded
         published = forward_forecast.fact_available("T1_CPI_YOY", "2026-10", 1)
         self.assertTrue(published["published"])
-        # the November-origin target (November CPI) is not published yet
-        not_published = forward_forecast.fact_available("T1_CPI_YOY", "2026-11", 1)
+
+    def test_unpublished_fact_is_allowed_without_an_observation(self):
+        # Model the pre-release snapshot independently of the changing local archive.
+        with patch("amfe.evaluation.actuals.actual_pair", return_value={"primary": None}), \
+                patch.object(forward_forecast, "_last_observation_index", return_value=None):
+            not_published = forward_forecast.fact_available("T1_CPI_YOY", "2026-11", 1)
         self.assertFalse(not_published["published"])
 
 
@@ -220,6 +225,21 @@ class ResolveTest(unittest.TestCase):
         self.assertGreater(resolution["cumulative_relative_loss"], 0.0)
         self.assertIn("coverage", resolution)
         self.assertNotIn("actual", resolution)  # raw actuals never enter the report
+
+    def test_weekly_control_arms_cannot_be_borrowed_from_another_week(self):
+        rows = [dict(make_row(), vintage_week="2026-W46")]
+        for week, point in [("2026-W45", 50.0), ("2026-W46", 2.25)]:
+            for arm in ("EQUAL_WEIGHT_POINT", "EQUAL_WEIGHT_DENSITY"):
+                control = make_row(candidate_id=arm, point=point if arm.endswith("POINT") else 9.0,
+                                   control_arm=True)
+                rows.append(dict(control, vintage_week=week))
+        self.journal.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+        report = registry_resolve.resolve_report(self.journal, actual_for=lambda *args: 2.5)
+        self.assertAlmostEqual(report["resolutions"][0]["comparator_rmse"], 0.25)
+        self.journal.write_text("".join(json.dumps(r) + "\n" for r in rows[:3]), encoding="utf-8")
+        check = registry_resolve.status_report(self.journal, actual_for=lambda *args: 2.5)
+        self.assertFalse(check["c6_checks"][0]["comparator_complete"])
+        self.assertFalse(check["pass"])
 
     def test_unresolved_rows_do_not_enter_the_count(self):
         synthetic_journal(self.journal, 3)

@@ -77,7 +77,10 @@ def build_status(root: Path, candidate_id: str, target: str, horizon: int,
     if admission.get("status") not in ("SHADOW_TEST", "LIMITED_DEPLOYMENT", "ACTIVE", "CANDIDATE"):
         raise ShadowTrackError(f"unexpected admission status: {admission.get('status')!r}")
 
-    resolution = registry_resolve.resolve_rows(journal)
+    today = today or date.today()
+    snapshot = registry_resolve.collect(journal, as_of=today)
+    resolution = registry_resolve.resolve_collected(
+        snapshot, lambda t, origin, h: registry_resolve.default_actual(t, origin, h, as_of=today))
     resolved_candidate = [item for item in resolution["resolved"]
                           if item.get("candidate_id") == candidate_id
                           and item.get("target") == target
@@ -88,7 +91,7 @@ def build_status(root: Path, candidate_id: str, target: str, horizon: int,
         c6 = {"n_resolved": 0, "min_forecasts": MIN_FORECASTS, "count_met": False,
               "per_loss": {}, "coverage": None, "coverage_met": True, "pass": False,
               "candidate_id": candidate_id, "origins": []}
-    rows = registry_resolve.collect(journal)["rows"]
+    rows = snapshot["rows"]
     cand_rows = sorted(
         (row for row in rows
          if row.get("candidate_id") == candidate_id and row.get("target") == target
@@ -100,7 +103,6 @@ def build_status(root: Path, candidate_id: str, target: str, horizon: int,
                                if row.get("candidate_id") == candidate_id
                                and row.get("target") == target
                                and int(row.get("horizon", 0)) == int(horizon)})
-    today = today or date.today()
     registered = sorted(row["registered_at"] for row in cand_rows if row.get("registered_at"))
     last = registered[-1] if registered else None
     days_since = None
@@ -113,6 +115,9 @@ def build_status(root: Path, candidate_id: str, target: str, horizon: int,
             days_since = None
 
     alerts: list[dict] = []
+    if c6.get("comparator_complete") is False:
+        alerts.append({"code": "CONTROL_GROUP_MISSING", "severity": "ALERT",
+                       "message": "C6 scoring blocked by missing control for the same release week"})
     count = int(c6.get("n_resolved", 0))
     per_loss = c6.get("per_loss") or {}
     coverage_met = bool(c6.get("coverage_met", True))
@@ -139,7 +144,8 @@ def build_status(root: Path, candidate_id: str, target: str, horizon: int,
         alerts.append({"code": "WARN_CADENCE", "severity": "WARN",
                        "message": f"no new candidate row for {days_since} days"})
 
-    if c6.get("pass") and len(distinct_periods) >= MIN_DISTINCT_PERIODS:
+    gate_pass = bool(c6.get("pass") and len(distinct_periods) >= MIN_DISTINCT_PERIODS)
+    if gate_pass:
         status = "GATE_PASS"
     elif any(alert["severity"] == "ALERT" for alert in alerts):
         status = "ALERT"
@@ -175,7 +181,7 @@ def build_status(root: Path, candidate_id: str, target: str, horizon: int,
                "distinct_periods_met": len(distinct_periods) >= MIN_DISTINCT_PERIODS,
                "cumulative_relative_loss": cumulative,
                "coverage": c6.get("coverage"), "coverage_met": coverage_met,
-               "pass": bool(c6.get("pass"))},
+               "pass": gate_pass},
         "alerts": alerts,
         "status": status,
         "projection": {"release_weeks_per_month": RELEASE_WEEKS_PER_MONTH,

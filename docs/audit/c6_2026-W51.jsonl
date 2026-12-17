@@ -1,0 +1,14 @@
+{"at":"2026-11-18","candidate_rows":0,"control_rows":0,"event":"WEEK_CHECK","registered":false,"schema":"AMFE-C6-AUDIT/1.0.0","week":"2026-W47"}
+{"at":"2026-12-08","candidate_rows":0,"control_rows":0,"event":"WEEK_CHECK","registered":false,"schema":"AMFE-C6-AUDIT/1.0.0","week":"2026-W50"}
+{"at":"2026-12-17","candidate_id":"ENSEMBLE_ADAPTIVE","event":"ROW_RESOLVED","first_publication":"2026-12-10","horizon":1,"origin":"2026-11","schema":"AMFE-C6-AUDIT/1.0.0","target":"T1_CPI_YOY","vintage_week":null}
+{"at":"2026-12-17","candidate_id":"ENSEMBLE_INVERSE_MSE","event":"ROW_RESOLVED","first_publication":"2026-12-10","horizon":1,"origin":"2026-11","schema":"AMFE-C6-AUDIT/1.0.0","target":"T1_CPI_YOY","vintage_week":null}
+{"at":"2026-12-17","candidate_id":"RW","event":"ROW_RESOLVED","first_publication":"2026-12-10","horizon":1,"origin":"2026-11","schema":"AMFE-C6-AUDIT/1.0.0","target":"T1_CPI_YOY","vintage_week":null}
+{"at":"2026-12-17","candidate_id":"EQUAL_WEIGHT_POINT","event":"ROW_RESOLVED","first_publication":"2026-12-10","horizon":1,"origin":"2026-11","schema":"AMFE-C6-AUDIT/1.0.0","target":"T1_CPI_YOY","vintage_week":null}
+{"at":"2026-12-17","candidate_id":"EQUAL_WEIGHT_DENSITY","event":"ROW_RESOLVED","first_publication":"2026-12-10","horizon":1,"origin":"2026-11","schema":"AMFE-C6-AUDIT/1.0.0","target":"T1_CPI_YOY","vintage_week":null}
+{"at":"2026-12-17","candidate_id":"ENSEMBLE_INVERSE_MSE","event":"ROW_RESOLVED","first_publication":"2026-12-10","horizon":1,"origin":"2026-11","schema":"AMFE-C6-AUDIT/1.0.0","target":"T1_CPI_YOY","vintage_week":"2026-W46"}
+{"at":"2026-12-17","candidate_id":"ENSEMBLE_ADAPTIVE","event":"ROW_RESOLVED","first_publication":"2026-12-10","horizon":1,"origin":"2026-11","schema":"AMFE-C6-AUDIT/1.0.0","target":"T1_CPI_YOY","vintage_week":"2026-W46"}
+{"at":"2026-12-17","candidate_id":"RW","event":"ROW_RESOLVED","first_publication":"2026-12-10","horizon":1,"origin":"2026-11","schema":"AMFE-C6-AUDIT/1.0.0","target":"T1_CPI_YOY","vintage_week":"2026-W46"}
+{"at":"2026-12-17","candidate_id":"EQUAL_WEIGHT_POINT","event":"ROW_RESOLVED","first_publication":"2026-12-10","horizon":1,"origin":"2026-11","schema":"AMFE-C6-AUDIT/1.0.0","target":"T1_CPI_YOY","vintage_week":"2026-W46"}
+{"at":"2026-12-17","candidate_id":"EQUAL_WEIGHT_DENSITY","event":"ROW_RESOLVED","first_publication":"2026-12-10","horizon":1,"origin":"2026-11","schema":"AMFE-C6-AUDIT/1.0.0","target":"T1_CPI_YOY","vintage_week":"2026-W46"}
+{"at":"2026-12-17","candidate_id":"ENSEMBLE_REGIME_V4","event":"ROW_RESOLVED","first_publication":"2026-12-10","horizon":1,"origin":"2026-11","schema":"AMFE-C6-AUDIT/1.0.0","target":"T1_CPI_YOY","vintage_week":"2026-W46"}
+{"at":"2026-12-17","candidate_rows":0,"control_rows":0,"event":"WEEK_CHECK","registered":false,"schema":"AMFE-C6-AUDIT/1.0.0","week":"2026-W51"}
