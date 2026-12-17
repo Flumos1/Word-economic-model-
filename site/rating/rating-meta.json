@@ -8,7 +8,7 @@
   "missing_cells": 0,
   "license": "World Bank WGI, CC BY 4.0, attribution required",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "method_note": "Fixed country set includes European and non-European economies; min-max bounds are calculated within this snapshot.",
+  "method_note": "Dataset, source_sha256, observations and license refer to the WGI profile. For EPI sources, years, coverage and weights see rating-data.json criteria_registry. Active group weights are normalized over available groups.",
   "source_sha256": "d8947a77228531de14caff5609c782923c89cc91c4ae776b1b9709b4917e7cd3",
   "economic_scale": "World Bank GDP, PPP (current international $), indicator NY.GDP.MKTP.PP.CD, 2024",
   "economic_scale_url": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;LUX;CHE;NZL;SWE;SGP;AUS;NLD;ISL;JPN;IRL;CAN;EST;DEU;AUT;GBR;LTU;BEL;CZE;KOR;URY;LVA;FRA;PRT;SVN;CHL;POL;ESP;CYP;ITA;USA;MLT;ARE;ISR;HRV;SVK;MYS;GRC;MNE;ROU;HUN;SAU;MKD;ALB;BGR;ARG;GHA;ZAF;PAN;MDA;IND;LKA;THA;IDN;VNM;BRA;CHN;SRB;KAZ;PHL;MAR;PER;COL;BIH;TUN;UKR;KEN;MEX;TUR;DZA;EGY;BGD;BLR;ETH;NGA;RUS;PAK;IRN/indicator/NY.GDP.MKTP.PP.CD?format=json&per_page=1000&date=2024",
@@ -27,27 +27,28 @@
     "rd"
   ],
   "unavailable_criteria": [
-    "rd",
-    "patents",
-    "hightech",
-    "internet",
-    "energy",
-    "life",
-    "capital",
-    "credit",
-    "fdi",
-    "reserves",
-    "inflation",
-    "debt",
-    "current_account",
-    "education",
-    "electricity",
-    "labour",
-    "ict",
-    "services",
     "industry",
+    "services",
     "agriculture",
-    "renewables"
+    "capital",
+    "hightech",
+    "ict",
+    "internet",
+    "patents",
+    "labour",
+    "tertiary",
+    "literacy",
+    "energy",
+    "electricity",
+    "renewables",
+    "energy_imports",
+    "credit",
+    "reserves",
+    "fdi",
+    "inflation"
   ],
-  "wgi_weight_in_epi": 0.0
+  "wgi_weight_in_epi": 0.0,
+  "partial_criteria": [
+    "debt"
+  ]
 }

@@ -1,9 +1,9 @@
 {
   "schema": "AMFE-COUNTRY-RATING/2.0.0",
-  "title": "AMFE country rating — institutional economic environment",
+  "title": "AMFE country rating — Economic Power Index and separate WGI profile",
   "year": 2025,
   "coverage": 80,
-  "method": "Country score: WGI institutional profile. Coalition score: participation-weighted PPP GDP scale multiplied by a bounded WGI mobilisation factor; coalition shares are normalised within the two selected sides and therefore sum to 100. This is a research scenario index, not a GDP forecast, credit rating or military power estimate.",
+  "method": "Rank by EPI. WGI is reported separately. Coalition comparison uses participation-adjusted resource shares with default base weights of 45% PPP GDP, 25% nominal GDP, 20% trade and 10% population, scaled by user inputs and normalized over available totals.",
   "dimensions": [
     "voice",
     "stability",
@@ -32,8 +32,8 @@
   "countries": [
     {
       "iso3": "DNK",
-      "name_ru": "DNK",
-      "name_en": "DNK",
+      "name_ru": "Дания",
+      "name_en": "Denmark",
       "year": 2025,
       "dimensions": {
         "voice": 98.9,
@@ -254,8 +254,8 @@
     },
     {
       "iso3": "NOR",
-      "name_ru": "NOR",
-      "name_en": "NOR",
+      "name_ru": "Норвегия",
+      "name_en": "Norway",
       "year": 2025,
       "dimensions": {
         "voice": 100.0,
@@ -365,8 +365,8 @@
     },
     {
       "iso3": "LUX",
-      "name_ru": "LUX",
-      "name_en": "LUX",
+      "name_ru": "Люксембург",
+      "name_en": "Luxembourg",
       "year": 2025,
       "dimensions": {
         "voice": 93.7,
@@ -476,8 +476,8 @@
     },
     {
       "iso3": "CHE",
-      "name_ru": "CHE",
-      "name_en": "CHE",
+      "name_ru": "Швейцария",
+      "name_en": "Switzerland",
       "year": 2025,
       "dimensions": {
         "voice": 91.9,
@@ -586,8 +586,8 @@
     },
     {
       "iso3": "NZL",
-      "name_ru": "NZL",
-      "name_en": "NZL",
+      "name_ru": "Новая Зеландия",
+      "name_en": "New Zealand",
       "year": 2025,
       "dimensions": {
         "voice": 94.0,
@@ -807,8 +807,8 @@
     },
     {
       "iso3": "SGP",
-      "name_ru": "SGP",
-      "name_en": "SGP",
+      "name_ru": "Сингапур",
+      "name_en": "Singapore",
       "year": 2025,
       "dimensions": {
         "voice": 44.0,
@@ -1028,8 +1028,8 @@
     },
     {
       "iso3": "NLD",
-      "name_ru": "NLD",
-      "name_en": "NLD",
+      "name_ru": "Нидерланды",
+      "name_en": "Netherlands",
       "year": 2025,
       "dimensions": {
         "voice": 93.3,
@@ -1139,8 +1139,8 @@
     },
     {
       "iso3": "ISL",
-      "name_ru": "ISL",
-      "name_en": "ISL",
+      "name_ru": "Исландия",
+      "name_en": "Iceland",
       "year": 2025,
       "dimensions": {
         "voice": 87.1,
@@ -1366,8 +1366,8 @@
     },
     {
       "iso3": "IRL",
-      "name_ru": "IRL",
-      "name_en": "IRL",
+      "name_ru": "Ирландия",
+      "name_en": "Ireland",
       "year": 2025,
       "dimensions": {
         "voice": 93.8,
@@ -1585,8 +1585,8 @@
     },
     {
       "iso3": "EST",
-      "name_ru": "EST",
-      "name_en": "EST",
+      "name_ru": "Эстония",
+      "name_en": "Estonia",
       "year": 2025,
       "dimensions": {
         "voice": 86.5,
@@ -1807,8 +1807,8 @@
     },
     {
       "iso3": "AUT",
-      "name_ru": "AUT",
-      "name_en": "AUT",
+      "name_ru": "Австрия",
+      "name_en": "Austria",
       "year": 2025,
       "dimensions": {
         "voice": 88.6,
@@ -2034,8 +2034,8 @@
     },
     {
       "iso3": "LTU",
-      "name_ru": "LTU",
-      "name_en": "LTU",
+      "name_ru": "Литва",
+      "name_en": "Lithuania",
       "year": 2025,
       "dimensions": {
         "voice": 81.8,
@@ -2145,8 +2145,8 @@
     },
     {
       "iso3": "BEL",
-      "name_ru": "BEL",
-      "name_en": "BEL",
+      "name_ru": "Бельгия",
+      "name_en": "Belgium",
       "year": 2025,
       "dimensions": {
         "voice": 88.8,
@@ -2256,8 +2256,8 @@
     },
     {
       "iso3": "CZE",
-      "name_ru": "CZE",
-      "name_en": "CZE",
+      "name_ru": "Чехия",
+      "name_en": "Czechia",
       "year": 2025,
       "dimensions": {
         "voice": 81.8,
@@ -2483,8 +2483,8 @@
     },
     {
       "iso3": "URY",
-      "name_ru": "URY",
-      "name_en": "URY",
+      "name_ru": "Уругвай",
+      "name_en": "Uruguay",
       "year": 2025,
       "dimensions": {
         "voice": 82.9,
@@ -2599,8 +2599,8 @@
     },
     {
       "iso3": "LVA",
-      "name_ru": "LVA",
-      "name_en": "LVA",
+      "name_ru": "Латвия",
+      "name_en": "Latvia",
       "year": 2025,
       "dimensions": {
         "voice": 80.2,
@@ -2821,8 +2821,8 @@
     },
     {
       "iso3": "PRT",
-      "name_ru": "PRT",
-      "name_en": "PRT",
+      "name_ru": "Португалия",
+      "name_en": "Portugal",
       "year": 2025,
       "dimensions": {
         "voice": 84.5,
@@ -2932,8 +2932,8 @@
     },
     {
       "iso3": "SVN",
-      "name_ru": "SVN",
-      "name_en": "SVN",
+      "name_ru": "Словения",
+      "name_en": "Slovenia",
       "year": 2025,
       "dimensions": {
         "voice": 79.6,
@@ -3043,8 +3043,8 @@
     },
     {
       "iso3": "CHL",
-      "name_ru": "CHL",
-      "name_en": "CHL",
+      "name_ru": "Чили",
+      "name_en": "Chile",
       "year": 2025,
       "dimensions": {
         "voice": 77.9,
@@ -3265,8 +3265,8 @@
     },
     {
       "iso3": "ESP",
-      "name_ru": "ESP",
-      "name_en": "ESP",
+      "name_ru": "Испания",
+      "name_en": "Spain",
       "year": 2025,
       "dimensions": {
         "voice": 80.1,
@@ -3381,8 +3381,8 @@
     },
     {
       "iso3": "CYP",
-      "name_ru": "CYP",
-      "name_en": "CYP",
+      "name_ru": "Кипр",
+      "name_en": "Cyprus",
       "year": 2025,
       "dimensions": {
         "voice": 74.0,
@@ -3711,8 +3711,8 @@
     },
     {
       "iso3": "MLT",
-      "name_ru": "MLT",
-      "name_en": "MLT",
+      "name_ru": "Мальта",
+      "name_en": "Malta",
       "year": 2025,
       "dimensions": {
         "voice": 76.3,
@@ -3822,8 +3822,8 @@
     },
     {
       "iso3": "ARE",
-      "name_ru": "ARE",
-      "name_en": "ARE",
+      "name_ru": "ОАЭ",
+      "name_en": "United Arab Emirates",
       "year": 2025,
       "dimensions": {
         "voice": 18.8,
@@ -4038,8 +4038,8 @@
     },
     {
       "iso3": "HRV",
-      "name_ru": "HRV",
-      "name_en": "HRV",
+      "name_ru": "Хорватия",
+      "name_en": "Croatia",
       "year": 2025,
       "dimensions": {
         "voice": 69.5,
@@ -4149,8 +4149,8 @@
     },
     {
       "iso3": "SVK",
-      "name_ru": "SVK",
-      "name_en": "SVK",
+      "name_ru": "Словакия",
+      "name_en": "Slovakia",
       "year": 2025,
       "dimensions": {
         "voice": 72.6,
@@ -4260,8 +4260,8 @@
     },
     {
       "iso3": "MYS",
-      "name_ru": "MYS",
-      "name_en": "MYS",
+      "name_ru": "Малайзия",
+      "name_en": "Malaysia",
       "year": 2025,
       "dimensions": {
         "voice": 45.8,
@@ -4487,8 +4487,8 @@
     },
     {
       "iso3": "MNE",
-      "name_ru": "MNE",
-      "name_en": "MNE",
+      "name_ru": "Черногория",
+      "name_en": "Montenegro",
       "year": 2025,
       "dimensions": {
         "voice": 60.0,
@@ -4592,8 +4592,8 @@
     },
     {
       "iso3": "ROU",
-      "name_ru": "ROU",
-      "name_en": "ROU",
+      "name_ru": "Румыния",
+      "name_en": "Romania",
       "year": 2025,
       "dimensions": {
         "voice": 61.2,
@@ -4703,8 +4703,8 @@
     },
     {
       "iso3": "HUN",
-      "name_ru": "HUN",
-      "name_en": "HUN",
+      "name_ru": "Венгрия",
+      "name_en": "Hungary",
       "year": 2025,
       "dimensions": {
         "voice": 47.8,
@@ -4930,8 +4930,8 @@
     },
     {
       "iso3": "MKD",
-      "name_ru": "MKD",
-      "name_en": "MKD",
+      "name_ru": "Северная Македония",
+      "name_en": "North Macedonia",
       "year": 2025,
       "dimensions": {
         "voice": 54.2,
@@ -5157,8 +5157,8 @@
     },
     {
       "iso3": "BGR",
-      "name_ru": "BGR",
-      "name_en": "BGR",
+      "name_ru": "Болгария",
+      "name_en": "Bulgaria",
       "year": 2025,
       "dimensions": {
         "voice": 56.3,
@@ -5371,8 +5371,8 @@
     },
     {
       "iso3": "GHA",
-      "name_ru": "GHA",
-      "name_en": "GHA",
+      "name_ru": "Гана",
+      "name_en": "Ghana",
       "year": 2025,
       "dimensions": {
         "voice": 58.9,
@@ -5592,8 +5592,8 @@
     },
     {
       "iso3": "PAN",
-      "name_ru": "PAN",
-      "name_en": "PAN",
+      "name_ru": "Панама",
+      "name_en": "Panama",
       "year": 2025,
       "dimensions": {
         "voice": 62.2,
@@ -5703,8 +5703,8 @@
     },
     {
       "iso3": "MDA",
-      "name_ru": "MDA",
-      "name_en": "MDA",
+      "name_ru": "Молдова",
+      "name_en": "Moldova",
       "year": 2025,
       "dimensions": {
         "voice": 56.2,
@@ -5930,8 +5930,8 @@
     },
     {
       "iso3": "LKA",
-      "name_ru": "LKA",
-      "name_en": "LKA",
+      "name_ru": "Шри-Ланка",
+      "name_en": "Sri Lanka",
       "year": 2025,
       "dimensions": {
         "voice": 49.0,
@@ -6705,8 +6705,8 @@
     },
     {
       "iso3": "KAZ",
-      "name_ru": "KAZ",
-      "name_en": "KAZ",
+      "name_ru": "Казахстан",
+      "name_en": "Kazakhstan",
       "year": 2025,
       "dimensions": {
         "voice": 21.8,
@@ -6932,8 +6932,8 @@
     },
     {
       "iso3": "MAR",
-      "name_ru": "MAR",
-      "name_en": "MAR",
+      "name_ru": "Марокко",
+      "name_en": "Morocco",
       "year": 2025,
       "dimensions": {
         "voice": 29.4,
@@ -7037,8 +7037,8 @@
     },
     {
       "iso3": "PER",
-      "name_ru": "PER",
-      "name_en": "PER",
+      "name_ru": "Перу",
+      "name_en": "Peru",
       "year": 2025,
       "dimensions": {
         "voice": 47.3,
@@ -7148,8 +7148,8 @@
     },
     {
       "iso3": "COL",
-      "name_ru": "COL",
-      "name_en": "COL",
+      "name_ru": "Колумбия",
+      "name_en": "Colombia",
       "year": 2025,
       "dimensions": {
         "voice": 50.0,
@@ -7258,8 +7258,8 @@
     },
     {
       "iso3": "BIH",
-      "name_ru": "BIH",
-      "name_en": "BIH",
+      "name_ru": "Босния и Герцеговина",
+      "name_en": "Bosnia and Herzegovina",
       "year": 2025,
       "dimensions": {
         "voice": 41.6,
@@ -7374,8 +7374,8 @@
     },
     {
       "iso3": "TUN",
-      "name_ru": "TUN",
-      "name_en": "TUN",
+      "name_ru": "Тунис",
+      "name_en": "Tunisia",
       "year": 2025,
       "dimensions": {
         "voice": 30.5,
@@ -7590,8 +7590,8 @@
     },
     {
       "iso3": "KEN",
-      "name_ru": "KEN",
-      "name_en": "KEN",
+      "name_ru": "Кения",
+      "name_en": "Kenya",
       "year": 2025,
       "dimensions": {
         "voice": 39.4,
@@ -7933,8 +7933,8 @@
     },
     {
       "iso3": "DZA",
-      "name_ru": "DZA",
-      "name_en": "DZA",
+      "name_ru": "Алжир",
+      "name_en": "Algeria",
       "year": 2025,
       "dimensions": {
         "voice": 18.3,
@@ -8149,8 +8149,8 @@
     },
     {
       "iso3": "BGD",
-      "name_ru": "BGD",
-      "name_en": "BGD",
+      "name_ru": "Бангладеш",
+      "name_en": "Bangladesh",
       "year": 2025,
       "dimensions": {
         "voice": 28.6,
@@ -8470,8 +8470,8 @@
     },
     {
       "iso3": "NGA",
-      "name_ru": "NGA",
-      "name_en": "NGA",
+      "name_ru": "Нигерия",
+      "name_en": "Nigeria",
       "year": 2025,
       "dimensions": {
         "voice": 30.3,
@@ -8896,8 +8896,8 @@
   ],
   "economic_scale_source": "World Bank indicator NY.GDP.MKTP.PP.CD, 2024, current international dollars",
   "economic_scale_source_url": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;LUX;CHE;NZL;SWE;SGP;AUS;NLD;ISL;JPN;IRL;CAN;EST;DEU;AUT;GBR;LTU;BEL;CZE;KOR;URY;LVA;FRA;PRT;SVN;CHL;POL;ESP;CYP;ITA;USA;MLT;ARE;ISR;HRV;SVK;MYS;GRC;MNE;ROU;HUN;SAU;MKD;ALB;BGR;ARG;GHA;ZAF;PAN;MDA;IND;LKA;THA;IDN;VNM;BRA;CHN;SRB;KAZ;PHL;MAR;PER;COL;BIH;TUN;UKR;KEN;MEX;TUR;DZA;EGY;BGD;BLR;ETH;NGA;RUS;PAK;IRN/indicator/NY.GDP.MKTP.PP.CD?format=json&per_page=1000&date=2024",
-  "coverage_note": "80-country fixed snapshot; WGI 2025 and PPP GDP 2024 are different vintages and are labelled explicitly.",
-  "economic_method": "Economic Power Index (EPI): weighted geometric mean of four absolute resource dimensions after log10 transform and min-max normalization across the fixed 80-country universe. Weights: PPP GDP 45%, nominal GDP 25%, trade 20%, population 10%. Manufacturing and R&D are displayed as optional future layers because the available comparable series do not cover all 80 countries without imputation. WGI is reported separately and does not inflate economic scale.",
+  "coverage_note": "Fixed panel of 80 countries. The economic snapshot uses WDI 2023 and R&D 2022. WGI 2025 and the separate 2024 PPP series are outside EPI.",
+  "economic_method": "EPI v3.1 uses the mean of available active criteria per group and a weighted average across available groups. Group weights are renormalized for each country. No imputation. The separate coalition calculator uses raw economic_values.",
   "economic_dimensions": [
     "Scale",
     "Trade",
@@ -8951,7 +8951,7 @@
       "kind": "abs",
       "coverage": 80,
       "years": [
-        2020
+        2023
       ],
       "source": "World Bank WDI",
       "status": "ACTIVE",
@@ -8982,7 +8982,9 @@
       "indicator": "NE.EXP.GNFS.CD",
       "kind": "abs",
       "coverage": 80,
-      "years": [],
+      "years": [
+        2023
+      ],
       "source": "World Bank WDI",
       "status": "ACTIVE",
       "group_weight": 0.15,
@@ -8996,7 +8998,9 @@
       "indicator": "NE.IMP.GNFS.CD",
       "kind": "abs",
       "coverage": 80,
-      "years": [],
+      "years": [
+        2023
+      ],
       "source": "World Bank WDI",
       "status": "ACTIVE",
       "group_weight": 0.15,
@@ -9010,7 +9014,9 @@
       "indicator": "NE.TRD.GNFS.ZS",
       "kind": "ratio",
       "coverage": 80,
-      "years": [],
+      "years": [
+        2023
+      ],
       "source": "World Bank WDI",
       "status": "ACTIVE",
       "group_weight": 0.15,
@@ -9291,8 +9297,8 @@
       "years": [],
       "source": "World Bank WDI",
       "status": "UNAVAILABLE",
-      "group_weight": 0.02,
-      "criterion_weight": 0.01
+      "group_weight": 0.0,
+      "criterion_weight": 0.0
     },
     "debt": {
       "group": "Stability",
@@ -9305,8 +9311,8 @@
       ],
       "source": "World Bank WDI",
       "status": "PARTIAL",
-      "group_weight": 0.02,
-      "criterion_weight": 0.01,
+      "group_weight": 0.0,
+      "criterion_weight": 0.0,
       "min": 18.7312788319232,
       "max": 173.624161872218
     },
