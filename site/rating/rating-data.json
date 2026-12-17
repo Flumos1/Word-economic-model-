@@ -52,7 +52,7 @@
         "rule_of_law": 2.01,
         "corruption": 2.259
       },
-      "rank": 30,
+      "rank": 29,
       "gdp_ppp_2024_usd": 483764583912,
       "economic_values": {
         "gdp_ppp": 460445058423.324,
@@ -85,7 +85,7 @@
         "Finance": 73.56
       },
       "criteria_coverage": 10,
-      "economic_rank": 30,
+      "economic_rank": 29,
       "wgi_rank": 1,
       "criterion_values": {
         "gdp_ppp": {
@@ -519,14 +519,13 @@
         "trade": 71.6,
         "population": 38.2
       },
-      "economic_score": 65.3,
+      "economic_score": 64.4,
       "criteria_scores": {
         "Scale": 48.87,
         "Trade": 59.54,
         "Production": 67.43,
         "Human": 100.0,
-        "Finance": 60.06,
-        "Stability": 99.73
+        "Finance": 60.06
       },
       "criteria_coverage": 10,
       "economic_rank": 7,
@@ -583,7 +582,7 @@
           "score": 99.73
         }
       },
-      "group_coverage": 0.77
+      "group_coverage": 0.75
     },
     {
       "iso3": "NZL",
@@ -630,14 +629,13 @@
         "trade": 41.3,
         "population": 31.6
       },
-      "economic_score": 46.4,
+      "economic_score": 45.5,
       "criteria_scores": {
         "Scale": 36.69,
         "Trade": 31.98,
         "Production": 45.92,
         "Human": 91.93,
-        "Finance": 17.63,
-        "Stability": 79.89
+        "Finance": 17.63
       },
       "criteria_coverage": 10,
       "economic_rank": 46,
@@ -694,7 +692,7 @@
           "score": 79.89
         }
       },
-      "group_coverage": 0.77
+      "group_coverage": 0.75
     },
     {
       "iso3": "SWE",
@@ -718,7 +716,7 @@
         "rule_of_law": 1.739,
         "corruption": 1.955
       },
-      "rank": 19,
+      "rank": 20,
       "gdp_ppp_2024_usd": 752795158344,
       "economic_values": {
         "gdp_ppp": 721315715902.549,
@@ -751,7 +749,7 @@
         "Finance": 61.32
       },
       "criteria_coverage": 10,
-      "economic_rank": 19,
+      "economic_rank": 20,
       "wgi_rank": 7,
       "criterion_values": {
         "gdp_ppp": {
@@ -829,7 +827,7 @@
         "rule_of_law": 1.489,
         "corruption": 1.973
       },
-      "rank": 20,
+      "rank": 18,
       "gdp_ppp_2024_usd": 924612573514,
       "economic_values": {
         "gdp_ppp": 856451638819.689,
@@ -852,18 +850,17 @@
         "trade": 73.5,
         "population": 33.2
       },
-      "economic_score": 58.8,
+      "economic_score": 60.1,
       "criteria_scores": {
         "Scale": 44.91,
         "Trade": 76.5,
         "Production": 59.96,
         "Technology": 27.74,
         "Human": 96.44,
-        "Finance": 97.25,
-        "Stability": 0.0
+        "Finance": 97.25
       },
       "criteria_coverage": 11,
-      "economic_rank": 20,
+      "economic_rank": 18,
       "wgi_rank": 8,
       "criterion_values": {
         "gdp_ppp": {
@@ -922,7 +919,7 @@
           "score": 27.74
         }
       },
-      "group_coverage": 0.92
+      "group_coverage": 0.9
     },
     {
       "iso3": "AUS",
@@ -1051,7 +1048,7 @@
         "rule_of_law": 1.673,
         "corruption": 1.874
       },
-      "rank": 10,
+      "rank": 11,
       "gdp_ppp_2024_usd": 1533375443144,
       "economic_values": {
         "gdp_ppp": 1437170091488.24,
@@ -1084,7 +1081,7 @@
         "Finance": 73.4
       },
       "criteria_coverage": 10,
-      "economic_rank": 10,
+      "economic_rank": 11,
       "wgi_rank": 10,
       "criterion_values": {
         "gdp_ppp": {
@@ -1185,15 +1182,14 @@
         "trade": 17.0,
         "population": 0.0
       },
-      "economic_score": 32.2,
+      "economic_score": 31.6,
       "criteria_scores": {
         "Scale": 7.87,
         "Trade": 19.17,
         "Production": 25.11,
         "Technology": 40.39,
         "Human": 94.27,
-        "Finance": 34.46,
-        "Stability": 60.38
+        "Finance": 34.46
       },
       "criteria_coverage": 11,
       "economic_rank": 70,
@@ -1255,7 +1251,7 @@
           "score": 40.39
         }
       },
-      "group_coverage": 0.92
+      "group_coverage": 0.9
     },
     {
       "iso3": "JPN",
@@ -1501,7 +1497,7 @@
         "rule_of_law": 1.477,
         "corruption": 1.595
       },
-      "rank": 21,
+      "rank": 22,
       "gdp_ppp_2024_usd": 2701978839989,
       "economic_values": {
         "gdp_ppp": 2601676541838.53,
@@ -1522,17 +1518,16 @@
         "trade": 76.8,
         "population": 56.5
       },
-      "economic_score": 58.1,
+      "economic_score": 57.6,
       "criteria_scores": {
         "Scale": 63.53,
         "Trade": 57.36,
         "Technology": 27.98,
         "Human": 91.48,
-        "Finance": 36.9,
-        "Stability": 73.06
+        "Finance": 36.9
       },
       "criteria_coverage": 10,
-      "economic_rank": 21,
+      "economic_rank": 22,
       "wgi_rank": 14,
       "criterion_values": {
         "gdp_ppp": {
@@ -1586,7 +1581,7 @@
           "score": 27.98
         }
       },
-      "group_coverage": 0.74
+      "group_coverage": 0.72
     },
     {
       "iso3": "EST",
@@ -1832,7 +1827,7 @@
         "rule_of_law": 1.651,
         "corruption": 1.302
       },
-      "rank": 25,
+      "rank": 24,
       "gdp_ppp_2024_usd": 695456204579,
       "economic_values": {
         "gdp_ppp": 678135494455.28,
@@ -1865,7 +1860,7 @@
         "Finance": 43.99
       },
       "criteria_coverage": 10,
-      "economic_rank": 25,
+      "economic_rank": 24,
       "wgi_rank": 17,
       "criterion_values": {
         "gdp_ppp": {
@@ -1943,7 +1938,7 @@
         "rule_of_law": 1.268,
         "corruption": 1.531
       },
-      "rank": 11,
+      "rank": 9,
       "gdp_ppp_2024_usd": 4353581177831,
       "economic_values": {
         "gdp_ppp": 4165470729171.24,
@@ -1966,18 +1961,17 @@
         "trade": 78.8,
         "population": 63.0
       },
-      "economic_score": 62.9,
+      "economic_score": 63.7,
       "criteria_scores": {
         "Scale": 69.6,
         "Trade": 56.36,
         "Production": 71.94,
         "Technology": 42.63,
         "Human": 90.17,
-        "Finance": 26.72,
-        "Stability": 24.2
+        "Finance": 26.72
       },
       "criteria_coverage": 11,
-      "economic_rank": 11,
+      "economic_rank": 9,
       "wgi_rank": 18,
       "criterion_values": {
         "gdp_ppp": {
@@ -2036,7 +2030,7 @@
           "score": 42.63
         }
       },
-      "group_coverage": 0.92
+      "group_coverage": 0.9
     },
     {
       "iso3": "LTU",
@@ -2282,7 +2276,7 @@
         "rule_of_law": 1.17,
         "corruption": 0.782
       },
-      "rank": 34,
+      "rank": 33,
       "gdp_ppp_2024_usd": 628403287253,
       "economic_values": {
         "gdp_ppp": 609064222115.211,
@@ -2315,7 +2309,7 @@
         "Finance": 38.91
       },
       "criteria_coverage": 10,
-      "economic_rank": 34,
+      "economic_rank": 33,
       "wgi_rank": 21,
       "criterion_values": {
         "gdp_ppp": {
@@ -2393,7 +2387,7 @@
         "rule_of_law": 1.195,
         "corruption": 0.924
       },
-      "rank": 2,
+      "rank": 3,
       "gdp_ppp_2024_usd": 3159472343387,
       "economic_values": {
         "gdp_ppp": 2969845527350.41,
@@ -2416,18 +2410,17 @@
         "trade": 78.4,
         "population": 59.6
       },
-      "economic_score": 72.3,
+      "economic_score": 72.1,
       "criteria_scores": {
         "Scale": 64.44,
         "Trade": 61.31,
         "Production": 77.1,
         "Technology": 78.08,
         "Human": 97.55,
-        "Finance": 45.58,
-        "Stability": 80.75
+        "Finance": 45.58
       },
       "criteria_coverage": 11,
-      "economic_rank": 2,
+      "economic_rank": 3,
       "wgi_rank": 22,
       "criterion_values": {
         "gdp_ppp": {
@@ -2486,7 +2479,7 @@
           "score": 78.08
         }
       },
-      "group_coverage": 0.92
+      "group_coverage": 0.9
     },
     {
       "iso3": "URY",
@@ -2533,15 +2526,14 @@
         "trade": 21.1,
         "population": 26.4
       },
-      "economic_score": 32.0,
+      "economic_score": 31.1,
       "criteria_scores": {
         "Scale": 26.21,
         "Trade": 17.67,
         "Production": 35.92,
         "Technology": 8.42,
         "Human": 79.73,
-        "Finance": 28.92,
-        "Stability": 72.45
+        "Finance": 28.92
       },
       "criteria_coverage": 11,
       "economic_rank": 71,
@@ -2603,7 +2595,7 @@
           "score": 8.42
         }
       },
-      "group_coverage": 0.92
+      "group_coverage": 0.9
     },
     {
       "iso3": "LVA",
@@ -3182,7 +3174,7 @@
         "rule_of_law": 0.569,
         "corruption": 0.848
       },
-      "rank": 28,
+      "rank": 26,
       "gdp_ppp_2024_usd": 1874118068301,
       "economic_values": {
         "gdp_ppp": 1778349511630.98,
@@ -3215,7 +3207,7 @@
         "Finance": 44.78
       },
       "criteria_coverage": 10,
-      "economic_rank": 28,
+      "economic_rank": 26,
       "wgi_rank": 29,
       "criterion_values": {
         "gdp_ppp": {
@@ -3293,7 +3285,7 @@
         "rule_of_law": 0.869,
         "corruption": 0.653
       },
-      "rank": 18,
+      "rank": 19,
       "gdp_ppp_2024_usd": 2836346104923,
       "economic_values": {
         "gdp_ppp": 2691365412053.06,
@@ -3316,18 +3308,17 @@
         "trade": 73.3,
         "population": 58.7
       },
-      "economic_score": 59.5,
+      "economic_score": 59.8,
       "criteria_scores": {
         "Scale": 63.2,
         "Trade": 55.74,
         "Production": 67.3,
         "Technology": 21.4,
         "Human": 99.25,
-        "Finance": 49.0,
-        "Stability": 42.76
+        "Finance": 49.0
       },
       "criteria_coverage": 11,
-      "economic_rank": 18,
+      "economic_rank": 19,
       "wgi_rank": 30,
       "criterion_values": {
         "gdp_ppp": {
@@ -3386,7 +3377,7 @@
           "score": 21.4
         }
       },
-      "group_coverage": 0.92
+      "group_coverage": 0.9
     },
     {
       "iso3": "CYP",
@@ -3410,7 +3401,7 @@
         "rule_of_law": 0.739,
         "corruption": 0.535
       },
-      "rank": 78,
+      "rank": 77,
       "gdp_ppp_2024_usd": 61312827973,
       "economic_values": {
         "gdp_ppp": 57343530633.666,
@@ -3443,7 +3434,7 @@
         "Finance": 5.08
       },
       "criteria_coverage": 10,
-      "economic_rank": 78,
+      "economic_rank": 77,
       "wgi_rank": 31,
       "criterion_values": {
         "gdp_ppp": {
@@ -3632,7 +3623,7 @@
         "rule_of_law": 0.791,
         "corruption": 0.865
       },
-      "rank": 3,
+      "rank": 2,
       "gdp_ppp_2024_usd": 29298012999999,
       "economic_values": {
         "gdp_ppp": 27811516999999.9,
@@ -3653,17 +3644,16 @@
         "trade": 98.1,
         "population": 82.3
       },
-      "economic_score": 71.9,
+      "economic_score": 72.8,
       "criteria_scores": {
         "Scale": 93.02,
         "Trade": 65.22,
         "Technology": 55.58,
         "Human": 80.57,
-        "Finance": 27.52,
-        "Stability": 38.02
+        "Finance": 27.52
       },
       "criteria_coverage": 10,
-      "economic_rank": 3,
+      "economic_rank": 2,
       "wgi_rank": 33,
       "criterion_values": {
         "gdp_ppp": {
@@ -3717,7 +3707,7 @@
           "score": 55.58
         }
       },
-      "group_coverage": 0.74
+      "group_coverage": 0.72
     },
     {
       "iso3": "MLT",
@@ -4290,7 +4280,7 @@
         "rule_of_law": 0.408,
         "corruption": 0.564
       },
-      "rank": 33,
+      "rank": 34,
       "gdp_ppp_2024_usd": 1380903612305,
       "economic_values": {
         "gdp_ppp": 1282002684291.74,
@@ -4313,18 +4303,17 @@
         "trade": 67.3,
         "population": 54.9
       },
-      "economic_score": 53.3,
+      "economic_score": 52.9,
       "criteria_scores": {
         "Scale": 52.92,
         "Trade": 67.11,
         "Production": 60.7,
         "Technology": 14.93,
         "Human": 74.75,
-        "Finance": 43.25,
-        "Stability": 70.59
+        "Finance": 43.25
       },
       "criteria_coverage": 11,
-      "economic_rank": 33,
+      "economic_rank": 34,
       "wgi_rank": 39,
       "criterion_values": {
         "gdp_ppp": {
@@ -4383,7 +4372,7 @@
           "score": 14.93
         }
       },
-      "group_coverage": 0.92
+      "group_coverage": 0.9
     },
     {
       "iso3": "GRC",
@@ -4757,15 +4746,14 @@
         "trade": 58.9,
         "population": 39.1
       },
-      "economic_score": 47.9,
+      "economic_score": 47.6,
       "criteria_scores": {
         "Scale": 40.39,
         "Trade": 62.84,
         "Production": 51.41,
         "Technology": 21.23,
         "Human": 74.45,
-        "Finance": 39.32,
-        "Stability": 58.91
+        "Finance": 39.32
       },
       "criteria_coverage": 11,
       "economic_rank": 42,
@@ -4827,7 +4815,7 @@
           "score": 21.23
         }
       },
-      "group_coverage": 0.92
+      "group_coverage": 0.9
     },
     {
       "iso3": "SAU",
@@ -5073,7 +5061,7 @@
         "rule_of_law": -0.039,
         "corruption": -0.301
       },
-      "rank": 77,
+      "rank": 78,
       "gdp_ppp_2024_usd": 63473513071,
       "economic_values": {
         "gdp_ppp": 59923686142.1464,
@@ -5096,18 +5084,17 @@
         "trade": 13.9,
         "population": 22.3
       },
-      "economic_score": 26.3,
+      "economic_score": 25.2,
       "criteria_scores": {
         "Scale": 16.91,
         "Trade": 17.77,
         "Production": 20.47,
         "Technology": 1.56,
         "Human": 84.66,
-        "Finance": 33.48,
-        "Stability": 77.86
+        "Finance": 33.48
       },
       "criteria_coverage": 11,
-      "economic_rank": 77,
+      "economic_rank": 78,
       "wgi_rank": 46,
       "criterion_values": {
         "gdp_ppp": {
@@ -5166,7 +5153,7 @@
           "score": 1.56
         }
       },
-      "group_coverage": 0.92
+      "group_coverage": 0.9
     },
     {
       "iso3": "BGR",
@@ -5509,7 +5496,7 @@
         "rule_of_law": 0.041,
         "corruption": -0.133
       },
-      "rank": 54,
+      "rank": 55,
       "gdp_ppp_2024_usd": 990744568514,
       "economic_values": {
         "gdp_ppp": 961603281287.569,
@@ -5532,18 +5519,17 @@
         "trade": 55.0,
         "population": 62.0
       },
-      "economic_score": 42.4,
+      "economic_score": 42.0,
       "criteria_scores": {
         "Scale": 53.83,
         "Trade": 45.46,
         "Production": 54.46,
         "Technology": 8.38,
         "Human": 39.32,
-        "Finance": 35.45,
-        "Stability": 60.82
+        "Finance": 35.45
       },
       "criteria_coverage": 11,
-      "economic_rank": 54,
+      "economic_rank": 55,
       "wgi_rank": 50,
       "criterion_values": {
         "gdp_ppp": {
@@ -5602,7 +5588,7 @@
           "score": 8.38
         }
       },
-      "group_coverage": 0.92
+      "group_coverage": 0.9
     },
     {
       "iso3": "PAN",
@@ -5760,15 +5746,14 @@
         "trade": 13.6,
         "population": 22.5
       },
-      "economic_score": 20.6,
+      "economic_score": 19.0,
       "criteria_scores": {
         "Scale": 14.19,
         "Trade": 20.98,
         "Production": 18.54,
         "Technology": 2.05,
         "Human": 56.36,
-        "Finance": 0.28,
-        "Stability": 89.97
+        "Finance": 0.28
       },
       "criteria_coverage": 11,
       "economic_rank": 79,
@@ -5830,7 +5815,7 @@
           "score": 2.05
         }
       },
-      "group_coverage": 0.92
+      "group_coverage": 0.9
     },
     {
       "iso3": "IND",
@@ -6076,7 +6061,7 @@
         "rule_of_law": -0.122,
         "corruption": -0.495
       },
-      "rank": 29,
+      "rank": 30,
       "gdp_ppp_2024_usd": 1785194726242,
       "economic_values": {
         "gdp_ppp": 1692060914184.4,
@@ -6099,18 +6084,17 @@
         "trade": 67.1,
         "population": 63.5
       },
-      "economic_score": 54.8,
+      "economic_score": 54.4,
       "criteria_scores": {
         "Scale": 58.09,
         "Trade": 61.35,
         "Production": 64.11,
         "Technology": 17.35,
         "Human": 73.92,
-        "Finance": 45.14,
-        "Stability": 72.72
+        "Finance": 45.14
       },
       "criteria_coverage": 11,
-      "economic_rank": 29,
+      "economic_rank": 30,
       "wgi_rank": 55,
       "criterion_values": {
         "gdp_ppp": {
@@ -6169,7 +6153,7 @@
           "score": 17.35
         }
       },
-      "group_coverage": 0.92
+      "group_coverage": 0.9
     },
     {
       "iso3": "IDN",
@@ -6298,7 +6282,7 @@
         "rule_of_law": -0.175,
         "corruption": -0.106
       },
-      "rank": 9,
+      "rank": 10,
       "gdp_ppp_2024_usd": 1654976987627,
       "economic_values": {
         "gdp_ppp": 1508684816246.35,
@@ -6330,7 +6314,7 @@
         "Finance": 60.35
       },
       "criteria_coverage": 9,
-      "economic_rank": 9,
+      "economic_rank": 10,
       "wgi_rank": 57,
       "criterion_values": {
         "gdp_ppp": {
@@ -6433,8 +6417,7 @@
         "Production": 72.26,
         "Technology": 17.84,
         "Human": 72.02,
-        "Finance": 35.0,
-        "Stability": 58.49
+        "Finance": 35.0
       },
       "criteria_coverage": 11,
       "economic_rank": 23,
@@ -6496,7 +6479,7 @@
           "score": 17.84
         }
       },
-      "group_coverage": 0.92
+      "group_coverage": 0.9
     },
     {
       "iso3": "CHN",
@@ -6765,15 +6748,14 @@
         "trade": 47.2,
         "population": 48.2
       },
-      "economic_score": 41.3,
+      "economic_score": 40.0,
       "criteria_scores": {
         "Scale": 46.79,
         "Trade": 38.5,
         "Production": 50.12,
         "Technology": 0.2,
         "Human": 67.15,
-        "Finance": 28.18,
-        "Stability": 98.61
+        "Finance": 28.18
       },
       "criteria_coverage": 11,
       "economic_rank": 56,
@@ -6835,7 +6817,7 @@
           "score": 0.2
         }
       },
-      "group_coverage": 0.92
+      "group_coverage": 0.9
     },
     {
       "iso3": "PHL",
@@ -7075,7 +7057,7 @@
         "rule_of_law": -0.659,
         "corruption": -0.755
       },
-      "rank": 55,
+      "rank": 54,
       "gdp_ppp_2024_usd": 611879061140,
       "economic_values": {
         "gdp_ppp": 576782393044.635,
@@ -7108,7 +7090,7 @@
         "Finance": 41.05
       },
       "criteria_coverage": 10,
-      "economic_rank": 55,
+      "economic_rank": 54,
       "wgi_rank": 64,
       "criterion_values": {
         "gdp_ppp": {
@@ -7209,14 +7191,13 @@
         "trade": 44.2,
         "population": 59.7
       },
-      "economic_score": 52.0,
+      "economic_score": 51.6,
       "criteria_scores": {
         "Scale": 53.56,
         "Trade": 32.97,
         "Production": 52.29,
         "Human": 78.34,
-        "Finance": 31.34,
-        "Stability": 66.12
+        "Finance": 31.34
       },
       "criteria_coverage": 10,
       "economic_rank": 36,
@@ -7273,7 +7254,7 @@
           "score": 66.12
         }
       },
-      "group_coverage": 0.77
+      "group_coverage": 0.75
     },
     {
       "iso3": "BIH",
@@ -7297,7 +7278,7 @@
         "rule_of_law": -0.34,
         "corruption": -0.48
       },
-      "rank": 73,
+      "rank": 74,
       "gdp_ppp_2024_usd": 79574675069,
       "economic_values": {
         "gdp_ppp": 74455244050.19,
@@ -7320,18 +7301,17 @@
         "trade": 22.8,
         "population": 25.7
       },
-      "economic_score": 29.7,
+      "economic_score": 28.5,
       "criteria_scores": {
         "Scale": 19.66,
         "Trade": 29.33,
         "Production": 28.25,
         "Technology": 1.36,
         "Human": 78.76,
-        "Finance": 31.07,
-        "Stability": 86.07
+        "Finance": 31.07
       },
       "criteria_coverage": 11,
-      "economic_rank": 73,
+      "economic_rank": 74,
       "wgi_rank": 66,
       "criterion_values": {
         "gdp_ppp": {
@@ -7390,7 +7370,7 @@
           "score": 1.36
         }
       },
-      "group_coverage": 0.92
+      "group_coverage": 0.9
     },
     {
       "iso3": "TUN",
@@ -7630,7 +7610,7 @@
         "rule_of_law": -0.474,
         "corruption": -0.855
       },
-      "rank": 74,
+      "rank": 73,
       "gdp_ppp_2024_usd": 375260973445,
       "economic_values": {
         "gdp_ppp": 349866773689.003,
@@ -7663,7 +7643,7 @@
         "Finance": 29.4
       },
       "criteria_coverage": 10,
-      "economic_rank": 74,
+      "economic_rank": 73,
       "wgi_rank": 69,
       "criterion_values": {
         "gdp_ppp": {
@@ -7764,15 +7744,14 @@
         "trade": 77.8,
         "population": 70.7
       },
-      "economic_score": 56.4,
+      "economic_score": 55.8,
       "criteria_scores": {
         "Scale": 68.48,
         "Trade": 60.77,
         "Production": 74.62,
         "Technology": 2.5,
         "Human": 69.4,
-        "Finance": 37.34,
-        "Stability": 82.94
+        "Finance": 37.34
       },
       "criteria_coverage": 11,
       "economic_rank": 27,
@@ -7834,7 +7813,7 @@
           "score": 2.5
         }
       },
-      "group_coverage": 0.92
+      "group_coverage": 0.9
     },
     {
       "iso3": "TUR",
@@ -7858,7 +7837,7 @@
         "rule_of_law": -0.812,
         "corruption": -0.528
       },
-      "rank": 26,
+      "rank": 28,
       "gdp_ppp_2024_usd": 3858852700979,
       "economic_values": {
         "gdp_ppp": 3685769235019.18,
@@ -7881,18 +7860,17 @@
         "trade": 68.2,
         "population": 65.7
       },
-      "economic_score": 56.5,
+      "economic_score": 55.7,
       "criteria_scores": {
         "Scale": 65.48,
         "Trade": 52.28,
         "Production": 69.57,
         "Technology": 19.61,
         "Human": 76.43,
-        "Finance": 26.41,
-        "Stability": 92.0
+        "Finance": 26.41
       },
       "criteria_coverage": 11,
-      "economic_rank": 26,
+      "economic_rank": 28,
       "wgi_rank": 71,
       "criterion_values": {
         "gdp_ppp": {
@@ -7951,7 +7929,7 @@
           "score": 19.61
         }
       },
-      "group_coverage": 0.92
+      "group_coverage": 0.9
     },
     {
       "iso3": "DZA",
@@ -8617,7 +8595,7 @@
         "rule_of_law": -1.272,
         "corruption": -0.983
       },
-      "rank": 24,
+      "rank": 25,
       "gdp_ppp_2024_usd": 6968620322317,
       "economic_values": {
         "gdp_ppp": 6480856591277.35,
@@ -8640,18 +8618,17 @@
         "trade": 70.5,
         "population": 72.0
       },
-      "economic_score": 57.0,
+      "economic_score": 56.1,
       "criteria_scores": {
         "Scale": 72.48,
         "Trade": 50.2,
         "Production": 71.35,
         "Technology": 13.33,
         "Human": 63.29,
-        "Finance": 47.88,
-        "Stability": 100.0
+        "Finance": 47.88
       },
       "criteria_coverage": 11,
-      "economic_rank": 24,
+      "economic_rank": 25,
       "wgi_rank": 78,
       "criterion_values": {
         "gdp_ppp": {
@@ -8710,7 +8687,7 @@
           "score": 13.33
         }
       },
-      "group_coverage": 0.92
+      "group_coverage": 0.9
     },
     {
       "iso3": "PAK",
@@ -8839,7 +8816,7 @@
         "rule_of_law": -1.217,
         "corruption": -1.142
       },
-      "rank": 22,
+      "rank": 21,
       "gdp_ppp_2024_usd": 1822449658109,
       "economic_values": {
         "gdp_ppp": 1715465961262.19,
@@ -8870,7 +8847,7 @@
         "Human": 78.1
       },
       "criteria_coverage": 8,
-      "economic_rank": 22,
+      "economic_rank": 21,
       "wgi_rank": 80,
       "criterion_values": {
         "gdp_ppp": {
@@ -8939,7 +8916,7 @@
     "Human": 0.12,
     "Energy": 0.08,
     "Finance": 0.05,
-    "Stability": 0.02
+    "Stability": 0.0
   },
   "economic_source_year": "2023",
   "economic_source_urls": [
@@ -9352,7 +9329,7 @@
   },
   "criteria_count": 30,
   "criteria_active_count": 10,
-  "criteria_method": "EPI v3: eight resource groups with fixed group weights, log1p normalization for absolute scales, min-max for ratios, inverse transforms for burdens, equal weights within each group. No imputation. Country scores renormalize over observed groups and publish coverage. Active criteria are the only criteria contributing to scores.",
+  "criteria_method": "EPI v3.1: WGI has 0% weight in Economic Power Index and is displayed only as a separate institutional profile. Economic score uses resource groups: scale, trade, production, technology, human capital, energy and finance. Group weights are declared; absolute values use log1p, ratios use min-max, burdens use inverse transforms; no imputation.",
   "economic_rank_definition": "Rank by EPI economic_score descending; WGI rank is separate as wgi_rank.",
   "criteria_groups": {
     "Scale": 0.25,
@@ -9362,6 +9339,7 @@
     "Human": 0.12,
     "Energy": 0.08,
     "Finance": 0.05,
-    "Stability": 0.02
-  }
+    "Stability": 0.0
+  },
+  "wgi_weight_in_epi": 0.0
 }
