@@ -75,7 +75,15 @@
         "trade": 55.4,
         "population": 33.3
       },
-      "economic_score": 47.7
+      "economic_score": 47.3,
+      "criteria_scores": {
+        "manufacturing": 57.38,
+        "gdp_ppp": 41.97,
+        "gdp_nominal": 48.41,
+        "trade": 55.42,
+        "population": 33.27
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "FIN",
@@ -122,7 +130,15 @@
         "trade": 49.7,
         "population": 32.5
       },
-      "economic_score": 44.3
+      "economic_score": 43.6,
+      "criteria_scores": {
+        "manufacturing": 52.97,
+        "gdp_ppp": 38.47,
+        "gdp_nominal": 44.56,
+        "trade": 49.66,
+        "population": 32.5
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "NOR",
@@ -169,7 +185,15 @@
         "trade": 57.0,
         "population": 32.4
       },
-      "economic_score": 50.0
+      "economic_score": 46.9,
+      "criteria_scores": {
+        "manufacturing": 48.84,
+        "gdp_ppp": 45.39,
+        "gdp_nominal": 51.04,
+        "trade": 56.95,
+        "population": 32.36
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "LUX",
@@ -216,7 +240,15 @@
         "trade": 30.8,
         "population": 6.7
       },
-      "economic_score": 26.8
+      "economic_score": 23.5,
+      "criteria_scores": {
+        "manufacturing": 28.06,
+        "gdp_ppp": 21.8,
+        "gdp_nominal": 29.91,
+        "trade": 30.85,
+        "population": 6.65
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "CHE",
@@ -263,7 +295,15 @@
         "trade": 71.6,
         "population": 38.2
       },
-      "economic_score": 56.7
+      "economic_score": 57.1,
+      "criteria_scores": {
+        "manufacturing": 67.43,
+        "gdp_ppp": 49.91,
+        "gdp_nominal": 58.54,
+        "trade": 71.55,
+        "population": 38.15
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "NZL",
@@ -310,7 +350,15 @@
         "trade": 41.3,
         "population": 31.6
       },
-      "economic_score": 41.1
+      "economic_score": 39.5,
+      "criteria_scores": {
+        "manufacturing": 45.92,
+        "gdp_ppp": 35.6,
+        "gdp_nominal": 42.84,
+        "trade": 41.29,
+        "population": 31.63
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "SWE",
@@ -357,7 +405,15 @@
         "trade": 61.7,
         "population": 40.2
       },
-      "economic_score": 53.3
+      "economic_score": 52.3,
+      "criteria_scores": {
+        "manufacturing": 58.97,
+        "gdp_ppp": 47.96,
+        "gdp_nominal": 52.78,
+        "trade": 61.73,
+        "population": 40.22
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "SGP",
@@ -404,7 +460,15 @@
         "trade": 73.5,
         "population": 33.2
       },
-      "economic_score": 54.8
+      "economic_score": 53.6,
+      "criteria_scores": {
+        "manufacturing": 59.96,
+        "gdp_ppp": 50.25,
+        "gdp_nominal": 51.26,
+        "trade": 73.46,
+        "population": 33.21
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "AUS",
@@ -451,7 +515,15 @@
         "trade": 69.1,
         "population": 51.5
       },
-      "economic_score": 64.7
+      "economic_score": 61.7,
+      "criteria_scores": {
+        "manufacturing": 60.62,
+        "gdp_ppp": 61.08,
+        "gdp_nominal": 66.16,
+        "trade": 69.08,
+        "population": 51.51
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "NLD",
@@ -498,7 +570,15 @@
         "trade": 83.0,
         "population": 46.6
       },
-      "economic_score": 63.3
+      "economic_score": 62.2,
+      "criteria_scores": {
+        "manufacturing": 63.27,
+        "gdp_ppp": 57.16,
+        "gdp_nominal": 60.99,
+        "trade": 83.05,
+        "population": 46.65
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "ISL",
@@ -545,7 +625,15 @@
         "trade": 17.0,
         "population": 0.0
       },
-      "economic_score": 13.6
+      "economic_score": 13.1,
+      "criteria_scores": {
+        "manufacturing": 25.11,
+        "gdp_ppp": 6.25,
+        "gdp_nominal": 17.35,
+        "trade": 17.0,
+        "population": 0.0
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "JPN",
@@ -592,7 +680,15 @@
         "trade": 80.7,
         "population": 70.2
       },
-      "economic_score": 78.5
+      "economic_score": 77.8,
+      "criteria_scores": {
+        "manufacturing": 83.12,
+        "gdp_ppp": 77.45,
+        "gdp_nominal": 77.47,
+        "trade": 80.69,
+        "population": 70.25
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "IRL",
@@ -639,7 +735,15 @@
         "trade": 60.6,
         "population": 31.9
       },
-      "economic_score": 51.8
+      "economic_score": 51.9,
+      "criteria_scores": {
+        "manufacturing": 66.82,
+        "gdp_ppp": 47.73,
+        "gdp_nominal": 52.53,
+        "trade": 60.56,
+        "population": 31.89
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "CAN",
@@ -684,7 +788,14 @@
         "trade": 76.8,
         "population": 56.5
       },
-      "economic_score": 69.0
+      "economic_score": 66.8,
+      "criteria_scores": {
+        "gdp_ppp": 65.09,
+        "gdp_nominal": 69.04,
+        "trade": 76.8,
+        "population": 56.46
+      },
+      "criteria_coverage": 4
     },
     {
       "iso3": "EST",
@@ -731,7 +842,15 @@
         "trade": 30.5,
         "population": 15.4
       },
-      "economic_score": 23.6
+      "economic_score": 22.7,
+      "criteria_scores": {
+        "manufacturing": 30.83,
+        "gdp_ppp": 16.22,
+        "gdp_nominal": 20.63,
+        "trade": 30.52,
+        "population": 15.42
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "DEU",
@@ -778,7 +897,15 @@
         "trade": 91.2,
         "population": 65.4
       },
-      "economic_score": 79.4
+      "economic_score": 78.8,
+      "criteria_scores": {
+        "manufacturing": 83.24,
+        "gdp_ppp": 76.29,
+        "gdp_nominal": 77.95,
+        "trade": 91.18,
+        "population": 65.36
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "AUT",
@@ -825,7 +952,15 @@
         "trade": 63.7,
         "population": 38.5
       },
-      "economic_score": 52.7
+      "economic_score": 52.1,
+      "criteria_scores": {
+        "manufacturing": 59.58,
+        "gdp_ppp": 47.14,
+        "gdp_nominal": 51.39,
+        "trade": 63.73,
+        "population": 38.48
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "GBR",
@@ -872,7 +1007,15 @@
         "trade": 78.8,
         "population": 63.0
       },
-      "economic_score": 74.0
+      "economic_score": 71.9,
+      "criteria_scores": {
+        "manufacturing": 71.94,
+        "gdp_ppp": 71.37,
+        "gdp_nominal": 74.44,
+        "trade": 78.82,
+        "population": 62.99
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "LTU",
@@ -919,7 +1062,15 @@
         "trade": 41.3,
         "population": 24.4
       },
-      "economic_score": 33.2
+      "economic_score": 32.3,
+      "criteria_scores": {
+        "manufacturing": 40.18,
+        "gdp_ppp": 27.11,
+        "gdp_nominal": 28.69,
+        "trade": 41.31,
+        "population": 24.41
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "BEL",
@@ -966,7 +1117,15 @@
         "trade": 76.8,
         "population": 41.6
       },
-      "economic_score": 57.0
+      "economic_score": 56.4,
+      "criteria_scores": {
+        "manufacturing": 59.02,
+        "gdp_ppp": 50.24,
+        "gdp_nominal": 54.2,
+        "trade": 76.83,
+        "population": 41.58
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "CZE",
@@ -1013,7 +1172,15 @@
         "trade": 64.8,
         "population": 40.6
       },
-      "economic_score": 51.3
+      "economic_score": 51.1,
+      "criteria_scores": {
+        "manufacturing": 58.01,
+        "gdp_ppp": 45.7,
+        "gdp_nominal": 46.47,
+        "trade": 64.84,
+        "population": 40.59
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "KOR",
@@ -1060,7 +1227,15 @@
         "trade": 78.4,
         "population": 59.6
       },
-      "economic_score": 69.9
+      "economic_score": 69.8,
+      "criteria_scores": {
+        "manufacturing": 77.1,
+        "gdp_ppp": 66.86,
+        "gdp_nominal": 66.91,
+        "trade": 78.36,
+        "population": 59.56
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "URY",
@@ -1107,7 +1282,15 @@
         "trade": 21.1,
         "population": 26.4
       },
-      "economic_score": 28.3
+      "economic_score": 27.1,
+      "criteria_scores": {
+        "manufacturing": 35.92,
+        "gdp_ppp": 23.68,
+        "gdp_nominal": 28.52,
+        "trade": 21.08,
+        "population": 26.42
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "LVA",
@@ -1154,7 +1337,15 @@
         "trade": 32.6,
         "population": 19.3
       },
-      "economic_score": 25.6
+      "economic_score": 24.4,
+      "criteria_scores": {
+        "manufacturing": 30.66,
+        "gdp_ppp": 18.7,
+        "gdp_nominal": 21.0,
+        "trade": 32.59,
+        "population": 19.29
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "FRA",
@@ -1201,7 +1392,15 @@
         "trade": 80.1,
         "population": 63.0
       },
-      "economic_score": 74.0
+      "economic_score": 72.0,
+      "criteria_scores": {
+        "manufacturing": 72.54,
+        "gdp_ppp": 71.37,
+        "gdp_nominal": 73.07,
+        "trade": 80.07,
+        "population": 62.96
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "PRT",
@@ -1248,7 +1447,15 @@
         "trade": 52.1,
         "population": 40.3
       },
-      "economic_score": 47.9
+      "economic_score": 46.3,
+      "criteria_scores": {
+        "manufacturing": 51.05,
+        "gdp_ppp": 43.76,
+        "gdp_nominal": 44.44,
+        "trade": 52.12,
+        "population": 40.27
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "SVN",
@@ -1295,7 +1502,15 @@
         "trade": 47.8,
         "population": 20.7
       },
-      "economic_score": 31.6
+      "economic_score": 32.1,
+      "criteria_scores": {
+        "manufacturing": 41.39,
+        "gdp_ppp": 23.91,
+        "gdp_nominal": 26.88,
+        "trade": 47.76,
+        "population": 20.73
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "CHL",
@@ -1342,7 +1557,15 @@
         "trade": 50.7,
         "population": 47.8
       },
-      "economic_score": 50.0
+      "economic_score": 48.3,
+      "criteria_scores": {
+        "manufacturing": 50.12,
+        "gdp_ppp": 46.61,
+        "gdp_nominal": 46.13,
+        "trade": 50.69,
+        "population": 47.8
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "POL",
@@ -1389,7 +1612,15 @@
         "trade": 70.9,
         "population": 55.4
       },
-      "economic_score": 62.7
+      "economic_score": 61.7,
+      "criteria_scores": {
+        "manufacturing": 65.05,
+        "gdp_ppp": 60.01,
+        "gdp_nominal": 56.91,
+        "trade": 70.93,
+        "population": 55.39
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "ESP",
@@ -1436,7 +1667,15 @@
         "trade": 73.3,
         "population": 58.7
       },
-      "economic_score": 67.9
+      "economic_score": 66.1,
+      "criteria_scores": {
+        "manufacturing": 67.3,
+        "gdp_ppp": 65.54,
+        "gdp_nominal": 65.32,
+        "trade": 73.35,
+        "population": 58.75
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "CYP",
@@ -1483,7 +1722,15 @@
         "trade": 19.4,
         "population": 15.2
       },
-      "economic_score": 20.5
+      "economic_score": 17.5,
+      "criteria_scores": {
+        "manufacturing": 20.09,
+        "gdp_ppp": 14.15,
+        "gdp_nominal": 18.58,
+        "trade": 19.36,
+        "population": 15.19
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "ITA",
@@ -1530,7 +1777,15 @@
         "trade": 78.8,
         "population": 61.2
       },
-      "economic_score": 71.8
+      "economic_score": 70.7,
+      "criteria_scores": {
+        "manufacturing": 74.38,
+        "gdp_ppp": 69.27,
+        "gdp_nominal": 69.69,
+        "trade": 78.82,
+        "population": 61.16
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "USA",
@@ -1575,7 +1830,14 @@
         "trade": 98.1,
         "population": 82.3
       },
-      "economic_score": 96.4
+      "economic_score": 94.3,
+      "criteria_scores": {
+        "gdp_ppp": 96.72,
+        "gdp_nominal": 100.0,
+        "trade": 98.1,
+        "population": 82.35
+      },
+      "criteria_coverage": 4
     },
     {
       "iso3": "MLT",
@@ -1622,7 +1884,15 @@
         "trade": 12.6,
         "population": 4.4
       },
-      "economic_score": 14.2
+      "economic_score": 11.3,
+      "criteria_scores": {
+        "manufacturing": 17.98,
+        "gdp_ppp": 8.34,
+        "gdp_nominal": 13.24,
+        "trade": 12.59,
+        "population": 4.38
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "ARE",
@@ -1669,7 +1939,15 @@
         "trade": 75.5,
         "population": 40.2
       },
-      "economic_score": 55.7
+      "economic_score": 54.3,
+      "criteria_scores": {
+        "manufacturing": 54.44,
+        "gdp_ppp": 49.64,
+        "gdp_nominal": 51.53,
+        "trade": 75.51,
+        "population": 40.16
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "ISR",
@@ -1716,7 +1994,15 @@
         "trade": 48.7,
         "population": 39.4
       },
-      "economic_score": 48.9
+      "economic_score": 48.0,
+      "criteria_scores": {
+        "manufacturing": 56.21,
+        "gdp_ppp": 44.21,
+        "gdp_nominal": 51.31,
+        "trade": 48.75,
+        "population": 39.4
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "HRV",
@@ -1763,7 +2049,15 @@
         "trade": 37.2,
         "population": 28.0
       },
-      "economic_score": 34.3
+      "economic_score": 32.6,
+      "criteria_scores": {
+        "manufacturing": 38.81,
+        "gdp_ppp": 29.74,
+        "gdp_nominal": 29.47,
+        "trade": 37.22,
+        "population": 28.01
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "SVK",
@@ -1810,7 +2104,15 @@
         "trade": 54.3,
         "population": 32.2
       },
-      "economic_score": 40.5
+      "economic_score": 40.3,
+      "criteria_scores": {
+        "manufacturing": 46.52,
+        "gdp_ppp": 33.75,
+        "gdp_nominal": 34.89,
+        "trade": 54.34,
+        "population": 32.15
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "MYS",
@@ -1857,7 +2159,15 @@
         "trade": 67.3,
         "population": 54.9
       },
-      "economic_score": 57.9
+      "economic_score": 57.3,
+      "criteria_scores": {
+        "manufacturing": 60.7,
+        "gdp_ppp": 55.64,
+        "gdp_nominal": 48.27,
+        "trade": 67.25,
+        "population": 54.86
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "GRC",
@@ -1904,7 +2214,15 @@
         "trade": 47.8,
         "population": 40.1
       },
-      "economic_score": 45.6
+      "economic_score": 43.5,
+      "criteria_scores": {
+        "manufacturing": 46.17,
+        "gdp_ppp": 41.47,
+        "gdp_nominal": 42.19,
+        "trade": 47.79,
+        "population": 40.07
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "MNE",
@@ -1951,7 +2269,15 @@
         "trade": 0.0,
         "population": 5.8
       },
-      "economic_score": 5.4
+      "economic_score": 1.2,
+      "criteria_scores": {
+        "manufacturing": 0.0,
+        "gdp_ppp": 0.0,
+        "gdp_nominal": 0.0,
+        "trade": 0.0,
+        "population": 5.84
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "ROU",
@@ -1998,7 +2324,15 @@
         "trade": 54.4,
         "population": 47.4
       },
-      "economic_score": 52.5
+      "economic_score": 50.6,
+      "criteria_scores": {
+        "manufacturing": 54.2,
+        "gdp_ppp": 50.56,
+        "gdp_nominal": 46.56,
+        "trade": 54.43,
+        "population": 47.43
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "HUN",
@@ -2045,7 +2379,15 @@
         "trade": 58.9,
         "population": 39.1
       },
-      "economic_score": 46.8
+      "economic_score": 46.3,
+      "criteria_scores": {
+        "manufacturing": 51.41,
+        "gdp_ppp": 41.51,
+        "gdp_nominal": 40.58,
+        "trade": 58.92,
+        "population": 39.08
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "SAU",
@@ -2092,7 +2434,15 @@
         "trade": 65.9,
         "population": 54.4
       },
-      "economic_score": 64.7
+      "economic_score": 62.9,
+      "criteria_scores": {
+        "manufacturing": 68.18,
+        "gdp_ppp": 64.09,
+        "gdp_nominal": 61.85,
+        "trade": 65.94,
+        "population": 54.36
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "MKD",
@@ -2139,7 +2489,15 @@
         "trade": 20.6,
         "population": 18.9
       },
-      "economic_score": 17.2
+      "economic_score": 16.7,
+      "criteria_scores": {
+        "manufacturing": 23.48,
+        "gdp_ppp": 11.31,
+        "gdp_nominal": 8.9,
+        "trade": 20.65,
+        "population": 18.92
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "ALB",
@@ -2186,7 +2544,15 @@
         "trade": 13.9,
         "population": 22.3
       },
-      "economic_score": 19.2
+      "economic_score": 17.0,
+      "criteria_scores": {
+        "manufacturing": 20.47,
+        "gdp_ppp": 14.74,
+        "gdp_nominal": 13.69,
+        "trade": 13.94,
+        "population": 22.29
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "BGR",
@@ -2231,7 +2597,14 @@
         "trade": 42.8,
         "population": 34.2
       },
-      "economic_score": 38.2
+      "economic_score": 35.6,
+      "criteria_scores": {
+        "gdp_ppp": 33.83,
+        "gdp_nominal": 31.63,
+        "trade": 42.79,
+        "population": 34.25
+      },
+      "criteria_coverage": 4
     },
     {
       "iso3": "ARG",
@@ -2278,7 +2651,15 @@
         "trade": 47.4,
         "population": 58.0
       },
-      "economic_score": 56.5
+      "economic_score": 55.7,
+      "criteria_scores": {
+        "manufacturing": 62.24,
+        "gdp_ppp": 56.6,
+        "gdp_nominal": 54.18,
+        "trade": 47.38,
+        "population": 58.02
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "GHA",
@@ -2325,7 +2706,15 @@
         "trade": 26.0,
         "population": 54.4
       },
-      "economic_score": 35.9
+      "economic_score": 36.1,
+      "criteria_scores": {
+        "manufacturing": 37.27,
+        "gdp_ppp": 34.1,
+        "gdp_nominal": 28.72,
+        "trade": 25.96,
+        "population": 54.39
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "ZAF",
@@ -2372,7 +2761,15 @@
         "trade": 55.0,
         "population": 62.0
       },
-      "economic_score": 54.7
+      "economic_score": 54.2,
+      "criteria_scores": {
+        "manufacturing": 54.46,
+        "gdp_ppp": 51.8,
+        "gdp_nominal": 47.69,
+        "trade": 54.97,
+        "population": 62.01
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "PAN",
@@ -2419,7 +2816,15 @@
         "trade": 33.1,
         "population": 29.8
       },
-      "economic_score": 33.6
+      "economic_score": 30.2,
+      "criteria_scores": {
+        "manufacturing": 29.5,
+        "gdp_ppp": 29.25,
+        "gdp_nominal": 29.21,
+        "trade": 33.1,
+        "population": 29.76
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "MDA",
@@ -2466,7 +2871,15 @@
         "trade": 13.6,
         "population": 22.5
       },
-      "economic_score": 16.2
+      "economic_score": 14.9,
+      "criteria_scores": {
+        "manufacturing": 18.54,
+        "gdp_ppp": 10.5,
+        "gdp_nominal": 9.54,
+        "trade": 13.56,
+        "population": 22.52
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "IND",
@@ -2513,7 +2926,15 @@
         "trade": 76.4,
         "population": 100.0
       },
-      "economic_score": 83.9
+      "economic_score": 83.2,
+      "criteria_scores": {
+        "manufacturing": 77.02,
+        "gdp_ppp": 87.72,
+        "gdp_nominal": 74.72,
+        "trade": 76.36,
+        "population": 100.0
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "LKA",
@@ -2560,7 +2981,15 @@
         "trade": 25.0,
         "population": 49.2
       },
-      "economic_score": 36.6
+      "economic_score": 36.6,
+      "criteria_scores": {
+        "manufacturing": 42.51,
+        "gdp_ppp": 37.1,
+        "gdp_nominal": 29.25,
+        "trade": 25.02,
+        "population": 49.19
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "THA",
@@ -2607,7 +3036,15 @@
         "trade": 67.1,
         "population": 63.5
       },
-      "economic_score": 61.1
+      "economic_score": 61.1,
+      "criteria_scores": {
+        "manufacturing": 64.11,
+        "gdp_ppp": 59.34,
+        "gdp_nominal": 51.4,
+        "trade": 67.13,
+        "population": 63.54
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "IDN",
@@ -2654,7 +3091,15 @@
         "trade": 64.6,
         "population": 80.2
       },
-      "economic_score": 70.5
+      "economic_score": 70.2,
+      "criteria_scores": {
+        "manufacturing": 70.99,
+        "gdp_ppp": 71.92,
+        "gdp_nominal": 63.29,
+        "trade": 64.65,
+        "population": 80.15
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "VNM",
@@ -2701,7 +3146,15 @@
         "trade": 69.5,
         "population": 67.6
       },
-      "economic_score": 60.7
+      "economic_score": 61.2,
+      "criteria_scores": {
+        "manufacturing": 61.98,
+        "gdp_ppp": 57.81,
+        "gdp_nominal": 49.26,
+        "trade": 69.52,
+        "population": 67.63
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "BRA",
@@ -2748,7 +3201,15 @@
         "trade": 67.6,
         "population": 76.7
       },
-      "economic_score": 72.4
+      "economic_score": 71.6,
+      "criteria_scores": {
+        "manufacturing": 72.26,
+        "gdp_ppp": 72.33,
+        "gdp_nominal": 69.01,
+        "trade": 67.58,
+        "population": 76.67
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "CHN",
@@ -2795,7 +3256,15 @@
         "trade": 100.0,
         "population": 99.8
       },
-      "economic_score": 98.7
+      "economic_score": 98.9,
+      "criteria_scores": {
+        "manufacturing": 100.0,
+        "gdp_ppp": 100.0,
+        "gdp_nominal": 94.88,
+        "trade": 100.0,
+        "population": 99.77
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "SRB",
@@ -2842,7 +3311,15 @@
         "trade": 37.7,
         "population": 34.6
       },
-      "economic_score": 35.2
+      "economic_score": 34.2,
+      "criteria_scores": {
+        "manufacturing": 39.14,
+        "gdp_ppp": 30.65,
+        "gdp_nominal": 28.84,
+        "trade": 37.7,
+        "population": 34.57
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "KAZ",
@@ -2889,7 +3366,15 @@
         "trade": 47.2,
         "population": 48.2
       },
-      "economic_score": 49.7
+      "economic_score": 47.5,
+      "criteria_scores": {
+        "manufacturing": 50.12,
+        "gdp_ppp": 49.07,
+        "gdp_nominal": 43.1,
+        "trade": 47.21,
+        "population": 48.21
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "PHL",
@@ -2936,7 +3421,15 @@
         "trade": 52.8,
         "population": 69.3
       },
-      "economic_score": 56.8
+      "economic_score": 57.0,
+      "criteria_scores": {
+        "manufacturing": 58.07,
+        "gdp_ppp": 55.44,
+        "gdp_nominal": 49.35,
+        "trade": 52.82,
+        "population": 69.27
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "MAR",
@@ -2983,7 +3476,15 @@
         "trade": 43.9,
         "population": 55.7
       },
-      "economic_score": 43.7
+      "economic_score": 44.4,
+      "criteria_scores": {
+        "manufacturing": 46.77,
+        "gdp_ppp": 39.37,
+        "gdp_nominal": 35.98,
+        "trade": 43.94,
+        "population": 55.73
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "PER",
@@ -3030,7 +3531,15 @@
         "trade": 44.8,
         "population": 54.4
       },
-      "economic_score": 48.1
+      "economic_score": 47.6,
+      "criteria_scores": {
+        "manufacturing": 50.68,
+        "gdp_ppp": 44.97,
+        "gdp_nominal": 43.38,
+        "trade": 44.78,
+        "population": 54.41
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "COL",
@@ -3077,7 +3586,15 @@
         "trade": 44.2,
         "population": 59.7
       },
-      "economic_score": 53.1
+      "economic_score": 51.4,
+      "criteria_scores": {
+        "manufacturing": 52.29,
+        "gdp_ppp": 53.76,
+        "gdp_nominal": 47.21,
+        "trade": 44.2,
+        "population": 59.71
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "BIH",
@@ -3124,7 +3641,15 @@
         "trade": 22.8,
         "population": 25.7
       },
-      "economic_score": 22.8
+      "economic_score": 22.0,
+      "criteria_scores": {
+        "manufacturing": 28.25,
+        "gdp_ppp": 17.64,
+        "gdp_nominal": 15.66,
+        "trade": 22.83,
+        "population": 25.67
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "TUN",
@@ -3171,7 +3696,15 @@
         "trade": 31.5,
         "population": 42.0
       },
-      "economic_score": 32.3
+      "economic_score": 32.0,
+      "criteria_scores": {
+        "manufacturing": 35.21,
+        "gdp_ppp": 28.78,
+        "gdp_nominal": 22.46,
+        "trade": 31.48,
+        "population": 42.0
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "UKR",
@@ -3218,7 +3751,15 @@
         "trade": 42.8,
         "population": 55.7
       },
-      "economic_score": 47.0
+      "economic_score": 45.1,
+      "criteria_scores": {
+        "manufacturing": 42.48,
+        "gdp_ppp": 46.01,
+        "gdp_nominal": 38.61,
+        "trade": 42.75,
+        "population": 55.73
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "KEN",
@@ -3265,7 +3806,15 @@
         "trade": 23.5,
         "population": 60.4
       },
-      "economic_score": 38.2
+      "economic_score": 38.1,
+      "criteria_scores": {
+        "manufacturing": 36.17,
+        "gdp_ppp": 38.3,
+        "gdp_nominal": 32.24,
+        "trade": 23.49,
+        "population": 60.39
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "MEX",
@@ -3312,7 +3861,15 @@
         "trade": 77.8,
         "population": 70.7
       },
-      "economic_score": 71.3
+      "economic_score": 71.6,
+      "criteria_scores": {
+        "manufacturing": 74.62,
+        "gdp_ppp": 68.13,
+        "gdp_nominal": 66.57,
+        "trade": 77.76,
+        "population": 70.75
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "TUR",
@@ -3359,7 +3916,15 @@
         "trade": 68.2,
         "population": 65.7
       },
-      "economic_score": 68.4
+      "economic_score": 66.8,
+      "criteria_scores": {
+        "manufacturing": 69.57,
+        "gdp_ppp": 69.74,
+        "gdp_nominal": 61.05,
+        "trade": 68.17,
+        "population": 65.65
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "DZA",
@@ -3406,7 +3971,15 @@
         "trade": 42.3,
         "population": 58.2
       },
-      "economic_score": 49.4
+      "economic_score": 47.7,
+      "criteria_scores": {
+        "manufacturing": 46.57,
+        "gdp_ppp": 48.96,
+        "gdp_nominal": 42.43,
+        "trade": 42.33,
+        "population": 58.18
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "EGY",
@@ -3453,7 +4026,15 @@
         "trade": 45.7,
         "population": 69.2
       },
-      "economic_score": 57.8
+      "economic_score": 56.4,
+      "criteria_scores": {
+        "manufacturing": 56.33,
+        "gdp_ppp": 62.38,
+        "gdp_nominal": 48.14,
+        "trade": 45.73,
+        "population": 69.23
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "BGD",
@@ -3500,7 +4081,15 @@
         "trade": 44.0,
         "population": 74.1
       },
-      "economic_score": 56.5
+      "economic_score": 57.4,
+      "criteria_scores": {
+        "manufacturing": 61.3,
+        "gdp_ppp": 58.34,
+        "gdp_nominal": 49.36,
+        "trade": 44.04,
+        "population": 74.14
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "BLR",
@@ -3547,7 +4136,15 @@
         "trade": 39.9,
         "population": 38.5
       },
-      "economic_score": 37.7
+      "economic_score": 36.9,
+      "criteria_scores": {
+        "manufacturing": 43.12,
+        "gdp_ppp": 35.48,
+        "gdp_nominal": 27.43,
+        "trade": 39.93,
+        "population": 38.54
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "ETH",
@@ -3594,7 +4191,15 @@
         "trade": 20.4,
         "population": 70.7
       },
-      "economic_score": 39.2
+      "economic_score": 39.9,
+      "criteria_scores": {
+        "manufacturing": 33.36,
+        "gdp_ppp": 39.89,
+        "gdp_nominal": 35.1,
+        "trade": 20.42,
+        "population": 70.65
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "NGA",
@@ -3641,7 +4246,15 @@
         "trade": 43.2,
         "population": 77.6
       },
-      "economic_score": 58.2
+      "economic_score": 57.3,
+      "criteria_scores": {
+        "manufacturing": 53.54,
+        "gdp_ppp": 61.48,
+        "gdp_nominal": 50.68,
+        "trade": 43.2,
+        "population": 77.6
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "RUS",
@@ -3688,7 +4301,15 @@
         "trade": 70.5,
         "population": 72.0
       },
-      "economic_score": 74.4
+      "economic_score": 71.9,
+      "criteria_scores": {
+        "manufacturing": 71.35,
+        "gdp_ppp": 77.27,
+        "gdp_nominal": 68.18,
+        "trade": 70.48,
+        "population": 72.0
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "PAK",
@@ -3735,7 +4356,15 @@
         "trade": 39.2,
         "population": 78.6
       },
-      "economic_score": 54.6
+      "economic_score": 55.1,
+      "criteria_scores": {
+        "manufacturing": 53.7,
+        "gdp_ppp": 57.64,
+        "gdp_nominal": 46.17,
+        "trade": 39.17,
+        "population": 78.6
+      },
+      "criteria_coverage": 5
     },
     {
       "iso3": "IRN",
@@ -3782,7 +4411,15 @@
         "trade": 49.4,
         "population": 66.4
       },
-      "economic_score": 57.7
+      "economic_score": 57.3,
+      "criteria_scores": {
+        "manufacturing": 61.42,
+        "gdp_ppp": 59.53,
+        "gdp_nominal": 49.91,
+        "trade": 49.45,
+        "population": 66.38
+      },
+      "criteria_coverage": 5
     }
   ],
   "economic_scale_source": "World Bank indicator NY.GDP.MKTP.PP.CD, 2024, current international dollars",
@@ -3793,13 +4430,15 @@
     "gdp_ppp",
     "gdp_nominal",
     "trade",
-    "population"
+    "population",
+    "manufacturing"
   ],
   "economic_weights": {
-    "gdp_ppp": 0.45,
+    "gdp_ppp": 0.4,
     "gdp_nominal": 0.25,
     "trade": 0.2,
-    "population": 0.1
+    "population": 0.1,
+    "manufacturing": 0.05
   },
   "economic_source_year": "2023",
   "economic_source_urls": [
@@ -3809,5 +4448,282 @@
     "https://api.worldbank.org/v2/country/DNK;FIN;NOR;LUX;CHE;NZL;SWE;SGP;AUS;NLD;ISL;JPN;IRL;CAN;EST;DEU;AUT;GBR;LTU;BEL;CZE;KOR;URY;LVA;FRA;PRT;SVN;CHL;POL;ESP;CYP;ITA;USA;MLT;ARE;ISR;HRV;SVK;MYS;GRC;MNE;ROU;HUN;SAU;MKD;ALB;BGR;ARG;GHA;ZAF;PAN;MDA;IND;LKA;THA;IDN;VNM;BRA;CHN;SRB;KAZ;PHL;MAR;PER;COL;BIH;TUN;UKR;KEN;MEX;TUR;DZA;EGY;BGD;BLR;ETH;NGA;RUS;PAK;IRN/indicator/NE.TRD.GNFS.CD?format=json&per_page=1000&date=2023",
     "https://api.worldbank.org/v2/country/DNK;FIN;NOR;LUX;CHE;NZL;SWE;SGP;AUS;NLD;ISL;JPN;IRL;CAN;EST;DEU;AUT;GBR;LTU;BEL;CZE;KOR;URY;LVA;FRA;PRT;SVN;CHL;POL;ESP;CYP;ITA;USA;MLT;ARE;ISR;HRV;SVK;MYS;GRC;MNE;ROU;HUN;SAU;MKD;ALB;BGR;ARG;GHA;ZAF;PAN;MDA;IND;LKA;THA;IDN;VNM;BRA;CHN;SRB;KAZ;PHL;MAR;PER;COL;BIH;TUN;UKR;KEN;MEX;TUR;DZA;EGY;BGD;BLR;ETH;NGA;RUS;PAK;IRN/indicator/NV.IND.MANF.CD?format=json&per_page=1000&date=2023",
     "https://api.worldbank.org/v2/country/DNK;FIN;NOR;LUX;CHE;NZL;SWE;SGP;AUS;NLD;ISL;JPN;IRL;CAN;EST;DEU;AUT;GBR;LTU;BEL;CZE;KOR;URY;LVA;FRA;PRT;SVN;CHL;POL;ESP;CYP;ITA;USA;MLT;ARE;ISR;HRV;SVK;MYS;GRC;MNE;ROU;HUN;SAU;MKD;ALB;BGR;ARG;GHA;ZAF;PAN;MDA;IND;LKA;THA;IDN;VNM;BRA;CHN;SRB;KAZ;PHL;MAR;PER;COL;BIH;TUN;UKR;KEN;MEX;TUR;DZA;EGY;BGD;BLR;ETH;NGA;RUS;PAK;IRN/indicator/GB.XPD.RSDV.GD?format=json&per_page=1000&date=2023"
-  ]
+  ],
+  "criteria_registry": {
+    "gdp_ppp": {
+      "label_ru": "GDP по ППС",
+      "source": "World Bank WDI",
+      "indicator": "NY.GDP.MKTP.PP.CD",
+      "kind": "scale",
+      "coverage": 80,
+      "status": "ACTIVE"
+    },
+    "gdp_nominal": {
+      "label_ru": "Номинальный ВВП",
+      "source": "World Bank WDI",
+      "indicator": "NY.GDP.MKTP.CD",
+      "kind": "scale",
+      "coverage": 80,
+      "status": "ACTIVE"
+    },
+    "trade": {
+      "label_ru": "Торговля товарами и услугами",
+      "source": "World Bank WDI",
+      "indicator": "NE.TRD.GNFS.CD / exports + imports",
+      "kind": "scale",
+      "coverage": 80,
+      "status": "ACTIVE"
+    },
+    "population": {
+      "label_ru": "Население",
+      "source": "World Bank WDI",
+      "indicator": "SP.POP.TOTL",
+      "kind": "scale",
+      "coverage": 80,
+      "status": "ACTIVE"
+    },
+    "manufacturing": {
+      "label_ru": "Добавленная стоимость обрабатывающей промышленности",
+      "source": "World Bank WDI",
+      "indicator": "NV.IND.MANF.CD",
+      "kind": "scale",
+      "coverage": 77,
+      "status": "ACTIVE"
+    },
+    "exports": {
+      "label_ru": "Экспорт товаров и услуг",
+      "source": "World Bank WDI",
+      "indicator": "NE.EXP.GNFS.CD",
+      "kind": "scale",
+      "coverage": 80,
+      "status": "UNAVAILABLE"
+    },
+    "imports": {
+      "label_ru": "Импорт товаров и услуг",
+      "source": "World Bank WDI",
+      "indicator": "NE.IMP.GNFS.CD",
+      "kind": "scale",
+      "coverage": 80,
+      "status": "UNAVAILABLE"
+    },
+    "rd": {
+      "label_ru": "Исследования и разработки",
+      "source": "UNESCO Institute for Statistics / WDI",
+      "indicator": "GB.XPD.RSDV.GD.ZS",
+      "kind": "ratio",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "patents": {
+      "label_ru": "Патентные заявки",
+      "source": "WIPO / WDI",
+      "indicator": "IP.PAT.RESD",
+      "kind": "count",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "hightech": {
+      "label_ru": "Высокотехнологичный экспорт",
+      "source": "WTO / WDI",
+      "indicator": "TX.VAL.TECH.CD",
+      "kind": "scale",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "internet": {
+      "label_ru": "Пользователи интернета",
+      "source": "ITU / WDI",
+      "indicator": "IT.NET.USER.ZS",
+      "kind": "ratio",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "energy": {
+      "label_ru": "Энергопотребление",
+      "source": "IEA / WDI",
+      "indicator": "EG.USE.PCAP.KG.OE",
+      "kind": "ratio",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "life": {
+      "label_ru": "Ожидаемая продолжительность жизни",
+      "source": "UN / WDI",
+      "indicator": "SP.DYN.LE00.IN",
+      "kind": "ratio",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "capital": {
+      "label_ru": "Валовое накопление капитала",
+      "source": "World Bank WDI",
+      "indicator": "NE.GDI.TOTL.CD",
+      "kind": "scale",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "credit": {
+      "label_ru": "Кредит частному сектору",
+      "source": "IMF / WDI",
+      "indicator": "FS.AST.PRVT.GD.ZS",
+      "kind": "ratio",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "fdi": {
+      "label_ru": "Приток прямых инвестиций",
+      "source": "World Bank WDI",
+      "indicator": "BX.KLT.DINV.WD.GD.ZS",
+      "kind": "ratio",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "reserves": {
+      "label_ru": "Международные резервы",
+      "source": "IMF / WDI",
+      "indicator": "FI.RES.TOTL.CD",
+      "kind": "scale",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "inflation": {
+      "label_ru": "Инфляция",
+      "source": "World Bank WDI",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "kind": "inverse",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "debt": {
+      "label_ru": "Государственный долг",
+      "source": "IMF WEO / WDI",
+      "indicator": "GC.DOD.TOTL.GD.ZS",
+      "kind": "inverse",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "current_account": {
+      "label_ru": "Текущий счёт",
+      "source": "IMF / WDI",
+      "indicator": "BN.CAB.XOKA.GD.ZS",
+      "kind": "ratio",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "education": {
+      "label_ru": "Охват высшим образованием",
+      "source": "UNESCO / WDI",
+      "indicator": "SE.TER.ENRR",
+      "kind": "ratio",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "electricity": {
+      "label_ru": "Доступ к электроэнергии",
+      "source": "World Bank WDI",
+      "indicator": "EG.ELC.ACCS.ZS",
+      "kind": "ratio",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "labour": {
+      "label_ru": "Рабочая сила",
+      "source": "ILO / WDI",
+      "indicator": "SL.TLF.TOTL.IN",
+      "kind": "count",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "ict": {
+      "label_ru": "Экспорт ИКТ-услуг",
+      "source": "World Bank WDI",
+      "indicator": "BX.GSR.CCIS.CD",
+      "kind": "scale",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "services": {
+      "label_ru": "Добавленная стоимость услуг",
+      "source": "World Bank WDI",
+      "indicator": "NV.SRV.TOTL.CD",
+      "kind": "scale",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "industry": {
+      "label_ru": "Добавленная стоимость промышленности",
+      "source": "World Bank WDI",
+      "indicator": "NV.IND.TOTL.CD",
+      "kind": "scale",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "agriculture": {
+      "label_ru": "Добавленная стоимость сельского хозяйства",
+      "source": "World Bank WDI",
+      "indicator": "NV.AGR.TOTL.CD",
+      "kind": "scale",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "renewables": {
+      "label_ru": "Возобновляемая энергия",
+      "source": "IEA / WDI",
+      "indicator": "EG.FEC.RNEW.ZS",
+      "kind": "ratio",
+      "coverage": 0,
+      "status": "UNAVAILABLE"
+    },
+    "voice": {
+      "label_ru": "Voice & Accountability",
+      "source": "World Bank WGI",
+      "indicator": "GOV_WGI_VA.EST",
+      "kind": "institutional",
+      "coverage": 80,
+      "status": "SEPARATE"
+    },
+    "stability": {
+      "label_ru": "Political Stability",
+      "source": "World Bank WGI",
+      "indicator": "GOV_WGI_PV.EST",
+      "kind": "institutional",
+      "coverage": 80,
+      "status": "SEPARATE"
+    },
+    "effectiveness": {
+      "label_ru": "Government Effectiveness",
+      "source": "World Bank WGI",
+      "indicator": "GOV_WGI_GE.EST",
+      "kind": "institutional",
+      "coverage": 80,
+      "status": "SEPARATE"
+    },
+    "regulatory": {
+      "label_ru": "Regulatory Quality",
+      "source": "World Bank WGI",
+      "indicator": "GOV_WGI_RQ.EST",
+      "kind": "institutional",
+      "coverage": 80,
+      "status": "SEPARATE"
+    },
+    "rule_of_law": {
+      "label_ru": "Rule of Law",
+      "source": "World Bank WGI",
+      "indicator": "GOV_WGI_RL.EST",
+      "kind": "institutional",
+      "coverage": 80,
+      "status": "SEPARATE"
+    },
+    "corruption": {
+      "label_ru": "Control of Corruption",
+      "source": "World Bank WGI",
+      "indicator": "GOV_WGI_CC.EST",
+      "kind": "institutional",
+      "coverage": 80,
+      "status": "SEPARATE"
+    }
+  },
+  "criteria_count": 34,
+  "criteria_active_count": 5,
+  "criteria_method": "EPI is a transparent resource index, not a universal truth: log1p-normalized absolute economic resources, weighted by a declared theory. Active weights: PPP GDP 40%, nominal GDP 25%, trade 20%, population 10%, manufacturing value added 5%. WGI is a separate institutional sub-index. No missing observations are imputed."
 }
