@@ -52,7 +52,7 @@
         "rule_of_law": 2.01,
         "corruption": 2.259
       },
-      "rank": 47,
+      "rank": 30,
       "gdp_ppp_2024_usd": 483764583912,
       "economic_values": {
         "gdp_ppp": 460445058423.324,
@@ -75,17 +75,71 @@
         "trade": 55.4,
         "population": 33.3
       },
-      "economic_score": 47.3,
+      "economic_score": 54.4,
       "criteria_scores": {
-        "manufacturing": 57.38,
-        "gdp_ppp": 41.97,
-        "gdp_nominal": 48.41,
-        "trade": 55.42,
-        "population": 33.27
+        "Scale": 41.22,
+        "Trade": 45.36,
+        "Production": 57.38,
+        "Technology": 45.69,
+        "Human": 91.91,
+        "Finance": 73.56
       },
-      "criteria_coverage": 5,
-      "economic_rank": 47,
-      "wgi_rank": 1
+      "criteria_coverage": 10,
+      "economic_rank": 30,
+      "wgi_rank": 1,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 460445058423.324,
+          "year": 2023,
+          "score": 41.97
+        },
+        "gdp_nominal": {
+          "value": 404651706117.557,
+          "year": 2023,
+          "score": 48.41
+        },
+        "population": {
+          "value": 5946952.0,
+          "year": 2023,
+          "score": 33.27
+        },
+        "exports": {
+          "value": 129140000000,
+          "year": 2023,
+          "score": 61.33
+        },
+        "imports": {
+          "value": 120336000000,
+          "year": 2023,
+          "score": 50.78
+        },
+        "trade_ratio": {
+          "value": 61.652032162079585,
+          "year": 2023,
+          "score": 23.96
+        },
+        "manufacturing": {
+          "value": 66177847057.9441,
+          "year": 2023,
+          "score": 57.38
+        },
+        "life": {
+          "value": 81.7536585365854,
+          "year": 2023,
+          "score": 91.91
+        },
+        "current_account": {
+          "value": 9.684148019635,
+          "year": 2023,
+          "score": 73.56
+        },
+        "rd": {
+          "value": 2.88021,
+          "year": 2022,
+          "score": 45.69
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "FIN",
@@ -109,7 +163,7 @@
         "rule_of_law": 2.012,
         "corruption": 2.138
       },
-      "rank": 53,
+      "rank": 38,
       "gdp_ppp_2024_usd": 366065163904,
       "economic_values": {
         "gdp_ppp": 354393161505.558,
@@ -132,17 +186,71 @@
         "trade": 49.7,
         "population": 32.5
       },
-      "economic_score": 43.6,
+      "economic_score": 50.2,
       "criteria_scores": {
-        "manufacturing": 52.97,
-        "gdp_ppp": 38.47,
-        "gdp_nominal": 44.56,
-        "trade": 49.66,
-        "population": 32.5
+        "Scale": 38.51,
+        "Trade": 40.78,
+        "Production": 52.97,
+        "Technology": 47.37,
+        "Human": 91.34,
+        "Finance": 36.08
       },
-      "criteria_coverage": 5,
-      "economic_rank": 53,
-      "wgi_rank": 2
+      "criteria_coverage": 10,
+      "economic_rank": 38,
+      "wgi_rank": 2,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 354393161505.558,
+          "year": 2023,
+          "score": 38.47
+        },
+        "gdp_nominal": {
+          "value": 295191741637.26,
+          "year": 2023,
+          "score": 44.56
+        },
+        "population": {
+          "value": 5583911.0,
+          "year": 2023,
+          "score": 32.5
+        },
+        "exports": {
+          "value": 82561000000,
+          "year": 2023,
+          "score": 56.03
+        },
+        "imports": {
+          "value": 83102000000,
+          "year": 2023,
+          "score": 45.21
+        },
+        "trade_ratio": {
+          "value": 56.1204724363771,
+          "year": 2023,
+          "score": 21.11
+        },
+        "manufacturing": {
+          "value": 42731736156.8635,
+          "year": 2023,
+          "score": 52.97
+        },
+        "life": {
+          "value": 81.5853658536585,
+          "year": 2023,
+          "score": 91.34
+        },
+        "current_account": {
+          "value": -0.926076349882941,
+          "year": 2023,
+          "score": 36.08
+        },
+        "rd": {
+          "value": 2.982,
+          "year": 2022,
+          "score": 47.37
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "NOR",
@@ -166,7 +274,7 @@
         "rule_of_law": 1.941,
         "corruption": 1.93
       },
-      "rank": 48,
+      "rank": 37,
       "gdp_ppp_2024_usd": 588750471306,
       "economic_values": {
         "gdp_ppp": 594836234715.422,
@@ -189,17 +297,71 @@
         "trade": 57.0,
         "population": 32.4
       },
-      "economic_score": 46.9,
+      "economic_score": 51.3,
       "criteria_scores": {
-        "manufacturing": 48.84,
-        "gdp_ppp": 45.39,
-        "gdp_nominal": 51.04,
-        "trade": 56.95,
-        "population": 32.36
+        "Scale": 42.93,
+        "Trade": 44.6,
+        "Production": 48.84,
+        "Technology": 22.93,
+        "Human": 96.15,
+        "Finance": 100.0
       },
-      "criteria_coverage": 5,
-      "economic_rank": 48,
-      "wgi_rank": 3
+      "criteria_coverage": 10,
+      "economic_rank": 37,
+      "wgi_rank": 3,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 594836234715.422,
+          "year": 2023,
+          "score": 45.39
+        },
+        "gdp_nominal": {
+          "value": 502197633322.816,
+          "year": 2023,
+          "score": 51.04
+        },
+        "population": {
+          "value": 5519601.0,
+          "year": 2023,
+          "score": 32.36
+        },
+        "exports": {
+          "value": 178609000000,
+          "year": 2023,
+          "score": 65.17
+        },
+        "imports": {
+          "value": 99529000000,
+          "year": 2023,
+          "score": 47.92
+        },
+        "trade_ratio": {
+          "value": 55.384171797004676,
+          "year": 2023,
+          "score": 20.72
+        },
+        "manufacturing": {
+          "value": 28328747238.8767,
+          "year": 2023,
+          "score": 48.84
+        },
+        "life": {
+          "value": 83.0121951219512,
+          "year": 2023,
+          "score": 96.15
+        },
+        "current_account": {
+          "value": 17.1705757999469,
+          "year": 2023,
+          "score": 100
+        },
+        "rd": {
+          "value": 1.49799,
+          "year": 2022,
+          "score": 22.93
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "LUX",
@@ -223,7 +385,7 @@
         "rule_of_law": 1.708,
         "corruption": 1.925
       },
-      "rank": 71,
+      "rank": 67,
       "gdp_ppp_2024_usd": 105667605468,
       "economic_values": {
         "gdp_ppp": 101694636711.411,
@@ -246,17 +408,71 @@
         "trade": 30.8,
         "population": 6.7
       },
-      "economic_score": 23.5,
+      "economic_score": 34.7,
       "criteria_scores": {
-        "manufacturing": 28.06,
-        "gdp_ppp": 21.8,
-        "gdp_nominal": 29.91,
-        "trade": 30.85,
-        "population": 6.65
+        "Scale": 19.45,
+        "Trade": 27.58,
+        "Production": 28.06,
+        "Technology": 15.81,
+        "Human": 97.15,
+        "Finance": 63.55
       },
-      "criteria_coverage": 5,
-      "economic_rank": 71,
-      "wgi_rank": 4
+      "criteria_coverage": 10,
+      "economic_rank": 67,
+      "wgi_rank": 4,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 101694636711.411,
+          "year": 2023,
+          "score": 21.8
+        },
+        "gdp_nominal": {
+          "value": 88788881539.3937,
+          "year": 2023,
+          "score": 29.91
+        },
+        "population": {
+          "value": 666430.0,
+          "year": 2023,
+          "score": 6.65
+        },
+        "exports": {
+          "value": 17189000000,
+          "year": 2023,
+          "score": 37.44
+        },
+        "imports": {
+          "value": 26295000000,
+          "year": 2023,
+          "score": 27.89
+        },
+        "trade_ratio": {
+          "value": 48.974600474843335,
+          "year": 2023,
+          "score": 17.42
+        },
+        "manufacturing": {
+          "value": 3597140681.89418,
+          "year": 2023,
+          "score": 28.06
+        },
+        "life": {
+          "value": 83.309756097561,
+          "year": 2023,
+          "score": 97.15
+        },
+        "current_account": {
+          "value": 6.8519368442551,
+          "year": 2023,
+          "score": 63.55
+        },
+        "rd": {
+          "value": 1.0653,
+          "year": 2022,
+          "score": 15.81
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "CHE",
@@ -280,7 +496,7 @@
         "rule_of_law": 1.738,
         "corruption": 1.983
       },
-      "rank": 27,
+      "rank": 7,
       "gdp_ppp_2024_usd": 877753767387,
       "economic_values": {
         "gdp_ppp": 835013969788.183,
@@ -303,17 +519,71 @@
         "trade": 71.6,
         "population": 38.2
       },
-      "economic_score": 57.1,
+      "economic_score": 65.3,
       "criteria_scores": {
-        "manufacturing": 67.43,
-        "gdp_ppp": 49.91,
-        "gdp_nominal": 58.54,
-        "trade": 71.55,
-        "population": 38.15
+        "Scale": 48.87,
+        "Trade": 59.54,
+        "Production": 67.43,
+        "Human": 100.0,
+        "Finance": 60.06,
+        "Stability": 99.73
       },
-      "criteria_coverage": 5,
-      "economic_rank": 27,
-      "wgi_rank": 5
+      "criteria_coverage": 10,
+      "economic_rank": 7,
+      "wgi_rank": 5,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 835013969788.183,
+          "year": 2023,
+          "score": 49.91
+        },
+        "gdp_nominal": {
+          "value": 928435275851.707,
+          "year": 2023,
+          "score": 58.54
+        },
+        "population": {
+          "value": 8888822.0,
+          "year": 2023,
+          "score": 38.15
+        },
+        "exports": {
+          "value": 419982000000,
+          "year": 2023,
+          "score": 75.3
+        },
+        "imports": {
+          "value": 365614000000,
+          "year": 2023,
+          "score": 67.5
+        },
+        "trade_ratio": {
+          "value": 84.61505292109109,
+          "year": 2023,
+          "score": 35.82
+        },
+        "manufacturing": {
+          "value": 179713353515.342,
+          "year": 2023,
+          "score": 67.43
+        },
+        "life": {
+          "value": 84.1560975609756,
+          "year": 2023,
+          "score": 100
+        },
+        "current_account": {
+          "value": 5.86347462172406,
+          "year": 2023,
+          "score": 60.06
+        },
+        "debt": {
+          "value": 19.1539698862517,
+          "year": 2023,
+          "score": 99.73
+        }
+      },
+      "group_coverage": 0.77
     },
     {
       "iso3": "NZL",
@@ -337,7 +607,7 @@
         "rule_of_law": 1.656,
         "corruption": 1.887
       },
-      "rank": 57,
+      "rank": 46,
       "gdp_ppp_2024_usd": 295150254933,
       "economic_values": {
         "gdp_ppp": 285738436246.213,
@@ -360,17 +630,71 @@
         "trade": 41.3,
         "population": 31.6
       },
-      "economic_score": 39.5,
+      "economic_score": 46.4,
       "criteria_scores": {
-        "manufacturing": 45.92,
-        "gdp_ppp": 35.6,
-        "gdp_nominal": 42.84,
-        "trade": 41.29,
-        "population": 31.63
+        "Scale": 36.69,
+        "Trade": 31.98,
+        "Production": 45.92,
+        "Human": 91.93,
+        "Finance": 17.63,
+        "Stability": 79.89
       },
-      "criteria_coverage": 5,
-      "economic_rank": 57,
-      "wgi_rank": 6
+      "criteria_coverage": 10,
+      "economic_rank": 46,
+      "wgi_rank": 6,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 285738436246.213,
+          "year": 2023,
+          "score": 35.6
+        },
+        "gdp_nominal": {
+          "value": 256372177757.764,
+          "year": 2023,
+          "score": 42.84
+        },
+        "population": {
+          "value": 5200000.0,
+          "year": 2023,
+          "score": 31.63
+        },
+        "exports": {
+          "value": 41399000000,
+          "year": 2023,
+          "score": 47.85
+        },
+        "imports": {
+          "value": 49957000000,
+          "year": 2023,
+          "score": 37.55
+        },
+        "trade_ratio": {
+          "value": 35.63413190893073,
+          "year": 2023,
+          "score": 10.53
+        },
+        "manufacturing": {
+          "value": 21193990133.6663,
+          "year": 2023,
+          "score": 45.92
+        },
+        "life": {
+          "value": 81.7585365853659,
+          "year": 2023,
+          "score": 91.93
+        },
+        "current_account": {
+          "value": -6.14986296247427,
+          "year": 2023,
+          "score": 17.63
+        },
+        "debt": {
+          "value": 49.8779707055343,
+          "year": 2023,
+          "score": 79.89
+        }
+      },
+      "group_coverage": 0.77
     },
     {
       "iso3": "SWE",
@@ -394,7 +718,7 @@
         "rule_of_law": 1.739,
         "corruption": 1.955
       },
-      "rank": 36,
+      "rank": 19,
       "gdp_ppp_2024_usd": 752795158344,
       "economic_values": {
         "gdp_ppp": 721315715902.549,
@@ -417,17 +741,71 @@
         "trade": 61.7,
         "population": 40.2
       },
-      "economic_score": 52.3,
+      "economic_score": 58.9,
       "criteria_scores": {
-        "manufacturing": 58.97,
-        "gdp_ppp": 47.96,
-        "gdp_nominal": 52.78,
-        "trade": 61.73,
-        "population": 40.22
+        "Scale": 46.99,
+        "Trade": 50.41,
+        "Production": 58.97,
+        "Technology": 55.92,
+        "Human": 97.15,
+        "Finance": 61.32
       },
-      "criteria_coverage": 5,
-      "economic_rank": 36,
-      "wgi_rank": 7
+      "criteria_coverage": 10,
+      "economic_rank": 19,
+      "wgi_rank": 7,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 721315715902.549,
+          "year": 2023,
+          "score": 47.96
+        },
+        "gdp_nominal": {
+          "value": 578990915246.07,
+          "year": 2023,
+          "score": 52.78
+        },
+        "population": {
+          "value": 10536632.0,
+          "year": 2023,
+          "score": 40.22
+        },
+        "exports": {
+          "value": 197469000000,
+          "year": 2023,
+          "score": 66.36
+        },
+        "imports": {
+          "value": 193138000000,
+          "year": 2023,
+          "score": 57.9
+        },
+        "trade_ratio": {
+          "value": 67.46340740665902,
+          "year": 2023,
+          "score": 26.96
+        },
+        "manufacturing": {
+          "value": 77550847437.8492,
+          "year": 2023,
+          "score": 58.97
+        },
+        "life": {
+          "value": 83.309756097561,
+          "year": 2023,
+          "score": 97.15
+        },
+        "current_account": {
+          "value": 6.22027480553075,
+          "year": 2023,
+          "score": 61.32
+        },
+        "rd": {
+          "value": 3.50152,
+          "year": 2022,
+          "score": 55.92
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "SGP",
@@ -451,7 +829,7 @@
         "rule_of_law": 1.489,
         "corruption": 1.973
       },
-      "rank": 35,
+      "rank": 20,
       "gdp_ppp_2024_usd": 924612573514,
       "economic_values": {
         "gdp_ppp": 856451638819.689,
@@ -474,17 +852,77 @@
         "trade": 73.5,
         "population": 33.2
       },
-      "economic_score": 53.6,
+      "economic_score": 58.8,
       "criteria_scores": {
-        "manufacturing": 59.96,
-        "gdp_ppp": 50.25,
-        "gdp_nominal": 51.26,
-        "trade": 73.46,
-        "population": 33.21
+        "Scale": 44.91,
+        "Trade": 76.5,
+        "Production": 59.96,
+        "Technology": 27.74,
+        "Human": 96.44,
+        "Finance": 97.25,
+        "Stability": 0.0
       },
-      "criteria_coverage": 5,
-      "economic_rank": 35,
-      "wgi_rank": 8
+      "criteria_coverage": 11,
+      "economic_rank": 20,
+      "wgi_rank": 8,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 856451638819.689,
+          "year": 2023,
+          "score": 50.25
+        },
+        "gdp_nominal": {
+          "value": 511181761243.76,
+          "year": 2023,
+          "score": 51.26
+        },
+        "population": {
+          "value": 5917648.0,
+          "year": 2023,
+          "score": 33.21
+        },
+        "exports": {
+          "value": 476252000000,
+          "year": 2023,
+          "score": 76.79
+        },
+        "imports": {
+          "value": 423448000000,
+          "year": 2023,
+          "score": 69.71
+        },
+        "trade_ratio": {
+          "value": 176.00393210644555,
+          "year": 2023,
+          "score": 83.01
+        },
+        "manufacturing": {
+          "value": 85530549976.2803,
+          "year": 2023,
+          "score": 59.96
+        },
+        "life": {
+          "value": 83.0975609756098,
+          "year": 2023,
+          "score": 96.44
+        },
+        "current_account": {
+          "value": 16.3916456531586,
+          "year": 2023,
+          "score": 97.25
+        },
+        "debt": {
+          "value": 173.624161872218,
+          "year": 2023,
+          "score": 0
+        },
+        "rd": {
+          "value": 1.7898,
+          "year": 2022,
+          "score": 27.74
+        }
+      },
+      "group_coverage": 0.92
     },
     {
       "iso3": "AUS",
@@ -508,7 +946,7 @@
         "rule_of_law": 1.459,
         "corruption": 1.838
       },
-      "rank": 19,
+      "rank": 12,
       "gdp_ppp_2024_usd": 1961194326932,
       "economic_values": {
         "gdp_ppp": 1926784790365.08,
@@ -531,17 +969,65 @@
         "trade": 69.1,
         "population": 51.5
       },
-      "economic_score": 61.7,
+      "economic_score": 62.3,
       "criteria_scores": {
-        "manufacturing": 60.62,
-        "gdp_ppp": 61.08,
-        "gdp_nominal": 66.16,
-        "trade": 69.08,
-        "population": 51.51
+        "Scale": 59.58,
+        "Trade": 49.82,
+        "Production": 60.62,
+        "Human": 96.28,
+        "Finance": 37.82
       },
-      "criteria_coverage": 5,
-      "economic_rank": 19,
-      "wgi_rank": 9
+      "criteria_coverage": 9,
+      "economic_rank": 12,
+      "wgi_rank": 9,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 1926784790365.08,
+          "year": 2023,
+          "score": 61.08
+        },
+        "gdp_nominal": {
+          "value": 1734451264655.6,
+          "year": 2023,
+          "score": 66.16
+        },
+        "population": {
+          "value": 26659922.0,
+          "year": 2023,
+          "score": 51.51
+        },
+        "exports": {
+          "value": 371407000000,
+          "year": 2023,
+          "score": 73.84
+        },
+        "imports": {
+          "value": 287406000000,
+          "year": 2023,
+          "score": 63.88
+        },
+        "trade_ratio": {
+          "value": 37.98394416869456,
+          "year": 2023,
+          "score": 11.74
+        },
+        "manufacturing": {
+          "value": 91394419093.0016,
+          "year": 2023,
+          "score": 60.62
+        },
+        "life": {
+          "value": 83.0512195121951,
+          "year": 2023,
+          "score": 96.28
+        },
+        "current_account": {
+          "value": -0.433071259302466,
+          "year": 2023,
+          "score": 37.82
+        }
+      },
+      "group_coverage": 0.75
     },
     {
       "iso3": "NLD",
@@ -565,7 +1051,7 @@
         "rule_of_law": 1.673,
         "corruption": 1.874
       },
-      "rank": 18,
+      "rank": 10,
       "gdp_ppp_2024_usd": 1533375443144,
       "economic_values": {
         "gdp_ppp": 1437170091488.24,
@@ -588,17 +1074,71 @@
         "trade": 83.0,
         "population": 46.6
       },
-      "economic_score": 62.2,
+      "economic_score": 63.2,
       "criteria_scores": {
-        "manufacturing": 63.27,
-        "gdp_ppp": 57.16,
-        "gdp_nominal": 60.99,
-        "trade": 83.05,
-        "population": 46.65
+        "Scale": 54.93,
+        "Trade": 79.29,
+        "Production": 63.27,
+        "Technology": 34.09,
+        "Human": 92.28,
+        "Finance": 73.4
       },
-      "criteria_coverage": 5,
-      "economic_rank": 18,
-      "wgi_rank": 10
+      "criteria_coverage": 10,
+      "economic_rank": 10,
+      "wgi_rank": 10,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 1437170091488.24,
+          "year": 2023,
+          "score": 57.16
+        },
+        "gdp_nominal": {
+          "value": 1135475867551.0,
+          "year": 2023,
+          "score": 60.99
+        },
+        "population": {
+          "value": 17877117.0,
+          "year": 2023,
+          "score": 46.65
+        },
+        "exports": {
+          "value": 935047000000,
+          "year": 2023,
+          "score": 84.78
+        },
+        "imports": {
+          "value": 843567000000,
+          "year": 2023,
+          "score": 80.08
+        },
+        "trade_ratio": {
+          "value": 156.64040521055932,
+          "year": 2023,
+          "score": 73.01
+        },
+        "manufacturing": {
+          "value": 118901704617.649,
+          "year": 2023,
+          "score": 63.27
+        },
+        "life": {
+          "value": 81.8634146341464,
+          "year": 2023,
+          "score": 92.28
+        },
+        "current_account": {
+          "value": 9.6405610263247,
+          "year": 2023,
+          "score": 73.4
+        },
+        "rd": {
+          "value": 2.17529,
+          "year": 2022,
+          "score": 34.09
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "ISL",
@@ -622,7 +1162,7 @@
         "rule_of_law": 1.611,
         "corruption": 1.824
       },
-      "rank": 78,
+      "rank": 70,
       "gdp_ppp_2024_usd": 32296993855,
       "economic_values": {
         "gdp_ppp": 31723299258.7663,
@@ -645,17 +1185,77 @@
         "trade": 17.0,
         "population": 0.0
       },
-      "economic_score": 13.1,
+      "economic_score": 32.2,
       "criteria_scores": {
-        "manufacturing": 25.11,
-        "gdp_ppp": 6.25,
-        "gdp_nominal": 17.35,
-        "trade": 17.0,
-        "population": 0.0
+        "Scale": 7.87,
+        "Trade": 19.17,
+        "Production": 25.11,
+        "Technology": 40.39,
+        "Human": 94.27,
+        "Finance": 34.46,
+        "Stability": 60.38
       },
-      "criteria_coverage": 5,
-      "economic_rank": 78,
-      "wgi_rank": 11
+      "criteria_coverage": 11,
+      "economic_rank": 70,
+      "wgi_rank": 11,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 31723299258.7663,
+          "year": 2023,
+          "score": 6.25
+        },
+        "gdp_nominal": {
+          "value": 31701996433.7807,
+          "year": 2023,
+          "score": 17.35
+        },
+        "population": {
+          "value": 385663.0,
+          "year": 2023,
+          "score": 0
+        },
+        "exports": {
+          "value": 6789000000,
+          "year": 2023,
+          "score": 26.43
+        },
+        "imports": {
+          "value": 9460000000,
+          "year": 2023,
+          "score": 12.5
+        },
+        "trade_ratio": {
+          "value": 51.25544706290343,
+          "year": 2023,
+          "score": 18.59
+        },
+        "manufacturing": {
+          "value": 2682892713.84046,
+          "year": 2023,
+          "score": 25.11
+        },
+        "life": {
+          "value": 82.4560975609756,
+          "year": 2023,
+          "score": 94.27
+        },
+        "current_account": {
+          "value": -1.38564800497475,
+          "year": 2023,
+          "score": 34.46
+        },
+        "debt": {
+          "value": 80.0942484071315,
+          "year": 2023,
+          "score": 60.38
+        },
+        "rd": {
+          "value": 2.55812,
+          "year": 2022,
+          "score": 40.39
+        }
+      },
+      "group_coverage": 0.92
     },
     {
       "iso3": "JPN",
@@ -679,7 +1279,7 @@
         "rule_of_law": 1.542,
         "corruption": 1.455
       },
-      "rank": 5,
+      "rank": 4,
       "gdp_ppp_2024_usd": 6714043512607,
       "economic_values": {
         "gdp_ppp": 6565294640128.01,
@@ -702,17 +1302,71 @@
         "trade": 80.7,
         "population": 70.2
       },
-      "economic_score": 77.8,
+      "economic_score": 71.8,
       "criteria_scores": {
-        "manufacturing": 83.12,
-        "gdp_ppp": 77.45,
-        "gdp_nominal": 77.47,
-        "trade": 80.69,
-        "population": 70.25
+        "Scale": 75.06,
+        "Trade": 56.84,
+        "Production": 83.12,
+        "Technology": 51.92,
+        "Human": 99.61,
+        "Finance": 52.11
       },
-      "criteria_coverage": 5,
-      "economic_rank": 5,
-      "wgi_rank": 12
+      "criteria_coverage": 10,
+      "economic_rank": 4,
+      "wgi_rank": 12,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 6565294640128.01,
+          "year": 2023,
+          "score": 77.45
+        },
+        "gdp_nominal": {
+          "value": 4384854269961.93,
+          "year": 2023,
+          "score": 77.47
+        },
+        "population": {
+          "value": 124516650.0,
+          "year": 2023,
+          "score": 70.25
+        },
+        "exports": {
+          "value": 717256000000,
+          "year": 2023,
+          "score": 81.64
+        },
+        "imports": {
+          "value": 787199000000,
+          "year": 2023,
+          "score": 79.04
+        },
+        "trade_ratio": {
+          "value": 34.31026226586687,
+          "year": 2023,
+          "score": 9.84
+        },
+        "manufacturing": {
+          "value": 854533133748.176,
+          "year": 2023,
+          "score": 83.12
+        },
+        "life": {
+          "value": 84.0412195121951,
+          "year": 2023,
+          "score": 99.61
+        },
+        "current_account": {
+          "value": 3.61127531871254,
+          "year": 2023,
+          "score": 52.11
+        },
+        "rd": {
+          "value": 3.25871,
+          "year": 2022,
+          "score": 51.92
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "IRL",
@@ -736,7 +1390,7 @@
         "rule_of_law": 1.549,
         "corruption": 1.51
       },
-      "rank": 38,
+      "rank": 32,
       "gdp_ppp_2024_usd": 759615017802,
       "economic_values": {
         "gdp_ppp": 708773959826.188,
@@ -759,17 +1413,71 @@
         "trade": 60.6,
         "population": 31.9
       },
-      "economic_score": 51.9,
+      "economic_score": 54.1,
       "criteria_scores": {
-        "manufacturing": 66.82,
-        "gdp_ppp": 47.73,
-        "gdp_nominal": 52.53,
-        "trade": 60.56,
-        "population": 31.89
+        "Scale": 44.05,
+        "Trade": 48.68,
+        "Production": 66.82,
+        "Technology": 23.51,
+        "Human": 95.46,
+        "Finance": 67.21
       },
-      "criteria_coverage": 5,
-      "economic_rank": 38,
-      "wgi_rank": 13
+      "criteria_coverage": 10,
+      "economic_rank": 32,
+      "wgi_rank": 13,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 708773959826.188,
+          "year": 2023,
+          "score": 47.73
+        },
+        "gdp_nominal": {
+          "value": 567372737459.116,
+          "year": 2023,
+          "score": 52.53
+        },
+        "population": {
+          "value": 5311538.0,
+          "year": 2023,
+          "score": 31.89
+        },
+        "exports": {
+          "value": 208320000000,
+          "year": 2023,
+          "score": 66.99
+        },
+        "imports": {
+          "value": 151097000000,
+          "year": 2023,
+          "score": 54.2
+        },
+        "trade_ratio": {
+          "value": 63.3475978436308,
+          "year": 2023,
+          "score": 24.84
+        },
+        "manufacturing": {
+          "value": 169102906085.256,
+          "year": 2023,
+          "score": 66.82
+        },
+        "life": {
+          "value": 82.8073170731707,
+          "year": 2023,
+          "score": 95.46
+        },
+        "current_account": {
+          "value": 7.88616983666685,
+          "year": 2023,
+          "score": 67.21
+        },
+        "rd": {
+          "value": 1.53279,
+          "year": 2022,
+          "score": 23.51
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "CAN",
@@ -793,7 +1501,7 @@
         "rule_of_law": 1.477,
         "corruption": 1.595
       },
-      "rank": 14,
+      "rank": 21,
       "gdp_ppp_2024_usd": 2701978839989,
       "economic_values": {
         "gdp_ppp": 2601676541838.53,
@@ -814,16 +1522,71 @@
         "trade": 76.8,
         "population": 56.5
       },
-      "economic_score": 66.8,
+      "economic_score": 58.1,
       "criteria_scores": {
-        "gdp_ppp": 65.09,
-        "gdp_nominal": 69.04,
-        "trade": 76.8,
-        "population": 56.46
+        "Scale": 63.53,
+        "Trade": 57.36,
+        "Technology": 27.98,
+        "Human": 91.48,
+        "Finance": 36.9,
+        "Stability": 73.06
       },
-      "criteria_coverage": 4,
-      "economic_rank": 14,
-      "wgi_rank": 14
+      "criteria_coverage": 10,
+      "economic_rank": 21,
+      "wgi_rank": 14,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 2601676541838.53,
+          "year": 2023,
+          "score": 65.09
+        },
+        "gdp_nominal": {
+          "value": 2196593836347.42,
+          "year": 2023,
+          "score": 69.04
+        },
+        "population": {
+          "value": 40049088.0,
+          "year": 2023,
+          "score": 56.46
+        },
+        "exports": {
+          "value": 570079000000,
+          "year": 2023,
+          "score": 78.92
+        },
+        "imports": {
+          "value": 570873000000,
+          "year": 2023,
+          "score": 74.21
+        },
+        "trade_ratio": {
+          "value": 51.94187387401662,
+          "year": 2023,
+          "score": 18.95
+        },
+        "life": {
+          "value": 81.6263414634146,
+          "year": 2023,
+          "score": 91.48
+        },
+        "current_account": {
+          "value": -0.69374492964943,
+          "year": 2023,
+          "score": 36.9
+        },
+        "debt": {
+          "value": 60.4553957724957,
+          "year": 2023,
+          "score": 73.06
+        },
+        "rd": {
+          "value": 1.80455,
+          "year": 2022,
+          "score": 27.98
+        }
+      },
+      "group_coverage": 0.74
     },
     {
       "iso3": "EST",
@@ -847,7 +1610,7 @@
         "rule_of_law": 1.434,
         "corruption": 1.637
       },
-      "rank": 72,
+      "rank": 68,
       "gdp_ppp_2024_usd": 69160179531,
       "economic_values": {
         "gdp_ppp": 66935925247.8679,
@@ -870,17 +1633,71 @@
         "trade": 30.5,
         "population": 15.4
       },
-      "economic_score": 22.7,
+      "economic_score": 34.5,
       "criteria_scores": {
-        "manufacturing": 30.83,
-        "gdp_ppp": 16.22,
-        "gdp_nominal": 20.63,
-        "trade": 30.52,
-        "population": 15.42
+        "Scale": 17.42,
+        "Trade": 36.6,
+        "Production": 30.83,
+        "Technology": 27.38,
+        "Human": 81.94,
+        "Finance": 33.99
       },
-      "criteria_coverage": 5,
-      "economic_rank": 72,
-      "wgi_rank": 15
+      "criteria_coverage": 10,
+      "economic_rank": 68,
+      "wgi_rank": 15,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 66935925247.8679,
+          "year": 2023,
+          "score": 16.22
+        },
+        "gdp_nominal": {
+          "value": 41470344395.1086,
+          "year": 2023,
+          "score": 20.63
+        },
+        "population": {
+          "value": 1370286.0,
+          "year": 2023,
+          "score": 15.42
+        },
+        "exports": {
+          "value": 19617000000,
+          "year": 2023,
+          "score": 39.0
+        },
+        "imports": {
+          "value": 22858000000,
+          "year": 2023,
+          "score": 25.78
+        },
+        "trade_ratio": {
+          "value": 102.42258804344509,
+          "year": 2023,
+          "score": 45.01
+        },
+        "manufacturing": {
+          "value": 4732644662.4295,
+          "year": 2023,
+          "score": 30.83
+        },
+        "life": {
+          "value": 78.7926829268293,
+          "year": 2023,
+          "score": 81.94
+        },
+        "current_account": {
+          "value": -1.51872623402899,
+          "year": 2023,
+          "score": 33.99
+        },
+        "rd": {
+          "value": 1.76783,
+          "year": 2022,
+          "score": 27.38
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "DEU",
@@ -904,7 +1721,7 @@
         "rule_of_law": 1.604,
         "corruption": 1.676
       },
-      "rank": 4,
+      "rank": 5,
       "gdp_ppp_2024_usd": 6176636770148,
       "economic_values": {
         "gdp_ppp": 6018523537416.52,
@@ -927,17 +1744,71 @@
         "trade": 91.2,
         "population": 65.4
       },
-      "economic_score": 78.8,
+      "economic_score": 71.8,
       "criteria_scores": {
-        "manufacturing": 83.24,
-        "gdp_ppp": 76.29,
-        "gdp_nominal": 77.95,
-        "trade": 91.18,
-        "population": 65.36
+        "Scale": 73.2,
+        "Trade": 69.43,
+        "Production": 83.24,
+        "Technology": 48.38,
+        "Human": 89.51,
+        "Finance": 58.79
       },
-      "criteria_coverage": 5,
-      "economic_rank": 4,
-      "wgi_rank": 16
+      "criteria_coverage": 10,
+      "economic_rank": 5,
+      "wgi_rank": 16,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 6018523537416.52,
+          "year": 2023,
+          "score": 76.29
+        },
+        "gdp_nominal": {
+          "value": 4562207532490.28,
+          "year": 2023,
+          "score": 77.95
+        },
+        "population": {
+          "value": 83287273.0,
+          "year": 2023,
+          "score": 65.36
+        },
+        "exports": {
+          "value": 1702278000000,
+          "year": 2023,
+          "score": 91.88
+        },
+        "imports": {
+          "value": 1467598000000,
+          "year": 2023,
+          "score": 88.42
+        },
+        "trade_ratio": {
+          "value": 69.48118816220804,
+          "year": 2023,
+          "score": 28.0
+        },
+        "manufacturing": {
+          "value": 864093661090.211,
+          "year": 2023,
+          "score": 83.24
+        },
+        "life": {
+          "value": 81.0414634146342,
+          "year": 2023,
+          "score": 89.51
+        },
+        "current_account": {
+          "value": 5.50327392607702,
+          "year": 2023,
+          "score": 58.79
+        },
+        "rd": {
+          "value": 3.0436,
+          "year": 2022,
+          "score": 48.38
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "AUT",
@@ -961,7 +1832,7 @@
         "rule_of_law": 1.651,
         "corruption": 1.302
       },
-      "rank": 37,
+      "rank": 25,
       "gdp_ppp_2024_usd": 695456204579,
       "economic_values": {
         "gdp_ppp": 678135494455.28,
@@ -984,17 +1855,71 @@
         "trade": 63.7,
         "population": 38.5
       },
-      "economic_score": 52.1,
+      "economic_score": 56.9,
       "criteria_scores": {
-        "manufacturing": 59.58,
-        "gdp_ppp": 47.14,
-        "gdp_nominal": 51.39,
-        "trade": 63.73,
-        "population": 38.48
+        "Scale": 45.67,
+        "Trade": 55.09,
+        "Production": 59.58,
+        "Technology": 50.43,
+        "Human": 92.04,
+        "Finance": 43.99
       },
-      "criteria_coverage": 5,
-      "economic_rank": 37,
-      "wgi_rank": 17
+      "criteria_coverage": 10,
+      "economic_rank": 25,
+      "wgi_rank": 17,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 678135494455.28,
+          "year": 2023,
+          "score": 47.14
+        },
+        "gdp_nominal": {
+          "value": 516670509628.876,
+          "year": 2023,
+          "score": 51.39
+        },
+        "population": {
+          "value": 9131761.0,
+          "year": 2023,
+          "score": 38.48
+        },
+        "exports": {
+          "value": 224056000000,
+          "year": 2023,
+          "score": 67.86
+        },
+        "imports": {
+          "value": 226251000000,
+          "year": 2023,
+          "score": 60.28
+        },
+        "trade_ratio": {
+          "value": 87.15554528619316,
+          "year": 2023,
+          "score": 37.13
+        },
+        "manufacturing": {
+          "value": 82364468844.6936,
+          "year": 2023,
+          "score": 59.58
+        },
+        "life": {
+          "value": 81.7926829268293,
+          "year": 2023,
+          "score": 92.04
+        },
+        "current_account": {
+          "value": 1.31277352992302,
+          "year": 2023,
+          "score": 43.99
+        },
+        "rd": {
+          "value": 3.16803,
+          "year": 2022,
+          "score": 50.43
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "GBR",
@@ -1018,7 +1943,7 @@
         "rule_of_law": 1.268,
         "corruption": 1.531
       },
-      "rank": 7,
+      "rank": 11,
       "gdp_ppp_2024_usd": 4353581177831,
       "economic_values": {
         "gdp_ppp": 4165470729171.24,
@@ -1041,17 +1966,77 @@
         "trade": 78.8,
         "population": 63.0
       },
-      "economic_score": 71.9,
+      "economic_score": 62.9,
       "criteria_scores": {
-        "manufacturing": 71.94,
-        "gdp_ppp": 71.37,
-        "gdp_nominal": 74.44,
-        "trade": 78.82,
-        "population": 62.99
+        "Scale": 69.6,
+        "Trade": 56.36,
+        "Production": 71.94,
+        "Technology": 42.63,
+        "Human": 90.17,
+        "Finance": 26.72,
+        "Stability": 24.2
       },
-      "criteria_coverage": 5,
-      "economic_rank": 7,
-      "wgi_rank": 18
+      "criteria_coverage": 11,
+      "economic_rank": 11,
+      "wgi_rank": 18,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 4165470729171.24,
+          "year": 2023,
+          "score": 71.37
+        },
+        "gdp_nominal": {
+          "value": 3420796653789.08,
+          "year": 2023,
+          "score": 74.44
+        },
+        "population": {
+          "value": 68526000.0,
+          "year": 2023,
+          "score": 62.99
+        },
+        "exports": {
+          "value": 525016000000,
+          "year": 2023,
+          "score": 77.94
+        },
+        "imports": {
+          "value": 791544000000,
+          "year": 2023,
+          "score": 79.13
+        },
+        "trade_ratio": {
+          "value": 38.486941296019424,
+          "year": 2023,
+          "score": 12.0
+        },
+        "manufacturing": {
+          "value": 281323871481.498,
+          "year": 2023,
+          "score": 71.94
+        },
+        "life": {
+          "value": 81.2380975609756,
+          "year": 2023,
+          "score": 90.17
+        },
+        "current_account": {
+          "value": -3.57676183842871,
+          "year": 2023,
+          "score": 26.72
+        },
+        "debt": {
+          "value": 136.142431919028,
+          "year": 2023,
+          "score": 24.2
+        },
+        "rd": {
+          "value": 2.6941,
+          "year": 2022,
+          "score": 42.63
+        }
+      },
+      "group_coverage": 0.92
     },
     {
       "iso3": "LTU",
@@ -1075,7 +2060,7 @@
         "rule_of_law": 1.371,
         "corruption": 1.02
       },
-      "rank": 65,
+      "rank": 60,
       "gdp_ppp_2024_usd": 160875274926,
       "economic_values": {
         "gdp_ppp": 151390159239.107,
@@ -1098,17 +2083,71 @@
         "trade": 41.3,
         "population": 24.4
       },
-      "economic_score": 32.3,
+      "economic_score": 38.3,
       "criteria_scores": {
-        "manufacturing": 40.18,
-        "gdp_ppp": 27.11,
-        "gdp_nominal": 28.69,
-        "trade": 41.31,
-        "population": 24.41
+        "Scale": 26.74,
+        "Trade": 45.43,
+        "Production": 40.18,
+        "Technology": 15.7,
+        "Human": 76.88,
+        "Finance": 43.21
       },
-      "criteria_coverage": 5,
-      "economic_rank": 65,
-      "wgi_rank": 19
+      "criteria_coverage": 10,
+      "economic_rank": 60,
+      "wgi_rank": 19,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 151390159239.107,
+          "year": 2023,
+          "score": 27.11
+        },
+        "gdp_nominal": {
+          "value": 80356613554.5602,
+          "year": 2023,
+          "score": 28.69
+        },
+        "population": {
+          "value": 2871585.0,
+          "year": 2023,
+          "score": 24.41
+        },
+        "exports": {
+          "value": 42981000000,
+          "year": 2023,
+          "score": 48.3
+        },
+        "imports": {
+          "value": 48489000000,
+          "year": 2023,
+          "score": 37.1
+        },
+        "trade_ratio": {
+          "value": 113.83008311804241,
+          "year": 2023,
+          "score": 50.9
+        },
+        "manufacturing": {
+          "value": 11990219166.5943,
+          "year": 2023,
+          "score": 40.18
+        },
+        "life": {
+          "value": 77.290243902439,
+          "year": 2023,
+          "score": 76.88
+        },
+        "current_account": {
+          "value": 1.09311288313578,
+          "year": 2023,
+          "score": 43.21
+        },
+        "rd": {
+          "value": 1.05877,
+          "year": 2022,
+          "score": 15.7
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "BEL",
@@ -1132,7 +2171,7 @@
         "rule_of_law": 1.266,
         "corruption": 1.364
       },
-      "rank": 29,
+      "rank": 16,
       "gdp_ppp_2024_usd": 880200003407,
       "economic_values": {
         "gdp_ppp": 855572977229.887,
@@ -1155,17 +2194,71 @@
         "trade": 76.8,
         "population": 41.6
       },
-      "economic_score": 56.4,
+      "economic_score": 61.8,
       "criteria_scores": {
-        "manufacturing": 59.02,
-        "gdp_ppp": 50.24,
-        "gdp_nominal": 54.2,
-        "trade": 76.83,
-        "population": 41.58
+        "Scale": 48.67,
+        "Trade": 78.67,
+        "Production": 59.02,
+        "Technology": 51.08,
+        "Human": 94.09,
+        "Finance": 40.63
       },
-      "criteria_coverage": 5,
-      "economic_rank": 29,
-      "wgi_rank": 20
+      "criteria_coverage": 10,
+      "economic_rank": 16,
+      "wgi_rank": 20,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 855572977229.887,
+          "year": 2023,
+          "score": 50.24
+        },
+        "gdp_nominal": {
+          "value": 650779364363.737,
+          "year": 2023,
+          "score": 54.2
+        },
+        "population": {
+          "value": 11779946.0,
+          "year": 2023,
+          "score": 41.58
+        },
+        "exports": {
+          "value": 578515000000,
+          "year": 2023,
+          "score": 79.09
+        },
+        "imports": {
+          "value": 564974000000,
+          "year": 2023,
+          "score": 74.05
+        },
+        "trade_ratio": {
+          "value": 175.71070359890436,
+          "year": 2023,
+          "score": 82.86
+        },
+        "manufacturing": {
+          "value": 77919028592.5504,
+          "year": 2023,
+          "score": 59.02
+        },
+        "life": {
+          "value": 82.4,
+          "year": 2023,
+          "score": 94.09
+        },
+        "current_account": {
+          "value": 0.361608010927723,
+          "year": 2023,
+          "score": 40.63
+        },
+        "rd": {
+          "value": 3.20749,
+          "year": 2022,
+          "score": 51.08
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "CZE",
@@ -1189,7 +2282,7 @@
         "rule_of_law": 1.17,
         "corruption": 0.782
       },
-      "rank": 40,
+      "rank": 34,
       "gdp_ppp_2024_usd": 628403287253,
       "economic_values": {
         "gdp_ppp": 609064222115.211,
@@ -1212,17 +2305,71 @@
         "trade": 64.8,
         "population": 40.6
       },
-      "economic_score": 51.1,
+      "economic_score": 53.2,
       "criteria_scores": {
-        "manufacturing": 58.01,
-        "gdp_ppp": 45.7,
-        "gdp_nominal": 46.47,
-        "trade": 64.84,
-        "population": 40.59
+        "Scale": 44.25,
+        "Trade": 65.04,
+        "Production": 58.01,
+        "Technology": 29.4,
+        "Human": 85.42,
+        "Finance": 38.91
       },
-      "criteria_coverage": 5,
-      "economic_rank": 40,
-      "wgi_rank": 21
+      "criteria_coverage": 10,
+      "economic_rank": 34,
+      "wgi_rank": 21,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 609064222115.211,
+          "year": 2023,
+          "score": 45.7
+        },
+        "gdp_nominal": {
+          "value": 345059295659.911,
+          "year": 2023,
+          "score": 46.47
+        },
+        "population": {
+          "value": 10864042.0,
+          "year": 2023,
+          "score": 40.59
+        },
+        "exports": {
+          "value": 255549000000,
+          "year": 2023,
+          "score": 69.41
+        },
+        "imports": {
+          "value": 231908000000,
+          "year": 2023,
+          "score": 60.65
+        },
+        "trade_ratio": {
+          "value": 141.26760418604562,
+          "year": 2023,
+          "score": 65.07
+        },
+        "manufacturing": {
+          "value": 70506177335.1304,
+          "year": 2023,
+          "score": 58.01
+        },
+        "life": {
+          "value": 79.8268292682927,
+          "year": 2023,
+          "score": 85.42
+        },
+        "current_account": {
+          "value": -0.125406557037842,
+          "year": 2023,
+          "score": 38.91
+        },
+        "rd": {
+          "value": 1.89089,
+          "year": 2022,
+          "score": 29.4
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "KOR",
@@ -1246,7 +2393,7 @@
         "rule_of_law": 1.195,
         "corruption": 0.924
       },
-      "rank": 13,
+      "rank": 2,
       "gdp_ppp_2024_usd": 3159472343387,
       "economic_values": {
         "gdp_ppp": 2969845527350.41,
@@ -1269,17 +2416,77 @@
         "trade": 78.4,
         "population": 59.6
       },
-      "economic_score": 69.8,
+      "economic_score": 72.3,
       "criteria_scores": {
-        "manufacturing": 77.1,
-        "gdp_ppp": 66.86,
-        "gdp_nominal": 66.91,
-        "trade": 78.36,
-        "population": 59.56
+        "Scale": 64.44,
+        "Trade": 61.31,
+        "Production": 77.1,
+        "Technology": 78.08,
+        "Human": 97.55,
+        "Finance": 45.58,
+        "Stability": 80.75
       },
-      "criteria_coverage": 5,
-      "economic_rank": 13,
-      "wgi_rank": 22
+      "criteria_coverage": 11,
+      "economic_rank": 2,
+      "wgi_rank": 22,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 2969845527350.41,
+          "year": 2023,
+          "score": 66.86
+        },
+        "gdp_nominal": {
+          "value": 1844800934391.54,
+          "year": 2023,
+          "score": 66.91
+        },
+        "population": {
+          "value": 51712619.0,
+          "year": 2023,
+          "score": 59.56
+        },
+        "exports": {
+          "value": 632226000000,
+          "year": 2023,
+          "score": 80.14
+        },
+        "imports": {
+          "value": 642572000000,
+          "year": 2023,
+          "score": 75.99
+        },
+        "trade_ratio": {
+          "value": 69.10219830414707,
+          "year": 2023,
+          "score": 27.81
+        },
+        "manufacturing": {
+          "value": 469596698993.806,
+          "year": 2023,
+          "score": 77.1
+        },
+        "life": {
+          "value": 83.4292682926829,
+          "year": 2023,
+          "score": 97.55
+        },
+        "current_account": {
+          "value": 1.76334472698699,
+          "year": 2023,
+          "score": 45.58
+        },
+        "debt": {
+          "value": 48.5543799702909,
+          "year": 2023,
+          "score": 80.75
+        },
+        "rd": {
+          "value": 4.84753,
+          "year": 2022,
+          "score": 78.08
+        }
+      },
+      "group_coverage": 0.92
     },
     {
       "iso3": "URY",
@@ -1303,7 +2510,7 @@
         "rule_of_law": 0.939,
         "corruption": 1.556
       },
-      "rank": 69,
+      "rank": 71,
       "gdp_ppp_2024_usd": 123938232024,
       "economic_values": {
         "gdp_ppp": 117043563303.118,
@@ -1326,17 +2533,77 @@
         "trade": 21.1,
         "population": 26.4
       },
-      "economic_score": 27.1,
+      "economic_score": 32.0,
       "criteria_scores": {
-        "manufacturing": 35.92,
-        "gdp_ppp": 23.68,
-        "gdp_nominal": 28.52,
-        "trade": 21.08,
-        "population": 26.42
+        "Scale": 26.21,
+        "Trade": 17.67,
+        "Production": 35.92,
+        "Technology": 8.42,
+        "Human": 79.73,
+        "Finance": 28.92,
+        "Stability": 72.45
       },
-      "criteria_coverage": 5,
-      "economic_rank": 69,
-      "wgi_rank": 23
+      "criteria_coverage": 11,
+      "economic_rank": 71,
+      "wgi_rank": 23,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 117043563303.118,
+          "year": 2023,
+          "score": 23.68
+        },
+        "gdp_nominal": {
+          "value": 79208725899.5531,
+          "year": 2023,
+          "score": 28.52
+        },
+        "population": {
+          "value": 3388081.0,
+          "year": 2023,
+          "score": 26.42
+        },
+        "exports": {
+          "value": 9220000000,
+          "year": 2023,
+          "score": 30.06
+        },
+        "imports": {
+          "value": 12486000000,
+          "year": 2023,
+          "score": 16.68
+        },
+        "trade_ratio": {
+          "value": 27.40354645714919,
+          "year": 2023,
+          "score": 6.28
+        },
+        "manufacturing": {
+          "value": 7849852914.11992,
+          "year": 2023,
+          "score": 35.92
+        },
+        "life": {
+          "value": 78.138,
+          "year": 2023,
+          "score": 79.73
+        },
+        "current_account": {
+          "value": -2.95412894360151,
+          "year": 2023,
+          "score": 28.92
+        },
+        "debt": {
+          "value": 61.4088137546665,
+          "year": 2023,
+          "score": 72.45
+        },
+        "rd": {
+          "value": 0.61642,
+          "year": 2022,
+          "score": 8.42
+        }
+      },
+      "group_coverage": 0.92
     },
     {
       "iso3": "LVA",
@@ -1360,7 +2627,7 @@
         "rule_of_law": 1.073,
         "corruption": 0.77
       },
-      "rank": 70,
+      "rank": 72,
       "gdp_ppp_2024_usd": 81873163245,
       "economic_values": {
         "gdp_ppp": 80592320917.1387,
@@ -1383,17 +2650,71 @@
         "trade": 32.6,
         "population": 19.3
       },
-      "economic_score": 24.4,
+      "economic_score": 30.7,
       "criteria_scores": {
-        "manufacturing": 30.66,
-        "gdp_ppp": 18.7,
-        "gdp_nominal": 21.0,
-        "trade": 32.59,
-        "population": 19.29
+        "Scale": 19.66,
+        "Trade": 40.09,
+        "Production": 30.66,
+        "Technology": 11.65,
+        "Human": 70.6,
+        "Finance": 19.55
       },
-      "criteria_coverage": 5,
-      "economic_rank": 70,
-      "wgi_rank": 24
+      "criteria_coverage": 10,
+      "economic_rank": 72,
+      "wgi_rank": 24,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 80592320917.1387,
+          "year": 2023,
+          "score": 18.7
+        },
+        "gdp_nominal": {
+          "value": 42779550936.838,
+          "year": 2023,
+          "score": 21.0
+        },
+        "population": {
+          "value": 1883710.0,
+          "year": 2023,
+          "score": 19.29
+        },
+        "exports": {
+          "value": 22596000000,
+          "year": 2023,
+          "score": 40.68
+        },
+        "imports": {
+          "value": 26617000000,
+          "year": 2023,
+          "score": 28.07
+        },
+        "trade_ratio": {
+          "value": 115.03860821882093,
+          "year": 2023,
+          "score": 51.53
+        },
+        "manufacturing": {
+          "value": 4655164196.39224,
+          "year": 2023,
+          "score": 30.66
+        },
+        "life": {
+          "value": 75.4268292682927,
+          "year": 2023,
+          "score": 70.6
+        },
+        "current_account": {
+          "value": -5.60465309312321,
+          "year": 2023,
+          "score": 19.55
+        },
+        "rd": {
+          "value": 0.81244,
+          "year": 2022,
+          "score": 11.65
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "FRA",
@@ -1417,7 +2738,7 @@
         "rule_of_law": 0.97,
         "corruption": 1.242
       },
-      "rank": 6,
+      "rank": 8,
       "gdp_ppp_2024_usd": 4286160804064,
       "economic_values": {
         "gdp_ppp": 4165720740902.3,
@@ -1440,17 +2761,71 @@
         "trade": 80.1,
         "population": 63.0
       },
-      "economic_score": 72.0,
+      "economic_score": 64.0,
       "criteria_scores": {
-        "manufacturing": 72.54,
-        "gdp_ppp": 71.37,
-        "gdp_nominal": 73.07,
-        "trade": 80.07,
-        "population": 62.96
+        "Scale": 69.13,
+        "Trade": 58.66,
+        "Production": 72.54,
+        "Technology": 34.83,
+        "Human": 95.54,
+        "Finance": 36.06
       },
-      "criteria_coverage": 5,
-      "economic_rank": 6,
-      "wgi_rank": 25
+      "criteria_coverage": 10,
+      "economic_rank": 8,
+      "wgi_rank": 25,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 4165720740902.3,
+          "year": 2023,
+          "score": 71.37
+        },
+        "gdp_nominal": {
+          "value": 3056250648138.29,
+          "year": 2023,
+          "score": 73.07
+        },
+        "population": {
+          "value": 68372286.0,
+          "year": 2023,
+          "score": 62.96
+        },
+        "exports": {
+          "value": 651122000000,
+          "year": 2023,
+          "score": 80.49
+        },
+        "imports": {
+          "value": 788177000000,
+          "year": 2023,
+          "score": 79.06
+        },
+        "trade_ratio": {
+          "value": 47.09361782472739,
+          "year": 2023,
+          "score": 16.44
+        },
+        "manufacturing": {
+          "value": 298556108971.574,
+          "year": 2023,
+          "score": 72.54
+        },
+        "life": {
+          "value": 82.8317073170732,
+          "year": 2023,
+          "score": 95.54
+        },
+        "current_account": {
+          "value": -0.932618115934767,
+          "year": 2023,
+          "score": 36.06
+        },
+        "rd": {
+          "value": 2.22057,
+          "year": 2022,
+          "score": 34.83
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "PRT",
@@ -1474,7 +2849,7 @@
         "rule_of_law": 1.046,
         "corruption": 0.772
       },
-      "rank": 49,
+      "rank": 40,
       "gdp_ppp_2024_usd": 561605132240,
       "economic_values": {
         "gdp_ppp": 526796742406.973,
@@ -1497,17 +2872,71 @@
         "trade": 52.1,
         "population": 40.3
       },
-      "economic_score": 46.3,
+      "economic_score": 48.7,
       "criteria_scores": {
-        "manufacturing": 51.05,
-        "gdp_ppp": 43.76,
-        "gdp_nominal": 44.44,
-        "trade": 52.12,
-        "population": 40.27
+        "Scale": 42.82,
+        "Trade": 44.36,
+        "Production": 51.05,
+        "Technology": 26.1,
+        "Human": 93.85,
+        "Finance": 41.45
       },
-      "criteria_coverage": 5,
-      "economic_rank": 49,
-      "wgi_rank": 26
+      "criteria_coverage": 10,
+      "economic_rank": 40,
+      "wgi_rank": 26,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 526796742406.973,
+          "year": 2023,
+          "score": 43.76
+        },
+        "gdp_nominal": {
+          "value": 292323800948.839,
+          "year": 2023,
+          "score": 44.44
+        },
+        "population": {
+          "value": 10578174.0,
+          "year": 2023,
+          "score": 40.27
+        },
+        "exports": {
+          "value": 83621000000,
+          "year": 2023,
+          "score": 56.18
+        },
+        "imports": {
+          "value": 113683000000,
+          "year": 2023,
+          "score": 49.92
+        },
+        "trade_ratio": {
+          "value": 67.4950172923248,
+          "year": 2023,
+          "score": 26.98
+        },
+        "manufacturing": {
+          "value": 35315580633.2594,
+          "year": 2023,
+          "score": 51.05
+        },
+        "life": {
+          "value": 82.3292682926829,
+          "year": 2023,
+          "score": 93.85
+        },
+        "current_account": {
+          "value": 0.593927051268713,
+          "year": 2023,
+          "score": 41.45
+        },
+        "rd": {
+          "value": 1.69051,
+          "year": 2022,
+          "score": 26.1
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "SVN",
@@ -1531,7 +2960,7 @@
         "rule_of_law": 0.922,
         "corruption": 0.627
       },
-      "rank": 66,
+      "rank": 44,
       "gdp_ppp_2024_usd": 122475674025,
       "economic_values": {
         "gdp_ppp": 119065338141.8,
@@ -1554,17 +2983,71 @@
         "trade": 47.8,
         "population": 20.7
       },
-      "economic_score": 32.1,
+      "economic_score": 46.7,
       "criteria_scores": {
-        "manufacturing": 41.39,
-        "gdp_ppp": 23.91,
-        "gdp_nominal": 26.88,
-        "trade": 47.76,
-        "population": 20.73
+        "Scale": 23.84,
+        "Trade": 65.85,
+        "Production": 41.39,
+        "Technology": 32.86,
+        "Human": 92.5,
+        "Finance": 55.12
       },
-      "criteria_coverage": 5,
-      "economic_rank": 66,
-      "wgi_rank": 27
+      "criteria_coverage": 10,
+      "economic_rank": 44,
+      "wgi_rank": 27,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 119065338141.8,
+          "year": 2023,
+          "score": 23.91
+        },
+        "gdp_nominal": {
+          "value": 69255264238.3855,
+          "year": 2023,
+          "score": 26.88
+        },
+        "population": {
+          "value": 2120461.0,
+          "year": 2023,
+          "score": 20.73
+        },
+        "exports": {
+          "value": 73045000000,
+          "year": 2023,
+          "score": 54.58
+        },
+        "imports": {
+          "value": 71634000000,
+          "year": 2023,
+          "score": 42.97
+        },
+        "trade_ratio": {
+          "value": 208.9068630248761,
+          "year": 2023,
+          "score": 100
+        },
+        "manufacturing": {
+          "value": 13518516682.6924,
+          "year": 2023,
+          "score": 41.39
+        },
+        "life": {
+          "value": 81.9292682926829,
+          "year": 2023,
+          "score": 92.5
+        },
+        "current_account": {
+          "value": 4.46558757096218,
+          "year": 2023,
+          "score": 55.12
+        },
+        "rd": {
+          "value": 2.101,
+          "year": 2022,
+          "score": 32.86
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "CHL",
@@ -1588,7 +3071,7 @@
         "rule_of_law": 0.68,
         "corruption": 1.099
       },
-      "rank": 42,
+      "rank": 49,
       "gdp_ppp_2024_usd": 712932938839,
       "economic_values": {
         "gdp_ppp": 652152910210.552,
@@ -1611,17 +3094,71 @@
         "trade": 50.7,
         "population": 47.8
       },
-      "economic_score": 48.3,
+      "economic_score": 44.2,
       "criteria_scores": {
-        "manufacturing": 50.12,
-        "gdp_ppp": 46.61,
-        "gdp_nominal": 46.13,
-        "trade": 50.69,
-        "population": 47.8
+        "Scale": 46.85,
+        "Trade": 40.85,
+        "Production": 50.12,
+        "Technology": 4.73,
+        "Human": 89.93,
+        "Finance": 28.39
       },
-      "criteria_coverage": 5,
-      "economic_rank": 42,
-      "wgi_rank": 28
+      "criteria_coverage": 10,
+      "economic_rank": 49,
+      "wgi_rank": 28,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 652152910210.552,
+          "year": 2023,
+          "score": 46.61
+        },
+        "gdp_nominal": {
+          "value": 335802745366.38,
+          "year": 2023,
+          "score": 46.13
+        },
+        "population": {
+          "value": 19658835.0,
+          "year": 2023,
+          "score": 47.8
+        },
+        "exports": {
+          "value": 92972000000,
+          "year": 2023,
+          "score": 57.44
+        },
+        "imports": {
+          "value": 85250000000,
+          "year": 2023,
+          "score": 45.59
+        },
+        "trade_ratio": {
+          "value": 53.0734195771835,
+          "year": 2023,
+          "score": 19.53
+        },
+        "manufacturing": {
+          "value": 32171468724.643,
+          "year": 2023,
+          "score": 50.12
+        },
+        "life": {
+          "value": 81.167,
+          "year": 2023,
+          "score": 89.93
+        },
+        "current_account": {
+          "value": -3.10428872521174,
+          "year": 2023,
+          "score": 28.39
+        },
+        "rd": {
+          "value": 0.39221,
+          "year": 2022,
+          "score": 4.73
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "POL",
@@ -1645,7 +3182,7 @@
         "rule_of_law": 0.569,
         "corruption": 0.848
       },
-      "rank": 20,
+      "rank": 28,
       "gdp_ppp_2024_usd": 1874118068301,
       "economic_values": {
         "gdp_ppp": 1778349511630.98,
@@ -1668,17 +3205,71 @@
         "trade": 70.9,
         "population": 55.4
       },
-      "economic_score": 61.7,
+      "economic_score": 55.9,
       "criteria_scores": {
-        "manufacturing": 65.05,
-        "gdp_ppp": 60.01,
-        "gdp_nominal": 56.91,
-        "trade": 70.93,
-        "population": 55.39
+        "Scale": 57.44,
+        "Trade": 60.58,
+        "Production": 65.05,
+        "Technology": 22.01,
+        "Human": 80.14,
+        "Finance": 44.78
       },
-      "criteria_coverage": 5,
-      "economic_rank": 20,
-      "wgi_rank": 29
+      "criteria_coverage": 10,
+      "economic_rank": 28,
+      "wgi_rank": 29,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 1778349511630.98,
+          "year": 2023,
+          "score": 60.01
+        },
+        "gdp_nominal": {
+          "value": 812451193396.143,
+          "year": 2023,
+          "score": 56.91
+        },
+        "population": {
+          "value": 36687353.0,
+          "year": 2023,
+          "score": 55.39
+        },
+        "exports": {
+          "value": 381517000000,
+          "year": 2023,
+          "score": 74.16
+        },
+        "imports": {
+          "value": 370076000000,
+          "year": 2023,
+          "score": 67.68
+        },
+        "trade_ratio": {
+          "value": 92.50931084958489,
+          "year": 2023,
+          "score": 39.9
+        },
+        "manufacturing": {
+          "value": 141836650542.052,
+          "year": 2023,
+          "score": 65.05
+        },
+        "life": {
+          "value": 78.2585365853659,
+          "year": 2023,
+          "score": 80.14
+        },
+        "current_account": {
+          "value": 1.53683077845046,
+          "year": 2023,
+          "score": 44.78
+        },
+        "rd": {
+          "value": 1.44162,
+          "year": 2022,
+          "score": 22.01
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "ESP",
@@ -1702,7 +3293,7 @@
         "rule_of_law": 0.869,
         "corruption": 0.653
       },
-      "rank": 16,
+      "rank": 18,
       "gdp_ppp_2024_usd": 2836346104923,
       "economic_values": {
         "gdp_ppp": 2691365412053.06,
@@ -1725,17 +3316,77 @@
         "trade": 73.3,
         "population": 58.7
       },
-      "economic_score": 66.1,
+      "economic_score": 59.5,
       "criteria_scores": {
-        "manufacturing": 67.3,
-        "gdp_ppp": 65.54,
-        "gdp_nominal": 65.32,
-        "trade": 73.35,
-        "population": 58.75
+        "Scale": 63.2,
+        "Trade": 55.74,
+        "Production": 67.3,
+        "Technology": 21.4,
+        "Human": 99.25,
+        "Finance": 49.0,
+        "Stability": 42.76
       },
-      "criteria_coverage": 5,
-      "economic_rank": 16,
-      "wgi_rank": 30
+      "criteria_coverage": 11,
+      "economic_rank": 18,
+      "wgi_rank": 30,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 2691365412053.06,
+          "year": 2023,
+          "score": 65.54
+        },
+        "gdp_nominal": {
+          "value": 1619481980719.64,
+          "year": 2023,
+          "score": 65.32
+        },
+        "population": {
+          "value": 48352528.0,
+          "year": 2023,
+          "score": 58.75
+        },
+        "exports": {
+          "value": 422487000000,
+          "year": 2023,
+          "score": 75.37
+        },
+        "imports": {
+          "value": 469877000000,
+          "year": 2023,
+          "score": 71.28
+        },
+        "trade_ratio": {
+          "value": 55.10181716276122,
+          "year": 2023,
+          "score": 20.58
+        },
+        "manufacturing": {
+          "value": 177349680274.513,
+          "year": 2023,
+          "score": 67.3
+        },
+        "life": {
+          "value": 83.9341463414634,
+          "year": 2023,
+          "score": 99.25
+        },
+        "current_account": {
+          "value": 2.73246084042226,
+          "year": 2023,
+          "score": 49.0
+        },
+        "debt": {
+          "value": 107.392919205272,
+          "year": 2023,
+          "score": 42.76
+        },
+        "rd": {
+          "value": 1.40456,
+          "year": 2022,
+          "score": 21.4
+        }
+      },
+      "group_coverage": 0.92
     },
     {
       "iso3": "CYP",
@@ -1759,7 +3410,7 @@
         "rule_of_law": 0.739,
         "corruption": 0.535
       },
-      "rank": 74,
+      "rank": 78,
       "gdp_ppp_2024_usd": 61312827973,
       "economic_values": {
         "gdp_ppp": 57343530633.666,
@@ -1782,17 +3433,71 @@
         "trade": 19.4,
         "population": 15.2
       },
-      "economic_score": 17.5,
+      "economic_score": 26.0,
       "criteria_scores": {
-        "manufacturing": 20.09,
-        "gdp_ppp": 14.15,
-        "gdp_nominal": 18.58,
-        "trade": 19.36,
-        "population": 15.19
+        "Scale": 15.97,
+        "Trade": 20.64,
+        "Production": 20.09,
+        "Technology": 9.77,
+        "Human": 91.55,
+        "Finance": 5.08
       },
-      "criteria_coverage": 5,
-      "economic_rank": 74,
-      "wgi_rank": 31
+      "criteria_coverage": 10,
+      "economic_rank": 78,
+      "wgi_rank": 31,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 57343530633.666,
+          "year": 2023,
+          "score": 14.15
+        },
+        "gdp_nominal": {
+          "value": 35075440602.5202,
+          "year": 2023,
+          "score": 18.58
+        },
+        "population": {
+          "value": 1344976.0,
+          "year": 2023,
+          "score": 15.19
+        },
+        "exports": {
+          "value": 5061000000,
+          "year": 2023,
+          "score": 22.95
+        },
+        "imports": {
+          "value": 14146000000,
+          "year": 2023,
+          "score": 18.56
+        },
+        "trade_ratio": {
+          "value": 54.759112558717106,
+          "year": 2023,
+          "score": 20.4
+        },
+        "manufacturing": {
+          "value": 1628460835.40199,
+          "year": 2023,
+          "score": 20.09
+        },
+        "life": {
+          "value": 81.648,
+          "year": 2023,
+          "score": 91.55
+        },
+        "current_account": {
+          "value": -9.70177901040072,
+          "year": 2023,
+          "score": 5.08
+        },
+        "rd": {
+          "value": 0.6983,
+          "year": 2022,
+          "score": 9.77
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "ITA",
@@ -1816,7 +3521,7 @@
         "rule_of_law": 0.585,
         "corruption": 0.584
       },
-      "rank": 11,
+      "rank": 13,
       "gdp_ppp_2024_usd": 3672334968238,
       "economic_values": {
         "gdp_ppp": 3559677647109.66,
@@ -1839,17 +3544,71 @@
         "trade": 78.8,
         "population": 61.2
       },
-      "economic_score": 70.7,
+      "economic_score": 62.0,
       "criteria_scores": {
-        "manufacturing": 74.38,
-        "gdp_ppp": 69.27,
-        "gdp_nominal": 69.69,
-        "trade": 78.82,
-        "population": 61.16
+        "Scale": 66.71,
+        "Trade": 59.45,
+        "Production": 74.38,
+        "Technology": 20.76,
+        "Human": 97.29,
+        "Finance": 40.24
       },
-      "criteria_coverage": 5,
-      "economic_rank": 11,
-      "wgi_rank": 32
+      "criteria_coverage": 10,
+      "economic_rank": 13,
+      "wgi_rank": 32,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 3559677647109.66,
+          "year": 2023,
+          "score": 69.27
+        },
+        "gdp_nominal": {
+          "value": 2316882296366.32,
+          "year": 2023,
+          "score": 69.69
+        },
+        "population": {
+          "value": 58984216.0,
+          "year": 2023,
+          "score": 61.16
+        },
+        "exports": {
+          "value": 676724000000,
+          "year": 2023,
+          "score": 80.95
+        },
+        "imports": {
+          "value": 639879000000,
+          "year": 2023,
+          "score": 75.93
+        },
+        "trade_ratio": {
+          "value": 56.82649490070744,
+          "year": 2023,
+          "score": 21.47
+        },
+        "manufacturing": {
+          "value": 358364212434.908,
+          "year": 2023,
+          "score": 74.38
+        },
+        "life": {
+          "value": 83.3512195121951,
+          "year": 2023,
+          "score": 97.29
+        },
+        "current_account": {
+          "value": 0.251900586596722,
+          "year": 2023,
+          "score": 40.24
+        },
+        "rd": {
+          "value": 1.36563,
+          "year": 2022,
+          "score": 20.76
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "USA",
@@ -1873,7 +3632,7 @@
         "rule_of_law": 0.791,
         "corruption": 0.865
       },
-      "rank": 2,
+      "rank": 3,
       "gdp_ppp_2024_usd": 29298012999999,
       "economic_values": {
         "gdp_ppp": 27811516999999.9,
@@ -1894,16 +3653,71 @@
         "trade": 98.1,
         "population": 82.3
       },
-      "economic_score": 94.3,
+      "economic_score": 71.9,
       "criteria_scores": {
-        "gdp_ppp": 96.72,
-        "gdp_nominal": 100.0,
-        "trade": 98.1,
-        "population": 82.35
+        "Scale": 93.02,
+        "Trade": 65.22,
+        "Technology": 55.58,
+        "Human": 80.57,
+        "Finance": 27.52,
+        "Stability": 38.02
       },
-      "criteria_coverage": 4,
-      "economic_rank": 2,
-      "wgi_rank": 33
+      "criteria_coverage": 10,
+      "economic_rank": 3,
+      "wgi_rank": 33,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 27811516999999.9,
+          "year": 2023,
+          "score": 96.72
+        },
+        "gdp_nominal": {
+          "value": 27811517000000.0,
+          "year": 2023,
+          "score": 100
+        },
+        "population": {
+          "value": 336755052.0,
+          "year": 2023,
+          "score": 82.35
+        },
+        "exports": {
+          "value": 2018059000000,
+          "year": 2023,
+          "score": 93.89
+        },
+        "imports": {
+          "value": 3168237000000,
+          "year": 2023,
+          "score": 100
+        },
+        "trade_ratio": {
+          "value": 18.64801549660164,
+          "year": 2023,
+          "score": 1.76
+        },
+        "life": {
+          "value": 78.3853658536585,
+          "year": 2023,
+          "score": 80.57
+        },
+        "current_account": {
+          "value": -3.3489507242629,
+          "year": 2023,
+          "score": 27.52
+        },
+        "debt": {
+          "value": 114.73985759209,
+          "year": 2023,
+          "score": 38.02
+        },
+        "rd": {
+          "value": 3.48097,
+          "year": 2022,
+          "score": 55.58
+        }
+      },
+      "group_coverage": 0.74
     },
     {
       "iso3": "MLT",
@@ -1927,7 +3741,7 @@
         "rule_of_law": 0.666,
         "corruption": 0.177
       },
-      "rank": 79,
+      "rank": 76,
       "gdp_ppp_2024_usd": 39855071468,
       "economic_values": {
         "gdp_ppp": 37089933820.0733,
@@ -1950,17 +3764,71 @@
         "trade": 12.6,
         "population": 4.4
       },
-      "economic_score": 11.3,
+      "economic_score": 26.4,
       "criteria_scores": {
-        "manufacturing": 17.98,
-        "gdp_ppp": 8.34,
-        "gdp_nominal": 13.24,
-        "trade": 12.59,
-        "population": 4.38
+        "Scale": 8.65,
+        "Trade": 16.13,
+        "Production": 17.98,
+        "Technology": 7.88,
+        "Human": 97.31,
+        "Finance": 62.45
       },
-      "criteria_coverage": 5,
-      "economic_rank": 79,
-      "wgi_rank": 34
+      "criteria_coverage": 10,
+      "economic_rank": 76,
+      "wgi_rank": 34,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 37089933820.0733,
+          "year": 2023,
+          "score": 8.34
+        },
+        "gdp_nominal": {
+          "value": 22625329775.6867,
+          "year": 2023,
+          "score": 13.24
+        },
+        "population": {
+          "value": 552747.0,
+          "year": 2023,
+          "score": 4.38
+        },
+        "exports": {
+          "value": 3467000000,
+          "year": 2023,
+          "score": 18.47
+        },
+        "imports": {
+          "value": 8402000000,
+          "year": 2023,
+          "score": 10.72
+        },
+        "trade_ratio": {
+          "value": 52.45890388194249,
+          "year": 2023,
+          "score": 19.21
+        },
+        "manufacturing": {
+          "value": 1320877755.29414,
+          "year": 2023,
+          "score": 17.98
+        },
+        "life": {
+          "value": 83.3560975609756,
+          "year": 2023,
+          "score": 97.31
+        },
+        "current_account": {
+          "value": 6.5390947528711,
+          "year": 2023,
+          "score": 62.45
+        },
+        "rd": {
+          "value": 0.58362,
+          "year": 2022,
+          "score": 7.88
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "ARE",
@@ -1984,7 +3852,7 @@
         "rule_of_law": 0.543,
         "corruption": 1.152
       },
-      "rank": 33,
+      "rank": 6,
       "gdp_ppp_2024_usd": 871702497011,
       "economic_values": {
         "gdp_ppp": 817937250430.128,
@@ -2007,17 +3875,65 @@
         "trade": 75.5,
         "population": 40.2
       },
-      "economic_score": 54.3,
+      "economic_score": 66.3,
       "criteria_scores": {
-        "manufacturing": 54.44,
-        "gdp_ppp": 49.64,
-        "gdp_nominal": 51.53,
-        "trade": 75.51,
-        "population": 40.16
+        "Scale": 47.11,
+        "Trade": 81.73,
+        "Production": 54.44,
+        "Human": 95.8,
+        "Finance": 88.55
       },
-      "criteria_coverage": 5,
-      "economic_rank": 33,
-      "wgi_rank": 35
+      "criteria_coverage": 9,
+      "economic_rank": 6,
+      "wgi_rank": 35,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 817937250430.128,
+          "year": 2023,
+          "score": 49.64
+        },
+        "gdp_nominal": {
+          "value": 522622268401.125,
+          "year": 2023,
+          "score": 51.53
+        },
+        "population": {
+          "value": 10483751.0,
+          "year": 2023,
+          "score": 40.16
+        },
+        "exports": {
+          "value": 570245000000,
+          "year": 2023,
+          "score": 78.92
+        },
+        "imports": {
+          "value": 470536000000,
+          "year": 2023,
+          "score": 71.3
+        },
+        "trade_ratio": {
+          "value": 199.14593444020184,
+          "year": 2023,
+          "score": 94.96
+        },
+        "manufacturing": {
+          "value": 49432722603.9888,
+          "year": 2023,
+          "score": 54.44
+        },
+        "life": {
+          "value": 82.909,
+          "year": 2023,
+          "score": 95.8
+        },
+        "current_account": {
+          "value": 13.929197214669,
+          "year": 2023,
+          "score": 88.55
+        }
+      },
+      "group_coverage": 0.75
     },
     {
       "iso3": "ISR",
@@ -2041,7 +3957,7 @@
         "rule_of_law": 0.677,
         "corruption": 0.957
       },
-      "rank": 43,
+      "rank": 14,
       "gdp_ppp_2024_usd": 572904642516,
       "economic_values": {
         "gdp_ppp": 544663843842.694,
@@ -2064,17 +3980,71 @@
         "trade": 48.7,
         "population": 39.4
       },
-      "economic_score": 48.0,
+      "economic_score": 61.9,
       "criteria_scores": {
-        "manufacturing": 56.21,
-        "gdp_ppp": 44.21,
-        "gdp_nominal": 51.31,
-        "trade": 48.75,
-        "population": 39.4
+        "Scale": 44.97,
+        "Trade": 35.78,
+        "Production": 56.21,
+        "Technology": 100.0,
+        "Human": 96.76,
+        "Finance": 47.8
       },
-      "criteria_coverage": 5,
-      "economic_rank": 43,
-      "wgi_rank": 36
+      "criteria_coverage": 10,
+      "economic_rank": 14,
+      "wgi_rank": 36,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 544663843842.694,
+          "year": 2023,
+          "score": 44.21
+        },
+        "gdp_nominal": {
+          "value": 513393395491.904,
+          "year": 2023,
+          "score": 51.31
+        },
+        "population": {
+          "value": 9849000.0,
+          "year": 2023,
+          "score": 39.4
+        },
+        "exports": {
+          "value": 63345000000,
+          "year": 2023,
+          "score": 52.89
+        },
+        "imports": {
+          "value": 91889000000,
+          "year": 2023,
+          "score": 46.72
+        },
+        "trade_ratio": {
+          "value": 30.23685177158614,
+          "year": 2023,
+          "score": 7.74
+        },
+        "manufacturing": {
+          "value": 58954709497.0667,
+          "year": 2023,
+          "score": 56.21
+        },
+        "life": {
+          "value": 83.1951219512195,
+          "year": 2023,
+          "score": 96.76
+        },
+        "current_account": {
+          "value": 2.39188897010142,
+          "year": 2023,
+          "score": 47.8
+        },
+        "rd": {
+          "value": 6.1786,
+          "year": 2022,
+          "score": 100
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "HRV",
@@ -2098,7 +4068,7 @@
         "rule_of_law": 0.421,
         "corruption": 0.128
       },
-      "rank": 64,
+      "rank": 59,
       "gdp_ppp_2024_usd": 191573331317,
       "economic_values": {
         "gdp_ppp": 184337164582.215,
@@ -2121,17 +4091,71 @@
         "trade": 37.2,
         "population": 28.0
       },
-      "economic_score": 32.6,
+      "economic_score": 38.7,
       "criteria_scores": {
-        "manufacturing": 38.81,
-        "gdp_ppp": 29.74,
-        "gdp_nominal": 29.47,
-        "trade": 37.22,
-        "population": 28.01
+        "Scale": 29.07,
+        "Trade": 36.9,
+        "Production": 38.81,
+        "Technology": 21.63,
+        "Human": 80.86,
+        "Finance": 41.97
       },
-      "criteria_coverage": 5,
-      "economic_rank": 64,
-      "wgi_rank": 37
+      "criteria_coverage": 10,
+      "economic_rank": 59,
+      "wgi_rank": 37,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 184337164582.215,
+          "year": 2023,
+          "score": 29.74
+        },
+        "gdp_nominal": {
+          "value": 85621337533.3348,
+          "year": 2023,
+          "score": 29.47
+        },
+        "population": {
+          "value": 3859686.0,
+          "year": 2023,
+          "score": 28.01
+        },
+        "exports": {
+          "value": 24960000000,
+          "year": 2023,
+          "score": 41.86
+        },
+        "imports": {
+          "value": 43451000000,
+          "year": 2023,
+          "score": 35.45
+        },
+        "trade_ratio": {
+          "value": 79.89947596107766,
+          "year": 2023,
+          "score": 33.38
+        },
+        "manufacturing": {
+          "value": 10466680313.7257,
+          "year": 2023,
+          "score": 38.81
+        },
+        "life": {
+          "value": 78.4731707317073,
+          "year": 2023,
+          "score": 80.86
+        },
+        "current_account": {
+          "value": 0.742770464300461,
+          "year": 2023,
+          "score": 41.97
+        },
+        "rd": {
+          "value": 1.41901,
+          "year": 2022,
+          "score": 21.63
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "SVK",
@@ -2155,7 +4179,7 @@
         "rule_of_law": 0.45,
         "corruption": 0.056
       },
-      "rank": 55,
+      "rank": 50,
       "gdp_ppp_2024_usd": 259427658332,
       "economic_values": {
         "gdp_ppp": 248895327471.854,
@@ -2178,17 +4202,71 @@
         "trade": 54.3,
         "population": 32.2
       },
-      "economic_score": 40.3,
+      "economic_score": 43.9,
       "criteria_scores": {
-        "manufacturing": 46.52,
-        "gdp_ppp": 33.75,
-        "gdp_nominal": 34.89,
-        "trade": 54.34,
-        "population": 32.15
+        "Scale": 33.6,
+        "Trade": 63.85,
+        "Production": 46.52,
+        "Technology": 14.37,
+        "Human": 79.67,
+        "Finance": 28.69
       },
-      "criteria_coverage": 5,
-      "economic_rank": 55,
-      "wgi_rank": 38
+      "criteria_coverage": 10,
+      "economic_rank": 50,
+      "wgi_rank": 38,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 248895327471.854,
+          "year": 2023,
+          "score": 33.75
+        },
+        "gdp_nominal": {
+          "value": 133578518423.544,
+          "year": 2023,
+          "score": 34.89
+        },
+        "population": {
+          "value": 5426740.0,
+          "year": 2023,
+          "score": 32.15
+        },
+        "exports": {
+          "value": 117494000000,
+          "year": 2023,
+          "score": 60.21
+        },
+        "imports": {
+          "value": 113524000000,
+          "year": 2023,
+          "score": 49.9
+        },
+        "trade_ratio": {
+          "value": 172.9454726152148,
+          "year": 2023,
+          "score": 81.43
+        },
+        "manufacturing": {
+          "value": 22503901146.2867,
+          "year": 2023,
+          "score": 46.52
+        },
+        "life": {
+          "value": 78.119512195122,
+          "year": 2023,
+          "score": 79.67
+        },
+        "current_account": {
+          "value": -3.01849841620298,
+          "year": 2023,
+          "score": 28.69
+        },
+        "rd": {
+          "value": 0.97763,
+          "year": 2022,
+          "score": 14.37
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "MYS",
@@ -2212,7 +4290,7 @@
         "rule_of_law": 0.408,
         "corruption": 0.564
       },
-      "rank": 24,
+      "rank": 33,
       "gdp_ppp_2024_usd": 1380903612305,
       "economic_values": {
         "gdp_ppp": 1282002684291.74,
@@ -2235,17 +4313,77 @@
         "trade": 67.3,
         "population": 54.9
       },
-      "economic_score": 57.3,
+      "economic_score": 53.3,
       "criteria_scores": {
-        "manufacturing": 60.7,
-        "gdp_ppp": 55.64,
-        "gdp_nominal": 48.27,
-        "trade": 67.25,
-        "population": 54.86
+        "Scale": 52.92,
+        "Trade": 67.11,
+        "Production": 60.7,
+        "Technology": 14.93,
+        "Human": 74.75,
+        "Finance": 43.25,
+        "Stability": 70.59
       },
-      "criteria_coverage": 5,
-      "economic_rank": 24,
-      "wgi_rank": 39
+      "criteria_coverage": 11,
+      "economic_rank": 33,
+      "wgi_rank": 39,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 1282002684291.74,
+          "year": 2023,
+          "score": 55.64
+        },
+        "gdp_nominal": {
+          "value": 399949418752.657,
+          "year": 2023,
+          "score": 48.27
+        },
+        "population": {
+          "value": 35126298.0,
+          "year": 2023,
+          "score": 54.86
+        },
+        "exports": {
+          "value": 312965000000,
+          "year": 2023,
+          "score": 71.81
+        },
+        "imports": {
+          "value": 265667000000,
+          "year": 2023,
+          "score": 62.7
+        },
+        "trade_ratio": {
+          "value": 144.67629476862592,
+          "year": 2023,
+          "score": 66.83
+        },
+        "manufacturing": {
+          "value": 92069291629.6743,
+          "year": 2023,
+          "score": 60.7
+        },
+        "life": {
+          "value": 76.657,
+          "year": 2023,
+          "score": 74.75
+        },
+        "current_account": {
+          "value": 1.10369256683842,
+          "year": 2023,
+          "score": 43.25
+        },
+        "debt": {
+          "value": 64.2816241956596,
+          "year": 2023,
+          "score": 70.59
+        },
+        "rd": {
+          "value": 1.01154,
+          "year": 2022,
+          "score": 14.93
+        }
+      },
+      "group_coverage": 0.92
     },
     {
       "iso3": "GRC",
@@ -2269,7 +4407,7 @@
         "rule_of_law": 0.285,
         "corruption": 0.25
       },
-      "rank": 54,
+      "rank": 48,
       "gdp_ppp_2024_usd": 459604712611,
       "economic_values": {
         "gdp_ppp": 443495290411.467,
@@ -2292,17 +4430,71 @@
         "trade": 47.8,
         "population": 40.1
       },
-      "economic_score": 43.5,
+      "economic_score": 44.3,
       "criteria_scores": {
-        "manufacturing": 46.17,
-        "gdp_ppp": 41.47,
-        "gdp_nominal": 42.19,
-        "trade": 47.79,
-        "population": 40.07
+        "Scale": 41.24,
+        "Trade": 40.19,
+        "Production": 46.17,
+        "Technology": 22.69,
+        "Human": 91.85,
+        "Finance": 15.41
       },
-      "criteria_coverage": 5,
-      "economic_rank": 54,
-      "wgi_rank": 40
+      "criteria_coverage": 10,
+      "economic_rank": 48,
+      "wgi_rank": 40,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 443495290411.467,
+          "year": 2023,
+          "score": 41.47
+        },
+        "gdp_nominal": {
+          "value": 242946187738.269,
+          "year": 2023,
+          "score": 42.19
+        },
+        "population": {
+          "value": 10407351.0,
+          "year": 2023,
+          "score": 40.07
+        },
+        "exports": {
+          "value": 55153000000,
+          "year": 2023,
+          "score": 51.25
+        },
+        "imports": {
+          "value": 89840000000,
+          "year": 2023,
+          "score": 46.38
+        },
+        "trade_ratio": {
+          "value": 59.68111759638064,
+          "year": 2023,
+          "score": 22.94
+        },
+        "manufacturing": {
+          "value": 21738590024.4631,
+          "year": 2023,
+          "score": 46.17
+        },
+        "life": {
+          "value": 81.7365853658537,
+          "year": 2023,
+          "score": 91.85
+        },
+        "current_account": {
+          "value": -6.77841375377555,
+          "year": 2023,
+          "score": 15.41
+        },
+        "rd": {
+          "value": 1.48318,
+          "year": 2022,
+          "score": 22.69
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "MNE",
@@ -2349,17 +4541,65 @@
         "trade": 0.0,
         "population": 5.8
       },
-      "economic_score": 1.2,
+      "economic_score": 14.8,
       "criteria_scores": {
-        "manufacturing": 0.0,
-        "gdp_ppp": 0.0,
-        "gdp_nominal": 0.0,
-        "trade": 0.0,
-        "population": 5.84
+        "Scale": 1.95,
+        "Trade": 8.3,
+        "Production": 0.0,
+        "Human": 77.88,
+        "Finance": 0.0
       },
-      "criteria_coverage": 5,
+      "criteria_coverage": 9,
       "economic_rank": 80,
-      "wgi_rank": 41
+      "wgi_rank": 41,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 19867425734.8315,
+          "year": 2023,
+          "score": 0
+        },
+        "gdp_nominal": {
+          "value": 7643318276.40347,
+          "year": 2023,
+          "score": 0
+        },
+        "population": {
+          "value": 623529.0,
+          "year": 2023,
+          "score": 5.84
+        },
+        "exports": {
+          "value": 729000000,
+          "year": 2023,
+          "score": 0
+        },
+        "imports": {
+          "value": 4122000000,
+          "year": 2023,
+          "score": 0
+        },
+        "trade_ratio": {
+          "value": 63.4671987293275,
+          "year": 2023,
+          "score": 24.9
+        },
+        "manufacturing": {
+          "value": 221305196.263925,
+          "year": 2023,
+          "score": 0
+        },
+        "life": {
+          "value": 77.5878048780488,
+          "year": 2023,
+          "score": 77.88
+        },
+        "current_account": {
+          "value": -11.1407770047138,
+          "year": 2023,
+          "score": 0
+        }
+      },
+      "group_coverage": 0.75
     },
     {
       "iso3": "ROU",
@@ -2383,7 +4623,7 @@
         "rule_of_law": 0.297,
         "corruption": -0.003
       },
-      "rank": 41,
+      "rank": 51,
       "gdp_ppp_2024_usd": 934999930675,
       "economic_values": {
         "gdp_ppp": 876458840208.491,
@@ -2406,17 +4646,71 @@
         "trade": 54.4,
         "population": 47.4
       },
-      "economic_score": 50.6,
+      "economic_score": 43.5,
       "criteria_scores": {
-        "manufacturing": 54.2,
-        "gdp_ppp": 50.56,
-        "gdp_nominal": 46.56,
-        "trade": 54.43,
-        "population": 47.43
+        "Scale": 48.18,
+        "Trade": 45.73,
+        "Production": 54.2,
+        "Technology": 5.92,
+        "Human": 73.9,
+        "Finance": 14.51
       },
-      "criteria_coverage": 5,
-      "economic_rank": 41,
-      "wgi_rank": 42
+      "criteria_coverage": 10,
+      "economic_rank": 51,
+      "wgi_rank": 42,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 876458840208.491,
+          "year": 2023,
+          "score": 50.56
+        },
+        "gdp_nominal": {
+          "value": 347757995758.914,
+          "year": 2023,
+          "score": 46.56
+        },
+        "population": {
+          "value": 19061062.0,
+          "year": 2023,
+          "score": 47.43
+        },
+        "exports": {
+          "value": 100607000000,
+          "year": 2023,
+          "score": 58.37
+        },
+        "imports": {
+          "value": 131930000000,
+          "year": 2023,
+          "score": 52.16
+        },
+        "trade_ratio": {
+          "value": 66.86747762406824,
+          "year": 2023,
+          "score": 26.65
+        },
+        "manufacturing": {
+          "value": 48253262794.3073,
+          "year": 2023,
+          "score": 54.2
+        },
+        "life": {
+          "value": 76.4048780487805,
+          "year": 2023,
+          "score": 73.9
+        },
+        "current_account": {
+          "value": -7.03377443891132,
+          "year": 2023,
+          "score": 14.51
+        },
+        "rd": {
+          "value": 0.46436,
+          "year": 2022,
+          "score": 5.92
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "HUN",
@@ -2440,7 +4734,7 @@
         "rule_of_law": 0.216,
         "corruption": 0.002
       },
-      "rank": 50,
+      "rank": 42,
       "gdp_ppp_2024_usd": 464144179174,
       "economic_values": {
         "gdp_ppp": 444849116289.335,
@@ -2463,17 +4757,77 @@
         "trade": 58.9,
         "population": 39.1
       },
-      "economic_score": 46.3,
+      "economic_score": 47.9,
       "criteria_scores": {
-        "manufacturing": 51.41,
-        "gdp_ppp": 41.51,
-        "gdp_nominal": 40.58,
-        "trade": 58.92,
-        "population": 39.08
+        "Scale": 40.39,
+        "Trade": 62.84,
+        "Production": 51.41,
+        "Technology": 21.23,
+        "Human": 74.45,
+        "Finance": 39.32,
+        "Stability": 58.91
       },
-      "criteria_coverage": 5,
-      "economic_rank": 50,
-      "wgi_rank": 43
+      "criteria_coverage": 11,
+      "economic_rank": 42,
+      "wgi_rank": 43,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 444849116289.335,
+          "year": 2023,
+          "score": 41.51
+        },
+        "gdp_nominal": {
+          "value": 213029511028.874,
+          "year": 2023,
+          "score": 40.58
+        },
+        "population": {
+          "value": 9592186.0,
+          "year": 2023,
+          "score": 39.08
+        },
+        "exports": {
+          "value": 164359000000,
+          "year": 2023,
+          "score": 64.19
+        },
+        "imports": {
+          "value": 155650000000,
+          "year": 2023,
+          "score": 54.65
+        },
+        "trade_ratio": {
+          "value": 150.21815449626882,
+          "year": 2023,
+          "score": 69.69
+        },
+        "manufacturing": {
+          "value": 36581211500.4272,
+          "year": 2023,
+          "score": 51.41
+        },
+        "life": {
+          "value": 76.5707317073171,
+          "year": 2023,
+          "score": 74.45
+        },
+        "current_account": {
+          "value": -0.00798002024458191,
+          "year": 2023,
+          "score": 39.32
+        },
+        "debt": {
+          "value": 82.3716217217806,
+          "year": 2023,
+          "score": 58.91
+        },
+        "rd": {
+          "value": 1.39476,
+          "year": 2022,
+          "score": 21.23
+        }
+      },
+      "group_coverage": 0.92
     },
     {
       "iso3": "SAU",
@@ -2497,7 +4851,7 @@
         "rule_of_law": 0.274,
         "corruption": 0.806
       },
-      "rank": 17,
+      "rank": 35,
       "gdp_ppp_2024_usd": 2539369804792,
       "economic_values": {
         "gdp_ppp": 2413917173181.58,
@@ -2520,17 +4874,71 @@
         "trade": 65.9,
         "population": 54.4
       },
-      "economic_score": 62.9,
+      "economic_score": 52.8,
       "criteria_scores": {
-        "manufacturing": 68.18,
-        "gdp_ppp": 64.09,
-        "gdp_nominal": 61.85,
-        "trade": 65.94,
-        "population": 54.36
+        "Scale": 60.1,
+        "Trade": 48.49,
+        "Production": 68.18,
+        "Technology": 5.09,
+        "Human": 81.73,
+        "Finance": 46.87
       },
-      "criteria_coverage": 5,
-      "economic_rank": 17,
-      "wgi_rank": 44
+      "criteria_coverage": 10,
+      "economic_rank": 35,
+      "wgi_rank": 44,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 2413917173181.58,
+          "year": 2023,
+          "score": 64.09
+        },
+        "gdp_nominal": {
+          "value": 1218584800000.0,
+          "year": 2023,
+          "score": 61.85
+        },
+        "population": {
+          "value": 33702731.0,
+          "year": 2023,
+          "score": 54.36
+        },
+        "exports": {
+          "value": 320018000000,
+          "year": 2023,
+          "score": 72.08
+        },
+        "imports": {
+          "value": 206940000000,
+          "year": 2023,
+          "score": 58.94
+        },
+        "trade_ratio": {
+          "value": 43.2434410801776,
+          "year": 2023,
+          "score": 14.46
+        },
+        "manufacturing": {
+          "value": 193653600000.0,
+          "year": 2023,
+          "score": 68.18
+        },
+        "life": {
+          "value": 78.732,
+          "year": 2023,
+          "score": 81.73
+        },
+        "current_account": {
+          "value": 2.12936729495784,
+          "year": 2023,
+          "score": 46.87
+        },
+        "rd": {
+          "value": 0.41439,
+          "year": 2022,
+          "score": 5.09
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "MKD",
@@ -2554,7 +4962,7 @@
         "rule_of_law": -0.142,
         "corruption": -0.298
       },
-      "rank": 76,
+      "rank": 75,
       "gdp_ppp_2024_usd": 49249522331,
       "economic_values": {
         "gdp_ppp": 46342710300.8617,
@@ -2577,17 +4985,71 @@
         "trade": 20.6,
         "population": 18.9
       },
-      "economic_score": 16.7,
+      "economic_score": 26.6,
       "criteria_scores": {
-        "manufacturing": 23.48,
-        "gdp_ppp": 11.31,
-        "gdp_nominal": 8.9,
-        "trade": 20.65,
-        "population": 18.92
+        "Scale": 13.04,
+        "Trade": 35.54,
+        "Production": 23.48,
+        "Technology": 4.42,
+        "Human": 70.23,
+        "Finance": 40.47
       },
-      "criteria_coverage": 5,
-      "economic_rank": 76,
-      "wgi_rank": 45
+      "criteria_coverage": 10,
+      "economic_rank": 75,
+      "wgi_rank": 45,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 46342710300.8617,
+          "year": 2023,
+          "score": 11.31
+        },
+        "gdp_nominal": {
+          "value": 15855131188.9092,
+          "year": 2023,
+          "score": 8.9
+        },
+        "population": {
+          "value": 1827816.0,
+          "year": 2023,
+          "score": 18.92
+        },
+        "exports": {
+          "value": 8999000000,
+          "year": 2023,
+          "score": 29.77
+        },
+        "imports": {
+          "value": 12056000000,
+          "year": 2023,
+          "score": 16.15
+        },
+        "trade_ratio": {
+          "value": 132.79612605620162,
+          "year": 2023,
+          "score": 60.7
+        },
+        "manufacturing": {
+          "value": 2280893849.86708,
+          "year": 2023,
+          "score": 23.48
+        },
+        "life": {
+          "value": 75.3160975609756,
+          "year": 2023,
+          "score": 70.23
+        },
+        "current_account": {
+          "value": 0.317585046468375,
+          "year": 2023,
+          "score": 40.47
+        },
+        "rd": {
+          "value": 0.37372,
+          "year": 2022,
+          "score": 4.42
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "ALB",
@@ -2611,7 +5073,7 @@
         "rule_of_law": -0.039,
         "corruption": -0.301
       },
-      "rank": 75,
+      "rank": 77,
       "gdp_ppp_2024_usd": 63473513071,
       "economic_values": {
         "gdp_ppp": 59923686142.1464,
@@ -2634,17 +5096,77 @@
         "trade": 13.9,
         "population": 22.3
       },
-      "economic_score": 17.0,
+      "economic_score": 26.3,
       "criteria_scores": {
-        "manufacturing": 20.47,
-        "gdp_ppp": 14.74,
-        "gdp_nominal": 13.69,
-        "trade": 13.94,
-        "population": 22.29
+        "Scale": 16.91,
+        "Trade": 17.77,
+        "Production": 20.47,
+        "Technology": 1.56,
+        "Human": 84.66,
+        "Finance": 33.48,
+        "Stability": 77.86
       },
-      "criteria_coverage": 5,
-      "economic_rank": 75,
-      "wgi_rank": 46
+      "criteria_coverage": 11,
+      "economic_rank": 77,
+      "wgi_rank": 46,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 59923686142.1464,
+          "year": 2023,
+          "score": 14.74
+        },
+        "gdp_nominal": {
+          "value": 23491242727.4082,
+          "year": 2023,
+          "score": 13.69
+        },
+        "population": {
+          "value": 2411658.0,
+          "year": 2023,
+          "score": 22.29
+        },
+        "exports": {
+          "value": 4374000000,
+          "year": 2023,
+          "score": 21.23
+        },
+        "imports": {
+          "value": 8694000000,
+          "year": 2023,
+          "score": 11.23
+        },
+        "trade_ratio": {
+          "value": 55.62924086920709,
+          "year": 2023,
+          "score": 20.85
+        },
+        "manufacturing": {
+          "value": 1692088577.674,
+          "year": 2023,
+          "score": 20.47
+        },
+        "life": {
+          "value": 79.602,
+          "year": 2023,
+          "score": 84.66
+        },
+        "current_account": {
+          "value": -1.66286217786128,
+          "year": 2023,
+          "score": 33.48
+        },
+        "debt": {
+          "value": 53.0292543715132,
+          "year": 2023,
+          "score": 77.86
+        },
+        "rd": {
+          "value": 0.19997,
+          "year": 2022,
+          "score": 1.56
+        }
+      },
+      "group_coverage": 0.92
     },
     {
       "iso3": "BGR",
@@ -2668,7 +5190,7 @@
         "rule_of_law": -0.046,
         "corruption": -0.289
       },
-      "rank": 62,
+      "rank": 58,
       "gdp_ppp_2024_usd": 270343833634,
       "economic_values": {
         "gdp_ppp": 250316793450.96,
@@ -2689,16 +5211,65 @@
         "trade": 42.8,
         "population": 34.2
       },
-      "economic_score": 35.6,
+      "economic_score": 39.8,
       "criteria_scores": {
-        "gdp_ppp": 33.83,
-        "gdp_nominal": 31.63,
-        "trade": 42.79,
-        "population": 34.25
+        "Scale": 33.24,
+        "Trade": 43.9,
+        "Technology": 22.48,
+        "Human": 71.71,
+        "Finance": 35.28
       },
-      "criteria_coverage": 4,
-      "economic_rank": 62,
-      "wgi_rank": 47
+      "criteria_coverage": 9,
+      "economic_rank": 58,
+      "wgi_rank": 47,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 250316793450.96,
+          "year": 2023,
+          "score": 33.83
+        },
+        "gdp_nominal": {
+          "value": 102204457334.822,
+          "year": 2023,
+          "score": 31.63
+        },
+        "population": {
+          "value": 6446596.0,
+          "year": 2023,
+          "score": 34.25
+        },
+        "exports": {
+          "value": 47980000000,
+          "year": 2023,
+          "score": 49.6
+        },
+        "imports": {
+          "value": 53634000000,
+          "year": 2023,
+          "score": 38.62
+        },
+        "trade_ratio": {
+          "value": 99.42227829370722,
+          "year": 2023,
+          "score": 43.47
+        },
+        "life": {
+          "value": 75.7560975609756,
+          "year": 2023,
+          "score": 71.71
+        },
+        "current_account": {
+          "value": -1.15394184437216,
+          "year": 2023,
+          "score": 35.28
+        },
+        "rd": {
+          "value": 1.47033,
+          "year": 2022,
+          "score": 22.48
+        }
+      },
+      "group_coverage": 0.72
     },
     {
       "iso3": "ARG",
@@ -2722,7 +5293,7 @@
         "rule_of_law": -0.102,
         "corruption": -0.386
       },
-      "rank": 31,
+      "rank": 45,
       "gdp_ppp_2024_usd": 1392608159721,
       "economic_values": {
         "gdp_ppp": 1377373008849.81,
@@ -2745,17 +5316,71 @@
         "trade": 47.4,
         "population": 58.0
       },
-      "economic_score": 55.7,
+      "economic_score": 46.7,
       "criteria_scores": {
-        "manufacturing": 62.24,
-        "gdp_ppp": 56.6,
-        "gdp_nominal": 54.18,
-        "trade": 47.38,
-        "population": 58.02
+        "Scale": 56.27,
+        "Trade": 33.43,
+        "Production": 62.24,
+        "Technology": 7.3,
+        "Human": 77.23,
+        "Finance": 27.19
       },
-      "criteria_coverage": 5,
-      "economic_rank": 31,
-      "wgi_rank": 48
+      "criteria_coverage": 10,
+      "economic_rank": 45,
+      "wgi_rank": 48,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 1377373008849.81,
+          "year": 2023,
+          "score": 56.6
+        },
+        "gdp_nominal": {
+          "value": 649461687959.174,
+          "year": 2023,
+          "score": 54.18
+        },
+        "population": {
+          "value": 45538401.0,
+          "year": 2023,
+          "score": 58.02
+        },
+        "exports": {
+          "value": 66988000000,
+          "year": 2023,
+          "score": 53.55
+        },
+        "imports": {
+          "value": 73826000000,
+          "year": 2023,
+          "score": 43.42
+        },
+        "trade_ratio": {
+          "value": 21.681648449885433,
+          "year": 2023,
+          "score": 3.32
+        },
+        "manufacturing": {
+          "value": 107327116119.265,
+          "year": 2023,
+          "score": 62.24
+        },
+        "life": {
+          "value": 77.395,
+          "year": 2023,
+          "score": 77.23
+        },
+        "current_account": {
+          "value": -3.44203325677402,
+          "year": 2023,
+          "score": 27.19
+        },
+        "rd": {
+          "value": 0.54847,
+          "year": 2022,
+          "score": 7.3
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "GHA",
@@ -2779,7 +5404,7 @@
         "rule_of_law": -0.001,
         "corruption": -0.111
       },
-      "rank": 61,
+      "rank": 66,
       "gdp_ppp_2024_usd": 277181782542,
       "economic_values": {
         "gdp_ppp": 255525972804.887,
@@ -2802,17 +5427,65 @@
         "trade": 26.0,
         "population": 54.4
       },
-      "economic_score": 36.1,
+      "economic_score": 34.8,
       "criteria_scores": {
-        "manufacturing": 37.27,
-        "gdp_ppp": 34.1,
-        "gdp_nominal": 28.72,
-        "trade": 25.96,
-        "population": 54.39
+        "Scale": 39.07,
+        "Trade": 22.44,
+        "Production": 37.27,
+        "Human": 37.17,
+        "Finance": 36.13
       },
-      "criteria_coverage": 5,
-      "economic_rank": 61,
-      "wgi_rank": 49
+      "criteria_coverage": 9,
+      "economic_rank": 66,
+      "wgi_rank": 49,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 255525972804.887,
+          "year": 2023,
+          "score": 34.1
+        },
+        "gdp_nominal": {
+          "value": 80547146875.9526,
+          "year": 2023,
+          "score": 28.72
+        },
+        "population": {
+          "value": 33787914.0,
+          "year": 2023,
+          "score": 54.39
+        },
+        "exports": {
+          "value": 16703000000,
+          "year": 2023,
+          "score": 37.1
+        },
+        "imports": {
+          "value": 14009000000,
+          "year": 2023,
+          "score": 18.41
+        },
+        "trade_ratio": {
+          "value": 38.12922144504796,
+          "year": 2023,
+          "score": 11.81
+        },
+        "manufacturing": {
+          "value": 8974100974.25666,
+          "year": 2023,
+          "score": 37.27
+        },
+        "life": {
+          "value": 65.498,
+          "year": 2023,
+          "score": 37.17
+        },
+        "current_account": {
+          "value": -0.911884130701339,
+          "year": 2023,
+          "score": 36.13
+        }
+      },
+      "group_coverage": 0.75
     },
     {
       "iso3": "ZAF",
@@ -2836,7 +5509,7 @@
         "rule_of_law": 0.041,
         "corruption": -0.133
       },
-      "rank": 34,
+      "rank": 54,
       "gdp_ppp_2024_usd": 990744568514,
       "economic_values": {
         "gdp_ppp": 961603281287.569,
@@ -2859,17 +5532,77 @@
         "trade": 55.0,
         "population": 62.0
       },
-      "economic_score": 54.2,
+      "economic_score": 42.4,
       "criteria_scores": {
-        "manufacturing": 54.46,
-        "gdp_ppp": 51.8,
-        "gdp_nominal": 47.69,
-        "trade": 54.97,
-        "population": 62.01
+        "Scale": 53.83,
+        "Trade": 45.46,
+        "Production": 54.46,
+        "Technology": 8.38,
+        "Human": 39.32,
+        "Finance": 35.45,
+        "Stability": 60.82
       },
-      "criteria_coverage": 5,
-      "economic_rank": 34,
-      "wgi_rank": 50
+      "criteria_coverage": 11,
+      "economic_rank": 54,
+      "wgi_rank": 50,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 961603281287.569,
+          "year": 2023,
+          "score": 51.8
+        },
+        "gdp_nominal": {
+          "value": 381440724491.232,
+          "year": 2023,
+          "score": 47.69
+        },
+        "population": {
+          "value": 63212384.0,
+          "year": 2023,
+          "score": 62.01
+        },
+        "exports": {
+          "value": 110855000000,
+          "year": 2023,
+          "score": 59.52
+        },
+        "imports": {
+          "value": 130745000000,
+          "year": 2023,
+          "score": 52.03
+        },
+        "trade_ratio": {
+          "value": 63.33880587140966,
+          "year": 2023,
+          "score": 24.83
+        },
+        "manufacturing": {
+          "value": 49511027220.0194,
+          "year": 2023,
+          "score": 54.46
+        },
+        "life": {
+          "value": 66.139,
+          "year": 2023,
+          "score": 39.32
+        },
+        "current_account": {
+          "value": -1.10356312207881,
+          "year": 2023,
+          "score": 35.45
+        },
+        "debt": {
+          "value": 79.4140619824567,
+          "year": 2023,
+          "score": 60.82
+        },
+        "rd": {
+          "value": 0.61377,
+          "year": 2022,
+          "score": 8.38
+        }
+      },
+      "group_coverage": 0.92
     },
     {
       "iso3": "PAN",
@@ -2893,7 +5626,7 @@
         "rule_of_law": -0.303,
         "corruption": -0.557
       },
-      "rank": 68,
+      "rank": 69,
       "gdp_ppp_2024_usd": 187078139095,
       "economic_values": {
         "gdp_ppp": 177664712331.259,
@@ -2916,17 +5649,71 @@
         "trade": 33.1,
         "population": 29.8
       },
-      "economic_score": 30.2,
+      "economic_score": 32.3,
       "criteria_scores": {
-        "manufacturing": 29.5,
-        "gdp_ppp": 29.25,
-        "gdp_nominal": 29.21,
-        "trade": 33.1,
-        "population": 29.76
+        "Scale": 29.41,
+        "Trade": 30.85,
+        "Production": 29.5,
+        "Technology": 1.28,
+        "Human": 84.64,
+        "Finance": 28.07
       },
-      "criteria_coverage": 5,
-      "economic_rank": 68,
-      "wgi_rank": 51
+      "criteria_coverage": 10,
+      "economic_rank": 69,
+      "wgi_rank": 51,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 177664712331.259,
+          "year": 2023,
+          "score": 29.25
+        },
+        "gdp_nominal": {
+          "value": 83812155200.0,
+          "year": 2023,
+          "score": 29.21
+        },
+        "population": {
+          "value": 4458759.0,
+          "year": 2023,
+          "score": 29.76
+        },
+        "exports": {
+          "value": 16738000000,
+          "year": 2023,
+          "score": 37.12
+        },
+        "imports": {
+          "value": 34285000000,
+          "year": 2023,
+          "score": 31.88
+        },
+        "trade_ratio": {
+          "value": 60.877804512059605,
+          "year": 2023,
+          "score": 23.56
+        },
+        "manufacturing": {
+          "value": 4149500000.0,
+          "year": 2023,
+          "score": 29.5
+        },
+        "life": {
+          "value": 79.594,
+          "year": 2023,
+          "score": 84.64
+        },
+        "current_account": {
+          "value": -3.19379683721352,
+          "year": 2023,
+          "score": 28.07
+        },
+        "rd": {
+          "value": 0.18253,
+          "year": 2022,
+          "score": 1.28
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "MDA",
@@ -2950,7 +5737,7 @@
         "rule_of_law": -0.153,
         "corruption": -0.254
       },
-      "rank": 77,
+      "rank": 79,
       "gdp_ppp_2024_usd": 44831019342,
       "economic_values": {
         "gdp_ppp": 43627018871.221,
@@ -2973,17 +5760,77 @@
         "trade": 13.6,
         "population": 22.5
       },
-      "economic_score": 14.9,
+      "economic_score": 20.6,
       "criteria_scores": {
-        "manufacturing": 18.54,
-        "gdp_ppp": 10.5,
-        "gdp_nominal": 9.54,
-        "trade": 13.56,
-        "population": 22.52
+        "Scale": 14.19,
+        "Trade": 20.98,
+        "Production": 18.54,
+        "Technology": 2.05,
+        "Human": 56.36,
+        "Finance": 0.28,
+        "Stability": 89.97
       },
-      "criteria_coverage": 5,
-      "economic_rank": 77,
-      "wgi_rank": 52
+      "criteria_coverage": 11,
+      "economic_rank": 79,
+      "wgi_rank": 52,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 43627018871.221,
+          "year": 2023,
+          "score": 10.5
+        },
+        "gdp_nominal": {
+          "value": 16711906746.2133,
+          "year": 2023,
+          "score": 9.54
+        },
+        "population": {
+          "value": 2457783.0,
+          "year": 2023,
+          "score": 22.52
+        },
+        "exports": {
+          "value": 4049000000,
+          "year": 2023,
+          "score": 20.31
+        },
+        "imports": {
+          "value": 8675000000,
+          "year": 2023,
+          "score": 11.2
+        },
+        "trade_ratio": {
+          "value": 76.13733246137872,
+          "year": 2023,
+          "score": 31.44
+        },
+        "manufacturing": {
+          "value": 1395966337.25572,
+          "year": 2023,
+          "score": 18.54
+        },
+        "life": {
+          "value": 71.198,
+          "year": 2023,
+          "score": 56.36
+        },
+        "current_account": {
+          "value": -11.0612264538806,
+          "year": 2023,
+          "score": 0.28
+        },
+        "debt": {
+          "value": 34.261803411132,
+          "year": 2023,
+          "score": 89.97
+        },
+        "rd": {
+          "value": 0.22959,
+          "year": 2022,
+          "score": 2.05
+        }
+      },
+      "group_coverage": 0.92
     },
     {
       "iso3": "IND",
@@ -3007,7 +5854,7 @@
         "rule_of_law": -0.129,
         "corruption": -0.279
       },
-      "rank": 3,
+      "rank": 17,
       "gdp_ppp_2024_usd": 15551990799136,
       "economic_values": {
         "gdp_ppp": 14169361699611.9,
@@ -3030,17 +5877,71 @@
         "trade": 76.4,
         "population": 100.0
       },
-      "economic_score": 83.2,
+      "economic_score": 60.5,
       "criteria_scores": {
-        "manufacturing": 77.02,
-        "gdp_ppp": 87.72,
-        "gdp_nominal": 74.72,
-        "trade": 76.36,
-        "population": 100.0
+        "Scale": 87.48,
+        "Trade": 53.59,
+        "Production": 77.02,
+        "Technology": 11.72,
+        "Human": 59.07,
+        "Finance": 36.13
       },
-      "criteria_coverage": 5,
-      "economic_rank": 3,
-      "wgi_rank": 53
+      "criteria_coverage": 10,
+      "economic_rank": 17,
+      "wgi_rank": 53,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 14169361699611.9,
+          "year": 2023,
+          "score": 87.72
+        },
+        "gdp_nominal": {
+          "value": 3500906030644.76,
+          "year": 2023,
+          "score": 74.72
+        },
+        "population": {
+          "value": 1438069596.0,
+          "year": 2023,
+          "score": 100
+        },
+        "exports": {
+          "value": 431559000000,
+          "year": 2023,
+          "score": 75.62
+        },
+        "imports": {
+          "value": 673929000000,
+          "year": 2023,
+          "score": 76.71
+        },
+        "trade_ratio": {
+          "value": 31.57719716905406,
+          "year": 2023,
+          "score": 8.43
+        },
+        "manufacturing": {
+          "value": 466070154072.719,
+          "year": 2023,
+          "score": 77.02
+        },
+        "life": {
+          "value": 72.003,
+          "year": 2023,
+          "score": 59.07
+        },
+        "current_account": {
+          "value": -0.912777939495826,
+          "year": 2023,
+          "score": 36.13
+        },
+        "rd": {
+          "value": 0.81699,
+          "year": 2022,
+          "score": 11.72
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "LKA",
@@ -3064,7 +5965,7 @@
         "rule_of_law": -0.207,
         "corruption": -0.283
       },
-      "rank": 60,
+      "rank": 64,
       "gdp_ppp_2024_usd": 344105104200,
       "economic_values": {
         "gdp_ppp": 319804100144.55,
@@ -3087,17 +5988,71 @@
         "trade": 25.0,
         "population": 49.2
       },
-      "economic_score": 36.6,
+      "economic_score": 35.6,
       "criteria_scores": {
-        "manufacturing": 42.51,
-        "gdp_ppp": 37.1,
-        "gdp_nominal": 29.25,
-        "trade": 25.02,
-        "population": 49.19
+        "Scale": 38.51,
+        "Trade": 21.34,
+        "Production": 42.51,
+        "Technology": 0.0,
+        "Human": 77.53,
+        "Finance": 45.4
       },
-      "criteria_coverage": 5,
-      "economic_rank": 60,
-      "wgi_rank": 54
+      "criteria_coverage": 10,
+      "economic_rank": 64,
+      "wgi_rank": 54,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 319804100144.55,
+          "year": 2023,
+          "score": 37.1
+        },
+        "gdp_nominal": {
+          "value": 84080307355.5983,
+          "year": 2023,
+          "score": 29.25
+        },
+        "population": {
+          "value": 22037000.0,
+          "year": 2023,
+          "score": 49.19
+        },
+        "exports": {
+          "value": 11911000000,
+          "year": 2023,
+          "score": 33.09
+        },
+        "imports": {
+          "value": 16811000000,
+          "year": 2023,
+          "score": 21.16
+        },
+        "trade_ratio": {
+          "value": 34.16019862835053,
+          "year": 2023,
+          "score": 9.77
+        },
+        "manufacturing": {
+          "value": 15111243608.8032,
+          "year": 2023,
+          "score": 42.51
+        },
+        "life": {
+          "value": 77.483,
+          "year": 2023,
+          "score": 77.53
+        },
+        "current_account": {
+          "value": 1.71159541534781,
+          "year": 2023,
+          "score": 45.4
+        },
+        "rd": {
+          "value": 0.10506,
+          "year": 2022,
+          "score": 0
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "THA",
@@ -3121,7 +6076,7 @@
         "rule_of_law": -0.122,
         "corruption": -0.495
       },
-      "rank": 22,
+      "rank": 29,
       "gdp_ppp_2024_usd": 1785194726242,
       "economic_values": {
         "gdp_ppp": 1692060914184.4,
@@ -3144,17 +6099,77 @@
         "trade": 67.1,
         "population": 63.5
       },
-      "economic_score": 61.1,
+      "economic_score": 54.8,
       "criteria_scores": {
-        "manufacturing": 64.11,
-        "gdp_ppp": 59.34,
-        "gdp_nominal": 51.4,
-        "trade": 67.13,
-        "population": 63.54
+        "Scale": 58.09,
+        "Trade": 61.35,
+        "Production": 64.11,
+        "Technology": 17.35,
+        "Human": 73.92,
+        "Finance": 45.14,
+        "Stability": 72.72
       },
-      "criteria_coverage": 5,
-      "economic_rank": 22,
-      "wgi_rank": 55
+      "criteria_coverage": 11,
+      "economic_rank": 29,
+      "wgi_rank": 55,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 1692060914184.4,
+          "year": 2023,
+          "score": 59.34
+        },
+        "gdp_nominal": {
+          "value": 517013369475.121,
+          "year": 2023,
+          "score": 51.4
+        },
+        "population": {
+          "value": 71702435.0,
+          "year": 2023,
+          "score": 63.54
+        },
+        "exports": {
+          "value": 285074000000,
+          "year": 2023,
+          "score": 70.71
+        },
+        "imports": {
+          "value": 288509000000,
+          "year": 2023,
+          "score": 63.94
+        },
+        "trade_ratio": {
+          "value": 110.94161850830073,
+          "year": 2023,
+          "score": 49.41
+        },
+        "manufacturing": {
+          "value": 129175006779.028,
+          "year": 2023,
+          "score": 64.11
+        },
+        "life": {
+          "value": 76.412,
+          "year": 2023,
+          "score": 73.92
+        },
+        "current_account": {
+          "value": 1.64003832144024,
+          "year": 2023,
+          "score": 45.14
+        },
+        "debt": {
+          "value": 60.993475200655,
+          "year": 2023,
+          "score": 72.72
+        },
+        "rd": {
+          "value": 1.15891,
+          "year": 2022,
+          "score": 17.35
+        }
+      },
+      "group_coverage": 0.92
     },
     {
       "iso3": "IDN",
@@ -3178,7 +6193,7 @@
         "rule_of_law": -0.255,
         "corruption": -0.514
       },
-      "rank": 12,
+      "rank": 15,
       "gdp_ppp_2024_usd": 4669750008876,
       "economic_values": {
         "gdp_ppp": 4338308807417.93,
@@ -3201,17 +6216,65 @@
         "trade": 64.6,
         "population": 80.2
       },
-      "economic_score": 70.2,
+      "economic_score": 61.9,
       "criteria_scores": {
-        "manufacturing": 70.99,
-        "gdp_ppp": 71.92,
-        "gdp_nominal": 63.29,
-        "trade": 64.65,
-        "population": 80.15
+        "Scale": 71.79,
+        "Trade": 46.6,
+        "Production": 70.99,
+        "Human": 56.19,
+        "Finance": 38.82
       },
-      "criteria_coverage": 5,
-      "economic_rank": 12,
-      "wgi_rank": 56
+      "criteria_coverage": 9,
+      "economic_rank": 15,
+      "wgi_rank": 56,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 4338308807417.93,
+          "year": 2023,
+          "score": 71.92
+        },
+        "gdp_nominal": {
+          "value": 1371166925749.88,
+          "year": 2023,
+          "score": 63.29
+        },
+        "population": {
+          "value": 281190067.0,
+          "year": 2023,
+          "score": 80.15
+        },
+        "exports": {
+          "value": 258857000000,
+          "year": 2023,
+          "score": 69.57
+        },
+        "imports": {
+          "value": 221886000000,
+          "year": 2023,
+          "score": 59.99
+        },
+        "trade_ratio": {
+          "value": 35.06086611132964,
+          "year": 2023,
+          "score": 10.23
+        },
+        "manufacturing": {
+          "value": 255961883712.788,
+          "year": 2023,
+          "score": 70.99
+        },
+        "life": {
+          "value": 71.146,
+          "year": 2023,
+          "score": 56.19
+        },
+        "current_account": {
+          "value": -0.148899596516736,
+          "year": 2023,
+          "score": 38.82
+        }
+      },
+      "group_coverage": 0.75
     },
     {
       "iso3": "VNM",
@@ -3235,7 +6298,7 @@
         "rule_of_law": -0.175,
         "corruption": -0.106
       },
-      "rank": 21,
+      "rank": 9,
       "gdp_ppp_2024_usd": 1654976987627,
       "economic_values": {
         "gdp_ppp": 1508684816246.35,
@@ -3258,17 +6321,65 @@
         "trade": 69.5,
         "population": 67.6
       },
-      "economic_score": 61.2,
+      "economic_score": 63.3,
       "criteria_scores": {
-        "manufacturing": 61.98,
-        "gdp_ppp": 57.81,
-        "gdp_nominal": 49.26,
-        "trade": 69.52,
-        "population": 67.63
+        "Scale": 58.23,
+        "Trade": 70.69,
+        "Production": 61.98,
+        "Human": 67.78,
+        "Finance": 60.35
       },
-      "criteria_coverage": 5,
-      "economic_rank": 21,
-      "wgi_rank": 57
+      "criteria_coverage": 9,
+      "economic_rank": 9,
+      "wgi_rank": 57,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 1508684816246.35,
+          "year": 2023,
+          "score": 57.81
+        },
+        "gdp_nominal": {
+          "value": 433805036898.465,
+          "year": 2023,
+          "score": 49.26
+        },
+        "population": {
+          "value": 100352192.0,
+          "year": 2023,
+          "score": 67.63
+        },
+        "exports": {
+          "value": 353782000000,
+          "year": 2023,
+          "score": 73.27
+        },
+        "imports": {
+          "value": 325776000000,
+          "year": 2023,
+          "score": 65.77
+        },
+        "trade_ratio": {
+          "value": 156.65055547961632,
+          "year": 2023,
+          "score": 73.02
+        },
+        "manufacturing": {
+          "value": 104602515525.578,
+          "year": 2023,
+          "score": 61.98
+        },
+        "life": {
+          "value": 74.588,
+          "year": 2023,
+          "score": 67.78
+        },
+        "current_account": {
+          "value": 5.94575853346696,
+          "year": 2023,
+          "score": 60.35
+        }
+      },
+      "group_coverage": 0.75
     },
     {
       "iso3": "BRA",
@@ -3292,7 +6403,7 @@
         "rule_of_law": -0.486,
         "corruption": -0.381
       },
-      "rank": 9,
+      "rank": 23,
       "gdp_ppp_2024_usd": 4742602740468,
       "economic_values": {
         "gdp_ppp": 4474720701758.22,
@@ -3315,17 +6426,77 @@
         "trade": 67.6,
         "population": 76.7
       },
-      "economic_score": 71.6,
+      "economic_score": 57.0,
       "criteria_scores": {
-        "manufacturing": 72.26,
-        "gdp_ppp": 72.33,
-        "gdp_nominal": 69.01,
-        "trade": 67.58,
-        "population": 76.67
+        "Scale": 72.67,
+        "Trade": 46.94,
+        "Production": 72.26,
+        "Technology": 17.84,
+        "Human": 72.02,
+        "Finance": 35.0,
+        "Stability": 58.49
       },
-      "criteria_coverage": 5,
-      "economic_rank": 9,
-      "wgi_rank": 58
+      "criteria_coverage": 11,
+      "economic_rank": 23,
+      "wgi_rank": 58,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 4474720701758.22,
+          "year": 2023,
+          "score": 72.33
+        },
+        "gdp_nominal": {
+          "value": 2191131765684.63,
+          "year": 2023,
+          "score": 69.01
+        },
+        "population": {
+          "value": 211140729.0,
+          "year": 2023,
+          "score": 76.67
+        },
+        "exports": {
+          "value": 339696000000,
+          "year": 2023,
+          "score": 72.79
+        },
+        "imports": {
+          "value": 252710000000,
+          "year": 2023,
+          "score": 61.94
+        },
+        "trade_ratio": {
+          "value": 27.036530129209268,
+          "year": 2023,
+          "score": 6.09
+        },
+        "manufacturing": {
+          "value": 290394278088.572,
+          "year": 2023,
+          "score": 72.26
+        },
+        "life": {
+          "value": 75.848,
+          "year": 2023,
+          "score": 72.02
+        },
+        "current_account": {
+          "value": -1.23139445763703,
+          "year": 2023,
+          "score": 35.0
+        },
+        "debt": {
+          "value": 83.0317498523878,
+          "year": 2023,
+          "score": 58.49
+        },
+        "rd": {
+          "value": 1.18873,
+          "year": 2022,
+          "score": 17.84
+        }
+      },
+      "group_coverage": 0.92
     },
     {
       "iso3": "CHN",
@@ -3372,17 +6543,71 @@
         "trade": 100.0,
         "population": 99.8
       },
-      "economic_score": 98.9,
+      "economic_score": 78.3,
       "criteria_scores": {
-        "manufacturing": 100.0,
-        "gdp_ppp": 100.0,
-        "gdp_nominal": 94.88,
-        "trade": 100.0,
-        "population": 99.77
+        "Scale": 98.22,
+        "Trade": 68.56,
+        "Production": 100.0,
+        "Technology": 39.34,
+        "Human": 79.11,
+        "Finance": 44.32
       },
-      "criteria_coverage": 5,
+      "criteria_coverage": 10,
       "economic_rank": 1,
-      "wgi_rank": 59
+      "wgi_rank": 59,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 35549988086663.2,
+          "year": 2023,
+          "score": 100
+        },
+        "gdp_nominal": {
+          "value": 18270356654533.2,
+          "year": 2023,
+          "score": 94.88
+        },
+        "population": {
+          "value": 1410710000.0,
+          "year": 2023,
+          "score": 99.77
+        },
+        "exports": {
+          "value": 3379044000000,
+          "year": 2023,
+          "score": 100
+        },
+        "imports": {
+          "value": 2556941000000,
+          "year": 2023,
+          "score": 96.77
+        },
+        "trade_ratio": {
+          "value": 32.48970511217239,
+          "year": 2023,
+          "score": 8.9
+        },
+        "manufacturing": {
+          "value": 4570224990167.98,
+          "year": 2023,
+          "score": 100
+        },
+        "life": {
+          "value": 77.953,
+          "year": 2023,
+          "score": 79.11
+        },
+        "current_account": {
+          "value": 1.40681103517506,
+          "year": 2023,
+          "score": 44.32
+        },
+        "rd": {
+          "value": 2.4945,
+          "year": 2022,
+          "score": 39.34
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "SRB",
@@ -3429,17 +6654,71 @@
         "trade": 37.7,
         "population": 34.6
       },
-      "economic_score": 34.2,
+      "economic_score": 36.6,
       "criteria_scores": {
-        "manufacturing": 39.14,
-        "gdp_ppp": 30.65,
-        "gdp_nominal": 28.84,
-        "trade": 37.7,
-        "population": 34.57
+        "Scale": 31.35,
+        "Trade": 38.53,
+        "Production": 39.14,
+        "Technology": 13.4,
+        "Human": 73.01,
+        "Finance": 30.9
       },
-      "criteria_coverage": 5,
+      "criteria_coverage": 10,
       "economic_rank": 63,
-      "wgi_rank": 60
+      "wgi_rank": 60,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 197218350304.081,
+          "year": 2023,
+          "score": 30.65
+        },
+        "gdp_nominal": {
+          "value": 81343999280.0179,
+          "year": 2023,
+          "score": 28.84
+        },
+        "population": {
+          "value": 6623183.0,
+          "year": 2023,
+          "score": 34.57
+        },
+        "exports": {
+          "value": 30935000000,
+          "year": 2023,
+          "score": 44.4
+        },
+        "imports": {
+          "value": 39838000000,
+          "year": 2023,
+          "score": 34.14
+        },
+        "trade_ratio": {
+          "value": 87.00457394081599,
+          "year": 2023,
+          "score": 37.05
+        },
+        "manufacturing": {
+          "value": 10811074691.7613,
+          "year": 2023,
+          "score": 39.14
+        },
+        "life": {
+          "value": 76.1414634146341,
+          "year": 2023,
+          "score": 73.01
+        },
+        "current_account": {
+          "value": -2.39364392003309,
+          "year": 2023,
+          "score": 30.9
+        },
+        "rd": {
+          "value": 0.91921,
+          "year": 2022,
+          "score": 13.4
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "KAZ",
@@ -3463,7 +6742,7 @@
         "rule_of_law": -0.409,
         "corruption": -0.262
       },
-      "rank": 46,
+      "rank": 56,
       "gdp_ppp_2024_usd": 843272304926,
       "economic_values": {
         "gdp_ppp": 783663069773.21,
@@ -3486,17 +6765,77 @@
         "trade": 47.2,
         "population": 48.2
       },
-      "economic_score": 47.5,
+      "economic_score": 41.3,
       "criteria_scores": {
-        "manufacturing": 50.12,
-        "gdp_ppp": 49.07,
-        "gdp_nominal": 43.1,
-        "trade": 47.21,
-        "population": 48.21
+        "Scale": 46.79,
+        "Trade": 38.5,
+        "Production": 50.12,
+        "Technology": 0.2,
+        "Human": 67.15,
+        "Finance": 28.18,
+        "Stability": 98.61
       },
-      "criteria_coverage": 5,
-      "economic_rank": 46,
-      "wgi_rank": 61
+      "criteria_coverage": 11,
+      "economic_rank": 56,
+      "wgi_rank": 61,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 783663069773.21,
+          "year": 2023,
+          "score": 49.07
+        },
+        "gdp_nominal": {
+          "value": 261840101059.923,
+          "year": 2023,
+          "score": 43.1
+        },
+        "population": {
+          "value": 20330104.0,
+          "year": 2023,
+          "score": 48.21
+        },
+        "exports": {
+          "value": 78533000000,
+          "year": 2023,
+          "score": 55.44
+        },
+        "imports": {
+          "value": 60655000000,
+          "year": 2023,
+          "score": 40.47
+        },
+        "trade_ratio": {
+          "value": 53.15763301212076,
+          "year": 2023,
+          "score": 19.58
+        },
+        "manufacturing": {
+          "value": 32175404952.1555,
+          "year": 2023,
+          "score": 50.12
+        },
+        "life": {
+          "value": 74.402,
+          "year": 2023,
+          "score": 67.15
+        },
+        "current_account": {
+          "value": -3.16389675969422,
+          "year": 2023,
+          "score": 28.18
+        },
+        "debt": {
+          "value": 20.8858497183933,
+          "year": 2023,
+          "score": 98.61
+        },
+        "rd": {
+          "value": 0.11715,
+          "year": 2022,
+          "score": 0.2
+        }
+      },
+      "group_coverage": 0.92
     },
     {
       "iso3": "PHL",
@@ -3520,7 +6859,7 @@
         "rule_of_law": -0.471,
         "corruption": -0.574
       },
-      "rank": 28,
+      "rank": 52,
       "gdp_ppp_2024_usd": 1368554635188,
       "economic_values": {
         "gdp_ppp": 1263215410391.29,
@@ -3543,17 +6882,71 @@
         "trade": 52.8,
         "population": 69.3
       },
-      "economic_score": 57.0,
+      "economic_score": 43.4,
       "criteria_scores": {
-        "manufacturing": 58.07,
-        "gdp_ppp": 55.44,
-        "gdp_nominal": 49.35,
-        "trade": 52.82,
-        "population": 69.27
+        "Scale": 58.02,
+        "Trade": 41.22,
+        "Production": 58.07,
+        "Technology": 1.41,
+        "Human": 51.76,
+        "Finance": 29.34
       },
-      "criteria_coverage": 5,
-      "economic_rank": 28,
-      "wgi_rank": 62
+      "criteria_coverage": 10,
+      "economic_rank": 52,
+      "wgi_rank": 62,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 1263215410391.29,
+          "year": 2023,
+          "score": 55.44
+        },
+        "gdp_nominal": {
+          "value": 437055627245.138,
+          "year": 2023,
+          "score": 49.35
+        },
+        "population": {
+          "value": 114891199.0,
+          "year": 2023,
+          "score": 69.27
+        },
+        "exports": {
+          "value": 73527000000,
+          "year": 2023,
+          "score": 54.66
+        },
+        "imports": {
+          "value": 133806000000,
+          "year": 2023,
+          "score": 52.37
+        },
+        "trade_ratio": {
+          "value": 47.438583803820926,
+          "year": 2023,
+          "score": 16.62
+        },
+        "manufacturing": {
+          "value": 70935554391.4031,
+          "year": 2023,
+          "score": 58.07
+        },
+        "life": {
+          "value": 69.833,
+          "year": 2023,
+          "score": 51.76
+        },
+        "current_account": {
+          "value": -2.83412113848199,
+          "year": 2023,
+          "score": 29.34
+        },
+        "rd": {
+          "value": 0.1905,
+          "year": 2022,
+          "score": 1.41
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "MAR",
@@ -3577,7 +6970,7 @@
         "rule_of_law": -0.341,
         "corruption": -0.503
       },
-      "rank": 52,
+      "rank": 43,
       "gdp_ppp_2024_usd": 403355259929,
       "economic_values": {
         "gdp_ppp": 379200564157.857,
@@ -3600,17 +6993,65 @@
         "trade": 43.9,
         "population": 55.7
       },
-      "economic_score": 44.4,
+      "economic_score": 47.5,
       "criteria_scores": {
-        "manufacturing": 46.77,
-        "gdp_ppp": 39.37,
-        "gdp_nominal": 35.98,
-        "trade": 43.94,
-        "population": 55.73
+        "Scale": 43.69,
+        "Trade": 40.46,
+        "Production": 46.77,
+        "Human": 70.22,
+        "Finance": 35.65
       },
-      "criteria_coverage": 5,
-      "economic_rank": 52,
-      "wgi_rank": 63
+      "criteria_coverage": 9,
+      "economic_rank": 43,
+      "wgi_rank": 63,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 379200564157.857,
+          "year": 2023,
+          "score": 39.37
+        },
+        "gdp_nominal": {
+          "value": 146036093666.762,
+          "year": 2023,
+          "score": 35.98
+        },
+        "population": {
+          "value": 37712505.0,
+          "year": 2023,
+          "score": 55.73
+        },
+        "exports": {
+          "value": 41642000000,
+          "year": 2023,
+          "score": 47.92
+        },
+        "imports": {
+          "value": 68632000000,
+          "year": 2023,
+          "score": 42.33
+        },
+        "trade_ratio": {
+          "value": 75.51146927528268,
+          "year": 2023,
+          "score": 31.12
+        },
+        "manufacturing": {
+          "value": 23061805464.9537,
+          "year": 2023,
+          "score": 46.77
+        },
+        "life": {
+          "value": 75.313,
+          "year": 2023,
+          "score": 70.22
+        },
+        "current_account": {
+          "value": -1.04767760599469,
+          "year": 2023,
+          "score": 35.65
+        }
+      },
+      "group_coverage": 0.75
     },
     {
       "iso3": "PER",
@@ -3634,7 +7075,7 @@
         "rule_of_law": -0.659,
         "corruption": -0.755
       },
-      "rank": 45,
+      "rank": 55,
       "gdp_ppp_2024_usd": 611879061140,
       "economic_values": {
         "gdp_ppp": 576782393044.635,
@@ -3657,17 +7098,71 @@
         "trade": 44.8,
         "population": 54.4
       },
-      "economic_score": 47.6,
+      "economic_score": 42.1,
       "criteria_scores": {
-        "manufacturing": 50.68,
-        "gdp_ppp": 44.97,
-        "gdp_nominal": 43.38,
-        "trade": 44.78,
-        "population": 54.41
+        "Scale": 47.59,
+        "Trade": 35.36,
+        "Production": 50.68,
+        "Technology": 0.94,
+        "Human": 78.39,
+        "Finance": 41.05
       },
-      "criteria_coverage": 5,
-      "economic_rank": 45,
-      "wgi_rank": 64
+      "criteria_coverage": 10,
+      "economic_rank": 55,
+      "wgi_rank": 64,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 576782393044.635,
+          "year": 2023,
+          "score": 44.97
+        },
+        "gdp_nominal": {
+          "value": 268025009709.319,
+          "year": 2023,
+          "score": 43.38
+        },
+        "population": {
+          "value": 33845617.0,
+          "year": 2023,
+          "score": 54.41
+        },
+        "exports": {
+          "value": 64715000000,
+          "year": 2023,
+          "score": 53.14
+        },
+        "imports": {
+          "value": 52395000000,
+          "year": 2023,
+          "score": 38.26
+        },
+        "trade_ratio": {
+          "value": 43.69368370772908,
+          "year": 2023,
+          "score": 14.69
+        },
+        "manufacturing": {
+          "value": 34035502718.3421,
+          "year": 2023,
+          "score": 50.68
+        },
+        "life": {
+          "value": 77.74,
+          "year": 2023,
+          "score": 78.39
+        },
+        "current_account": {
+          "value": 0.480962420777881,
+          "year": 2023,
+          "score": 41.05
+        },
+        "rd": {
+          "value": 0.16199,
+          "year": 2022,
+          "score": 0.94
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "COL",
@@ -3691,7 +7186,7 @@
         "rule_of_law": -0.628,
         "corruption": -0.309
       },
-      "rank": 39,
+      "rank": 36,
       "gdp_ppp_2024_usd": 1186738261093,
       "economic_values": {
         "gdp_ppp": 1113485546859.04,
@@ -3714,17 +7209,71 @@
         "trade": 44.2,
         "population": 59.7
       },
-      "economic_score": 51.4,
+      "economic_score": 52.0,
       "criteria_scores": {
-        "manufacturing": 52.29,
-        "gdp_ppp": 53.76,
-        "gdp_nominal": 47.21,
-        "trade": 44.2,
-        "population": 59.71
+        "Scale": 53.56,
+        "Trade": 32.97,
+        "Production": 52.29,
+        "Human": 78.34,
+        "Finance": 31.34,
+        "Stability": 66.12
       },
-      "criteria_coverage": 5,
-      "economic_rank": 39,
-      "wgi_rank": 65
+      "criteria_coverage": 10,
+      "economic_rank": 36,
+      "wgi_rank": 65,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 1113485546859.04,
+          "year": 2023,
+          "score": 53.76
+        },
+        "gdp_nominal": {
+          "value": 366901643683.302,
+          "year": 2023,
+          "score": 47.21
+        },
+        "population": {
+          "value": 52321152.0,
+          "year": 2023,
+          "score": 59.71
+        },
+        "exports": {
+          "value": 49545000000,
+          "year": 2023,
+          "score": 49.98
+        },
+        "imports": {
+          "value": 62797000000,
+          "year": 2023,
+          "score": 40.99
+        },
+        "trade_ratio": {
+          "value": 30.619105129158292,
+          "year": 2023,
+          "score": 7.94
+        },
+        "manufacturing": {
+          "value": 39937539803.3498,
+          "year": 2023,
+          "score": 52.29
+        },
+        "life": {
+          "value": 77.725,
+          "year": 2023,
+          "score": 78.34
+        },
+        "current_account": {
+          "value": -2.26827872213775,
+          "year": 2023,
+          "score": 31.34
+        },
+        "debt": {
+          "value": 71.2127173058669,
+          "year": 2023,
+          "score": 66.12
+        }
+      },
+      "group_coverage": 0.77
     },
     {
       "iso3": "BIH",
@@ -3771,17 +7320,77 @@
         "trade": 22.8,
         "population": 25.7
       },
-      "economic_score": 22.0,
+      "economic_score": 29.7,
       "criteria_scores": {
-        "manufacturing": 28.25,
-        "gdp_ppp": 17.64,
-        "gdp_nominal": 15.66,
-        "trade": 22.83,
-        "population": 25.67
+        "Scale": 19.66,
+        "Trade": 29.33,
+        "Production": 28.25,
+        "Technology": 1.36,
+        "Human": 78.76,
+        "Finance": 31.07,
+        "Stability": 86.07
       },
-      "criteria_coverage": 5,
+      "criteria_coverage": 11,
       "economic_rank": 73,
-      "wgi_rank": 66
+      "wgi_rank": 66,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 74455244050.19,
+          "year": 2023,
+          "score": 17.64
+        },
+        "gdp_nominal": {
+          "value": 27592361498.4057,
+          "year": 2023,
+          "score": 15.66
+        },
+        "population": {
+          "value": 3185073.0,
+          "year": 2023,
+          "score": 25.67
+        },
+        "exports": {
+          "value": 9232000000,
+          "year": 2023,
+          "score": 30.07
+        },
+        "imports": {
+          "value": 15355000000,
+          "year": 2023,
+          "score": 19.79
+        },
+        "trade_ratio": {
+          "value": 89.10799462170228,
+          "year": 2023,
+          "score": 38.14
+        },
+        "manufacturing": {
+          "value": 3663308926.63786,
+          "year": 2023,
+          "score": 28.25
+        },
+        "life": {
+          "value": 77.85,
+          "year": 2023,
+          "score": 78.76
+        },
+        "current_account": {
+          "value": -2.34490478185558,
+          "year": 2023,
+          "score": 31.07
+        },
+        "debt": {
+          "value": 40.3101186314933,
+          "year": 2023,
+          "score": 86.07
+        },
+        "rd": {
+          "value": 0.18743,
+          "year": 2022,
+          "score": 1.36
+        }
+      },
+      "group_coverage": 0.92
     },
     {
       "iso3": "TUN",
@@ -3805,7 +7414,7 @@
         "rule_of_law": -0.391,
         "corruption": -0.204
       },
-      "rank": 67,
+      "rank": 57,
       "gdp_ppp_2024_usd": 178534905334,
       "economic_values": {
         "gdp_ppp": 171442514675.941,
@@ -3828,17 +7437,65 @@
         "trade": 31.5,
         "population": 42.0
       },
-      "economic_score": 32.0,
+      "economic_score": 39.9,
       "criteria_scores": {
-        "manufacturing": 35.21,
-        "gdp_ppp": 28.78,
-        "gdp_nominal": 22.46,
-        "trade": 31.48,
-        "population": 42.0
+        "Scale": 31.08,
+        "Trade": 35.82,
+        "Production": 35.21,
+        "Human": 74.24,
+        "Finance": 31.1
       },
-      "criteria_coverage": 5,
-      "economic_rank": 67,
-      "wgi_rank": 67
+      "criteria_coverage": 9,
+      "economic_rank": 57,
+      "wgi_rank": 67,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 171442514675.941,
+          "year": 2023,
+          "score": 28.78
+        },
+        "gdp_nominal": {
+          "value": 48205328303.3398,
+          "year": 2023,
+          "score": 22.46
+        },
+        "population": {
+          "value": 12200431.0,
+          "year": 2023,
+          "score": 42.0
+        },
+        "exports": {
+          "value": 19985000000,
+          "year": 2023,
+          "score": 39.22
+        },
+        "imports": {
+          "value": 25485000000,
+          "year": 2023,
+          "score": 27.42
+        },
+        "trade_ratio": {
+          "value": 94.32567228641759,
+          "year": 2023,
+          "score": 40.83
+        },
+        "manufacturing": {
+          "value": 7314448965.55787,
+          "year": 2023,
+          "score": 35.21
+        },
+        "life": {
+          "value": 76.508,
+          "year": 2023,
+          "score": 74.24
+        },
+        "current_account": {
+          "value": -2.33716071115365,
+          "year": 2023,
+          "score": 31.1
+        }
+      },
+      "group_coverage": 0.75
     },
     {
       "iso3": "UKR",
@@ -3862,7 +7519,7 @@
         "rule_of_law": -0.788,
         "corruption": -0.691
       },
-      "rank": 51,
+      "rank": 61,
       "gdp_ppp_2024_usd": 659616920504,
       "economic_values": {
         "gdp_ppp": 623390939737.444,
@@ -3885,17 +7542,71 @@
         "trade": 42.8,
         "population": 55.7
       },
-      "economic_score": 45.1,
+      "economic_score": 37.7,
       "criteria_scores": {
-        "manufacturing": 42.48,
-        "gdp_ppp": 46.01,
-        "gdp_nominal": 38.61,
-        "trade": 42.75,
-        "population": 55.73
+        "Scale": 46.78,
+        "Trade": 36.31,
+        "Production": 42.48,
+        "Technology": 3.65,
+        "Human": 63.85,
+        "Finance": 18.93
       },
-      "criteria_coverage": 5,
-      "economic_rank": 51,
-      "wgi_rank": 68
+      "criteria_coverage": 10,
+      "economic_rank": 61,
+      "wgi_rank": 68,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 623390939737.444,
+          "year": 2023,
+          "score": 46.01
+        },
+        "gdp_nominal": {
+          "value": 181221517868.744,
+          "year": 2023,
+          "score": 38.61
+        },
+        "population": {
+          "value": 37732836.0,
+          "year": 2023,
+          "score": 55.73
+        },
+        "exports": {
+          "value": 37585000000,
+          "year": 2023,
+          "score": 46.71
+        },
+        "imports": {
+          "value": 63765000000,
+          "year": 2023,
+          "score": 41.22
+        },
+        "trade_ratio": {
+          "value": 55.92602975183459,
+          "year": 2023,
+          "score": 21.0
+        },
+        "manufacturing": {
+          "value": 15064359718.8458,
+          "year": 2023,
+          "score": 42.48
+        },
+        "life": {
+          "value": 73.422,
+          "year": 2023,
+          "score": 63.85
+        },
+        "current_account": {
+          "value": -5.78021866453348,
+          "year": 2023,
+          "score": 18.93
+        },
+        "rd": {
+          "value": 0.32673,
+          "year": 2022,
+          "score": 3.65
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "KEN",
@@ -3919,7 +7630,7 @@
         "rule_of_law": -0.474,
         "corruption": -0.855
       },
-      "rank": 58,
+      "rank": 74,
       "gdp_ppp_2024_usd": 375260973445,
       "economic_values": {
         "gdp_ppp": 349866773689.003,
@@ -3942,17 +7653,71 @@
         "trade": 23.5,
         "population": 60.4
       },
-      "economic_score": 38.1,
+      "economic_score": 29.0,
       "criteria_scores": {
-        "manufacturing": 36.17,
-        "gdp_ppp": 38.3,
-        "gdp_nominal": 32.24,
-        "trade": 23.49,
-        "population": 60.39
+        "Scale": 43.64,
+        "Trade": 18.1,
+        "Production": 36.17,
+        "Technology": 4.96,
+        "Human": 30.93,
+        "Finance": 29.4
       },
-      "criteria_coverage": 5,
-      "economic_rank": 58,
-      "wgi_rank": 69
+      "criteria_coverage": 10,
+      "economic_rank": 74,
+      "wgi_rank": 69,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 349866773689.003,
+          "year": 2023,
+          "score": 38.3
+        },
+        "gdp_nominal": {
+          "value": 107500884685.013,
+          "year": 2023,
+          "score": 32.24
+        },
+        "population": {
+          "value": 55339003.0,
+          "year": 2023,
+          "score": 60.39
+        },
+        "exports": {
+          "value": 7191000000,
+          "year": 2023,
+          "score": 27.12
+        },
+        "imports": {
+          "value": 18585000000,
+          "year": 2023,
+          "score": 22.67
+        },
+        "trade_ratio": {
+          "value": 23.977477092887128,
+          "year": 2023,
+          "score": 4.51
+        },
+        "manufacturing": {
+          "value": 8049060460.51216,
+          "year": 2023,
+          "score": 36.17
+        },
+        "life": {
+          "value": 63.646,
+          "year": 2023,
+          "score": 30.93
+        },
+        "current_account": {
+          "value": -2.81601276856738,
+          "year": 2023,
+          "score": 29.4
+        },
+        "rd": {
+          "value": 0.40651,
+          "year": 2022,
+          "score": 4.96
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "MEX",
@@ -3976,7 +7741,7 @@
         "rule_of_law": -1.168,
         "corruption": -0.942
       },
-      "rank": 10,
+      "rank": 27,
       "gdp_ppp_2024_usd": 3378877367982,
       "economic_values": {
         "gdp_ppp": 3267926340143.66,
@@ -3999,17 +7764,77 @@
         "trade": 77.8,
         "population": 70.7
       },
-      "economic_score": 71.6,
+      "economic_score": 56.4,
       "criteria_scores": {
-        "manufacturing": 74.62,
-        "gdp_ppp": 68.13,
-        "gdp_nominal": 66.57,
-        "trade": 77.76,
-        "population": 70.75
+        "Scale": 68.48,
+        "Trade": 60.77,
+        "Production": 74.62,
+        "Technology": 2.5,
+        "Human": 69.4,
+        "Finance": 37.34,
+        "Stability": 82.94
       },
-      "criteria_coverage": 5,
-      "economic_rank": 10,
-      "wgi_rank": 70
+      "criteria_coverage": 11,
+      "economic_rank": 27,
+      "wgi_rank": 70,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 3267926340143.66,
+          "year": 2023,
+          "score": 68.13
+        },
+        "gdp_nominal": {
+          "value": 1794410347718.25,
+          "year": 2023,
+          "score": 66.57
+        },
+        "population": {
+          "value": 129739759.0,
+          "year": 2023,
+          "score": 70.75
+        },
+        "exports": {
+          "value": 593001000000,
+          "year": 2023,
+          "score": 79.39
+        },
+        "imports": {
+          "value": 628457000000,
+          "year": 2023,
+          "score": 75.65
+        },
+        "trade_ratio": {
+          "value": 68.0701602926661,
+          "year": 2023,
+          "score": 27.28
+        },
+        "manufacturing": {
+          "value": 367228393413.781,
+          "year": 2023,
+          "score": 74.62
+        },
+        "life": {
+          "value": 75.069,
+          "year": 2023,
+          "score": 69.4
+        },
+        "current_account": {
+          "value": -0.570232624383335,
+          "year": 2023,
+          "score": 37.34
+        },
+        "debt": {
+          "value": 45.1534859576172,
+          "year": 2023,
+          "score": 82.94
+        },
+        "rd": {
+          "value": 0.25719,
+          "year": 2022,
+          "score": 2.5
+        }
+      },
+      "group_coverage": 0.92
     },
     {
       "iso3": "TUR",
@@ -4033,7 +7858,7 @@
         "rule_of_law": -0.812,
         "corruption": -0.528
       },
-      "rank": 15,
+      "rank": 26,
       "gdp_ppp_2024_usd": 3858852700979,
       "economic_values": {
         "gdp_ppp": 3685769235019.18,
@@ -4056,17 +7881,77 @@
         "trade": 68.2,
         "population": 65.7
       },
-      "economic_score": 66.8,
+      "economic_score": 56.5,
       "criteria_scores": {
-        "manufacturing": 69.57,
-        "gdp_ppp": 69.74,
-        "gdp_nominal": 61.05,
-        "trade": 68.17,
-        "population": 65.65
+        "Scale": 65.48,
+        "Trade": 52.28,
+        "Production": 69.57,
+        "Technology": 19.61,
+        "Human": 76.43,
+        "Finance": 26.41,
+        "Stability": 92.0
       },
-      "criteria_coverage": 5,
-      "economic_rank": 15,
-      "wgi_rank": 71
+      "criteria_coverage": 11,
+      "economic_rank": 26,
+      "wgi_rank": 71,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 3685769235019.18,
+          "year": 2023,
+          "score": 69.74
+        },
+        "gdp_nominal": {
+          "value": 1141242864657.45,
+          "year": 2023,
+          "score": 61.05
+        },
+        "population": {
+          "value": 85325965.0,
+          "year": 2023,
+          "score": 65.65
+        },
+        "exports": {
+          "value": 255627000000,
+          "year": 2023,
+          "score": 69.42
+        },
+        "imports": {
+          "value": 361967000000,
+          "year": 2023,
+          "score": 67.35
+        },
+        "trade_ratio": {
+          "value": 54.11591337181101,
+          "year": 2023,
+          "score": 20.07
+        },
+        "manufacturing": {
+          "value": 222184595472.195,
+          "year": 2023,
+          "score": 69.57
+        },
+        "life": {
+          "value": 77.156,
+          "year": 2023,
+          "score": 76.43
+        },
+        "current_account": {
+          "value": -3.66451360136676,
+          "year": 2023,
+          "score": 26.41
+        },
+        "debt": {
+          "value": 31.1237728765421,
+          "year": 2023,
+          "score": 92.0
+        },
+        "rd": {
+          "value": 1.2963,
+          "year": 2022,
+          "score": 19.61
+        }
+      },
+      "group_coverage": 0.92
     },
     {
       "iso3": "DZA",
@@ -4090,7 +7975,7 @@
         "rule_of_law": -0.652,
         "corruption": -0.531
       },
-      "rank": 44,
+      "rank": 39,
       "gdp_ppp_2024_usd": 826100849354,
       "economic_values": {
         "gdp_ppp": 777329509754.195,
@@ -4113,17 +7998,65 @@
         "trade": 42.3,
         "population": 58.2
       },
-      "economic_score": 47.7,
+      "economic_score": 49.4,
       "criteria_scores": {
-        "manufacturing": 46.57,
-        "gdp_ppp": 48.96,
-        "gdp_nominal": 42.43,
-        "trade": 42.33,
-        "population": 58.18
+        "Scale": 49.86,
+        "Trade": 33.06,
+        "Production": 46.57,
+        "Human": 73.41,
+        "Finance": 48.59
       },
-      "criteria_coverage": 5,
-      "economic_rank": 44,
-      "wgi_rank": 72
+      "criteria_coverage": 9,
+      "economic_rank": 39,
+      "wgi_rank": 72,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 777329509754.195,
+          "year": 2023,
+          "score": 48.96
+        },
+        "gdp_nominal": {
+          "value": 247923887214.655,
+          "year": 2023,
+          "score": 42.43
+        },
+        "population": {
+          "value": 46164219.0,
+          "year": 2023,
+          "score": 58.18
+        },
+        "exports": {
+          "value": 55555000000,
+          "year": 2023,
+          "score": 51.34
+        },
+        "imports": {
+          "value": 42842000000,
+          "year": 2023,
+          "score": 35.23
+        },
+        "trade_ratio": {
+          "value": 39.68839029811068,
+          "year": 2023,
+          "score": 12.62
+        },
+        "manufacturing": {
+          "value": 22611113674.9381,
+          "year": 2023,
+          "score": 46.57
+        },
+        "life": {
+          "value": 76.261,
+          "year": 2023,
+          "score": 73.41
+        },
+        "current_account": {
+          "value": 2.61523908656851,
+          "year": 2023,
+          "score": 48.59
+        }
+      },
+      "group_coverage": 0.75
     },
     {
       "iso3": "EGY",
@@ -4147,7 +8080,7 @@
         "rule_of_law": -0.688,
         "corruption": -0.701
       },
-      "rank": 30,
+      "rank": 47,
       "gdp_ppp_2024_usd": 2228429994810,
       "economic_values": {
         "gdp_ppp": 2123505572183.05,
@@ -4170,17 +8103,71 @@
         "trade": 45.7,
         "population": 69.2
       },
-      "economic_score": 56.4,
+      "economic_score": 45.3,
       "criteria_scores": {
-        "manufacturing": 56.33,
-        "gdp_ppp": 62.38,
-        "gdp_nominal": 48.14,
-        "trade": 45.73,
-        "population": 69.23
+        "Scale": 59.92,
+        "Trade": 33.91,
+        "Production": 56.33,
+        "Technology": 15.06,
+        "Human": 57.83,
+        "Finance": 28.14
       },
-      "criteria_coverage": 5,
-      "economic_rank": 30,
-      "wgi_rank": 73
+      "criteria_coverage": 10,
+      "economic_rank": 47,
+      "wgi_rank": 73,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 2123505572183.05,
+          "year": 2023,
+          "score": 62.38
+        },
+        "gdp_nominal": {
+          "value": 395926071447.591,
+          "year": 2023,
+          "score": 48.14
+        },
+        "population": {
+          "value": 114535772.0,
+          "year": 2023,
+          "score": 69.23
+        },
+        "exports": {
+          "value": 42081000000,
+          "year": 2023,
+          "score": 48.04
+        },
+        "imports": {
+          "value": 83210000000,
+          "year": 2023,
+          "score": 45.23
+        },
+        "trade_ratio": {
+          "value": 31.645049173425004,
+          "year": 2023,
+          "score": 8.47
+        },
+        "manufacturing": {
+          "value": 59641946440.1547,
+          "year": 2023,
+          "score": 56.33
+        },
+        "life": {
+          "value": 71.633,
+          "year": 2023,
+          "score": 57.83
+        },
+        "current_account": {
+          "value": -3.17338763053557,
+          "year": 2023,
+          "score": 28.14
+        },
+        "rd": {
+          "value": 1.01968,
+          "year": 2022,
+          "score": 15.06
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "BGD",
@@ -4204,7 +8191,7 @@
         "rule_of_law": -0.91,
         "corruption": -0.984
       },
-      "rank": 23,
+      "rank": 31,
       "gdp_ppp_2024_usd": 1676747750351,
       "economic_values": {
         "gdp_ppp": 1569834703342.05,
@@ -4227,17 +8214,65 @@
         "trade": 44.0,
         "population": 74.1
       },
-      "economic_score": 57.4,
+      "economic_score": 54.4,
       "criteria_scores": {
-        "manufacturing": 61.3,
-        "gdp_ppp": 58.34,
-        "gdp_nominal": 49.36,
-        "trade": 44.04,
-        "population": 74.14
+        "Scale": 60.61,
+        "Trade": 31.94,
+        "Production": 61.3,
+        "Human": 68.06,
+        "Finance": 33.54
       },
-      "criteria_coverage": 5,
-      "economic_rank": 23,
-      "wgi_rank": 74
+      "criteria_coverage": 9,
+      "economic_rank": 31,
+      "wgi_rank": 74,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 1569834703342.05,
+          "year": 2023,
+          "score": 58.34
+        },
+        "gdp_nominal": {
+          "value": 437415333018.291,
+          "year": 2023,
+          "score": 49.36
+        },
+        "population": {
+          "value": 171466990.0,
+          "year": 2023,
+          "score": 74.14
+        },
+        "exports": {
+          "value": 44237000000,
+          "year": 2023,
+          "score": 48.64
+        },
+        "imports": {
+          "value": 66863000000,
+          "year": 2023,
+          "score": 41.93
+        },
+        "trade_ratio": {
+          "value": 25.399201082727984,
+          "year": 2023,
+          "score": 5.24
+        },
+        "manufacturing": {
+          "value": 97727416239.7301,
+          "year": 2023,
+          "score": 61.3
+        },
+        "life": {
+          "value": 74.672,
+          "year": 2023,
+          "score": 68.06
+        },
+        "current_account": {
+          "value": -1.64602823544154,
+          "year": 2023,
+          "score": 33.54
+        }
+      },
+      "group_coverage": 0.75
     },
     {
       "iso3": "BLR",
@@ -4261,7 +8296,7 @@
         "rule_of_law": -1.227,
         "corruption": -0.572
       },
-      "rank": 59,
+      "rank": 62,
       "gdp_ppp_2024_usd": 302896269295,
       "economic_values": {
         "gdp_ppp": 283238528052.614,
@@ -4284,17 +8319,71 @@
         "trade": 39.9,
         "population": 38.5
       },
-      "economic_score": 36.9,
+      "economic_score": 37.3,
       "criteria_scores": {
-        "manufacturing": 43.12,
-        "gdp_ppp": 35.48,
-        "gdp_nominal": 27.43,
-        "trade": 39.93,
-        "population": 38.54
+        "Scale": 33.82,
+        "Trade": 44.64,
+        "Production": 43.12,
+        "Technology": 6.09,
+        "Human": 66.42,
+        "Finance": 35.69
       },
-      "criteria_coverage": 5,
-      "economic_rank": 59,
-      "wgi_rank": 75
+      "criteria_coverage": 10,
+      "economic_rank": 62,
+      "wgi_rank": 75,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 283238528052.614,
+          "year": 2023,
+          "score": 35.48
+        },
+        "gdp_nominal": {
+          "value": 72478760370.4258,
+          "year": 2023,
+          "score": 27.43
+        },
+        "population": {
+          "value": 9178298.0,
+          "year": 2023,
+          "score": 38.54
+        },
+        "exports": {
+          "value": 39840000000,
+          "year": 2023,
+          "score": 47.4
+        },
+        "imports": {
+          "value": 43092000000,
+          "year": 2023,
+          "score": 35.32
+        },
+        "trade_ratio": {
+          "value": 114.4224867756424,
+          "year": 2023,
+          "score": 51.21
+        },
+        "manufacturing": {
+          "value": 16060751159.6588,
+          "year": 2023,
+          "score": 43.12
+        },
+        "life": {
+          "value": 74.1837804878049,
+          "year": 2023,
+          "score": 66.42
+        },
+        "current_account": {
+          "value": -1.03659609651183,
+          "year": 2023,
+          "score": 35.69
+        },
+        "rd": {
+          "value": 0.47477,
+          "year": 2022,
+          "score": 6.09
+        }
+      },
+      "group_coverage": 0.9
     },
     {
       "iso3": "ETH",
@@ -4318,7 +8407,7 @@
         "rule_of_law": -0.938,
         "corruption": -0.374
       },
-      "rank": 56,
+      "rank": 65,
       "gdp_ppp_2024_usd": 434781603499,
       "economic_values": {
         "gdp_ppp": 394237719749.289,
@@ -4341,17 +8430,65 @@
         "trade": 20.4,
         "population": 70.7
       },
-      "economic_score": 39.9,
+      "economic_score": 35.6,
       "criteria_scores": {
-        "manufacturing": 33.36,
-        "gdp_ppp": 39.89,
-        "gdp_nominal": 35.1,
-        "trade": 20.42,
-        "population": 70.65
+        "Scale": 48.55,
+        "Trade": 13.34,
+        "Production": 33.36,
+        "Human": 43.28,
+        "Finance": 26.91
       },
-      "criteria_coverage": 5,
-      "economic_rank": 56,
-      "wgi_rank": 76
+      "criteria_coverage": 9,
+      "economic_rank": 65,
+      "wgi_rank": 76,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 394237719749.289,
+          "year": 2023,
+          "score": 39.89
+        },
+        "gdp_nominal": {
+          "value": 135874093203.18,
+          "year": 2023,
+          "score": 35.1
+        },
+        "population": {
+          "value": 128691692.0,
+          "year": 2023,
+          "score": 70.65
+        },
+        "exports": {
+          "value": 3468000000,
+          "year": 2023,
+          "score": 18.48
+        },
+        "imports": {
+          "value": 17251000000,
+          "year": 2023,
+          "score": 21.54
+        },
+        "trade_ratio": {
+          "value": 15.248675823004568,
+          "year": 2023,
+          "score": 0
+        },
+        "manufacturing": {
+          "value": 6085809928.04584,
+          "year": 2023,
+          "score": 33.36
+        },
+        "life": {
+          "value": 67.315,
+          "year": 2023,
+          "score": 43.28
+        },
+        "current_account": {
+          "value": -3.52359702026291,
+          "year": 2023,
+          "score": 26.91
+        }
+      },
+      "group_coverage": 0.75
     },
     {
       "iso3": "NGA",
@@ -4375,7 +8512,7 @@
         "rule_of_law": -0.951,
         "corruption": -1.068
       },
-      "rank": 25,
+      "rank": 53,
       "gdp_ppp_2024_usd": 2117352870850,
       "economic_values": {
         "gdp_ppp": 1985244857800.87,
@@ -4398,17 +8535,65 @@
         "trade": 43.2,
         "population": 77.6
       },
-      "economic_score": 57.3,
+      "economic_score": 43.0,
       "criteria_scores": {
-        "manufacturing": 53.54,
-        "gdp_ppp": 61.48,
-        "gdp_nominal": 50.68,
-        "trade": 43.2,
-        "population": 77.6
+        "Scale": 63.25,
+        "Trade": 30.62,
+        "Production": 53.54,
+        "Human": 0.0,
+        "Finance": 44.01
       },
-      "criteria_coverage": 5,
-      "economic_rank": 25,
-      "wgi_rank": 77
+      "criteria_coverage": 9,
+      "economic_rank": 53,
+      "wgi_rank": 77,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 1985244857800.87,
+          "year": 2023,
+          "score": 61.48
+        },
+        "gdp_nominal": {
+          "value": 487387801877.803,
+          "year": 2023,
+          "score": 50.68
+        },
+        "population": {
+          "value": 227882945.0,
+          "year": 2023,
+          "score": 77.6
+        },
+        "exports": {
+          "value": 55182000000,
+          "year": 2023,
+          "score": 51.26
+        },
+        "imports": {
+          "value": 49428000000,
+          "year": 2023,
+          "score": 37.39
+        },
+        "trade_ratio": {
+          "value": 21.46340134015657,
+          "year": 2023,
+          "score": 3.21
+        },
+        "manufacturing": {
+          "value": 45195964341.9412,
+          "year": 2023,
+          "score": 53.54
+        },
+        "life": {
+          "value": 54.462,
+          "year": 2023,
+          "score": 0
+        },
+        "current_account": {
+          "value": 1.31788745938512,
+          "year": 2023,
+          "score": 44.01
+        }
+      },
+      "group_coverage": 0.75
     },
     {
       "iso3": "RUS",
@@ -4432,7 +8617,7 @@
         "rule_of_law": -1.272,
         "corruption": -0.983
       },
-      "rank": 8,
+      "rank": 24,
       "gdp_ppp_2024_usd": 6968620322317,
       "economic_values": {
         "gdp_ppp": 6480856591277.35,
@@ -4455,17 +8640,77 @@
         "trade": 70.5,
         "population": 72.0
       },
-      "economic_score": 71.9,
+      "economic_score": 57.0,
       "criteria_scores": {
-        "manufacturing": 71.35,
-        "gdp_ppp": 77.27,
-        "gdp_nominal": 68.18,
-        "trade": 70.48,
-        "population": 72.0
+        "Scale": 72.48,
+        "Trade": 50.2,
+        "Production": 71.35,
+        "Technology": 13.33,
+        "Human": 63.29,
+        "Finance": 47.88,
+        "Stability": 100.0
       },
-      "criteria_coverage": 5,
-      "economic_rank": 8,
-      "wgi_rank": 78
+      "criteria_coverage": 11,
+      "economic_rank": 24,
+      "wgi_rank": 78,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 6480856591277.35,
+          "year": 2023,
+          "score": 77.27
+        },
+        "gdp_nominal": {
+          "value": 2046284838151.09,
+          "year": 2023,
+          "score": 68.18
+        },
+        "population": {
+          "value": 143826130.0,
+          "year": 2023,
+          "score": 72.0
+        },
+        "exports": {
+          "value": 424749000000,
+          "year": 2023,
+          "score": 75.43
+        },
+        "imports": {
+          "value": 303086000000,
+          "year": 2023,
+          "score": 64.68
+        },
+        "trade_ratio": {
+          "value": 35.56860640465047,
+          "year": 2023,
+          "score": 10.49
+        },
+        "manufacturing": {
+          "value": 265156290849.678,
+          "year": 2023,
+          "score": 71.35
+        },
+        "life": {
+          "value": 73.2546341463415,
+          "year": 2023,
+          "score": 63.29
+        },
+        "current_account": {
+          "value": 2.41395767974471,
+          "year": 2023,
+          "score": 47.88
+        },
+        "debt": {
+          "value": 18.7312788319232,
+          "year": 2023,
+          "score": 100
+        },
+        "rd": {
+          "value": 0.91459,
+          "year": 2022,
+          "score": 13.33
+        }
+      },
+      "group_coverage": 0.92
     },
     {
       "iso3": "PAK",
@@ -4489,7 +8734,7 @@
         "rule_of_law": -1.067,
         "corruption": -1.069
       },
-      "rank": 32,
+      "rank": 41,
       "gdp_ppp_2024_usd": 1573745745234,
       "economic_values": {
         "gdp_ppp": 1489716315899.88,
@@ -4512,17 +8757,65 @@
         "trade": 39.2,
         "population": 78.6
       },
-      "economic_score": 55.1,
+      "economic_score": 48.5,
       "criteria_scores": {
-        "manufacturing": 53.7,
-        "gdp_ppp": 57.64,
-        "gdp_nominal": 46.17,
-        "trade": 39.17,
-        "population": 78.6
+        "Scale": 60.8,
+        "Trade": 28.4,
+        "Production": 53.7,
+        "Human": 44.41,
+        "Finance": 38.26
       },
-      "criteria_coverage": 5,
-      "economic_rank": 32,
-      "wgi_rank": 79
+      "criteria_coverage": 9,
+      "economic_rank": 41,
+      "wgi_rank": 79,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 1489716315899.88,
+          "year": 2023,
+          "score": 57.64
+        },
+        "gdp_nominal": {
+          "value": 336686348609.266,
+          "year": 2023,
+          "score": 46.17
+        },
+        "population": {
+          "value": 247504495.0,
+          "year": 2023,
+          "score": 78.6
+        },
+        "exports": {
+          "value": 28470000000,
+          "year": 2023,
+          "score": 43.42
+        },
+        "imports": {
+          "value": 50128000000,
+          "year": 2023,
+          "score": 37.6
+        },
+        "trade_ratio": {
+          "value": 23.34457584177706,
+          "year": 2023,
+          "score": 4.18
+        },
+        "manufacturing": {
+          "value": 45946890612.0771,
+          "year": 2023,
+          "score": 53.7
+        },
+        "life": {
+          "value": 67.649,
+          "year": 2023,
+          "score": 44.41
+        },
+        "current_account": {
+          "value": -0.308630136387274,
+          "year": 2023,
+          "score": 38.26
+        }
+      },
+      "group_coverage": 0.75
     },
     {
       "iso3": "IRN",
@@ -4546,7 +8839,7 @@
         "rule_of_law": -1.217,
         "corruption": -1.142
       },
-      "rank": 26,
+      "rank": 22,
       "gdp_ppp_2024_usd": 1822449658109,
       "economic_values": {
         "gdp_ppp": 1715465961262.19,
@@ -4569,17 +8862,59 @@
         "trade": 49.4,
         "population": 66.4
       },
-      "economic_score": 57.3,
+      "economic_score": 58.0,
       "criteria_scores": {
-        "manufacturing": 61.42,
-        "gdp_ppp": 59.53,
-        "gdp_nominal": 49.91,
-        "trade": 49.45,
-        "population": 66.38
+        "Scale": 58.61,
+        "Trade": 36.74,
+        "Production": 61.42,
+        "Human": 78.1
       },
-      "criteria_coverage": 5,
-      "economic_rank": 26,
-      "wgi_rank": 80
+      "criteria_coverage": 8,
+      "economic_rank": 22,
+      "wgi_rank": 80,
+      "criterion_values": {
+        "gdp_ppp": {
+          "value": 1715465961262.19,
+          "year": 2023,
+          "score": 59.53
+        },
+        "gdp_nominal": {
+          "value": 457510482317.483,
+          "year": 2023,
+          "score": 49.91
+        },
+        "population": {
+          "value": 90608707.0,
+          "year": 2023,
+          "score": 66.38
+        },
+        "exports": {
+          "value": 97357000000,
+          "year": 2023,
+          "score": 57.98
+        },
+        "imports": {
+          "value": 65826000000,
+          "year": 2023,
+          "score": 41.7
+        },
+        "trade_ratio": {
+          "value": 35.66759807849855,
+          "year": 2023,
+          "score": 10.54
+        },
+        "manufacturing": {
+          "value": 98918116740.459,
+          "year": 2023,
+          "score": 61.42
+        },
+        "life": {
+          "value": 77.654,
+          "year": 2023,
+          "score": 78.1
+        }
+      },
+      "group_coverage": 0.7
     }
   ],
   "economic_scale_source": "World Bank indicator NY.GDP.MKTP.PP.CD, 2024, current international dollars",
@@ -4587,18 +8922,24 @@
   "coverage_note": "80-country fixed snapshot; WGI 2025 and PPP GDP 2024 are different vintages and are labelled explicitly.",
   "economic_method": "Economic Power Index (EPI): weighted geometric mean of four absolute resource dimensions after log10 transform and min-max normalization across the fixed 80-country universe. Weights: PPP GDP 45%, nominal GDP 25%, trade 20%, population 10%. Manufacturing and R&D are displayed as optional future layers because the available comparable series do not cover all 80 countries without imputation. WGI is reported separately and does not inflate economic scale.",
   "economic_dimensions": [
-    "gdp_ppp",
-    "gdp_nominal",
-    "trade",
-    "population",
-    "manufacturing"
+    "Scale",
+    "Trade",
+    "Production",
+    "Technology",
+    "Human",
+    "Energy",
+    "Finance",
+    "Stability"
   ],
   "economic_weights": {
-    "gdp_ppp": 0.4,
-    "gdp_nominal": 0.25,
-    "trade": 0.2,
-    "population": 0.1,
-    "manufacturing": 0.05
+    "Scale": 0.25,
+    "Trade": 0.15,
+    "Production": 0.18,
+    "Technology": 0.15,
+    "Human": 0.12,
+    "Energy": 0.08,
+    "Finance": 0.05,
+    "Stability": 0.02
   },
   "economic_source_year": "2023",
   "economic_source_urls": [
@@ -4611,280 +8952,416 @@
   ],
   "criteria_registry": {
     "gdp_ppp": {
+      "group": "Scale",
       "label_ru": "GDP по ППС",
-      "source": "World Bank WDI",
       "indicator": "NY.GDP.MKTP.PP.CD",
-      "kind": "scale",
+      "kind": "abs",
       "coverage": 80,
-      "status": "ACTIVE"
+      "years": [
+        2023
+      ],
+      "source": "World Bank WDI",
+      "status": "ACTIVE",
+      "group_weight": 0.25,
+      "criterion_weight": 0.08333333333333333,
+      "min": 19867425734.8315,
+      "max": 35549988086663.2
     },
     "gdp_nominal": {
+      "group": "Scale",
       "label_ru": "Номинальный ВВП",
-      "source": "World Bank WDI",
       "indicator": "NY.GDP.MKTP.CD",
-      "kind": "scale",
+      "kind": "abs",
       "coverage": 80,
-      "status": "ACTIVE"
-    },
-    "trade": {
-      "label_ru": "Торговля товарами и услугами",
+      "years": [
+        2020
+      ],
       "source": "World Bank WDI",
-      "indicator": "NE.TRD.GNFS.CD / exports + imports",
-      "kind": "scale",
-      "coverage": 80,
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "group_weight": 0.25,
+      "criterion_weight": 0.08333333333333333,
+      "min": 7643318276.40347,
+      "max": 27811517000000.0
     },
     "population": {
+      "group": "Scale",
       "label_ru": "Население",
-      "source": "World Bank WDI",
       "indicator": "SP.POP.TOTL",
-      "kind": "scale",
+      "kind": "abs",
       "coverage": 80,
-      "status": "ACTIVE"
-    },
-    "manufacturing": {
-      "label_ru": "Добавленная стоимость обрабатывающей промышленности",
+      "years": [
+        2023
+      ],
       "source": "World Bank WDI",
-      "indicator": "NV.IND.MANF.CD",
-      "kind": "scale",
-      "coverage": 77,
-      "status": "ACTIVE"
+      "status": "ACTIVE",
+      "group_weight": 0.25,
+      "criterion_weight": 0.08333333333333333,
+      "min": 385663.0,
+      "max": 1438069596.0
     },
     "exports": {
+      "group": "Trade",
       "label_ru": "Экспорт товаров и услуг",
-      "source": "World Bank WDI",
       "indicator": "NE.EXP.GNFS.CD",
-      "kind": "scale",
+      "kind": "abs",
       "coverage": 80,
-      "status": "UNAVAILABLE"
+      "years": [],
+      "source": "World Bank WDI",
+      "status": "ACTIVE",
+      "group_weight": 0.15,
+      "criterion_weight": 0.049999999999999996,
+      "min": 729000000,
+      "max": 3379044000000
     },
     "imports": {
+      "group": "Trade",
       "label_ru": "Импорт товаров и услуг",
-      "source": "World Bank WDI",
       "indicator": "NE.IMP.GNFS.CD",
-      "kind": "scale",
+      "kind": "abs",
       "coverage": 80,
-      "status": "UNAVAILABLE"
+      "years": [],
+      "source": "World Bank WDI",
+      "status": "ACTIVE",
+      "group_weight": 0.15,
+      "criterion_weight": 0.049999999999999996,
+      "min": 4122000000,
+      "max": 3168237000000
     },
-    "rd": {
-      "label_ru": "Исследования и разработки",
-      "source": "UNESCO Institute for Statistics / WDI",
-      "indicator": "GB.XPD.RSDV.GD.ZS",
+    "trade_ratio": {
+      "group": "Trade",
+      "label_ru": "Торговля (% ВВП)",
+      "indicator": "NE.TRD.GNFS.ZS",
       "kind": "ratio",
-      "coverage": 0,
-      "status": "UNAVAILABLE"
+      "coverage": 80,
+      "years": [],
+      "source": "World Bank WDI",
+      "status": "ACTIVE",
+      "group_weight": 0.15,
+      "criterion_weight": 0.049999999999999996,
+      "min": 15.248675823004568,
+      "max": 208.9068630248761
     },
-    "patents": {
-      "label_ru": "Патентные заявки",
-      "source": "WIPO / WDI",
-      "indicator": "IP.PAT.RESD",
-      "kind": "count",
+    "manufacturing": {
+      "group": "Production",
+      "label_ru": "Обрабатывающая промышленность",
+      "indicator": "NV.IND.MANF.CD",
+      "kind": "abs",
+      "coverage": 77,
+      "years": [
+        2023
+      ],
+      "source": "World Bank WDI",
+      "status": "ACTIVE",
+      "group_weight": 0.18,
+      "criterion_weight": 0.036,
+      "min": 221305196.263925,
+      "max": 4570224990167.98
+    },
+    "industry": {
+      "group": "Production",
+      "label_ru": "Промышленность",
+      "indicator": "NV.IND.TOTL.CD",
+      "kind": "abs",
       "coverage": 0,
-      "status": "UNAVAILABLE"
+      "years": [],
+      "source": "World Bank WDI",
+      "status": "UNAVAILABLE",
+      "group_weight": 0.18,
+      "criterion_weight": 0.036
+    },
+    "services": {
+      "group": "Production",
+      "label_ru": "Услуги",
+      "indicator": "NV.SRV.TOTL.CD",
+      "kind": "abs",
+      "coverage": 0,
+      "years": [],
+      "source": "World Bank WDI",
+      "status": "UNAVAILABLE",
+      "group_weight": 0.18,
+      "criterion_weight": 0.036
+    },
+    "agriculture": {
+      "group": "Production",
+      "label_ru": "Сельское хозяйство",
+      "indicator": "NV.AGR.TOTL.CD",
+      "kind": "abs",
+      "coverage": 0,
+      "years": [],
+      "source": "World Bank WDI",
+      "status": "UNAVAILABLE",
+      "group_weight": 0.18,
+      "criterion_weight": 0.036
+    },
+    "capital": {
+      "group": "Production",
+      "label_ru": "Капиталообразование",
+      "indicator": "NE.GDI.TOTL.CD",
+      "kind": "abs",
+      "coverage": 0,
+      "years": [],
+      "source": "World Bank WDI",
+      "status": "UNAVAILABLE",
+      "group_weight": 0.18,
+      "criterion_weight": 0.036
     },
     "hightech": {
+      "group": "Technology",
       "label_ru": "Высокотехнологичный экспорт",
-      "source": "WTO / WDI",
       "indicator": "TX.VAL.TECH.CD",
-      "kind": "scale",
+      "kind": "abs",
       "coverage": 0,
-      "status": "UNAVAILABLE"
+      "years": [],
+      "source": "World Bank WDI",
+      "status": "UNAVAILABLE",
+      "group_weight": 0.15,
+      "criterion_weight": 0.03
+    },
+    "ict": {
+      "group": "Technology",
+      "label_ru": "Экспорт ИКТ-услуг",
+      "indicator": "BX.GSR.CCIS.CD",
+      "kind": "abs",
+      "coverage": 0,
+      "years": [],
+      "source": "World Bank WDI",
+      "status": "UNAVAILABLE",
+      "group_weight": 0.15,
+      "criterion_weight": 0.03
     },
     "internet": {
+      "group": "Technology",
       "label_ru": "Пользователи интернета",
-      "source": "ITU / WDI",
       "indicator": "IT.NET.USER.ZS",
       "kind": "ratio",
       "coverage": 0,
-      "status": "UNAVAILABLE"
-    },
-    "energy": {
-      "label_ru": "Энергопотребление",
-      "source": "IEA / WDI",
-      "indicator": "EG.USE.PCAP.KG.OE",
-      "kind": "ratio",
-      "coverage": 0,
-      "status": "UNAVAILABLE"
-    },
-    "life": {
-      "label_ru": "Ожидаемая продолжительность жизни",
-      "source": "UN / WDI",
-      "indicator": "SP.DYN.LE00.IN",
-      "kind": "ratio",
-      "coverage": 0,
-      "status": "UNAVAILABLE"
-    },
-    "capital": {
-      "label_ru": "Валовое накопление капитала",
+      "years": [],
       "source": "World Bank WDI",
-      "indicator": "NE.GDI.TOTL.CD",
-      "kind": "scale",
-      "coverage": 0,
-      "status": "UNAVAILABLE"
+      "status": "UNAVAILABLE",
+      "group_weight": 0.15,
+      "criterion_weight": 0.03
     },
-    "credit": {
-      "label_ru": "Кредит частному сектору",
-      "source": "IMF / WDI",
-      "indicator": "FS.AST.PRVT.GD.ZS",
-      "kind": "ratio",
+    "patents": {
+      "group": "Technology",
+      "label_ru": "Патентные заявки резидентов",
+      "indicator": "IP.PAT.RESD",
+      "kind": "count",
       "coverage": 0,
-      "status": "UNAVAILABLE"
-    },
-    "fdi": {
-      "label_ru": "Приток прямых инвестиций",
+      "years": [],
       "source": "World Bank WDI",
-      "indicator": "BX.KLT.DINV.WD.GD.ZS",
-      "kind": "ratio",
-      "coverage": 0,
-      "status": "UNAVAILABLE"
+      "status": "UNAVAILABLE",
+      "group_weight": 0.15,
+      "criterion_weight": 0.03
     },
-    "reserves": {
-      "label_ru": "Международные резервы",
-      "source": "IMF / WDI",
-      "indicator": "FI.RES.TOTL.CD",
-      "kind": "scale",
+    "labour": {
+      "group": "Human",
+      "label_ru": "Рабочая сила",
+      "indicator": "SL.TLF.TOTL.IN",
+      "kind": "abs",
       "coverage": 0,
-      "status": "UNAVAILABLE"
-    },
-    "inflation": {
-      "label_ru": "Инфляция",
+      "years": [],
       "source": "World Bank WDI",
-      "indicator": "FP.CPI.TOTL.ZG",
-      "kind": "inverse",
-      "coverage": 0,
-      "status": "UNAVAILABLE"
+      "status": "UNAVAILABLE",
+      "group_weight": 0.12,
+      "criterion_weight": 0.03
     },
-    "debt": {
-      "label_ru": "Государственный долг",
-      "source": "IMF WEO / WDI",
-      "indicator": "GC.DOD.TOTL.GD.ZS",
-      "kind": "inverse",
-      "coverage": 0,
-      "status": "UNAVAILABLE"
-    },
-    "current_account": {
-      "label_ru": "Текущий счёт",
-      "source": "IMF / WDI",
-      "indicator": "BN.CAB.XOKA.GD.ZS",
-      "kind": "ratio",
-      "coverage": 0,
-      "status": "UNAVAILABLE"
-    },
-    "education": {
+    "tertiary": {
+      "group": "Human",
       "label_ru": "Охват высшим образованием",
-      "source": "UNESCO / WDI",
       "indicator": "SE.TER.ENRR",
       "kind": "ratio",
       "coverage": 0,
-      "status": "UNAVAILABLE"
+      "years": [],
+      "source": "World Bank WDI",
+      "status": "UNAVAILABLE",
+      "group_weight": 0.12,
+      "criterion_weight": 0.03
+    },
+    "life": {
+      "group": "Human",
+      "label_ru": "Продолжительность жизни",
+      "indicator": "SP.DYN.LE00.IN",
+      "kind": "ratio",
+      "coverage": 80,
+      "years": [
+        2023
+      ],
+      "source": "World Bank WDI",
+      "status": "ACTIVE",
+      "group_weight": 0.12,
+      "criterion_weight": 0.03,
+      "min": 54.462,
+      "max": 84.1560975609756
+    },
+    "literacy": {
+      "group": "Human",
+      "label_ru": "Грамотность взрослых",
+      "indicator": "SE.ADT.LITR.ZS",
+      "kind": "ratio",
+      "coverage": 0,
+      "years": [],
+      "source": "World Bank WDI",
+      "status": "UNAVAILABLE",
+      "group_weight": 0.12,
+      "criterion_weight": 0.03
+    },
+    "energy": {
+      "group": "Energy",
+      "label_ru": "Энергопотребление на душу",
+      "indicator": "EG.USE.PCAP.KG.OE",
+      "kind": "ratio",
+      "coverage": 0,
+      "years": [],
+      "source": "World Bank WDI",
+      "status": "UNAVAILABLE",
+      "group_weight": 0.08,
+      "criterion_weight": 0.02
     },
     "electricity": {
+      "group": "Energy",
       "label_ru": "Доступ к электроэнергии",
-      "source": "World Bank WDI",
       "indicator": "EG.ELC.ACCS.ZS",
       "kind": "ratio",
       "coverage": 0,
-      "status": "UNAVAILABLE"
-    },
-    "labour": {
-      "label_ru": "Рабочая сила",
-      "source": "ILO / WDI",
-      "indicator": "SL.TLF.TOTL.IN",
-      "kind": "count",
-      "coverage": 0,
-      "status": "UNAVAILABLE"
-    },
-    "ict": {
-      "label_ru": "Экспорт ИКТ-услуг",
+      "years": [],
       "source": "World Bank WDI",
-      "indicator": "BX.GSR.CCIS.CD",
-      "kind": "scale",
-      "coverage": 0,
-      "status": "UNAVAILABLE"
-    },
-    "services": {
-      "label_ru": "Добавленная стоимость услуг",
-      "source": "World Bank WDI",
-      "indicator": "NV.SRV.TOTL.CD",
-      "kind": "scale",
-      "coverage": 0,
-      "status": "UNAVAILABLE"
-    },
-    "industry": {
-      "label_ru": "Добавленная стоимость промышленности",
-      "source": "World Bank WDI",
-      "indicator": "NV.IND.TOTL.CD",
-      "kind": "scale",
-      "coverage": 0,
-      "status": "UNAVAILABLE"
-    },
-    "agriculture": {
-      "label_ru": "Добавленная стоимость сельского хозяйства",
-      "source": "World Bank WDI",
-      "indicator": "NV.AGR.TOTL.CD",
-      "kind": "scale",
-      "coverage": 0,
-      "status": "UNAVAILABLE"
+      "status": "UNAVAILABLE",
+      "group_weight": 0.08,
+      "criterion_weight": 0.02
     },
     "renewables": {
+      "group": "Energy",
       "label_ru": "Возобновляемая энергия",
-      "source": "IEA / WDI",
       "indicator": "EG.FEC.RNEW.ZS",
       "kind": "ratio",
       "coverage": 0,
-      "status": "UNAVAILABLE"
+      "years": [],
+      "source": "World Bank WDI",
+      "status": "UNAVAILABLE",
+      "group_weight": 0.08,
+      "criterion_weight": 0.02
     },
-    "voice": {
-      "label_ru": "Voice & Accountability",
-      "source": "World Bank WGI",
-      "indicator": "GOV_WGI_VA.EST",
-      "kind": "institutional",
-      "coverage": 80,
-      "status": "SEPARATE"
+    "energy_imports": {
+      "group": "Energy",
+      "label_ru": "Зависимость от импорта энергии",
+      "indicator": "EG.IMP.CONS.ZS",
+      "kind": "inverse",
+      "coverage": 0,
+      "years": [],
+      "source": "World Bank WDI",
+      "status": "UNAVAILABLE",
+      "group_weight": 0.08,
+      "criterion_weight": 0.02
     },
-    "stability": {
-      "label_ru": "Political Stability",
-      "source": "World Bank WGI",
-      "indicator": "GOV_WGI_PV.EST",
-      "kind": "institutional",
-      "coverage": 80,
-      "status": "SEPARATE"
+    "credit": {
+      "group": "Finance",
+      "label_ru": "Кредит частному сектору",
+      "indicator": "FS.AST.PRVT.GD.ZS",
+      "kind": "ratio",
+      "coverage": 0,
+      "years": [],
+      "source": "World Bank WDI",
+      "status": "UNAVAILABLE",
+      "group_weight": 0.05,
+      "criterion_weight": 0.0125
     },
-    "effectiveness": {
-      "label_ru": "Government Effectiveness",
-      "source": "World Bank WGI",
-      "indicator": "GOV_WGI_GE.EST",
-      "kind": "institutional",
-      "coverage": 80,
-      "status": "SEPARATE"
+    "reserves": {
+      "group": "Finance",
+      "label_ru": "Международные резервы",
+      "indicator": "FI.RES.TOTL.CD",
+      "kind": "abs",
+      "coverage": 0,
+      "years": [],
+      "source": "World Bank WDI",
+      "status": "UNAVAILABLE",
+      "group_weight": 0.05,
+      "criterion_weight": 0.0125
     },
-    "regulatory": {
-      "label_ru": "Regulatory Quality",
-      "source": "World Bank WGI",
-      "indicator": "GOV_WGI_RQ.EST",
-      "kind": "institutional",
-      "coverage": 80,
-      "status": "SEPARATE"
+    "fdi": {
+      "group": "Finance",
+      "label_ru": "Приток ПИИ",
+      "indicator": "BX.KLT.DINV.WD.GD.ZS",
+      "kind": "ratio",
+      "coverage": 0,
+      "years": [],
+      "source": "World Bank WDI",
+      "status": "UNAVAILABLE",
+      "group_weight": 0.05,
+      "criterion_weight": 0.0125
     },
-    "rule_of_law": {
-      "label_ru": "Rule of Law",
-      "source": "World Bank WGI",
-      "indicator": "GOV_WGI_RL.EST",
-      "kind": "institutional",
-      "coverage": 80,
-      "status": "SEPARATE"
+    "current_account": {
+      "group": "Finance",
+      "label_ru": "Текущий счёт",
+      "indicator": "BN.CAB.XOKA.GD.ZS",
+      "kind": "ratio",
+      "coverage": 79,
+      "years": [
+        2023
+      ],
+      "source": "World Bank WDI",
+      "status": "ACTIVE",
+      "group_weight": 0.05,
+      "criterion_weight": 0.0125,
+      "min": -11.1407770047138,
+      "max": 17.1705757999469
     },
-    "corruption": {
-      "label_ru": "Control of Corruption",
-      "source": "World Bank WGI",
-      "indicator": "GOV_WGI_CC.EST",
-      "kind": "institutional",
-      "coverage": 80,
-      "status": "SEPARATE"
+    "inflation": {
+      "group": "Stability",
+      "label_ru": "Инфляция",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "kind": "inverse_abs",
+      "coverage": 0,
+      "years": [],
+      "source": "World Bank WDI",
+      "status": "UNAVAILABLE",
+      "group_weight": 0.02,
+      "criterion_weight": 0.01
+    },
+    "debt": {
+      "group": "Stability",
+      "label_ru": "Государственный долг",
+      "indicator": "GC.DOD.TOTL.GD.ZS",
+      "kind": "inverse",
+      "coverage": 23,
+      "years": [
+        2023
+      ],
+      "source": "World Bank WDI",
+      "status": "PARTIAL",
+      "group_weight": 0.02,
+      "criterion_weight": 0.01,
+      "min": 18.7312788319232,
+      "max": 173.624161872218
+    },
+    "rd": {
+      "group": "Technology",
+      "label_ru": "Расходы на R&D",
+      "indicator": "GB.XPD.RSDV.GD.ZS",
+      "kind": "ratio",
+      "coverage": 63,
+      "years": [
+        2022
+      ],
+      "source": "World Bank WDI",
+      "status": "ACTIVE",
+      "group_weight": 0.15,
+      "criterion_weight": 0.03,
+      "min": 0.10506,
+      "max": 6.1786
     }
   },
-  "criteria_count": 34,
-  "criteria_active_count": 5,
-  "criteria_method": "EPI is a transparent resource index, not a universal truth: log1p-normalized absolute economic resources, weighted by a declared theory. Active weights: PPP GDP 40%, nominal GDP 25%, trade 20%, population 10%, manufacturing value added 5%. WGI is a separate institutional sub-index. No missing observations are imputed.",
-  "economic_rank_definition": "Rank by EPI economic_score descending; WGI rank is separate as wgi_rank."
+  "criteria_count": 30,
+  "criteria_active_count": 10,
+  "criteria_method": "EPI v3: eight resource groups with fixed group weights, log1p normalization for absolute scales, min-max for ratios, inverse transforms for burdens, equal weights within each group. No imputation. Country scores renormalize over observed groups and publish coverage. Active criteria are the only criteria contributing to scores.",
+  "economic_rank_definition": "Rank by EPI economic_score descending; WGI rank is separate as wgi_rank.",
+  "criteria_groups": {
+    "Scale": 0.25,
+    "Trade": 0.15,
+    "Production": 0.18,
+    "Technology": 0.15,
+    "Human": 0.12,
+    "Energy": 0.08,
+    "Finance": 0.05,
+    "Stability": 0.02
+  }
 }
