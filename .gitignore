@@ -39,3 +39,5 @@ build/shadow/*
 /data/sources/
 
 build/ivm_export/
+
+site/docs/

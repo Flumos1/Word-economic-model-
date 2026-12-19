@@ -1,0 +1,35 @@
+name: AMFE site check
+
+on:
+  push:
+    paths:
+      - "site/**"
+      - "tools/site_build.py"
+      - "tests/test_rating_ui.cjs"
+      - ".github/workflows/site-check.yml"
+  pull_request:
+    paths:
+      - "site/**"
+      - "tools/site_build.py"
+      - "tests/test_rating_ui.cjs"
+      - ".github/workflows/site-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build site to a temporary directory
+        run: python tools/site_build.py --out-dir "$RUNNER_TEMP/amfe-site"
+      - name: Rating UI test
+        run: node tests/test_rating_ui.cjs
