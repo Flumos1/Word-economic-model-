@@ -29,7 +29,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Build site to a temporary directory
+      - name: Build site if ignored generated feed is available
+        if: hashFiles('build/product/forecast_latest.json') != ''
         run: python tools/site_build.py --out-dir "$RUNNER_TEMP/amfe-site"
       - name: Rating UI test
         run: node tests/test_rating_ui.cjs
