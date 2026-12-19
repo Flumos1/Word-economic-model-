@@ -67,6 +67,10 @@ ALLOWED_TRACKED_RAW = {
     "data/public/un_comtrade_us_soy_corn_monthly.meta.json",
     "data/public/usda_psd_soybean_corn_2022_2026.csv",
     "data/public/usda_psd_soybean_corn_2022_2026.meta.json",
+    # Own reference/metadata, not third-party raw series (added 19.12.2026):
+    # competitor scores are the author's assessment; ISO3 registry is a project cross-model mapping.
+    "data/competitors_amfe.json",
+    "data/ref/iso3_registry.json",
 }
 NUMERIC_ARRAY_MIN = 10
 CONSTANT_ARRAYS_ALLOWED = {("protocols/r3_specification.json", "quantile_grid")}
