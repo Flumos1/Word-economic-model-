@@ -737,10 +737,7 @@ sync(document.querySelector('.theme-toggle'));});
       <a href="process.html">Как работаем</a>
       <a href="terms.html">Условия</a>
     </nav>
-    <div class="lang-switch" aria-label="Язык">
-      <span class="current" lang="ru">RU</span>
-      <a href="en/index.html" hreflang="en" lang="en">EN</a>
-    </div>
+    <div class="lang-switch" aria-label="Язык"><span class="current" lang="ru">RU</span><a href="en/demo.html" hreflang="en" lang="en">EN</a></div>
     <button class="theme-toggle" type="button" aria-label="Светлая тема" aria-pressed="false" title="Светлая тема">
       <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -773,5 +770,5 @@ sync(document.querySelector('.theme-toggle'));});
   </div>
 </footer>
 
-<script id="amfe-language-memory">(function(){try{var root=document.documentElement,current=(root.lang||'ru').slice(0,2),saved=localStorage.getItem('amfe-lang');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a){localStorage.setItem('amfe-lang',a.getAttribute('hreflang').slice(0,2))}});if((current==='ru'||current==='en')&&saved&&saved!==current){var a=document.querySelector('a[hreflang="'+saved+'"]');if(a&&a.href&&!location.pathname.includes('/rating/'))location.replace(a.href)}}catch(e){}})();</script></body>
+<script id="amfe-language-memory">(function(){try{document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a){try{localStorage.setItem('amfe-lang',a.getAttribute('hreflang').slice(0,2))}catch(_){}}});}catch(e){}})();</script></body>
 </html>

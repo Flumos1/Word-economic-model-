@@ -104,5 +104,5 @@ sync(document.querySelector('.theme-toggle'));});
     <code>tools/site_build.py</code>.</p>
   </div>
 </footer>
-<script id="amfe-language-memory">(function(){try{var root=document.documentElement,current=(root.lang||'ru').slice(0,2),saved=localStorage.getItem('amfe-lang');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a){localStorage.setItem('amfe-lang',a.getAttribute('hreflang').slice(0,2))}});if((current==='ru'||current==='en')&&saved&&saved!==current){var a=document.querySelector('a[hreflang="'+saved+'"]');if(a&&a.href&&!location.pathname.includes('/rating/'))location.replace(a.href)}}catch(e){}})();</script></body>
+<script id="amfe-language-memory">(function(){try{document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a){try{localStorage.setItem('amfe-lang',a.getAttribute('hreflang').slice(0,2))}catch(_){}}});}catch(e){}})();</script></body>
 </html>
