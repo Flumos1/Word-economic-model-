@@ -85,6 +85,19 @@ class LanguageSwitchTest(unittest.TestCase):
                 self.assertIn("hreflang", body, rel)
         self.assertGreater(found, 20)
 
+    def test_switch_to_ru_clears_stored_preference(self):
+        # even a cached old RU page (with the legacy auto-redirect) will not bounce when the
+        # preference is cleared on the EN->RU click
+        script = re.compile(r'<script id="amfe-language-memory">(.*?)</script>', re.S)
+        found = 0
+        for rel, s in self.pages.items():
+            for m in script.finditer(s):
+                found += 1
+                body = m.group(1)
+                self.assertIn("removeItem('amfe-lang')", body, rel)
+                self.assertIn("l==='ru'", body, rel)
+        self.assertGreater(found, 20)
+
     def test_pages_with_switcher_have_language_memory(self):
         for rel, s in self.pages.items():
             if 'class="lang-switch"' in s:

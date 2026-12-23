@@ -192,5 +192,5 @@ sync(document.querySelector('.theme-toggle'));});
     <a href="../status.html">статус</a>.</p>
   </div>
 </footer>
-<script id="amfe-language-memory">(function(){try{document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a){try{localStorage.setItem('amfe-lang',a.getAttribute('hreflang').slice(0,2))}catch(_){}}});}catch(e){}})();</script></body>
+<script id="amfe-language-memory">(function(){try{document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a){try{var l=a.getAttribute('hreflang').slice(0,2);if(l==='ru'){localStorage.removeItem('amfe-lang')}else{localStorage.setItem('amfe-lang',l)}}catch(_){}}});}catch(e){}})();</script></body>
 </html>
