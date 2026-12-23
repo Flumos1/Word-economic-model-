@@ -1,519 +1,554 @@
 {
-  "schema": "AMFE-SOURCE-REGISTRY/1.0.0",
-  "date": "2026-11-26",
-  "intended_use": "Non-commercial research. Published artefacts contain derived statistics only (errors, ranges, scores), never raw third-party data. The registry records what is confirmed and what remains an assumption; it does not download anything and does not make network calls.",
-  "statuses": {
-    "CATALOGUED": "Source is catalogued (URL, publisher, licence, coverage and fields checked on the web page or documentation); no data has been retrieved into the project yet.",
-    "NOT_DOWNLOADED": "Source is identified and needed, but access is paid/licensed or manual and no data has been retrieved; nothing may be cited as observed from it.",
-    "ACCESS_VERIFIED": "The public page and its terms/licence page were checked on a dated verification run (HTTP status, page/terms SHA-256, licence/coverage/field markers) and recorded in protocols/source_verification_log.jsonl. No data was retrieved into the project: retrieved_at must stay null. ACCESS_VERIFIED is access evidence, NOT observed data and NOT VERIFIED; it must never be cited as observations.",
-    "VERIFIED": "The source was actually retrieved into the project and its identity was checked against the dataset/manifest used (retrieved_at is set and the note points to the evidence). Only VERIFIED may be cited as observed data."
+ "schema": "AMFE-SOURCE-REGISTRY/1.0.0",
+ "date": "2026-12-23",
+ "intended_use": "Non-commercial research. Published artefacts contain derived statistics only (errors, ranges, scores), never raw third-party data. The registry records what is confirmed and what remains an assumption; it does not download anything and does not make network calls.",
+ "statuses": {
+  "CATALOGUED": "Source is catalogued (URL, publisher, licence, coverage and fields checked on the web page or documentation); no data has been retrieved into the project yet.",
+  "NOT_DOWNLOADED": "Source is identified and needed, but access is paid/licensed or manual and no data has been retrieved; nothing may be cited as observed from it.",
+  "ACCESS_VERIFIED": "The public page and its terms/licence page were checked on a dated verification run (HTTP status, page/terms SHA-256, licence/coverage/field markers) and recorded in protocols/source_verification_log.jsonl. No data was retrieved into the project: retrieved_at must stay null. ACCESS_VERIFIED is access evidence, NOT observed data and NOT VERIFIED; it must never be cited as observations.",
+  "VERIFIED": "The source was actually retrieved into the project and its identity was checked against the dataset/manifest used (retrieved_at is set and the note points to the evidence). Only VERIFIED may be cited as observed data."
+ },
+ "sources": [
+  {
+   "source_id": "BLS",
+   "name": "U.S. Bureau of Labor Statistics CPI and employment releases",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/developers/",
+   "license": "public domain (U.S. Government work), attribution recommended",
+   "access": "api",
+   "coverage": {
+    "geography": "United States, national and metro",
+    "period": "monthly CPI releases; history from 1913",
+    "frequency": "monthly"
+   },
+   "fields": [
+    "CPI all items",
+    "CPI core",
+    "PPI",
+    "unemployment",
+    "payrolls",
+    "release dates"
+   ],
+   "retrieved_at": "2026-11-26",
+   "vintage_support": "none",
+   "status": "VERIFIED",
+   "notes": "The target feed for C6 forward forecasts; release calendar is public, but no BLS series is ingested into the C6 journal yet. BLS Cpi-U all items pinned 2026-11-26: data/public/bls_cpi_monthly.csv (+ .meta.json), 1433 B, sha256 fcd6ddf0ed8fe61d65483cefd9bb3efca97554d4fb85d2c5373acc910164d6e4, 36 observations (2024-01..2026-10, CUUR0000SA0 NSA, plus two M13 annual averages), one series through the BLS Public Data API v1 without a key; API v2/POST and keys were not used. Not a PIT/vintage series, not the full history (v1 without a key returned ~3 years and startyear/endyear do not widen it), and NSA must not be mixed with SA. The BLS licence page answered 403 (bot policy), so the licence wording is the one already recorded in the project. See docs/249."
   },
-  "sources": [
-    {
-      "source_id": "BLS",
-      "name": "U.S. Bureau of Labor Statistics CPI and employment releases",
-      "publisher": "U.S. Bureau of Labor Statistics",
-      "url": "https://www.bls.gov/developers/",
-      "license": "public domain (U.S. Government work), attribution recommended",
-      "access": "api",
-      "coverage": {
-        "geography": "United States, national and metro",
-        "period": "monthly CPI releases; history from 1913",
-        "frequency": "monthly"
-      },
-      "fields": [
-        "CPI all items",
-        "CPI core",
-        "PPI",
-        "unemployment",
-        "payrolls",
-        "release dates"
-      ],
-      "retrieved_at": "2026-11-26",
-      "vintage_support": "none",
-      "status": "VERIFIED",
-      "notes": "The target feed for C6 forward forecasts; release calendar is public, but no BLS series is ingested into the C6 journal yet. BLS Cpi-U all items pinned 2026-11-26: data/public/bls_cpi_monthly.csv (+ .meta.json), 1433 B, sha256 fcd6ddf0ed8fe61d65483cefd9bb3efca97554d4fb85d2c5373acc910164d6e4, 36 observations (2024-01..2026-10, CUUR0000SA0 NSA, plus two M13 annual averages), one series through the BLS Public Data API v1 without a key; API v2/POST and keys were not used. Not a PIT/vintage series, not the full history (v1 without a key returned ~3 years and startyear/endyear do not widen it), and NSA must not be mixed with SA. The BLS licence page answered 403 (bot policy), so the licence wording is the one already recorded in the project. See docs/249."
-    },
-    {
-      "source_id": "EIA",
-      "name": "U.S. Energy Information Administration: API v2, STEO and International Energy Data",
-      "publisher": "U.S. Department of Energy / EIA",
-      "url": "https://www.eia.gov/opendata/",
-      "license": "public domain (U.S. Government work); API key required, attribution recommended",
-      "access": "api",
-      "coverage": {
-        "geography": "United States and international energy balances",
-        "period": "monthly/annual series, history to 1949+ and STEO forecasts",
-        "frequency": "monthly, quarterly, annual"
-      },
-      "fields": [
-        "crude oil production",
-        "petroleum stocks",
-        "refinery throughput",
-        "prices",
-        "STEO balances",
-        "natural gas"
-      ],
-      "retrieved_at": "2026-11-26",
-      "vintage_support": "partial",
-      "status": "VERIFIED",
-      "notes": "Monthly Europe Brent spot price (EIA series RBRTE) obtained and pinned in the project: data/oil/brent_monthly_eia.csv, 474 monthly observations 1987-05..2026-10, sha256 0d173df09db3331c7deffa40aaf19f9f58dd718ad0c8ab38483bcb9a33041a79, 3 149 bytes. Source page: https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=M; public domain (U.S. Government work). Monthly averages only; no intraday or vintage history, API access still requires a key for other series. Used by the oil v3 validation (docs/165). Daily Brent spot (EIA RBRTEd / RBRTE daily) pinned 2026-11-26: data/public/eia_brent_daily.csv (+ .meta.json), 9137 observations 1987-05-20..2026-11-24, file_bytes 155293, sha256 6225dc150c81a51385e65fc1b34f72cf3635a974c1d2718c2dace464f6cd01e8, public domain (U.S. Government work). Open replacement for ICE/NYMEX settlements — spot only; no futures curve, term structure, volumes or open interest. See docs/251."
-    },
-    {
-      "source_id": "EUROSTAT",
-      "name": "Eurostat Comext / international trade and energy statistics",
-      "publisher": "European Commission, Eurostat",
-      "url": "https://ec.europa.eu/eurostat/web/international-trade-in-goods",
-      "license": "Eurostat copyright notice (reuse with attribution; non-commercial research)",
-      "access": "api",
-      "coverage": {
-        "geography": "EU member states and trade partners",
-        "period": "monthly and annual, history from 1995+",
-        "frequency": "monthly, annual"
-      },
-      "fields": [
-        "trade value",
-        "quantity",
-        "partner",
-        "product (CN/HS)",
-        "energy balances"
-      ],
-      "retrieved_at": "2026-11-25",
-      "vintage_support": "partial",
-      "status": "VERIFIED",
-      "notes": "Useful for EU-level cross-checks of MRIO trade shares; no data retrieved yet. | Source-page verification 2026-11-20T07:30:00Z: HTTP 200 for https://ec.europa.eu/eurostat/web/international-trade-in-goods (page sha256 1ad64f464464ba5057ab77d023c108c7bd33375dd7201f42fd86c1ef87ea98b1), terms https://ec.europa.eu/eurostat/help/copyright-notice HTTP 200 (sha256 528cd3676bacc13089a2841c0683210acb3da1892091ebcc9e79d4c8eb276c41); coverage/field markers confirmed. Dataset ingestion NOT performed: VERIFIED here means source-page evidence, not observed data (protocols/source_verification_log.jsonl). | ACCESS_VERIFIED 2026-11-20: page and terms HTTP 200 (evidence SHA-256 and markers in protocols/source_verification_log.jsonl, docs/197). No data retrieved into the project: ACCESS_VERIFIED is access evidence, NOT VERIFIED and not observed data. | VERIFIED 2026-11-25: dataset actually retrieved and pinned - data/public/eurostat_hicp_monthly.csv + .meta.json; 120 observations (EA and DE, 2021-01..2025-12); file_bytes 2930; sha256 10f4e89f5401a67a2d4018cb4c10ee81ac99d019dc5dfad9e7deb538f3bf92ef. Exact API query is in the meta file; only this compact aggregate is stored, bulk/raw JSON-stat is not committed. Licence: Eurostat copyright notice - reuse authorised provided the source is acknowledged (terms page fetched 2026-11-25, 177904 bytes, sha256 77abcaca637e6a9384eb3af82b47ecb1ccf6514143ada63b829382e786f86201). No PIT/vintage claim."
-    },
-    {
-      "source_id": "FAO_FAOSTAT",
-      "name": "FAO FAOSTAT food and agriculture statistics",
-      "publisher": "Food and Agriculture Organization of the United Nations",
-      "url": "https://www.fao.org/faostat/",
-      "license": "CC BY-NC-SA 3.0 IGO (non-commercial; share-alike)",
-      "access": "file",
-      "coverage": {
-        "geography": "global, by country",
-        "period": "annual, history from 1961",
-        "frequency": "annual"
-      },
-      "fields": [
-        "production",
-        "trade",
-        "food balance sheets",
-        "prices",
-        "yields",
-        "area harvested"
-      ],
-      "retrieved_at": null,
-      "vintage_support": "none",
-      "status": "CATALOGUED",
-      "notes": "License differs from the other sources (non-commercial, share-alike); any redistribution must be tracked per row. Not used for numbers yet."
-    },
-    {
-      "source_id": "FRED_ALFRED",
-      "name": "FRED (Federal Reserve Economic Data) and ALFRED vintage archive",
-      "publisher": "Federal Reserve Bank of St. Louis",
-      "url": "https://fred.stlouisfed.org/",
-      "license": "FRED/ALFRED Services Terms of Use: personal non-commercial use with attribution; CPIAUCSL labelled 'Public Domain: Citation Requested'; no bulk download, no API caching, no redistribution",
-      "access": "api",
-      "coverage": {
-        "geography": "United States and international series",
-        "period": "series-dependent, some from 1900s",
-        "frequency": "daily, weekly, monthly, quarterly, annual"
-      },
-      "fields": [
-        "CPI",
-        "industrial production",
-        "employment",
-        "interest rates",
-        "FX",
-        "revisions via ALFRED"
-      ],
-      "retrieved_at": "2026-11-26",
-      "vintage_support": "full",
-      "status": "VERIFIED",
-      "notes": "Compact public aggregate pinned: data/public/fred_cpiaucsl.csv (+ .meta.json), 958 observations, CPIAUCSL (CPI-U all items, SA, index 1982-84=100), monthly 1947-01..2026-10, file_bytes 17767, sha256 a82d532c22d14c5dc7dc365413f03780185920c387a9efff4c3f0e4862cfaa25, retrieved 2026-11-26 via https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL. One public series through the public CSV endpoint: no bulk download, no API key, no API caching, no redistribution; attribution to FRED and U.S. BLS required. Series page labels CPIAUCSL 'Public Domain: Citation Requested'. ALFRED vintage archive / real-time first releases NOT retrieved, so this is not a PIT vintage. See docs/239. Daily Brent (DCOILBRENTEU) pinned 2026-11-26: data/public/fred_brent_daily.csv (+ .meta.json), 9137 non-missing observations 1987-05-20..2026-11-24, file_bytes 155293, sha256 6225dc150c81a51385e65fc1b34f72cf3635a974c1d2718c2dace464f6cd01e8, byte-identical to the EIA RBRTEd pin (FRED mirrors EIA, it is not an independent measurement); FRED terms personal non-commercial + attribution, series 'Public Domain: Citation Requested'. See docs/251."
-    },
-    {
-      "source_id": "ICE_NYMEX_SETTLEMENTS",
-      "name": "ICE and NYMEX settlement prices (futures/options)",
-      "publisher": "Intercontinental Exchange / CME Group",
-      "url": "https://www.ice.com/marketdata/reports",
-      "license": "exchange market-data licence; redistribution and commercial use require a CME/ICE licence",
-      "access": "paid",
-      "coverage": {
-        "geography": "global benchmark contracts",
-        "period": "daily, contract-dependent history",
-        "frequency": "daily"
-      },
-      "fields": [
-        "settlement price",
-        "open interest",
-        "volume",
-        "contract month",
-        "curve"
-      ],
-      "retrieved_at": null,
-      "vintage_support": "partial",
-      "status": "NOT_DOWNLOADED",
-      "notes": "Needed to replace price-level assumptions with observed settlement curves; licence review required before any ingestion or redistribution. NOT USED (paid exchange licence; no data retrieved). Price contour replaced 2026-11-26 with open public data: EIA RBRTEd daily Brent spot, FRED DCOILBRENTEU (mirror), World Bank Pink Sheet annual. The replacement does NOT provide futures settlement, contract curve/term structure, volumes or open interest; models needing those remain assumption-based/restricted. See docs/251."
-    },
-    {
-      "source_id": "IEA",
-      "name": "IEA Oil Market Report (OMR) and World Energy Outlook data",
-      "publisher": "International Energy Agency",
-      "url": "https://www.iea.org/reports/oil-market-report",
-      "license": "commercial subscription licence; summary tables publicly readable only",
-      "access": "paid",
-      "coverage": {
-        "geography": "global OECD and non-OECD energy balances",
-        "period": "monthly OMR and annual WEO",
-        "frequency": "monthly, annual"
-      },
-      "fields": [
-        "oil demand",
-        "oil supply",
-        "refinery runs",
-        "stocks",
-        "trade flows",
-        "prices"
-      ],
-      "retrieved_at": null,
-      "vintage_support": "none",
-      "status": "NOT_DOWNLOADED",
-      "notes": "Licensed product; not used for any number in the repository. Any future use requires a subscription and a licence review before ingestion."
-    },
-    {
-      "source_id": "KPLER",
-      "name": "Kpler commodity and trade-flow analytics",
-      "publisher": "Kpler",
-      "url": "https://www.kpler.com/",
-      "license": "commercial subscription licence (per-seat/API)",
-      "access": "paid",
-      "coverage": {
-        "geography": "global commodity flows and inventories",
-        "period": "daily to monthly, contract-dependent",
-        "frequency": "daily, monthly"
-      },
-      "fields": [
-        "cargo flows",
-        "floating storage",
-        "inventory estimates",
-        "port calls",
-        "trade volumes"
-      ],
-      "retrieved_at": null,
-      "vintage_support": "none",
-      "status": "NOT_DOWNLOADED",
-      "notes": "Paid alternative for real trade-flow observations; no access, no derived numbers currently use it."
-    },
-    {
-      "source_id": "OECD_ICIO",
-      "name": "OECD Inter-Country Input-Output (ICIO) tables 2025",
-      "publisher": "OECD",
-      "url": "https://www.oecd.org/sti/ind/inter-country-input-output-tables.htm",
-      "license": "OECD terms and conditions (attribution; non-commercial research use)",
-      "access": "file",
-      "coverage": {
-        "geography": "81 economies x 50 industries (incl. ROW)",
-        "period": "annual 1995-2022, current prices",
-        "frequency": "annual"
-      },
-      "fields": [
-        "Z matrix",
-        "final demand",
-        "value added",
-        "taxes less subsidies",
-        "imports",
-        "gross output"
-      ],
-      "retrieved_at": "2026-11-16",
-      "vintage_support": "partial",
-      "status": "VERIFIED",
-      "notes": "The main world dataset of P2 0.2: dataset sha256 c3ac04b6...b80673d, 81x50x28 verified, D1 PASS x28 (docs/146, docs/130). retrieved_at is the release date of P2 0.2; only one ICIO 2025 release is stored, so no multi-vintage history."
-    },
-    {
-      "source_id": "OPEC",
-      "name": "OPEC Monthly Oil Market Report (MOMR) and Annual Statistical Bulletin",
-      "publisher": "OPEC Secretariat",
-      "url": "https://www.opec.org/opec_web/en/publications/338.htm",
-      "license": "publicly readable reports; reuse of tables needs attribution to OPEC",
-      "access": "file",
-      "coverage": {
-        "geography": "OPEC member countries and global balances",
-        "period": "monthly MOMR, annual ASB",
-        "frequency": "monthly, annual"
-      },
-      "fields": [
-        "crude production by member",
-        "spare capacity",
-        "oil demand",
-        "exports",
-        "prices"
-      ],
-      "retrieved_at": null,
-      "vintage_support": "none",
-      "status": "CATALOGUED",
-      "notes": "Useful cross-check for OPEC production assumptions; PDF-only tables imply a manual extraction step, not an API."
-    },
-    {
-      "source_id": "UN_COMTRADE",
-      "name": "UN Comtrade bilateral trade statistics",
-      "publisher": "United Nations Statistics Division",
-      "url": "https://comtradeplus.un.org/",
-      "license": "UN Comtrade terms of use (free for non-commercial use, attribution; premium API limits apply)",
-      "access": "api",
-      "coverage": {
-        "geography": "bilateral trade, global reporters/partners",
-        "period": "annual and monthly, history from 1962 (annual)",
-        "frequency": "monthly, annual"
-      },
-      "fields": [
-        "reporter",
-        "partner",
-        "commodity (HS)",
-        "trade value",
-        "net weight",
-        "quantity unit"
-      ],
-      "retrieved_at": "2026-11-26",
-      "vintage_support": "partial",
-      "status": "VERIFIED",
-      "notes": "Candidate for replacing trade-share assumptions; reporter revisions mean a short pseudo-vintage window only. Premium API limits apply above the free tier. | Source-page verification 2026-11-20T07:30:00Z: HTTP 200 for https://comtradeplus.un.org/ (page sha256 f9a44dca4960162d75e9bf8ecbc721a8ecf88fcc292ee02f07edcbca0f095b89), terms https://comtradeplus.un.org/en/license-agreement HTTP 200 (sha256 0b29daf6f703dc74050741833e0196e4b4c7178effd3e2f854980b8033cef141); coverage/field markers confirmed. Dataset ingestion NOT performed: VERIFIED here means source-page evidence, not observed data (protocols/source_verification_log.jsonl). | ACCESS_VERIFIED 2026-11-20: page and terms HTTP 200 (evidence SHA-256 and markers in protocols/source_verification_log.jsonl, docs/197). No data retrieved into the project: ACCESS_VERIFIED is access evidence, NOT VERIFIED and not observed data. | VERIFIED 2026-11-25: dataset actually retrieved and pinned - data/public/un_comtrade_deu_hs27_2023.csv + .meta.json; 2 observations (Germany 276, HS chapter 27, partner World 0, flows X and M, 2023); file_bytes 333; sha256 1a7c7a435da5c4a40a10f72faaf3c9768fb080a50fba7b76f43d36e517df6ea4. Public preview API only; premium bulk and full bilateral matrices are not stored or committed. Licence: UN Comtrade terms - free for non-commercial use with attribution; no re-sale (terms page fetched 2026-11-25, 50828 bytes, sha256 cedc18d78dfe1ab0ad92face2a8b62ec9a36591392953b181652b013405673db). No revisions history/PIT claim. US soy/corn monthly exports pinned 2026-11-26: data/public/un_comtrade_us_soy_corn_monthly.csv (+ .meta.json), 88 observations (2023-01..2026-08, 44 months x HS 1201/1005), reporter US (842) -> partner World (0), flow X, file_bytes 5814, sha256 48c9762be8693beda64e303a40fd879c3765210f1149e1821fb3993751c3dfa4. Public preview /C/M/HS, one period per request, no key; 88 requests with 429 backoff. Monthly frequency confirmed (freqCode=M); replaces FAS export sales only at a MONTHLY horizon (not weekly sales/commitments, no destination breakdown). No PIT/vintage history; one current preview snapshot (2026-09 empty on 2026-11-26). Terms pins: 2026-11-26 51445 B sha256 021d37ed6ef4a6d72bb12e8d5fa0a76257de147652b8bebbc17b97b7803404d6; 2026-11-25 50828 B sha256 cedc18d78dfe1ab0ad92face2a8b62ec9a36591392953b181652b013405673db. No re-sale; attribution to UN Comtrade/UNSD. See docs/243."
-    },
-    {
-      "source_id": "USDA_FAS_EXPORT_SALES",
-      "name": "USDA FAS Export Sales and GAIN reports",
-      "publisher": "U.S. Department of Agriculture, Foreign Agricultural Service",
-      "url": "https://apps.fas.usda.gov/esrqs/",
-      "license": "data.gov metadata: CC BY 4.0 (attribution); 'public domain (U.S. Government work)' is NOT confirmed — FAS/USDA policy pages returned 403 bot policy on 2026-11-26",
-      "access": "file",
-      "coverage": {
-        "geography": "U.S. exports by destination country",
-        "period": "weekly reporting, marketing-year totals",
-        "frequency": "weekly"
-      },
-      "fields": [
-        "commodity",
-        "destination",
-        "week",
-        "volume",
-        "outstanding sales"
-      ],
-      "retrieved_at": null,
-      "vintage_support": "partial",
-      "status": "CATALOGUED",
-      "notes": "OSINT step 2026-11-26 (docs/241): no keyless static public file. Interactive ESRQS app https://apps.fas.usda.gov/esrqs/ (HTTP 200) is the only public entry; the data API /esrqs/api/reports/* answers 401 'OAuth token has expired', static report endpoints 404 anonymously, OpenData API 403 'Bad API Key'; legacy /export-sales/ and /esrquery/ are 404; www.fas.usda.gov and www.usda.gov return 403 bot policy (not bypassed). data.gov card USDA-26351 is the only catalogue record and exposes an interactive resource only. No data retrieved, nothing to cite; keys and paywall bypass are forbidden by the owner policy. Path forward: a human exports a report from the public ESRQS UI with provenance, or a legal access request (docs/224 G1/G2) is approved.",
-      "catalog_url": "https://catalog.data.gov/dataset/export-sales-reporting"
-    },
-    {
-      "source_id": "USDA_PSD",
-      "name": "USDA Production, Supply and Distribution (PSD) database",
-      "publisher": "U.S. Department of Agriculture, Foreign Agricultural Service",
-      "url": "https://apps.fas.usda.gov/psdonline/",
-      "license": "public domain (U.S. Government work)",
-      "access": "file",
-      "coverage": {
-        "geography": "global, by country and commodity",
-        "period": "marketing years, history from 1960s",
-        "frequency": "monthly updates"
-      },
-      "fields": [
-        "production",
-        "consumption",
-        "stocks",
-        "imports",
-        "exports",
-        "yield",
-        "area"
-      ],
-      "retrieved_at": "2026-11-26",
-      "vintage_support": "partial",
-      "status": "VERIFIED",
-      "notes": "Compact public aggregate pinned: data/public/usda_psd_soybean_corn_2022_2026.csv (+ .meta.json), 275 observations, market years 2022-2026, Oilseed Soybean and Corn, US/BR/AR/CH/EU (+UA for corn), attributes Production/Exports/Ending Stocks/Imports/Domestic Consumption, unit 1000 MT, file_bytes 20882, sha256 c0f19817d954e1ccc2ce5fbcae5266f58f3da0404f85eab1dbe5b4a647ceb6ee, retrieved 2026-11-26 from psd_alldata_csv.zip (10459432 B, sha256 a293f2b05b1b7b185d7fdb7e1a562c43e6a0f190c6bf0e03fbe3df876286bd32). Full bulk CSV/zip not committed. No World total (psd_alldata has an EU aggregate plus member states, so a World row would double-count). No PIT/vintage history: one current value per key, source Month column retained verbatim. Licence public domain (U.S. Government work). See docs/240."
-    },
-    {
-      "source_id": "VORTEXA",
-      "name": "Vortexa energy and freight analytics",
-      "publisher": "Vortexa",
-      "url": "https://www.vortexa.com/",
-      "license": "commercial subscription licence",
-      "access": "paid",
-      "coverage": {
-        "geography": "global oil, gas and freight flows",
-        "period": "daily updates, contract-dependent history",
-        "frequency": "daily"
-      },
-      "fields": [
-        "cargo tracking",
-        "floating storage",
-        "refinery runs",
-        "freight rates",
-        "port congestion"
-      ],
-      "retrieved_at": null,
-      "vintage_support": "none",
-      "status": "NOT_DOWNLOADED",
-      "notes": "Paid source; useful only after a licence decision and an ingestion pipeline, neither of which exists."
-    },
-    {
-      "source_id": "WORLD_BANK",
-      "name": "World Bank Commodity Markets (Pink Sheet) and World Development Indicators (WDI)",
-      "publisher": "World Bank",
-      "url": "https://www.worldbank.org/en/research/commodity-markets",
-      "license": "CC BY 4.0",
-      "access": "api",
-      "coverage": {
-        "geography": "global, by country and commodity",
-        "period": "monthly commodity prices; annual WDI series from 1960",
-        "frequency": "monthly, annual"
-      },
-      "fields": [
-        "commodity prices",
-        "GDP",
-        "trade",
-        "population",
-        "deflators",
-        "investment"
-      ],
-      "retrieved_at": "2026-11-26",
-      "vintage_support": "partial",
-      "status": "VERIFIED",
-      "notes": "Offline WDI cache used for macro cross-checks (data/mrio/wb, docs/130 D1 country checks); retrieved_at is the date the cache was fixed in the project. WDI revisions are not stored per vintage. WGI institutional indicators pinned 2026-11-26: data/public/worldbank_wgi_2025.csv (+ .meta.json), 13190 B, sha256 62ec6e08bf9f19317a29fe32e7721e2ce4d1bffdbff3d12b39ac1a575b8f2300, 120 observations (20 large economies x 6 WGI indicators, year 2025), CC BY 4.0 with attribution. Current WGI codes GOV_WGI_VA/PV/GE/RQ/RL/CC.EST are used (the older VA.EST/PS.EST codes are archived in the WDI archives and are not served by the data endpoint). One year only: no PIT/vintage history and no full panel. The data feed block 15 calibration mode (src/amfe/world/institutions.py, source WGI_CALIBRATED); the block stays RESEARCH_ONLY, not calibrated in the admission sense. See docs/248. Pink Sheet annual prices pinned 2026-11-26: data/public/wb_commodity_prices_annual.csv (+ .meta.json), 2015-2024, 4 series x 10 years = 40 values, file_bytes 676, sha256 3100b6c6d64c7e17aa1a8dd371d25957218a46e3853091cf22779f1f7823b049, CC BY 4.0 attribution. See docs/251."
-    },
-    {
-      "source_id": "JODI_OIL",
-      "name": "Joint Organisations Data Initiative - oil (production, exports, refinery intake)",
-      "publisher": "JODI / UNSD",
-      "url": "https://www.jodidata.org/oil/database/data-downloads.aspx",
-      "license": "JODI-Oil public data: free public access, attribution to JODI/UNSD required; no re-sale",
-      "access": "file",
-      "coverage": {
-        "geography": "SA, US, CA, NO (countries returning kb/d in the JODI primary files)",
-        "period": "2024-09 .. 2026-09, monthly",
-        "frequency": "monthly"
-      },
-      "fields": [
-        "crude production",
-        "crude exports",
-        "refinery intake"
-      ],
-      "retrieved_at": "2026-11-26",
-      "vintage_support": "none",
-      "status": "VERIFIED",
-      "notes": "Open replacement for the factual part of IEA OMR (not a replacement for IEA's balances, stocks, trade matrices or margins). Pinned 2026-11-26: data/public/jodi_oil_crude_kbd_2024_2026.csv (+ .meta.json), 11083 B, sha256 a9705bedf6f4fbfbe75a96ded477f128f58ae4bc0d8939f79bb45f1717b13e94, 300 rows, 4 countries x 3 flows x 25 months, unit kb/d, source files 2024/2025/primary2026 annual CSVs (raw files streamed, not committed). RU/IQ/AE do not return kb/d in the JODI primary files, so CA and NO are used instead. Assessment codes 1/3 are preserved. No PIT/vintage archive; JODI revises and publishes with a lag (last month 2026-09 on 2026-11-26). JODI has no separate machine readable terms page: openness recorded from the public download page, robots and copyright. See docs/252."
-    },
-    {
-      "source_id": "EIA_STEO",
-      "name": "U.S. EIA Short-Term Energy Outlook (machine readable tables)",
-      "publisher": "U.S. Energy Information Administration",
-      "url": "https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx",
-      "license": "public domain (U.S. Government work), attribution recommended",
-      "access": "file",
-      "coverage": {
-        "geography": "world aggregates",
-        "period": "2026-10 .. 2027-12 (November 2026 vintage)",
-        "frequency": "monthly"
-      },
-      "fields": [
-        "world crude production",
-        "world liquids production",
-        "world liquids consumption",
-        "WTI price"
-      ],
-      "retrieved_at": "2026-11-26",
-      "vintage_support": "none",
-      "status": "VERIFIED",
-      "notes": "Open replacement for the forecast part of IEA OMR (a different publisher and a different model; not an IEA WEO replacement). Pinned 2026-11-26: data/public/eia_steo_oil_forecast_2026_2027.csv (+ .meta.json), 6669 B, sha256 55bd1c01f4aef2b925e506c5e27ff9cd705e5b8cf063cd56b531a92c630f4f13, 60 rows, 4 series x 15 months (1 historical + 14 forecast). Source workbook STEO_m.xlsx 1096645 B, sha256 7d28012ff726ebeafd584905d842ded42bb3c9922550cb26e005af9cd4e27fb5, forecast month November 2026, last historical month 202610. One vintage only: no as-published archive, no PIT. See docs/252."
-    },
-    {
-      "source_id": "PENN_WORLD_TABLE",
-      "name": "Penn World Table 11.0",
-      "publisher": "Groningen Growth and Development Centre, University of Groningen",
-      "url": "https://www.rug.nl/ggdc/productivity/pwt/?lang=en",
-      "license": "CC BY 4.0: reuse for any purpose with attribution",
-      "access": "file",
-      "coverage": {
-        "geography": "global, by country",
-        "period": "annual, history from 1950",
-        "frequency": "annual"
-      },
-      "fields": [
-        "real GDP (output and expenditure side, PPP)",
-        "capital stock",
-        "employment and hours",
-        "human capital index",
-        "total factor productivity",
-        "price levels"
-      ],
-      "retrieved_at": null,
-      "vintage_support": "partial",
-      "status": "CATALOGUED",
-      "notes": "Licence checked 2026-12-17 on the PWT 11.0 page (CC BY 4.0). Candidate input for EPI economic-power criteria (productivity, capital, human capital). Earlier releases (PWT 10.0 and older) are published separately, so release vintages exist but they are not real-time PIT vintages. Not used for numbers yet."
-    },
-    {
-      "source_id": "MADDISON_PROJECT",
-      "name": "Maddison Project Database 2023",
-      "publisher": "Groningen Growth and Development Centre, University of Groningen (Bolt and van Zanden)",
-      "url": "https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023?lang=en",
-      "license": "CC BY 4.0: reuse for any purpose with attribution",
-      "access": "file",
-      "coverage": {
-        "geography": "global, by country",
-        "period": "selected years from AD 1, mostly continuous from 1820 to 2022",
-        "frequency": "annual"
-      },
-      "fields": [
-        "real GDP per capita (2011 PPP dollars)",
-        "population"
-      ],
-      "retrieved_at": null,
-      "vintage_support": "partial",
-      "status": "CATALOGUED",
-      "notes": "Licence checked 2026-12-17 on the 2023 release page (CC BY 4.0). Long-run rise and decline of economic power for EPI context. Releases 2010, 2013, 2018, 2020 and 2023 exist, release vintages only, no PIT. The IVM project lists the same source in data/ref/sources_terms.csv (id maddison). Not used for numbers yet."
-    },
-    {
-      "source_id": "CEPII_BACI",
-      "name": "CEPII BACI international trade database at the product level",
-      "publisher": "CEPII",
-      "url": "https://www.cepii.fr/cepii/en/bdd_modele/bdd_modele_item.asp?id=37",
-      "license": "Etalab Open Licence 2.0: reuse for any purpose with attribution (cite the source)",
-      "access": "file",
-      "coverage": {
-        "geography": "about 200 countries, bilateral",
-        "period": "annual, from 1995 (HS92)",
-        "frequency": "annual"
-      },
-      "fields": [
-        "bilateral trade value",
-        "bilateral trade quantity",
-        "about 5000 HS 6-digit products"
-      ],
-      "retrieved_at": null,
-      "vintage_support": "partial",
-      "status": "CATALOGUED",
-      "notes": "Licence checked 2026-12-17 in the CEPII BACI FAQ (Etalab Open Licence 2.0: any use authorised provided the source is mentioned). Built by CEPII from UN Comtrade (UN_COMTRADE in this registry) with reconciled mirror flows. Candidate for trade-dependency and chokepoint criteria of EPI and for blockade scenarios. Each yearly version is a separate release, no PIT. Not used for numbers yet."
-    },
-    {
-      "source_id": "HARVARD_ATLAS_ECI",
-      "name": "Harvard Growth Lab Atlas of Economic Complexity: complexity rankings and reconciled trade",
-      "publisher": "Growth Lab, Harvard Kennedy School",
-      "url": "https://atlas.hks.harvard.edu/data-downloads/",
-      "license": "CC0 1.0 public domain dedication for the Dataverse release Growth Projections and Complexity Rankings (doi:10.7910/DVN/XTAQMC, v12.0); trade files: check each Dataverse DOI before use",
-      "access": "file",
-      "coverage": {
-        "geography": "250 countries and territories",
-        "period": "annual, 1995-2024 (HS92); SITC from 1962",
-        "frequency": "annual"
-      },
-      "fields": [
-        "Economic Complexity Index",
-        "complexity outlook and growth projections",
-        "exports and imports by product"
-      ],
-      "retrieved_at": null,
-      "vintage_support": "partial",
-      "status": "CATALOGUED",
-      "notes": "Checked 2026-12-17: the data page calls the Atlas a freely available public resource and encourages reuse with citation; the rankings dataset on Harvard Dataverse carries CC0 1.0. Inputs are UN Comtrade, IMF DOTS and WEO, FRED PPI. Candidate for the EPI capability criterion (what a country can produce, not only how much). Dataverse versions give release vintages only, no PIT. Not used for numbers yet."
-    }
-  ]
+  {
+   "source_id": "EIA",
+   "name": "U.S. Energy Information Administration: API v2, STEO and International Energy Data",
+   "publisher": "U.S. Department of Energy / EIA",
+   "url": "https://www.eia.gov/opendata/",
+   "license": "public domain (U.S. Government work); API key required, attribution recommended",
+   "access": "api",
+   "coverage": {
+    "geography": "United States and international energy balances",
+    "period": "monthly/annual series, history to 1949+ and STEO forecasts",
+    "frequency": "monthly, quarterly, annual"
+   },
+   "fields": [
+    "crude oil production",
+    "petroleum stocks",
+    "refinery throughput",
+    "prices",
+    "STEO balances",
+    "natural gas"
+   ],
+   "retrieved_at": "2026-11-26",
+   "vintage_support": "partial",
+   "status": "VERIFIED",
+   "notes": "Monthly Europe Brent spot price (EIA series RBRTE) obtained and pinned in the project: data/oil/brent_monthly_eia.csv, 474 monthly observations 1987-05..2026-10, sha256 0d173df09db3331c7deffa40aaf19f9f58dd718ad0c8ab38483bcb9a33041a79, 3 149 bytes. Source page: https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=M; public domain (U.S. Government work). Monthly averages only; no intraday or vintage history, API access still requires a key for other series. Used by the oil v3 validation (docs/165). Daily Brent spot (EIA RBRTEd / RBRTE daily) pinned 2026-11-26: data/public/eia_brent_daily.csv (+ .meta.json), 9137 observations 1987-05-20..2026-11-24, file_bytes 155293, sha256 6225dc150c81a51385e65fc1b34f72cf3635a974c1d2718c2dace464f6cd01e8, public domain (U.S. Government work). Open replacement for ICE/NYMEX settlements — spot only; no futures curve, term structure, volumes or open interest. See docs/251."
+  },
+  {
+   "source_id": "EUROSTAT",
+   "name": "Eurostat Comext / international trade and energy statistics",
+   "publisher": "European Commission, Eurostat",
+   "url": "https://ec.europa.eu/eurostat/web/international-trade-in-goods",
+   "license": "Eurostat copyright notice (reuse with attribution; non-commercial research)",
+   "access": "api",
+   "coverage": {
+    "geography": "EU member states and trade partners",
+    "period": "monthly and annual, history from 1995+",
+    "frequency": "monthly, annual"
+   },
+   "fields": [
+    "trade value",
+    "quantity",
+    "partner",
+    "product (CN/HS)",
+    "energy balances"
+   ],
+   "retrieved_at": "2026-11-25",
+   "vintage_support": "partial",
+   "status": "VERIFIED",
+   "notes": "Useful for EU-level cross-checks of MRIO trade shares; no data retrieved yet. | Source-page verification 2026-11-20T07:30:00Z: HTTP 200 for https://ec.europa.eu/eurostat/web/international-trade-in-goods (page sha256 1ad64f464464ba5057ab77d023c108c7bd33375dd7201f42fd86c1ef87ea98b1), terms https://ec.europa.eu/eurostat/help/copyright-notice HTTP 200 (sha256 528cd3676bacc13089a2841c0683210acb3da1892091ebcc9e79d4c8eb276c41); coverage/field markers confirmed. Dataset ingestion NOT performed: VERIFIED here means source-page evidence, not observed data (protocols/source_verification_log.jsonl). | ACCESS_VERIFIED 2026-11-20: page and terms HTTP 200 (evidence SHA-256 and markers in protocols/source_verification_log.jsonl, docs/197). No data retrieved into the project: ACCESS_VERIFIED is access evidence, NOT VERIFIED and not observed data. | VERIFIED 2026-11-25: dataset actually retrieved and pinned - data/public/eurostat_hicp_monthly.csv + .meta.json; 120 observations (EA and DE, 2021-01..2025-12); file_bytes 2930; sha256 10f4e89f5401a67a2d4018cb4c10ee81ac99d019dc5dfad9e7deb538f3bf92ef. Exact API query is in the meta file; only this compact aggregate is stored, bulk/raw JSON-stat is not committed. Licence: Eurostat copyright notice - reuse authorised provided the source is acknowledged (terms page fetched 2026-11-25, 177904 bytes, sha256 77abcaca637e6a9384eb3af82b47ecb1ccf6514143ada63b829382e786f86201). No PIT/vintage claim."
+  },
+  {
+   "source_id": "FAO_FAOSTAT",
+   "name": "FAO FAOSTAT food and agriculture statistics",
+   "publisher": "Food and Agriculture Organization of the United Nations",
+   "url": "https://www.fao.org/faostat/",
+   "license": "CC BY-NC-SA 3.0 IGO (non-commercial; share-alike)",
+   "access": "file",
+   "coverage": {
+    "geography": "global, by country",
+    "period": "annual, history from 1961",
+    "frequency": "annual"
+   },
+   "fields": [
+    "production",
+    "trade",
+    "food balance sheets",
+    "prices",
+    "yields",
+    "area harvested"
+   ],
+   "retrieved_at": null,
+   "vintage_support": "none",
+   "status": "CATALOGUED",
+   "notes": "License differs from the other sources (non-commercial, share-alike); any redistribution must be tracked per row. Not used for numbers yet. | CC BY-NC-SA (non-commercial, share-alike) → NOT citable in client/derived materials. Food/ag aggregates are instead taken from World Bank WDI, USDA PSD and UN Comtrade (all VERIFIED). No licence-free mirror of FAO food-balance-sheets; keep CATALOGUED, not used for any number.",
+   "replaced_by": [
+    "WORLD_BANK",
+    "USDA_PSD",
+    "UN_COMTRADE"
+   ],
+   "citable": false
+  },
+  {
+   "source_id": "FRED_ALFRED",
+   "name": "FRED (Federal Reserve Economic Data) and ALFRED vintage archive",
+   "publisher": "Federal Reserve Bank of St. Louis",
+   "url": "https://fred.stlouisfed.org/",
+   "license": "FRED/ALFRED Services Terms of Use: personal non-commercial use with attribution; CPIAUCSL labelled 'Public Domain: Citation Requested'; no bulk download, no API caching, no redistribution",
+   "access": "api",
+   "coverage": {
+    "geography": "United States and international series",
+    "period": "series-dependent, some from 1900s",
+    "frequency": "daily, weekly, monthly, quarterly, annual"
+   },
+   "fields": [
+    "CPI",
+    "industrial production",
+    "employment",
+    "interest rates",
+    "FX",
+    "revisions via ALFRED"
+   ],
+   "retrieved_at": "2026-11-26",
+   "vintage_support": "full",
+   "status": "VERIFIED",
+   "notes": "Compact public aggregate pinned: data/public/fred_cpiaucsl.csv (+ .meta.json), 958 observations, CPIAUCSL (CPI-U all items, SA, index 1982-84=100), monthly 1947-01..2026-10, file_bytes 17767, sha256 a82d532c22d14c5dc7dc365413f03780185920c387a9efff4c3f0e4862cfaa25, retrieved 2026-11-26 via https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL. One public series through the public CSV endpoint: no bulk download, no API key, no API caching, no redistribution; attribution to FRED and U.S. BLS required. Series page labels CPIAUCSL 'Public Domain: Citation Requested'. ALFRED vintage archive / real-time first releases NOT retrieved, so this is not a PIT vintage. See docs/239. Daily Brent (DCOILBRENTEU) pinned 2026-11-26: data/public/fred_brent_daily.csv (+ .meta.json), 9137 non-missing observations 1987-05-20..2026-11-24, file_bytes 155293, sha256 6225dc150c81a51385e65fc1b34f72cf3635a974c1d2718c2dace464f6cd01e8, byte-identical to the EIA RBRTEd pin (FRED mirrors EIA, it is not an independent measurement); FRED terms personal non-commercial + attribution, series 'Public Domain: Citation Requested'. See docs/251."
+  },
+  {
+   "source_id": "ICE_NYMEX_SETTLEMENTS",
+   "name": "ICE and NYMEX settlement prices (futures/options)",
+   "publisher": "Intercontinental Exchange / CME Group",
+   "url": "https://www.ice.com/marketdata/reports",
+   "license": "exchange market-data licence; redistribution and commercial use require a CME/ICE licence",
+   "access": "paid",
+   "coverage": {
+    "geography": "global benchmark contracts",
+    "period": "daily, contract-dependent history",
+    "frequency": "daily"
+   },
+   "fields": [
+    "settlement price",
+    "open interest",
+    "volume",
+    "contract month",
+    "curve"
+   ],
+   "retrieved_at": null,
+   "vintage_support": "partial",
+   "status": "NOT_DOWNLOADED",
+   "notes": "Needed to replace price-level assumptions with observed settlement curves; licence review required before any ingestion or redistribution. NOT USED (paid exchange licence; no data retrieved). Price contour replaced 2026-11-26 with open public data: EIA RBRTEd daily Brent spot, FRED DCOILBRENTEU (mirror), World Bank Pink Sheet annual. The replacement does NOT provide futures settlement, contract curve/term structure, volumes or open interest; models needing those remain assumption-based/restricted. See docs/251. | Paid exchange licence, no data retrieved → NOT citable. Price contour replaced by open public data (EIA RBRTEd daily Brent, FRED DCOILBRENTEU mirror, World Bank Pink Sheet). Replacement is spot only: no futures settlement, contract curve, volumes or open interest. See docs/251.",
+   "replaced_by": [
+    "EIA",
+    "FRED_ALFRED",
+    "WORLD_BANK"
+   ],
+   "citable": false
+  },
+  {
+   "source_id": "IEA",
+   "name": "IEA Oil Market Report (OMR) and World Energy Outlook data",
+   "publisher": "International Energy Agency",
+   "url": "https://www.iea.org/reports/oil-market-report",
+   "license": "commercial subscription licence; summary tables publicly readable only",
+   "access": "paid",
+   "coverage": {
+    "geography": "global OECD and non-OECD energy balances",
+    "period": "monthly OMR and annual WEO",
+    "frequency": "monthly, annual"
+   },
+   "fields": [
+    "oil demand",
+    "oil supply",
+    "refinery runs",
+    "stocks",
+    "trade flows",
+    "prices"
+   ],
+   "retrieved_at": null,
+   "vintage_support": "none",
+   "status": "NOT_DOWNLOADED",
+   "notes": "Licensed product; not used for any number in the repository. Any future use requires a subscription and a licence review before ingestion. | Commercial subscription → NOT citable and not used for any number. Factual part replaced by JODI-Oil (production/exports/refinery intake) and EIA STEO (world balances forecast). See docs/252.",
+   "replaced_by": [
+    "JODI_OIL",
+    "EIA_STEO"
+   ],
+   "citable": false
+  },
+  {
+   "source_id": "KPLER",
+   "name": "Kpler commodity and trade-flow analytics",
+   "publisher": "Kpler",
+   "url": "https://www.kpler.com/",
+   "license": "commercial subscription licence (per-seat/API)",
+   "access": "paid",
+   "coverage": {
+    "geography": "global commodity flows and inventories",
+    "period": "daily to monthly, contract-dependent",
+    "frequency": "daily, monthly"
+   },
+   "fields": [
+    "cargo flows",
+    "floating storage",
+    "inventory estimates",
+    "port calls",
+    "trade volumes"
+   ],
+   "retrieved_at": null,
+   "vintage_support": "none",
+   "status": "NOT_DOWNLOADED",
+   "notes": "Paid alternative for real trade-flow observations; no access, no derived numbers currently use it. | Paid subscription → NOT citable. No licence-free replacement for cargo flows/floating storage/inventory; those remain NOT_OBSERVED and assumption-based. Do not cite Kpler in any client material.",
+   "replaced_by": [],
+   "citable": false
+  },
+  {
+   "source_id": "OECD_ICIO",
+   "name": "OECD Inter-Country Input-Output (ICIO) tables 2025",
+   "publisher": "OECD",
+   "url": "https://www.oecd.org/sti/ind/inter-country-input-output-tables.htm",
+   "license": "OECD terms and conditions (attribution; non-commercial research use)",
+   "access": "file",
+   "coverage": {
+    "geography": "81 economies x 50 industries (incl. ROW)",
+    "period": "annual 1995-2022, current prices",
+    "frequency": "annual"
+   },
+   "fields": [
+    "Z matrix",
+    "final demand",
+    "value added",
+    "taxes less subsidies",
+    "imports",
+    "gross output"
+   ],
+   "retrieved_at": "2026-11-16",
+   "vintage_support": "partial",
+   "status": "VERIFIED",
+   "notes": "The main world dataset of P2 0.2: dataset sha256 c3ac04b6...b80673d, 81x50x28 verified, D1 PASS x28 (docs/146, docs/130). retrieved_at is the release date of P2 0.2; only one ICIO 2025 release is stored, so no multi-vintage history."
+  },
+  {
+   "source_id": "OPEC",
+   "name": "OPEC Monthly Oil Market Report (MOMR) and Annual Statistical Bulletin",
+   "publisher": "OPEC Secretariat",
+   "url": "https://www.opec.org/opec_web/en/publications/338.htm",
+   "license": "publicly readable reports; reuse of tables needs attribution to OPEC",
+   "access": "file",
+   "coverage": {
+    "geography": "OPEC member countries and global balances",
+    "period": "monthly MOMR, annual ASB",
+    "frequency": "monthly, annual"
+   },
+   "fields": [
+    "crude production by member",
+    "spare capacity",
+    "oil demand",
+    "exports",
+    "prices"
+   ],
+   "retrieved_at": null,
+   "vintage_support": "none",
+   "status": "CATALOGUED",
+   "notes": "Useful cross-check for OPEC production assumptions; PDF-only tables imply a manual extraction step, not an API. | PDF-only tables, no API, no data retrieved → NOT citable. OPEC production/spare-capacity cross-checks replaced by JODI-Oil + EIA STEO. See docs/252.",
+   "replaced_by": [
+    "JODI_OIL",
+    "EIA_STEO"
+   ],
+   "citable": false
+  },
+  {
+   "source_id": "UN_COMTRADE",
+   "name": "UN Comtrade bilateral trade statistics",
+   "publisher": "United Nations Statistics Division",
+   "url": "https://comtradeplus.un.org/",
+   "license": "UN Comtrade terms of use (free for non-commercial use, attribution; premium API limits apply)",
+   "access": "api",
+   "coverage": {
+    "geography": "bilateral trade, global reporters/partners",
+    "period": "annual and monthly, history from 1962 (annual)",
+    "frequency": "monthly, annual"
+   },
+   "fields": [
+    "reporter",
+    "partner",
+    "commodity (HS)",
+    "trade value",
+    "net weight",
+    "quantity unit"
+   ],
+   "retrieved_at": "2026-11-26",
+   "vintage_support": "partial",
+   "status": "VERIFIED",
+   "notes": "Candidate for replacing trade-share assumptions; reporter revisions mean a short pseudo-vintage window only. Premium API limits apply above the free tier. | Source-page verification 2026-11-20T07:30:00Z: HTTP 200 for https://comtradeplus.un.org/ (page sha256 f9a44dca4960162d75e9bf8ecbc721a8ecf88fcc292ee02f07edcbca0f095b89), terms https://comtradeplus.un.org/en/license-agreement HTTP 200 (sha256 0b29daf6f703dc74050741833e0196e4b4c7178effd3e2f854980b8033cef141); coverage/field markers confirmed. Dataset ingestion NOT performed: VERIFIED here means source-page evidence, not observed data (protocols/source_verification_log.jsonl). | ACCESS_VERIFIED 2026-11-20: page and terms HTTP 200 (evidence SHA-256 and markers in protocols/source_verification_log.jsonl, docs/197). No data retrieved into the project: ACCESS_VERIFIED is access evidence, NOT VERIFIED and not observed data. | VERIFIED 2026-11-25: dataset actually retrieved and pinned - data/public/un_comtrade_deu_hs27_2023.csv + .meta.json; 2 observations (Germany 276, HS chapter 27, partner World 0, flows X and M, 2023); file_bytes 333; sha256 1a7c7a435da5c4a40a10f72faaf3c9768fb080a50fba7b76f43d36e517df6ea4. Public preview API only; premium bulk and full bilateral matrices are not stored or committed. Licence: UN Comtrade terms - free for non-commercial use with attribution; no re-sale (terms page fetched 2026-11-25, 50828 bytes, sha256 cedc18d78dfe1ab0ad92face2a8b62ec9a36591392953b181652b013405673db). No revisions history/PIT claim. US soy/corn monthly exports pinned 2026-11-26: data/public/un_comtrade_us_soy_corn_monthly.csv (+ .meta.json), 88 observations (2023-01..2026-08, 44 months x HS 1201/1005), reporter US (842) -> partner World (0), flow X, file_bytes 5814, sha256 48c9762be8693beda64e303a40fd879c3765210f1149e1821fb3993751c3dfa4. Public preview /C/M/HS, one period per request, no key; 88 requests with 429 backoff. Monthly frequency confirmed (freqCode=M); replaces FAS export sales only at a MONTHLY horizon (not weekly sales/commitments, no destination breakdown). No PIT/vintage history; one current preview snapshot (2026-09 empty on 2026-11-26). Terms pins: 2026-11-26 51445 B sha256 021d37ed6ef4a6d72bb12e8d5fa0a76257de147652b8bebbc17b97b7803404d6; 2026-11-25 50828 B sha256 cedc18d78dfe1ab0ad92face2a8b62ec9a36591392953b181652b013405673db. No re-sale; attribution to UN Comtrade/UNSD. See docs/243."
+  },
+  {
+   "source_id": "USDA_FAS_EXPORT_SALES",
+   "name": "USDA FAS Export Sales and GAIN reports",
+   "publisher": "U.S. Department of Agriculture, Foreign Agricultural Service",
+   "url": "https://apps.fas.usda.gov/esrqs/",
+   "license": "data.gov metadata: CC BY 4.0 (attribution); 'public domain (U.S. Government work)' is NOT confirmed — FAS/USDA policy pages returned 403 bot policy on 2026-11-26",
+   "access": "file",
+   "coverage": {
+    "geography": "U.S. exports by destination country",
+    "period": "weekly reporting, marketing-year totals",
+    "frequency": "weekly"
+   },
+   "fields": [
+    "commodity",
+    "destination",
+    "week",
+    "volume",
+    "outstanding sales"
+   ],
+   "retrieved_at": null,
+   "vintage_support": "partial",
+   "status": "CATALOGUED",
+   "notes": "OSINT step 2026-11-26 (docs/241): no keyless static public file. Interactive ESRQS app https://apps.fas.usda.gov/esrqs/ (HTTP 200) is the only public entry; the data API /esrqs/api/reports/* answers 401 'OAuth token has expired', static report endpoints 404 anonymously, OpenData API 403 'Bad API Key'; legacy /export-sales/ and /esrquery/ are 404; www.fas.usda.gov and www.usda.gov return 403 bot policy (not bypassed). data.gov card USDA-26351 is the only catalogue record and exposes an interactive resource only. No data retrieved, nothing to cite; keys and paywall bypass are forbidden by the owner policy. Path forward: a human exports a report from the public ESRQS UI with provenance, or a legal access request (docs/224 G1/G2) is approved. | No keyless static public file (ESRQS app/API gated, OpenData 403) → NOT citable. US soy/corn monthly exports replaced by UN Comtrade public preview; stocks by USDA PSD. See docs/243, docs/244.",
+   "catalog_url": "https://catalog.data.gov/dataset/export-sales-reporting",
+   "replaced_by": [
+    "UN_COMTRADE",
+    "USDA_PSD"
+   ],
+   "citable": false
+  },
+  {
+   "source_id": "USDA_PSD",
+   "name": "USDA Production, Supply and Distribution (PSD) database",
+   "publisher": "U.S. Department of Agriculture, Foreign Agricultural Service",
+   "url": "https://apps.fas.usda.gov/psdonline/",
+   "license": "public domain (U.S. Government work)",
+   "access": "file",
+   "coverage": {
+    "geography": "global, by country and commodity",
+    "period": "marketing years, history from 1960s",
+    "frequency": "monthly updates"
+   },
+   "fields": [
+    "production",
+    "consumption",
+    "stocks",
+    "imports",
+    "exports",
+    "yield",
+    "area"
+   ],
+   "retrieved_at": "2026-11-26",
+   "vintage_support": "partial",
+   "status": "VERIFIED",
+   "notes": "Compact public aggregate pinned: data/public/usda_psd_soybean_corn_2022_2026.csv (+ .meta.json), 275 observations, market years 2022-2026, Oilseed Soybean and Corn, US/BR/AR/CH/EU (+UA for corn), attributes Production/Exports/Ending Stocks/Imports/Domestic Consumption, unit 1000 MT, file_bytes 20882, sha256 c0f19817d954e1ccc2ce5fbcae5266f58f3da0404f85eab1dbe5b4a647ceb6ee, retrieved 2026-11-26 from psd_alldata_csv.zip (10459432 B, sha256 a293f2b05b1b7b185d7fdb7e1a562c43e6a0f190c6bf0e03fbe3df876286bd32). Full bulk CSV/zip not committed. No World total (psd_alldata has an EU aggregate plus member states, so a World row would double-count). No PIT/vintage history: one current value per key, source Month column retained verbatim. Licence public domain (U.S. Government work). See docs/240."
+  },
+  {
+   "source_id": "VORTEXA",
+   "name": "Vortexa energy and freight analytics",
+   "publisher": "Vortexa",
+   "url": "https://www.vortexa.com/",
+   "license": "commercial subscription licence",
+   "access": "paid",
+   "coverage": {
+    "geography": "global oil, gas and freight flows",
+    "period": "daily updates, contract-dependent history",
+    "frequency": "daily"
+   },
+   "fields": [
+    "cargo tracking",
+    "floating storage",
+    "refinery runs",
+    "freight rates",
+    "port congestion"
+   ],
+   "retrieved_at": null,
+   "vintage_support": "none",
+   "status": "NOT_DOWNLOADED",
+   "notes": "Paid source; useful only after a licence decision and an ingestion pipeline, neither of which exists. | Paid subscription → NOT citable. No licence-free replacement for freight rates/port congestion; those remain assumption-based. Do not cite Vortexa in any client material.",
+   "replaced_by": [],
+   "citable": false
+  },
+  {
+   "source_id": "WORLD_BANK",
+   "name": "World Bank Commodity Markets (Pink Sheet) and World Development Indicators (WDI)",
+   "publisher": "World Bank",
+   "url": "https://www.worldbank.org/en/research/commodity-markets",
+   "license": "CC BY 4.0",
+   "access": "api",
+   "coverage": {
+    "geography": "global, by country and commodity",
+    "period": "monthly commodity prices; annual WDI series from 1960",
+    "frequency": "monthly, annual"
+   },
+   "fields": [
+    "commodity prices",
+    "GDP",
+    "trade",
+    "population",
+    "deflators",
+    "investment"
+   ],
+   "retrieved_at": "2026-11-26",
+   "vintage_support": "partial",
+   "status": "VERIFIED",
+   "notes": "Offline WDI cache used for macro cross-checks (data/mrio/wb, docs/130 D1 country checks); retrieved_at is the date the cache was fixed in the project. WDI revisions are not stored per vintage. WGI institutional indicators pinned 2026-11-26: data/public/worldbank_wgi_2025.csv (+ .meta.json), 13190 B, sha256 62ec6e08bf9f19317a29fe32e7721e2ce4d1bffdbff3d12b39ac1a575b8f2300, 120 observations (20 large economies x 6 WGI indicators, year 2025), CC BY 4.0 with attribution. Current WGI codes GOV_WGI_VA/PV/GE/RQ/RL/CC.EST are used (the older VA.EST/PS.EST codes are archived in the WDI archives and are not served by the data endpoint). One year only: no PIT/vintage history and no full panel. The data feed block 15 calibration mode (src/amfe/world/institutions.py, source WGI_CALIBRATED); the block stays RESEARCH_ONLY, not calibrated in the admission sense. See docs/248. Pink Sheet annual prices pinned 2026-11-26: data/public/wb_commodity_prices_annual.csv (+ .meta.json), 2015-2024, 4 series x 10 years = 40 values, file_bytes 676, sha256 3100b6c6d64c7e17aa1a8dd371d25957218a46e3853091cf22779f1f7823b049, CC BY 4.0 attribution. See docs/251."
+  },
+  {
+   "source_id": "JODI_OIL",
+   "name": "Joint Organisations Data Initiative - oil (production, exports, refinery intake)",
+   "publisher": "JODI / UNSD",
+   "url": "https://www.jodidata.org/oil/database/data-downloads.aspx",
+   "license": "JODI-Oil public data: free public access, attribution to JODI/UNSD required; no re-sale",
+   "access": "file",
+   "coverage": {
+    "geography": "SA, US, CA, NO (countries returning kb/d in the JODI primary files)",
+    "period": "2024-09 .. 2026-09, monthly",
+    "frequency": "monthly"
+   },
+   "fields": [
+    "crude production",
+    "crude exports",
+    "refinery intake"
+   ],
+   "retrieved_at": "2026-11-26",
+   "vintage_support": "none",
+   "status": "VERIFIED",
+   "notes": "Open replacement for the factual part of IEA OMR (not a replacement for IEA's balances, stocks, trade matrices or margins). Pinned 2026-11-26: data/public/jodi_oil_crude_kbd_2024_2026.csv (+ .meta.json), 11083 B, sha256 a9705bedf6f4fbfbe75a96ded477f128f58ae4bc0d8939f79bb45f1717b13e94, 300 rows, 4 countries x 3 flows x 25 months, unit kb/d, source files 2024/2025/primary2026 annual CSVs (raw files streamed, not committed). RU/IQ/AE do not return kb/d in the JODI primary files, so CA and NO are used instead. Assessment codes 1/3 are preserved. No PIT/vintage archive; JODI revises and publishes with a lag (last month 2026-09 on 2026-11-26). JODI has no separate machine readable terms page: openness recorded from the public download page, robots and copyright. See docs/252."
+  },
+  {
+   "source_id": "EIA_STEO",
+   "name": "U.S. EIA Short-Term Energy Outlook (machine readable tables)",
+   "publisher": "U.S. Energy Information Administration",
+   "url": "https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx",
+   "license": "public domain (U.S. Government work), attribution recommended",
+   "access": "file",
+   "coverage": {
+    "geography": "world aggregates",
+    "period": "2026-10 .. 2027-12 (November 2026 vintage)",
+    "frequency": "monthly"
+   },
+   "fields": [
+    "world crude production",
+    "world liquids production",
+    "world liquids consumption",
+    "WTI price"
+   ],
+   "retrieved_at": "2026-11-26",
+   "vintage_support": "none",
+   "status": "VERIFIED",
+   "notes": "Open replacement for the forecast part of IEA OMR (a different publisher and a different model; not an IEA WEO replacement). Pinned 2026-11-26: data/public/eia_steo_oil_forecast_2026_2027.csv (+ .meta.json), 6669 B, sha256 55bd1c01f4aef2b925e506c5e27ff9cd705e5b8cf063cd56b531a92c630f4f13, 60 rows, 4 series x 15 months (1 historical + 14 forecast). Source workbook STEO_m.xlsx 1096645 B, sha256 7d28012ff726ebeafd584905d842ded42bb3c9922550cb26e005af9cd4e27fb5, forecast month November 2026, last historical month 202610. One vintage only: no as-published archive, no PIT. See docs/252."
+  },
+  {
+   "source_id": "PENN_WORLD_TABLE",
+   "name": "Penn World Table 11.0",
+   "publisher": "Groningen Growth and Development Centre, University of Groningen",
+   "url": "https://www.rug.nl/ggdc/productivity/pwt/?lang=en",
+   "license": "CC BY 4.0: reuse for any purpose with attribution",
+   "access": "file",
+   "coverage": {
+    "geography": "global, by country",
+    "period": "annual, history from 1950",
+    "frequency": "annual"
+   },
+   "fields": [
+    "real GDP (output and expenditure side, PPP)",
+    "capital stock",
+    "employment and hours",
+    "human capital index",
+    "total factor productivity",
+    "price levels"
+   ],
+   "retrieved_at": null,
+   "vintage_support": "partial",
+   "status": "CATALOGUED",
+   "notes": "Licence checked 2026-12-17 on the PWT 11.0 page (CC BY 4.0). Candidate input for EPI economic-power criteria (productivity, capital, human capital). Earlier releases (PWT 10.0 and older) are published separately, so release vintages exist but they are not real-time PIT vintages. Not used for numbers yet."
+  },
+  {
+   "source_id": "MADDISON_PROJECT",
+   "name": "Maddison Project Database 2023",
+   "publisher": "Groningen Growth and Development Centre, University of Groningen (Bolt and van Zanden)",
+   "url": "https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023?lang=en",
+   "license": "CC BY 4.0: reuse for any purpose with attribution",
+   "access": "file",
+   "coverage": {
+    "geography": "global, by country",
+    "period": "selected years from AD 1, mostly continuous from 1820 to 2022",
+    "frequency": "annual"
+   },
+   "fields": [
+    "real GDP per capita (2011 PPP dollars)",
+    "population"
+   ],
+   "retrieved_at": null,
+   "vintage_support": "partial",
+   "status": "CATALOGUED",
+   "notes": "Licence checked 2026-12-17 on the 2023 release page (CC BY 4.0). Long-run rise and decline of economic power for EPI context. Releases 2010, 2013, 2018, 2020 and 2023 exist, release vintages only, no PIT. The IVM project lists the same source in data/ref/sources_terms.csv (id maddison). Not used for numbers yet."
+  },
+  {
+   "source_id": "CEPII_BACI",
+   "name": "CEPII BACI international trade database at the product level",
+   "publisher": "CEPII",
+   "url": "https://www.cepii.fr/cepii/en/bdd_modele/bdd_modele_item.asp?id=37",
+   "license": "Etalab Open Licence 2.0: reuse for any purpose with attribution (cite the source)",
+   "access": "file",
+   "coverage": {
+    "geography": "about 200 countries, bilateral",
+    "period": "annual, from 1995 (HS92)",
+    "frequency": "annual"
+   },
+   "fields": [
+    "bilateral trade value",
+    "bilateral trade quantity",
+    "about 5000 HS 6-digit products"
+   ],
+   "retrieved_at": null,
+   "vintage_support": "partial",
+   "status": "CATALOGUED",
+   "notes": "Licence checked 2026-12-17 in the CEPII BACI FAQ (Etalab Open Licence 2.0: any use authorised provided the source is mentioned). Built by CEPII from UN Comtrade (UN_COMTRADE in this registry) with reconciled mirror flows. Candidate for trade-dependency and chokepoint criteria of EPI and for blockade scenarios. Each yearly version is a separate release, no PIT. Not used for numbers yet."
+  },
+  {
+   "source_id": "HARVARD_ATLAS_ECI",
+   "name": "Harvard Growth Lab Atlas of Economic Complexity: complexity rankings and reconciled trade",
+   "publisher": "Growth Lab, Harvard Kennedy School",
+   "url": "https://atlas.hks.harvard.edu/data-downloads/",
+   "license": "CC0 1.0 public domain dedication for the Dataverse release Growth Projections and Complexity Rankings (doi:10.7910/DVN/XTAQMC, v12.0); trade files: check each Dataverse DOI before use",
+   "access": "file",
+   "coverage": {
+    "geography": "250 countries and territories",
+    "period": "annual, 1995-2024 (HS92); SITC from 1962",
+    "frequency": "annual"
+   },
+   "fields": [
+    "Economic Complexity Index",
+    "complexity outlook and growth projections",
+    "exports and imports by product"
+   ],
+   "retrieved_at": null,
+   "vintage_support": "partial",
+   "status": "CATALOGUED",
+   "notes": "Checked 2026-12-17: the data page calls the Atlas a freely available public resource and encourages reuse with citation; the rankings dataset on Harvard Dataverse carries CC0 1.0. Inputs are UN Comtrade, IMF DOTS and WEO, FRED PPI. Candidate for the EPI capability criterion (what a country can produce, not only how much). Dataverse versions give release vintages only, no PIT. Not used for numbers yet."
+  }
+ ],
+ "citation_policy": {
+  "citable": "If true the source may be cited as observed data in client/derived materials; false means NOT citable (assumption, paid, or replaced).",
+  "replaced_by": "List of source_ids that provide the licence-free replacement. Empty list means no open replacement exists and the underlying quantity remains assumption-based / NOT_OBSERVED."
+ }
 }
