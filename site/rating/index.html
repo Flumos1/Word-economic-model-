@@ -53,4 +53,43 @@ document.querySelector('#barA').style.width=shareA+'%';document.querySelector('#
 function render(){let q=document.querySelector('#search').value.toLowerCase(),sort=document.querySelector('#sort').value;let list=data.countries.filter(c=>(c.name_ru+' '+c.name_en+' '+c.iso3).toLowerCase().includes(q));if(sort==='score')list.sort((a,b)=>(b.economic_score||0)-(a.economic_score||0));else if(sort!=='rank')list.sort((a,b)=>b.dimensions[sort]-a.dimensions[sort]);else list.sort((a,b)=>a.rank-b.rank);document.querySelector('#rows').innerHTML=list.map(c=>`<tr><td class="rank">${c.rank}</td><td class="country">${name(c)}<span class="iso"> — ${c.iso3}</span></td><td class="scorecell">${c.economic_score}<div class="bar"><i style="width:${c.economic_score}%"></i></div></td><td class="scorecell">${c.score}</td><td><div class="dims">${data.dimensions.map(k=>`<span class="dim" title="${labels[k]}">${labels[k]}<i><b style="width:${c.dimensions[k]}%"></b></i></span>`).join('')}</div></td></tr>`).join('')}
 function podium(){document.querySelector('#podium').innerHTML=data.countries.slice().sort((a,b)=>a.economic_rank-b.economic_rank).slice(0,3).map((c,i)=>`<article class="pod"><div class="medal">${['🥇','🥈','🥉'][i]}</div><strong>${name(c)}</strong><span class="muted">${english?(c.name_en||c.name):c.name_ru} — ${c.iso3}</span><div class="score">${c.economic_score}</div><small class="muted">${english?'economic power score':'индекс экономической мощности'}</small></article>`).join('')}
 fetch('rating-data.json').then(r=>r.json()).then(d=>{data=d;podium();drawCriteria();drawCoalitions();buildCoalition();render()});document.querySelector('#search').oninput=render;document.addEventListener('input',e=>{if(e.target.matches('.resource,.member input,#nameA,#nameB'))calcCoalition()});document.querySelector('#sort').onchange=render;document.querySelector('#theme').onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('amfe-theme',document.documentElement.dataset.theme)}catch(e){}};document.querySelector('#lang').onclick=()=>{english=!english;translateText(document.body,english);translateControls(english);try{localStorage.setItem('amfe-lang',english?'en':'ru')}catch(e){};document.documentElement.lang=english?'en':'ru';document.querySelector('#lang').textContent=english?'RU':'EN';document.querySelector('#title').innerHTML=english?'ECONOMIC POWER<br><span style="color:var(--amber)">RATING</span>':'ЭКОНОМИЧЕСКАЯ МОЩЬ<br><span style="color:var(--amber)">СТРАН</span>';document.querySelector('#lead').textContent=english?'An objective comparative index of economic power: scale, trade, population and production. WGI institutional quality is shown separately. ':'Объективный сравнительный индекс экономической мощности: масштаб экономики, торговля и людской ресурс. Институциональная среда WGI показывается отдельно и не подменяет размер экономики.';document.querySelector('#podiumTitle').textContent=english?'Leaders':'Лидеры рейтинга';document.querySelector('#tableTitle').textContent=english?'Full table':'Полная таблица';document.querySelector('#methodTitle').textContent=english?'How EPI is calculated':'Как считается EPI';document.querySelector('#criteriaTitle').textContent=english?'Criteria and sources registry':'Реестр критериев и источников';document.querySelector('#criteriaLead').textContent=english?'Only criteria with verified coverage affect the score. Others remain visible as pending and are excluded.':'В расчёт входят только критерии с проверенным покрытием. Остальные видны как ожидающие данных и исключены из балла.';document.querySelector('#notice').innerHTML=english?'<b>RESEARCH_ONLY.</b> The EPI compares measurable economic resources. WGI is a separate institutional profile.':'<b>RESEARCH_ONLY.</b> EPI сравнивает измеримые экономические ресурсы. WGI — отдельный институциональный профиль.';drawCriteria();drawCoalitions();['A','B'].forEach(renderMembers);podium();render()};
-</script></body></html>
+</script><script id="eco-prefs">(function(){try{
+var SITE='amfe',HOME='/Word-economic-model-/',root=document.documentElement;
+function curTheme(){var t=root.getAttribute('data-theme');if(t==='light'||t==='dark')return t;try{if(root.classList&&root.classList.contains('light'))return 'light';}catch(e){}return 'dark';}
+function curLang(){
+ if(SITE==='quotespring'){var b=document.querySelector('#lang');if(b){var x=(b.textContent||'').trim().toUpperCase();return (x==='EN'||x==='')?'ru':'en';}}
+ var h=(root.lang||'').toLowerCase().slice(0,2);return h==='en'?'en':'ru';
+}
+function setLangTo(target){
+ if(target===curLang())return;
+ if(SITE==='amfe'){
+  var a=document.querySelector('a[hreflang="'+target+'"]');
+  if(a&&a.getAttribute('href')){try{var u=new URL(a.href,location.href);u.search=location.search;location.replace(u.toString());}catch(e){}}
+  return;
+ }
+ if(SITE==='ivm'){var b=document.querySelector('#lang-switch button[data-v="'+target+'"]');if(b)b.click();return;}
+ if(SITE==='dream'){var d=document.querySelector('#lang-switch [data-lang-set="'+target+'"]');if(d)d.click();return;}
+ if(SITE==='quotespring'){
+  if(location.pathname.indexOf('/en/')!==-1){if(target==='ru'){try{var u2=new URL('../index.html',location.href);u2.search=location.search;location.replace(u2.toString());}catch(e){}}return;}
+  var qb=document.querySelector('#lang');if(qb)qb.click();return;
+ }
+ var lb=document.querySelector('#lang');
+ if(lb){lb.click();if(curLang()!==target){lb.click();}}
+}
+try{
+ var q=new URLSearchParams(location.search);
+ var t=q.get('eco_theme');if(t==='light'||t==='dark')root.setAttribute('data-theme',t);
+ var l=q.get('eco_lang');if(l==='ru'||l==='en')setLangTo(l);
+}catch(e){}
+document.addEventListener('click',function(e){
+ try{
+  var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;
+  var u=new URL(a.getAttribute('href'),location.href);
+  if(u.origin!=='https://flumos1.github.io')return;
+  if(u.pathname.indexOf(HOME)===0)return;
+  var ct=curTheme(),cl=curLang();
+  u.searchParams.set('eco_theme',ct);u.searchParams.set('eco_lang',cl);
+  a.setAttribute('href',u.toString());
+ }catch(e){}
+},true);
+}catch(e){}})();</script></body></html>

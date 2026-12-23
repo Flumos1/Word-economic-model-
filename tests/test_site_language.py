@@ -32,10 +32,13 @@ class LanguageSwitchTest(unittest.TestCase):
                      for p in sorted(SITE.rglob("*.html"))}
 
     def test_no_auto_redirect_loop(self):
-        # the old script redirected RU pages back to EN whenever localStorage held 'en'
+        # the old script redirected RU pages back to EN whenever localStorage held 'en';
+        # only the explicit eco-prefs bridge (arrival with ?eco_lang=…) may navigate
+        eco = re.compile(r'<script id="eco-prefs">.*?</script>', re.S)
         for rel, s in self.pages.items():
-            self.assertNotIn("location.replace", s, rel)
-            self.assertNotIn("location.href", s, rel)
+            plain = eco.sub('', s)
+            self.assertNotIn("location.replace", plain, rel)
+            self.assertNotIn("location.href", plain, rel)
 
     def test_switcher_targets_matching_counterpart(self):
         checked = 0
@@ -97,6 +100,18 @@ class LanguageSwitchTest(unittest.TestCase):
                 self.assertIn("removeItem('amfe-lang')", body, rel)
                 self.assertIn("l==='ru'", body, rel)
         self.assertGreater(found, 20)
+
+    def test_ecosystem_preferences_bridge_present(self):
+        """Every page with the ecosystem nav carries the theme/language carry-over bridge."""
+        found = 0
+        for rel, s in self.pages.items():
+            if 'ecosystem-global' in s:
+                found += 1
+                self.assertIn('id="eco-prefs"', s, rel)
+                for token in ("eco_theme", "eco_lang", "URLSearchParams", "flumos1.github.io",
+                              "searchParams.set"):
+                    self.assertIn(token, s, f"{rel}: {token}")
+        self.assertGreater(found, 50)
 
     def test_pages_with_switcher_have_language_memory(self):
         for rel, s in self.pages.items():

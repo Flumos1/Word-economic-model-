@@ -133,5 +133,44 @@ sync(document.querySelector('.theme-toggle'));});
     <a href="../status.html">статус</a>.</p>
   </div>
 </footer>
-<script id="amfe-language-memory">(function(){try{document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a){try{var l=a.getAttribute('hreflang').slice(0,2);if(l==='ru'){localStorage.removeItem('amfe-lang')}else{localStorage.setItem('amfe-lang',l)}}catch(_){}}});}catch(e){}})();</script></body>
+<script id="amfe-language-memory">(function(){try{document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a){try{var l=a.getAttribute('hreflang').slice(0,2);if(l==='ru'){localStorage.removeItem('amfe-lang')}else{localStorage.setItem('amfe-lang',l)}}catch(_){}}});}catch(e){}})();</script><script id="eco-prefs">(function(){try{
+var SITE='amfe',HOME='/Word-economic-model-/',root=document.documentElement;
+function curTheme(){var t=root.getAttribute('data-theme');if(t==='light'||t==='dark')return t;try{if(root.classList&&root.classList.contains('light'))return 'light';}catch(e){}return 'dark';}
+function curLang(){
+ if(SITE==='quotespring'){var b=document.querySelector('#lang');if(b){var x=(b.textContent||'').trim().toUpperCase();return (x==='EN'||x==='')?'ru':'en';}}
+ var h=(root.lang||'').toLowerCase().slice(0,2);return h==='en'?'en':'ru';
+}
+function setLangTo(target){
+ if(target===curLang())return;
+ if(SITE==='amfe'){
+  var a=document.querySelector('a[hreflang="'+target+'"]');
+  if(a&&a.getAttribute('href')){try{var u=new URL(a.href,location.href);u.search=location.search;location.replace(u.toString());}catch(e){}}
+  return;
+ }
+ if(SITE==='ivm'){var b=document.querySelector('#lang-switch button[data-v="'+target+'"]');if(b)b.click();return;}
+ if(SITE==='dream'){var d=document.querySelector('#lang-switch [data-lang-set="'+target+'"]');if(d)d.click();return;}
+ if(SITE==='quotespring'){
+  if(location.pathname.indexOf('/en/')!==-1){if(target==='ru'){try{var u2=new URL('../index.html',location.href);u2.search=location.search;location.replace(u2.toString());}catch(e){}}return;}
+  var qb=document.querySelector('#lang');if(qb)qb.click();return;
+ }
+ var lb=document.querySelector('#lang');
+ if(lb){lb.click();if(curLang()!==target){lb.click();}}
+}
+try{
+ var q=new URLSearchParams(location.search);
+ var t=q.get('eco_theme');if(t==='light'||t==='dark')root.setAttribute('data-theme',t);
+ var l=q.get('eco_lang');if(l==='ru'||l==='en')setLangTo(l);
+}catch(e){}
+document.addEventListener('click',function(e){
+ try{
+  var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;
+  var u=new URL(a.getAttribute('href'),location.href);
+  if(u.origin!=='https://flumos1.github.io')return;
+  if(u.pathname.indexOf(HOME)===0)return;
+  var ct=curTheme(),cl=curLang();
+  u.searchParams.set('eco_theme',ct);u.searchParams.set('eco_lang',cl);
+  a.setAttribute('href',u.toString());
+ }catch(e){}
+},true);
+}catch(e){}})();</script></body>
 </html>

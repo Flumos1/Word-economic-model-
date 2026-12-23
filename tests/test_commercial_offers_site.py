@@ -20,6 +20,7 @@ def strip_global_layer(html: str) -> str:
         r"<!-- qs-canary:.*?-->",
         r'<span[^>]*data-canary=.*?</span>',
         r'<script id="amfe-language-memory">.*?</script>',
+        r'<script id="eco-prefs">.*?</script>',
     )
     for pat in patterns:
         html = re.sub(pat, "", html, flags=re.S)
