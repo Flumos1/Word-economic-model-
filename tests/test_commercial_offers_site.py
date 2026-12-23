@@ -10,14 +10,30 @@ SITE=ROOT/"site"/"business"
 DATA=ROOT/"marketing"/"commercial_offers_25"/"offers.json"
 FORBIDDEN=("<form", "<input", "http://", "https://", "onclick=", "onload=", "fetch(", "xmlhttprequest", "sessionstorage")
 
+
+def strip_global_layer(html: str) -> str:
+    """Remove the site-wide ecosystem navigation / canary layer before legacy static checks."""
+    patterns = (
+        r"<style>[^<]*ecosystem-global.*?</style>",
+        r'<nav class="ecosystem-global".*?</nav>',
+        r'<div class="motion-global">.*?</div>',
+        r"<!-- qs-canary:.*?-->",
+        r'<span[^>]*data-canary=.*?</span>',
+        r'<script id="amfe-language-memory">.*?</script>',
+    )
+    for pat in patterns:
+        html = re.sub(pat, "", html, flags=re.S)
+    return html
+
+
 def plain(s):
     return " ".join(re.sub(r"<[^>]+>"," ",s).split())
 
 class OfferSiteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.ru=(SITE/"offers-25.html").read_text(encoding="utf-8")
-        cls.en=(SITE/"en"/"offers-25.html").read_text(encoding="utf-8")
+        cls.ru=strip_global_layer((SITE/"offers-25.html").read_text(encoding="utf-8"))
+        cls.en=strip_global_layer((SITE/"en"/"offers-25.html").read_text(encoding="utf-8"))
         cls.data=json.loads(DATA.read_text(encoding="utf-8"))["offers"]
 
     def test_ru_page_exists_and_lang(self):

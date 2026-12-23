@@ -47,8 +47,29 @@ COMPANY_NAMES = (
 )
 
 
+
+def strip_global_layer(html: str) -> str:
+    """Remove the site-wide ecosystem navigation / canary layer injected into every page.
+
+    The legacy business checks below assert "no external resources, one inline script"; the global
+    layer is a deliberate cross-project navigation (portal links, theme/language plumbing) and is
+    not part of the business mini-site itself.
+    """
+    patterns = (
+        r"<style>[^<]*ecosystem-global.*?</style>",
+        r'<nav class="ecosystem-global".*?</nav>',
+        r'<div class="motion-global">.*?</div>',
+        r"<!-- qs-canary:.*?-->",
+        r'<span[^>]*data-canary=.*?</span>',
+        r'<script id="amfe-language-memory">.*?</script>',
+    )
+    for pat in patterns:
+        html = re.sub(pat, "", html, flags=re.S)
+    return html
+
+
 def read(relative: str) -> str:
-    return (BUSINESS / relative).read_text(encoding="utf-8")
+    return strip_global_layer((BUSINESS / relative).read_text(encoding="utf-8"))
 
 
 def text_of(html: str) -> str:

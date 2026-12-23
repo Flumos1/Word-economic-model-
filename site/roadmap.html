@@ -181,13 +181,13 @@ code{font-family:var(--font-mono);font-size:.6875rem;background:rgba(255,255,255
       <p class="lead">
         26 волн, 480 коммитов, ворота G1–G5 пройдены как research-прототипы. Впереди — G6:
         beta 2.0, внешний аудит, первые клиенты. <code>admission=false</code> сохраняется
-        до прохождения C6-гейта (~2027-05-07) и 8 независимых исходов.
+        до прохождения C6-гейта (~2027-05-28) и 8 независимых исходов.
       </p>
       <div class="badges">
         <span class="badge badge-ok">G1–G3 пройдены</span>
-        <span class="badge badge-warn">G4 не активирован</span>
+        <span class="badge badge-warn">G4: 0.3 активна · V2 ожидает рецензента</span>
         <span class="badge badge-ok">G5 research-прототипы готовы</span>
-        <span class="badge badge-warn">C6: 0/12 · 1/4 · ~2027-05-07</span>
+        <span class="badge badge-warn">C6: 1/12 · 2/4 · ~2027-05-28</span>
       </div>
     </div>
 
@@ -234,15 +234,13 @@ code{font-family:var(--font-mono);font-size:.6875rem;background:rgba(255,255,255
           <div class="gate-body">
             <div class="gate-header">
               <span class="gate-name">G4 — Walk-forward</span>
-              <span class="gate-status partial">НЕ АКТИВИРОВАН · волны 24–26</span>
+              <span class="gate-status partial">0.3 АКТИВНА · V2 ожидает рецензента</span>
             </div>
             <p class="gate-desc">
               Артефакты готовы: нефть v3 OOS_PARTIAL (peak MAE −37%), поведенческий MVP спроса,
               PIT 1990–1996, ревью G3, D4 RESEARCH_ONLY зафиксирован, подпись docs/160
               — SIGNED_BY_HUMAN 2026-11-20.<br>
-              <strong>Почему не активирован:</strong> предрегистрация 0.3 — PROPOSED (не активирована
-              владельцем); V2 — NOT_CONFIRMED; C4 — FAIL (1,0775). Решение владельца B
-              2026-11-21: не активировать. Ворота G4 остаются открытыми.
+              <strong>Почему G4 ещё не закрыт:</strong> предрегистрация 0.3 <strong>активирована владельцем 07.12.2026</strong> (G4-PREREG-ACTIVATE-071226); независимая V2 — пакет рецензента готов, рецензент-человек не назначен; C4 — FAIL (1,0775); T1 — потолок CANDIDATE предложен. Ворота G4 остаются открытыми до V2.
             </p>
           </div>
         </div>
@@ -282,13 +280,13 @@ code{font-family:var(--font-mono);font-size:.6875rem;background:rgba(255,255,255
       <div class="progress-wrap" aria-label="Прогресс C6-гейта">
         <div class="progress-row">
           <span class="progress-label">C6 прогнозы</span>
-          <div class="progress-bar-wrap"><div class="progress-bar amber" style="width:0%"></div></div>
-          <span class="progress-val">0 / 12</span>
+          <div class="progress-bar-wrap"><div class="progress-bar amber" style="width:8%"></div></div>
+          <span class="progress-val">1 / 12</span>
         </div>
         <div class="progress-row">
           <span class="progress-label">C6 периоды</span>
-          <div class="progress-bar-wrap"><div class="progress-bar amber" style="width:25%"></div></div>
-          <span class="progress-val">1 / 4</span>
+          <div class="progress-bar-wrap"><div class="progress-bar amber" style="width:50%"></div></div>
+          <span class="progress-val">2 / 4</span>
         </div>
         <div class="progress-row">
           <span class="progress-label">T1 C4 (RMSE W1_EXT)</span>
@@ -303,11 +301,11 @@ code{font-family:var(--font-mono);font-size:.6875rem;background:rgba(255,255,255
         <div class="progress-row">
           <span class="progress-label">Forward-журнал строк</span>
           <div class="progress-bar-wrap"><div class="progress-bar green" style="width:92%"></div></div>
-          <span class="progress-val">11 строк</span>
+          <span class="progress-val">15 строк</span>
         </div>
       </div>
       <div class="notice" role="note">
-        <strong>Оценка даты C6-гейта: 2027-05-07.</strong> После — возможен <code>LIMITED_DEPLOYMENT</code>
+        <strong>Оценка даты C6-гейта: 2027-05-28.</strong> После — возможен <code>LIMITED_DEPLOYMENT</code>
         (Q2 2027). <code>ACTIVE</code> — не раньше 2027+ и только при 8 независимых исходах и
         потолках протокола.
       </div>
@@ -322,7 +320,7 @@ code{font-family:var(--font-mono);font-size:.6875rem;background:rgba(255,255,255
         <div class="tl-card" role="listitem">
           <div class="tl-label">ENSEMBLE_REGIME_V4</div>
           <div class="tl-name">SHADOW_TEST</div>
-          <div class="tl-desc">C1/C2/C4/C5 PASS. C4 CRPS 0,9188/0,9819. C2 W1 p=0,0249/0,0566 — на границе. C6: 0/12.</div>
+          <div class="tl-desc">C1/C2/C4/C5 PASS. C4 CRPS 0,9188/0,9819. C2 W1 p=0,0249/0,0566 — на границе. C6: 1/12.</div>
         </div>
         <div class="tl-card" role="listitem">
           <div class="tl-label">T3 рецессия</div>
@@ -346,15 +344,15 @@ code{font-family:var(--font-mono);font-size:.6875rem;background:rgba(255,255,255
         <div class="backlog-item" role="listitem">
           <div class="backlog-num">1</div>
           <div class="backlog-body">
-            <div class="backlog-title">Активировать предрегистрацию 0.3 и провести независимую V2</div>
-            <p class="backlog-desc">Владелец активирует prereg (сейчас PROPOSED). Независимая V2-проверка (сейчас NOT_CONFIRMED). Только после этого G4 может быть закрыт. Приёмка: активированный prereg + V2-отчёт + запись в signoff-реестре.</p>
+            <div class="backlog-title">Провести независимую V2 по активированной предрегистрации 0.3</div>
+            <p class="backlog-desc">Предрегистрация 0.3 <strong>активирована 07.12.2026</strong> (G4-PREREG-ACTIVATE-071226). Осталось: назначить независимого V2-рецензента (человек) и получить вердикт. Приёмка: V2-отчёт + запись в signoff-реестре.</p>
           </div>
         </div>
         <div class="backlog-item" role="listitem">
           <div class="backlog-num">2</div>
           <div class="backlog-body">
             <div class="backlog-title">C6-журнал: накапливать релизные недели</div>
-            <p class="backlog-desc">Сейчас 0/12 прогнозов, 1/4 периода. Ориентир ~2027-05-07. Не ускорять искусственно — только реальные релизные недели.</p>
+            <p class="backlog-desc">Сейчас 1/12 прогнозов, 1/4 периода. Ориентир ~2027-05-28. Не ускорять искусственно — только реальные релизные недели.</p>
           </div>
         </div>
         <div class="backlog-item" role="listitem">

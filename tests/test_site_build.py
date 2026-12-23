@@ -334,13 +334,13 @@ class SiteBuild(unittest.TestCase):
     def test_status_page_reports_freshness_and_gate(self):
         status = text_of(self.texts["status.html"])
         for token in ("Статус и свежесть снимка", FIXED, self.feed["protocol"]["version"],
-                      "CANDIDATE", "SHADOW_TEST", "0 / 12", "2027-05-07", "@misc{amfe2026",
+                      "CANDIDATE", "SHADOW_TEST", "1 / 12", "2 / 4", "2027-05-28", "@misc{amfe2026",
                       "Adaptive MacroForecast Engine",
                       "github.com/Flumos1/Word-economic-model-", "C6"):
             self.assertIn(token, status)
         en_status = text_of(self.texts["en/status.html"])
         for token in ("Status and snapshot freshness", FIXED, "CANDIDATE", "SHADOW_TEST",
-                      "0 / 12", "How to cite"):
+                      "1 / 12", "2 / 4", "How to cite"):
             self.assertIn(token, en_status)
 
     def test_charts_are_inline_svg_and_derived(self):

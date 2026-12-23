@@ -72,7 +72,7 @@ frozen protocol on labelled windows and the forward journal; this site does not 
 <tr><td>C3</td><td>Model Confidence Set</td><td>not implemented (non-gating)</td></tr>
 <tr><td>C4</td><td>Recession robustness (RMSE and CRPS)</td><td><span class="badge">FAIL</span> RMSE 1.0775, CRPS <span class="badge">PASS</span> 0.9303</td></tr>
 <tr><td>C5</td><td>Secondary facts</td><td><span class="badge">PASS</span></td></tr>
-<tr><td>C6</td><td>Forward journal: 12 resolved forecasts, ≥4 periods</td><td>not passed: 0 of 12</td></tr>
+<tr><td>C6</td><td>Forward journal: 12 resolved forecasts, ≥4 periods</td><td>not passed: 1 of 12</td></tr>
 </tbody></table></div>
 </section>
 <section>
@@ -93,7 +93,7 @@ frozen protocol on labelled windows and the forward journal; this site does not 
   <ul>
     <li>C4 FAIL on RMSE: the ensemble is worse than the comparator in recessions; CRPS PASS does not
     compensate for RMSE.</li>
-    <li>C6 not passed: 0 of 12 resolved forecasts, at least 4 distinct target periods are needed; the
+    <li>C6 not passed: 1 of 12 resolved forecasts, at least 4 distinct target periods are needed; the
     gate cannot be accelerated.</li>
     <li>conditional_data_class = true: part of C4 relies on reconstructed data, not on REAL_TIME.</li>
     <li>World model: scenarios are comparative statics without prices, substitution or dynamics; GVAR

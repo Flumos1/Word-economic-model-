@@ -72,7 +72,7 @@ sync(document.querySelector('.theme-toggle'));});
 <tr><td>C3</td><td>Model Confidence Set</td><td>не реализован (негейтящий)</td></tr>
 <tr><td>C4</td><td>Устойчивость в рецессиях (RMSE и CRPS)</td><td><span class="badge">FAIL</span> RMSE 1.0775, CRPS <span class="badge">PASS</span> 0.9303</td></tr>
 <tr><td>C5</td><td>Вторичные факты</td><td><span class="badge">PASS</span></td></tr>
-<tr><td>C6</td><td>Forward-журнал: 12 разрешённых прогнозов, ≥4 периода</td><td>не пройден: 0 из 12</td></tr>
+<tr><td>C6</td><td>Forward-журнал: 12 разрешённых прогнозов, ≥4 периода</td><td>не пройден: 1 из 12</td></tr>
 </tbody></table></div>
 </section>
 <section>
@@ -92,7 +92,7 @@ sync(document.querySelector('.theme-toggle'));});
   <h2>Ограничения</h2>
   <ul>
     <li>C4 FAIL по RMSE: ансамбль хуже компаратора в рецессиях; CRPS PASS не компенсирует RMSE.</li>
-    <li>C6 не пройден: 0 из 12 разрешённых прогнозов, нужно ≥4 различных целевых периода;
+    <li>C6 не пройден: 1 из 12 разрешённых прогнозов, нужно ≥4 различных целевых периода;
     ускорять гейт нельзя.</li>
     <li>conditional_data_class = true: часть C4 опирается на реконструированные данные, а не на
     REAL_TIME.</li>
